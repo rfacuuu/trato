@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trato - a delivery on Stellar testnet</title>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --card: #14171f;
+    --line: #232733;
+    --ink: #e8eaf0;
+    --muted: #8b93a7;
+    --accent: #7dd3a0;
+    --warn: #f2c94c;
+    --err: #ff7a7a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 20% -10%, #16202b 0%, var(--bg) 60%);
+    color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    min-height: 100vh;
+  }
+  main { max-width: 820px; margin: 0 auto; padding: 56px 20px 80px; }
+  header h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); max-width: 56ch; }
+  .pill {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+    border: 1px solid var(--line); color: var(--muted); vertical-align: middle;
+  }
+  .pill.live { color: var(--accent); border-color: #2c4a3a; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 22px 24px; margin-top: 22px;
+  }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .head h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0; font-weight: 600; }
+  .price { font-size: 30px; font-weight: 650; letter-spacing: -0.02em; }
+  .price small { font-size: 14px; color: var(--muted); font-weight: 500; margin-left: 6px; }
+  dl { display: grid; grid-template-columns: 150px 1fr; gap: 10px 16px; margin: 18px 0 0; }
+  dt { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; }
+  dd { margin: 0; font-variant-numeric: tabular-nums; word-break: break-all; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { height: 6px; border-radius: 3px; background: #232733; overflow: hidden; margin-top: 14px; }
+  .bar > span { display: block; height: 100%; background: var(--accent); width: 0; transition: width .4s ease; }
+  .status { font-weight: 600; }
+  .status.Closed { color: var(--accent); }
+  .status.Paid { color: var(--warn); }
+  .status.Refunded { color: var(--err); }
+  footer { margin-top: 26px; color: var(--muted); font-size: 13px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  pre { background: #0e1117; border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow: auto; font-size: 12px; }
+  #error { display: none; border-color: #4a2c2c; color: var(--err); }
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Trato</h1>
+    <p>Escrow for creative work on Stellar. The client pays USDC, the payout unlocks on delivery, and the split between the people who did the work stays on chain. <span class="pill" id="net">testnet</span></p>
+  </header>
+
+  <section class="card" id="card">
+    <div class="head">
+      <h2>Delivery <span id="id" class="mono">#1</span></h2>
+      <div class="status" id="status">reading...</div>
+    </div>
+    <div class="price" id="price">&mdash;<small>USDC</small></div>
+    <dl>
+      <dt>Owner</dt><dd class="mono" id="owner">&mdash;</dd>
+      <dt>Paid by</dt><dd class="mono" id="payer">&mdash;</dd>
+      <dt>Created</dt><dd id="created">&mdash;</dd>
+      <dt>Paid</dt><dd id="paid">&mdash;</dd>
+      <dt>Closed</dt><dd id="closed">&mdash;</dd>
+      <dt>Metadata hash</dt><dd class="mono" id="meta">&mdash;</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <div class="head">
+      <h2>Split</h2>
+      <div id="progress" class="mono">&mdash;</div>
+    </div>
+    <div class="bar"><span id="progress-bar"></span></div>
+    <table>
+      <thead><tr><th>Collaborator</th><th class="num">Share</th><th class="num">Amount</th></tr></thead>
+      <tbody id="splits"><tr><td colspan="3">reading the contract...</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="card" id="error"><strong>Could not read the contract.</strong> <span id="error-msg"></span></section>
+
+  <section class="card">
+    <div class="head"><h2>Raw state</h2><span class="mono" id="raw-note">get_delivery(1)</span></div>
+    <pre id="raw">—</pre>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <span>Contract <a id="contract-link" href="#" class="mono" target="_blank" rel="noopener">—</a></span>
+      <span id="read-at">—</span>
+    </div>
+  </footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@14.6.1/dist/stellar-sdk.min.js"></script>
+<script>
+  // Everything below is a read-only call against Stellar testnet.
+  const CONTRACT_ID = "CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV";
+  const DELIVERY_ID = 1;
+  const RPC_URL = "https://soroban-testnet.stellar.org";
+  // Any existing account works as the simulation source; nothing is signed.
+  const SOURCE = "GA5FZOIFXWIQJXAZBVHPJGQEZNXEQWIW6DB632RLAMPTBFV3Q6PWOLO3";
+  const EXPLORER = "https://stellar.expert/explorer/testnet/contract/";
+
+  const $ = (id) => document.getElementById(id);
+
+  function short(addr) {
+    if (!addr) return "—";
+    return addr.slice(0, 6) + "…" + addr.slice(-6);
+  }
+
+  function amount(v) {
+    const n = Number(v) / 1e7;
+    return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function when(ts) {
+    const n = Number(ts || 0);
+    if (!n) return "—";
+    return new Date(n * 1000).toISOString().replace("T", " ").replace(".000Z", " UTC");
+  }
+
+  function hex(bytes) {
+    if (!bytes) return "—";
+    return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function render(d) {
+    const claimedBps = Number(d.claimed_bps || 0);
+    const total = Number(d.price);
+    const paidOut = Number(d.paid_out || 0);
+
+    $("id").textContent = "#" + d.id;
+    $("status").textContent = d.status;
+    $("status").className = "status " + d.status;
+    $("price").innerHTML = amount(total) + "<small>USDC</small>";
+    $("owner").textContent = short(d.owner);
+    $("owner").title = d.owner;
+    $("payer").textContent = d.payer ? short(d.payer) : "not paid yet";
+    if (d.payer) $("payer").title = d.payer;
+    $("created").textContent = when(d.created_at);
+    $("paid").textContent = when(d.paid_at);
+    $("closed").textContent = when(d.closed_at);
+    $("meta").textContent = hex(d.metadata_hash);
+    $("progress").textContent = (claimedBps / 100).toFixed(0) + "% claimed · " +
+      amount(paidOut) + " of " + amount(total) + " USDC paid out";
+    $("progress-bar").style.width = (claimedBps / 100) + "%";
+
+    const body = $("splits");
+    body.innerHTML = "";
+    (d.splits || []).forEach((s) => {
+      const share = Number(s.bps) / 100;
+      const row = document.createElement("tr");
+      row.innerHTML =
+        '<td class="mono" title="' + s.collaborator + '">' + short(s.collaborator) + "</td>" +
+        '<td class="num">' + share.toFixed(2) + "%</td>" +
+        '<td class="num">' + amount((total * Number(s.bps)) / 10000) + "</td>";
+      body.appendChild(row);
+    });
+
+    $("raw").textContent = JSON.stringify(d, (k, v) => (typeof v === "bigint" ? v.toString() : v), 2);
+    $("net").className = "pill live";
+    $("read-at").textContent = "read live at " + new Date().toISOString().replace("T", " ").replace(/\.\d+Z/, " UTC");
+  }
+
+  async function main() {
+    $("contract-link").textContent = short(CONTRACT_ID);
+    $("contract-link").href = EXPLORER + CONTRACT_ID;
+    try {
+      const server = new StellarSdk.rpc.Server(RPC_URL);
+      const contract = new StellarSdk.Contract(CONTRACT_ID);
+      const account = new StellarSdk.Account(SOURCE, "0");
+      const tx = new StellarSdk.TransactionBuilder(account, {
+        fee: "1000000",
+        networkPassphrase: StellarSdk.Networks.TESTNET,
+      })
+        .addOperation(contract.call("get_delivery", StellarSdk.nativeToScVal(DELIVERY_ID, { type: "u64" })))
+        .setTimeout(30)
+        .build();
+
+      const sim = await server.simulateTransaction(tx);
+      if (sim.error) throw new Error(sim.error);
+      if (!sim.result || !sim.result.retval) throw new Error("empty result from the contract");
+
+      render(StellarSdk.scValToNative(sim.result.retval));
+    } catch (e) {
+      $("error").style.display = "block";
+      $("error-msg").textContent = e && e.message ? e.message : String(e);
+      $("status").textContent = "unavailable";
+      $("net").textContent = "offline";
+    }
+  }
+
+  main();
+</script>
+</body>
+</html>
