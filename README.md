@@ -121,3 +121,7 @@ Build 1 for the Stellar hackathons: contract, tests, testnet deploy, demo page. 
 ## License
 
 MIT
+
+## Shipping on December 20
+
+On Sunday, December 20 we ship the version anyone can use: the demo stops being read-only and gets a wallet, so a client can create a delivery, pay in USDC and each collaborator can claim their share on testnet. It all runs against the contract above; the repo, the public demo and this README are the submission.
