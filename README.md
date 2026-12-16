@@ -1,0 +1,123 @@
+# Trato
+
+Escrow for creative work on Stellar.
+
+A studio or a freelancer publishes a delivery with a price and a split between the people who did the work. The client pays in USDC and the money sits in a Soroban contract until the work is delivered: each collaborator claims their share, the owner closes the delivery, and the whole history stays public on chain.
+
+Live on Stellar testnet: **`CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV`**
+Demo page: **https://rfacuuu.github.io/trato/**
+
+## Who it is for
+
+Small studios and freelancers that invoice in dollars and split the work between two or three people. The client gets a receipt it can verify; the collaborators get paid without trusting the person who collected the money; and the delivery keeps a public record that it was paid for, which is what an invoice should be.
+
+The client does not need a wallet with a balance of its own on chain: it signs one `pay` call, and the contract does the rest.
+
+## How it works
+
+| State | How it gets there | What it means |
+| --- | --- | --- |
+| `Created` | `create_delivery` | Price, split and metadata hash are set. Nobody paid yet. |
+| `Paid` | `pay` | The client's USDC is in the contract. Collaborators can claim. |
+| `Closed` | `close` | Every basis point was claimed and paid out. |
+| `Refunded` | `refund` | The owner returned the money to the client before anyone claimed. |
+
+The happy path: the owner creates the delivery, the client pays, each collaborator claims their share, the owner closes it. Every step is a signed transaction, so the client, the owner and the collaborators each have proof of what happened without asking anyone.
+
+## Contract API
+
+All functions live in `contracts/trato/src/lib.rs`.
+
+| Function | Who signs | What it does |
+| --- | --- | --- |
+| `__constructor(token)` | deployer | Stores the SEP-41 token used by every delivery in this deployment. |
+| `create_delivery(owner, price, splits, metadata_hash) -> u64` | owner | Creates a delivery and returns its id. `splits` must add up to 10,000 bps. |
+| `set_splits(id, splits)` | owner | Replaces the split while nobody has paid. |
+| `pay(id, payer)` | payer | Moves `price` from the payer to the contract with SEP-41 `transfer`. |
+| `claim(id, collaborator) -> i128` | collaborator | Pays one collaborator their share and returns the amount. |
+| `refund(id)` | owner | Returns the money to the payer while nothing was paid out. |
+| `close(id)` | owner | Closes the delivery once 10,000 bps were claimed. |
+| `get_delivery(id) -> Delivery` | anyone | Full state of one delivery. |
+| `list_by(owner) -> Vec<u64>` | anyone | Delivery ids created by an owner, oldest first. |
+
+A `Delivery` holds the owner, price, splits, metadata hash, status, payer, claimed basis points, how many collaborators claimed, how much was paid out, and the three timestamps.
+
+## Contract IDs (Stellar testnet)
+
+| What | Address |
+| --- | --- |
+| Trato contract | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |
+| USDC used in the demo (Stellar Asset Contract) | `CABWITPA3NBVCW3W4DRM3FS2F5FC44RX6VOHDVSYIOUYD6PSBDHSODPO` |
+| Asset behind it | `USDC:GBQA64BSBG6BJPKKZ7LLDS6264ZGNRZQ2R2AFBTILPV5TQ5JQ5S7AOCQ` |
+
+Transactions from the end-to-end run:
+
+| Step | Transaction |
+| --- | --- |
+| Deploy | [`6f7a359c…99432`](https://stellar.expert/explorer/testnet/tx/6f7a359c1785ec962824054afab75ff29c9f8053fdfc864dc1145763c2d99432) |
+| `create_delivery` | [`5ee6fc86…885854`](https://stellar.expert/explorer/testnet/tx/5ee6fc8609401e762ed00fa5934877408985ee3df2b80a72932bafc64b885854) |
+| `pay` | [`f9eee30e…63e56a`](https://stellar.expert/explorer/testnet/tx/f9eee30e44db0c6cc096abcee5264d91cf0912b8393907ba3a60126b7c63e56a) |
+| `claim` (60%) | [`cc2fad79…67e744c`](https://stellar.expert/explorer/testnet/tx/cc2fad799edc76971039e2a9dd54ebceb6cbdb82429b24cd5eca0586c67e744c) |
+| `claim` (40%) | [`49de4239…aadec47`](https://stellar.expert/explorer/testnet/tx/49de42397c7b9f13f456714ed02a07e910f55a42ebefcf761ad450d44aadec47) |
+| `close` | [`738b4516…047a4db`](https://stellar.expert/explorer/testnet/tx/738b4516a21e0d3bbf5e2e3be7e9a7043f835b8d3fd7713108e21f263047a4db) |
+
+The token is a test USDC asset issued for this demo. Any SEP-41 token works: the address is a constructor argument.
+
+## Run it locally
+
+Requirements: Rust stable with the `wasm32v1-none` target, and Stellar CLI 30 or newer.
+
+```bash
+rustup target add wasm32v1-none
+stellar contract build
+cargo test
+```
+
+Deploy your own copy and run one delivery end to end:
+
+```bash
+# a throwaway testnet identity, funded by friendbot
+stellar keys generate me --network testnet --fund
+
+CONTRACT=$(stellar contract deploy \
+  --wasm target/wasm32v1-none/release/trato.wasm \
+  --source me --network testnet \
+  -- --token <SEP-41 token address>)
+
+stellar contract invoke --id $CONTRACT --source me --network testnet -- \
+  create_delivery \
+  --owner $(stellar keys address me) \
+  --price 1500000000 \
+  --splits '[{"collaborator":"G…","bps":6000},{"collaborator":"G…","bps":4000}]' \
+  --metadata_hash 6a1646a8ba008057e107afd84fa2d1d6fb1c97d3dda60ae3cab3dac34cd5af98
+
+stellar contract invoke --id $CONTRACT --source <client> --network testnet -- \
+  pay --id 1 --payer $(stellar keys address client)
+```
+
+`examples/delivery-metadata.json` is the document whose SHA-256 is the `metadata_hash` used in the demo.
+
+## The demo page
+
+`docs/index.html` is a single static file with no backend and no wallet. It builds a `get_delivery(1)` call, simulates it against Soroban RPC, and renders the result. Open it in a browser, or serve the folder:
+
+```bash
+python3 -m http.server --directory docs 8000
+```
+
+## Design decisions
+
+- **The token is fixed per deployment.** `create_delivery` takes no token argument, so the token is set once in the constructor and every delivery in a deployment settles in the same asset. It keeps the call small and the contract's accounting simple.
+- **Splits are basis points that must add up to 10,000.** Integer bps avoid floating point money, and the sum check makes a delivery that cannot be fully paid out impossible to create.
+- **Claims are pull-based.** The contract never loops over collaborators to push money: each collaborator claims their own share, so a delivery with a collaborator who never shows up still closes for everyone else.
+- **The last claimer takes the rounding dust.** Integer division can leave a stroop or two behind; the final claim transfers the remaining balance, so a closed delivery leaves nothing in the contract.
+- **`refund` only works before the first claim.** Once one collaborator has been paid, the owner cannot pull the money back; a partial refund would need a new function and a different accounting model.
+- **The brief is a 32-byte hash.** The contract stores a hash instead of a document, so the terms can live anywhere (a PDF, a commit, a Notion page) and anyone can check the hash matches.
+
+## Status
+
+Build 1 for the Stellar hackathons: contract, tests, testnet deploy, demo page. See [STATUS.md](STATUS.md) for what is left and the submission steps. Not audited, testnet only, no real funds.
+
+## License
+
+MIT
