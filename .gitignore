@@ -2,3 +2,5 @@ target/
 .env
 *.log
 .DS_Store
+openclaw/node_modules/
+openclaw/.state/
