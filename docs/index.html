@@ -49,6 +49,11 @@
   th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); font-size: 14px; }
   th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
   td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .facts { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 16px; }
+  .fact { display: flex; flex-direction: column; gap: 2px; }
+  .fact .k { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .fact .v { font-size: 15px; }
+  .foot-link { margin: 16px 0 0; font-size: 14px; }
   .bar { height: 6px; border-radius: 3px; background: #232733; overflow: hidden; margin-top: 14px; }
   .bar > span { display: block; height: 100%; background: var(--accent); width: 0; transition: width .4s ease; }
   .status { font-weight: 600; }
@@ -101,17 +106,16 @@
 <main>
   <header>
     <h1>Trato</h1>
-    <p>Escrow for creative work on Stellar. The client pays USDC, the payout unlocks on delivery, and the split between the people who did the work stays on chain. <span class="pill" id="net">testnet</span></p>
+    <p>Pago en garant&iacute;a para trabajo creativo. El cliente paga en USDC, la plata se libera cuando entreg&aacute;s y el reparto entre quienes hicieron el trabajo queda registrado. <span class="pill" id="net">testnet</span></p>
   </header>
-
 
   <section class="card" id="wallet-card">
     <div class="wallet-top">
       <div>
-        <div class="wallet-label">Your account</div>
-        <div class="wallet-summary" id="wallet-summary">Not connected</div>
+        <div class="wallet-label">Tu cuenta</div>
+        <div class="wallet-summary" id="wallet-summary">Sin conectar</div>
       </div>
-      <button class="btn primary" id="wallet-connect" type="button">Connect account</button>
+      <button class="btn primary" id="wallet-connect" type="button">Conectar cuenta</button>
     </div>
     <div class="picker" id="wallet-picker" hidden>
       <button class="btn" data-wallet="freighter" type="button">Freighter</button>
@@ -120,57 +124,56 @@
     </div>
     <div class="wallet-msg" id="wallet-msg"></div>
     <details class="more" id="wallet-more" hidden>
-      <summary>See more</summary>
+      <summary>Ver m&aacute;s</summary>
       <dl>
-        <dt>Address</dt><dd class="mono" id="wallet-address">&mdash;</dd>
-        <dt>Network</dt><dd id="wallet-network">&mdash;</dd>
+        <dt>Direcci&oacute;n</dt><dd class="mono" id="wallet-address">&mdash;</dd>
+        <dt>Red</dt><dd id="wallet-network">&mdash;</dd>
       </dl>
-      <button class="btn ghost" id="wallet-disconnect" type="button">Disconnect</button>
+      <button class="btn ghost" id="wallet-disconnect" type="button">Desconectar</button>
     </details>
   </section>
 
   <section class="card" id="card">
     <div class="head">
-      <h2>Delivery <span id="id" class="mono">#1</span></h2>
-      <div class="status" id="status">reading...</div>
+      <h2>Entrega <span id="id" class="mono">#1</span></h2>
+      <div class="status" id="status">leyendo&hellip;</div>
     </div>
     <div class="price" id="price">&mdash;<small>USDC</small></div>
-    <dl>
-      <dt>Owner</dt><dd class="mono" id="owner">&mdash;</dd>
-      <dt>Paid by</dt><dd class="mono" id="payer">&mdash;</dd>
-      <dt>Created</dt><dd id="created">&mdash;</dd>
-      <dt>Paid</dt><dd id="paid">&mdash;</dd>
-      <dt>Closed</dt><dd id="closed">&mdash;</dd>
-      <dt>Metadata hash</dt><dd class="mono" id="meta">&mdash;</dd>
-    </dl>
-  </section>
-
-  <section class="card">
-    <div class="head">
-      <h2>Split</h2>
-      <div id="progress" class="mono">&mdash;</div>
+    <div class="facts">
+      <div class="fact"><span class="k">Pag&oacute;</span><span class="v" id="paid-line">&mdash;</span></div>
+      <div class="fact"><span class="k">Cobraron</span><span class="v" id="claimed-line">&mdash;</span></div>
     </div>
     <div class="bar"><span id="progress-bar"></span></div>
-    <table>
-      <thead><tr><th>Collaborator</th><th class="num">Share</th><th class="num">Amount</th></tr></thead>
-      <tbody id="splits"><tr><td colspan="3">reading the contract...</td></tr></tbody>
-    </table>
+    <details class="more">
+      <summary>Ver m&aacute;s</summary>
+      <dl>
+        <dt>Qui&eacute;n la cre&oacute;</dt><dd class="mono" id="owner">&mdash;</dd>
+        <dt>Qui&eacute;n pag&oacute;</dt><dd class="mono" id="payer">&mdash;</dd>
+        <dt>Creada</dt><dd id="created">&mdash;</dd>
+        <dt>Pagada</dt><dd id="paid">&mdash;</dd>
+        <dt>Cerrada</dt><dd id="closed">&mdash;</dd>
+        <dt>Hash del brief</dt><dd class="mono" id="meta">&mdash;</dd>
+      </dl>
+      <table>
+        <thead><tr><th>Qui&eacute;n cobra</th><th class="num">Parte</th><th class="num">Monto</th></tr></thead>
+        <tbody id="splits"><tr><td colspan="3">leyendo el contrato&hellip;</td></tr></tbody>
+      </table>
+      <p class="foot-link"><a id="contract-link" href="#" target="_blank" rel="noopener">Ver el contrato en stellar.expert</a></p>
+    </details>
   </section>
 
-  <section class="card" id="error"><strong>Could not read the contract.</strong> <span id="error-msg"></span></section>
+  <section class="card" id="error"><strong>No pudimos leer el contrato.</strong> <span id="error-msg"></span></section>
 
   <section class="card">
     <details class="more">
-      <summary>See the raw data</summary>
-      <div class="head"><h2>Raw state</h2><span class="mono" id="raw-note">get_delivery(1)</span></div>
-      <pre id="raw">—</pre>
+      <summary>Ver los datos crudos</summary>
+      <pre id="raw">&mdash;</pre>
     </details>
   </section>
 
   <footer>
     <div class="foot">
-      <span>Contract <a id="contract-link" href="#" class="mono" target="_blank" rel="noopener">—</a></span>
-      <span id="read-at">—</span>
+      <span id="read-at">&mdash;</span>
     </div>
   </footer>
 </main>
@@ -195,17 +198,25 @@
 
   function amount(v) {
     const n = Number(v) / 1e7;
-    return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return n.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
   function when(ts) {
     const n = Number(ts || 0);
-    if (!n) return "—";
-    return new Date(n * 1000).toISOString().replace("T", " ").replace(".000Z", " UTC");
+    if (!n) return "\u2014";
+    return new Date(n * 1000).toLocaleString("es-AR", {
+      timeZone: "America/Argentina/Buenos_Aires",
+      day: "2-digit",
+      month: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
   }
 
+  const STATUS_LABEL = { Created: "Creada", Paid: "Pagada", Closed: "Cerrada", Refunded: "Devuelta" };
+
   function hex(bytes) {
-    if (!bytes) return "—";
+    if (!bytes) return "\u2014";
     return Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
   }
 
@@ -213,22 +224,25 @@
     const claimedBps = Number(d.claimed_bps || 0);
     const total = Number(d.price);
     const paidOut = Number(d.paid_out || 0);
+    const claimedCount = Number(d.claimed_count || 0);
 
     $("id").textContent = "#" + d.id;
-    $("status").textContent = d.status;
+    $("status").textContent = STATUS_LABEL[d.status] || d.status;
     $("status").className = "status " + d.status;
     $("price").innerHTML = amount(total) + "<small>USDC</small>";
-    $("owner").textContent = short(d.owner);
-    $("owner").title = d.owner;
-    $("payer").textContent = d.payer ? short(d.payer) : "not paid yet";
-    if (d.payer) $("payer").title = d.payer;
+
+    $("paid-line").textContent = d.payer ? "el cliente" : "todav\u00eda no";
+    $("claimed-line").textContent = claimedCount
+      ? claimedCount + (claimedCount === 1 ? " persona \u00b7 " : " personas \u00b7 ") + amount(paidOut) + " USDC"
+      : "todav\u00eda nadie";
+    $("progress-bar").style.width = (claimedBps / 100) + "%";
+
+    $("owner").textContent = d.owner || "\u2014";
+    $("payer").textContent = d.payer || "todav\u00eda no pag\u00f3";
     $("created").textContent = when(d.created_at);
     $("paid").textContent = when(d.paid_at);
     $("closed").textContent = when(d.closed_at);
     $("meta").textContent = hex(d.metadata_hash);
-    $("progress").textContent = (claimedBps / 100).toFixed(0) + "% claimed · " +
-      amount(paidOut) + " of " + amount(total) + " USDC paid out";
-    $("progress-bar").style.width = (claimedBps / 100) + "%";
 
     const body = $("splits");
     body.innerHTML = "";
@@ -236,19 +250,22 @@
       const share = Number(s.bps) / 100;
       const row = document.createElement("tr");
       row.innerHTML =
-        '<td class="mono" title="' + s.collaborator + '">' + short(s.collaborator) + "</td>" +
-        '<td class="num">' + share.toFixed(2) + "%</td>" +
+        '<td class="mono">' + short(s.collaborator) + "</td>" +
+        '<td class="num">' + share.toFixed(0) + "%</td>" +
         '<td class="num">' + amount((total * Number(s.bps)) / 10000) + "</td>";
       body.appendChild(row);
     });
 
     $("raw").textContent = JSON.stringify(d, (k, v) => (typeof v === "bigint" ? v.toString() : v), 2);
     $("net").className = "pill live";
-    $("read-at").textContent = "read live at " + new Date().toISOString().replace("T", " ").replace(/\.\d+Z/, " UTC");
+    $("read-at").textContent = "Le\u00eddo a las " + new Date().toLocaleTimeString("es-AR", {
+      timeZone: "America/Argentina/Buenos_Aires",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
   }
 
   async function main() {
-    $("contract-link").textContent = short(CONTRACT_ID);
     $("contract-link").href = EXPLORER + CONTRACT_ID;
     try {
       const server = new StellarSdk.rpc.Server(RPC_URL);
@@ -270,14 +287,14 @@
     } catch (e) {
       $("error").style.display = "block";
       $("error-msg").textContent = e && e.message ? e.message : String(e);
-      $("status").textContent = "unavailable";
-      $("net").textContent = "offline";
+      $("status").textContent = "sin datos";
+      $("net").textContent = "sin conexi\u00f3n";
     }
   }
 
   main();
 
-  // --- wallet: one action on the surface, the technical detail behind "See more" ---
+  // --- cuenta: una sola accion a la vista, el detalle tecnico detras de "Ver mas" ---
   const HORIZON = {
     testnet: "https://horizon-testnet.stellar.org",
     mainnet: "https://horizon.stellar.org",
@@ -299,14 +316,14 @@
 
   async function connectFreighter() {
     const api = window.freighterApi || window.freighter;
-    if (!api) throw new Error("Freighter is not installed in this browser.");
+    if (!api) throw new Error("Freighter no est\u00e1 instalado en este navegador.");
     if (typeof api.requestAccess === "function") {
       const access = await api.requestAccess();
       if (access && access.error) throw new Error(String(access.error));
     }
     const key = typeof api.getPublicKey === "function" ? await api.getPublicKey() : null;
     const address = typeof key === "string" ? key : key && (key.publicKey || key.address);
-    if (!address) throw new Error("Freighter did not share an account.");
+    if (!address) throw new Error("Freighter no comparti\u00f3 una cuenta.");
     let network;
     if (typeof api.getNetwork === "function") {
       const n = await api.getNetwork();
@@ -316,10 +333,10 @@
   }
 
   async function connectXbull() {
-    if (!window.xBullSDK) throw new Error("xBull is not installed in this browser.");
+    if (!window.xBullSDK) throw new Error("xBull no est\u00e1 instalado en este navegador.");
     const res = await window.xBullSDK.connect({ canRequestPublicKey: true, canRequestSign: false });
     const address = res && (res.publicKey || res.address);
-    if (!address) throw new Error("xBull did not share an account.");
+    if (!address) throw new Error("xBull no comparti\u00f3 una cuenta.");
     let network;
     try {
       if (typeof window.xBullSDK.getNetwork === "function") network = await window.xBullSDK.getNetwork();
@@ -329,11 +346,11 @@
 
   async function connectAlbedo() {
     if (!window.albedo || typeof window.albedo.publicKey !== "function") {
-      throw new Error("Albedo could not load. Check your connection and try again.");
+      throw new Error("Albedo no carg\u00f3. Revis\u00e1 la conexi\u00f3n y prob\u00e1 de nuevo.");
     }
     const res = await window.albedo.publicKey({});
     const address = res && res.pubkey;
-    if (!address) throw new Error("Albedo did not share an account.");
+    if (!address) throw new Error("Albedo no comparti\u00f3 una cuenta.");
     return { address: address, network: normaliseNetwork(res.network) };
   }
 
@@ -342,7 +359,7 @@
   async function loadBalance(address, network) {
     const res = await fetch(HORIZON[network] + "/accounts/" + encodeURIComponent(address));
     if (res.status === 404) return { funded: false, lines: [] };
-    if (!res.ok) throw new Error("Balance unavailable (" + res.status + ").");
+    if (!res.ok) throw new Error("Saldo no disponible (" + res.status + ").");
     const data = await res.json();
     const lines = (data.balances || []).map(function (b) {
       return {
@@ -361,8 +378,8 @@
       picker.hidden = true;
       more.hidden = true;
       primary.hidden = false;
-      primary.textContent = "Connect account";
-      wEl("wallet-summary").textContent = "Not connected";
+      primary.textContent = "Conectar cuenta";
+      wEl("wallet-summary").textContent = "Sin conectar";
       wEl("wallet-address").textContent = "\u2014";
       wEl("wallet-network").textContent = "\u2014";
       return;
@@ -373,17 +390,17 @@
     wEl("wallet-address").textContent = state.address;
     wEl("wallet-network").textContent = state.network;
     if (state.error) {
-      wEl("wallet-summary").textContent = "Balance unavailable";
+      wEl("wallet-summary").textContent = "Saldo no disponible";
     } else if (!state.balances.funded) {
-      wEl("wallet-summary").textContent = "No funds yet";
+      wEl("wallet-summary").textContent = "Sin fondos";
     } else {
       wEl("wallet-summary").textContent =
-        state.balances.lines.map(function (l) { return l.amount + " " + l.code; }).join(" \u00b7 ") || "No funds yet";
+        state.balances.lines.map(function (l) { return l.amount + " " + l.code; }).join(" \u00b7 ") || "Sin fondos";
     }
   }
 
   async function connectWallet(name) {
-    walletMsg("Connecting\u2026");
+    walletMsg("Conectando\u2026");
     try {
       const res = await CONNECTORS[name]();
       let balances = { funded: false, lines: [] };
@@ -394,7 +411,7 @@
         balanceError = e && e.message ? e.message : String(e);
       }
       renderWallet({ address: res.address, network: res.network, balances: balances, error: balanceError });
-      walletMsg(balanceError ? "Connected, but the balance could not be read." : "Connected.", balanceError ? "warn" : "ok");
+      walletMsg(balanceError ? "Conectada, pero no pudimos leer el saldo." : "Conectada.", balanceError ? "warn" : "ok");
     } catch (e) {
       walletMsg(e && e.message ? e.message : String(e), "warn");
     }
@@ -404,10 +421,10 @@
     const picker = wEl("wallet-picker");
     if (picker.hidden) {
       picker.hidden = false;
-      this.textContent = "Cancel";
+      this.textContent = "Cancelar";
     } else {
       picker.hidden = true;
-      this.textContent = "Connect account";
+      this.textContent = "Conectar cuenta";
     }
   });
 
