@@ -1,13 +1,15 @@
 # Trato — estado del build 1
 
-16 de diciembre de 2026. Todo en **testnet**, nada en mainnet, no se gastó plata y no se firmó nada por vos.
+Actualizado el 17 de diciembre de 2026. Todo en **testnet**, nada en mainnet, no se gastó plata y no se firmó nada por vos.
 
 ## Lo que está hecho
 
 - Contrato Soroban en Rust con las funciones pedidas más un constructor: `create_delivery`, `set_splits`, `pay`, `claim`, `refund`, `close`, `get_delivery`, `list_by`.
 - 12 tests que pasan (`cargo test`), incluidos los casos de error: precio inválido, splits que no suman 10.000, colaborador duplicado, doble claim, claim antes de pagar, refund después de un claim, close antes de que todos cobren.
+- CI en GitHub Actions que corre `cargo test` en cada push a `main`.
 - Deploy a testnet con `stellar contract deploy` y una entrega corrida de punta a punta: crear → pagar → dos claims → cerrar.
 - Página de demo leyendo la entrega en vivo desde Soroban RPC: https://rfacuuu.github.io/trato/
+- Conexión de wallet en la demo (Freighter, xBull, Albedo): pide la clave pública, detecta la red y muestra la dirección y el saldo leídos de Horizon. No firma ni manda transacciones.
 - Repo público: https://github.com/rfacuuu/trato
 
 ## Direcciones y transacciones (testnet)
@@ -31,14 +33,20 @@ Cuentas de testnet usadas (solo las públicas; las claves secretas quedaron en e
 - designer `GCQGABPJQ6QZ7SSEE46BBFJHZKFRNMMVL7DXONULVW4JF47CKKVVXY57`
 - illustrator `GCSOEMMBR4OOWVNRRUUGLYYQ4Y7TD4HORNYJ7ZBTF475BS2QJZ53G4Q7`
 
+## Ship It Argentina (BAF × Stellar)
+
+- El challenge está **en curso**: edición Argentina, en línea, del **11 al 20 de diciembre de 2026**. El repo está registrado y conectado a la cuenta desde el 16/12, así que cada commit en `main` suma para el leaderboard.
+- Misiones aprobadas al 17/12: 00 Conectá, 01 Primer mate, 02 Pase al toque, 03 Sin romper nada y 05 A la calle. La 07 (Vidriera) quedó enviada a revisión.
+- Pendientes: 04 Billetera (la conexión de wallet ya está en la demo, falta la captura con la dirección conectada), 06 Mano a mano (que alguien de afuera la pruebe y deje su opinión en un issue del repo) y las misiones 08 a 10, que abren del 18 al 20.
+- Leaderboard: https://www.thebafnetwork.com/hackathons/ar/ship-it/leaderboard
+
 ## Qué falta
 
 1. Conectar el repo en Stellar Passport con tu cuenta de GitHub (rfacuuu). Es requisito de Build Your Bridge: sin perfil de builder con GitHub conectado quedás descalificado.
 2. Revisar si quedaste inscripto en Build Your Bridge. Los registros figuraban del 30 nov al 7 dic.
 3. Crear el BUIDL de Full Orbit en DoraHacks y enviarlo antes del 29 dic 20:00 UTC.
-4. **Ship It ya cerró.** El challenge de BAF × Stellar (México) corrió del 23 al 27 de noviembre y la SDF ya publicó a los ganadores el 30. En la página no hay edición de diciembre. Antes de contar con eso, confirmalo con BAF.
-5. Video demo y posteo: opcionales en Full Orbit; quedan para vos, no los publiqué.
-6. No hay auditoría y el contrato no está pensado para plata real todavía.
+4. Video demo y posteo: opcionales en Full Orbit; quedan para vos, no los publiqué.
+5. No hay auditoría y el contrato no está pensado para plata real todavía.
 
 ## Pasos exactos para presentarlo
 
@@ -55,6 +63,6 @@ Cuentas de testnet usadas (solo las públicas; las claves secretas quedaron en e
 3. En Rise In, https://www.risein.com/programs/build-your-bridge-hackathon: si no estás registrado, la página muestra el registro abierto hasta el 21/12, pero el cronograma del evento decía 30 nov – 7 dic. Confirmá ahí mismo antes de mandar.
 4. Enviá la submission antes del 20/12 con el repo, un pitch corto y, si querés, el link de la demo.
 
-### Ship It (BAF × Stellar)
+### Ship It Argentina (BAF × Stellar)
 
-- La plataforma pedía "conectar tu repo" en tu cuenta de BAF, pero el challenge terminó el 27/11. No hay nada que enviar hoy: el repo queda listo para la próxima edición.
+- En curso hasta el 20/12. El repo ya está conectado y las misiones se reclaman desde https://www.thebafnetwork.com/hackathons/ar/ship-it/cuenta (detalle en la sección "Ship It Argentina" más arriba).
