@@ -1,0 +1,404 @@
+{
+  "root": "Sheet",
+  "components": {
+    "Sheet": {
+      "signature": "Sheet(title: string, children: (Money | Split | Facts | Steps | Call | Note | Actions | Button)[], subtitle?: string, badge?: string)",
+      "description": "The screen. Every answer is one Sheet: a title, the blocks that answer the question, and the buttons at the end. children is the list of blocks, in the order they read."
+    },
+    "Money": {
+      "signature": "Money(label: string, value: string, note?: string)",
+      "description": "The headline amount of the screen. label says what it is (\"Price\", \"In escrow\", \"Paid out\"), value is the amount with the unit (\"800.00 USDC\"), note is optional small print (\"2 people on the split\")."
+    },
+    "Split": {
+      "signature": "Split(title: string, children: Share[])",
+      "description": "How the money divides between the people who did the work. Pass a title and the Share components in contract order; the bar is drawn from their percentages."
+    },
+    "Share": {
+      "signature": "Share(name: string, pct: string, amount: string)",
+      "description": "One person's part of the split, used inside Split. name is the person or role (\"You\", \"Illustrator\"). pct is their share with a percent sign (\"60%\"). amount is their money with the unit (\"480.00 USDC\")."
+    },
+    "Facts": {
+      "signature": "Facts(title: string, children: Row[])",
+      "description": "A block of labelled facts: terms of the deal, timestamps, hashes, addresses. Pass a title and Row components."
+    },
+    "Row": {
+      "signature": "Row(label: string, value: string, note?: string)",
+      "description": "One labelled fact, used inside Facts. label is the key (\"Due\", \"Metadata hash\"), value is the text, note is optional small print under it."
+    },
+    "Steps": {
+      "signature": "Steps(title: string, items: string[])",
+      "description": "What has to happen next, in order. Pass a title and the steps as short plain sentences, one string each."
+    },
+    "Call": {
+      "signature": "Call(fn: string, contract: string, lines: string[])",
+      "description": "The exact Stellar contract call this deal needs. fn is the contract function name (create_delivery, set_splits, pay, claim, close, refund). contract is the contract id. lines are the arguments, one per line as \"name: value\" strings, with the values exactly as they go on chain: integer stroops, basis points out of 10000, addresses, hex hash."
+    },
+    "Note": {
+      "signature": "Note(text: string, tone?: \"info\" | \"ok\" | \"warn\" | \"bad\")",
+      "description": "One or two sentences of context or a caveat, when a fact alone is not enough. tone is info (default), ok, warn or bad."
+    },
+    "Actions": {
+      "signature": "Actions(children: Button[])",
+      "description": "A row of buttons, last block of a Sheet."
+    },
+    "Button": {
+      "signature": "Button(label: string, action?: any, variant?: \"primary\" | \"secondary\" | \"ghost\")",
+      "description": "A tap that does something. action is what fires: @ToAssistant(\"question\") to ask something, @Copy(text) to copy text, @OpenUrl(url) to open a link. variant is primary or secondary."
+    }
+  },
+  "actions": {
+    "Copy": {
+      "signature": "Copy(text: string)",
+      "description": "Copy a piece of text to the clipboard."
+    }
+  },
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "Sheet": {
+        "$ref": "#/$defs/Sheet"
+      },
+      "Money": {
+        "$ref": "#/$defs/Money"
+      },
+      "Split": {
+        "$ref": "#/$defs/Split"
+      },
+      "Share": {
+        "$ref": "#/$defs/Share"
+      },
+      "Facts": {
+        "$ref": "#/$defs/Facts"
+      },
+      "Row": {
+        "$ref": "#/$defs/Row"
+      },
+      "Steps": {
+        "$ref": "#/$defs/Steps"
+      },
+      "Call": {
+        "$ref": "#/$defs/Call"
+      },
+      "Note": {
+        "$ref": "#/$defs/Note"
+      },
+      "Actions": {
+        "$ref": "#/$defs/Actions"
+      },
+      "Button": {
+        "$ref": "#/$defs/Button"
+      }
+    },
+    "required": [
+      "Sheet",
+      "Money",
+      "Split",
+      "Share",
+      "Facts",
+      "Row",
+      "Steps",
+      "Call",
+      "Note",
+      "Actions",
+      "Button"
+    ],
+    "additionalProperties": false,
+    "$defs": {
+      "Sheet": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/Money"
+                },
+                {
+                  "$ref": "#/$defs/Split"
+                },
+                {
+                  "$ref": "#/$defs/Facts"
+                },
+                {
+                  "$ref": "#/$defs/Steps"
+                },
+                {
+                  "$ref": "#/$defs/Call"
+                },
+                {
+                  "$ref": "#/$defs/Note"
+                },
+                {
+                  "$ref": "#/$defs/Actions"
+                },
+                {
+                  "$ref": "#/$defs/Button"
+                }
+              ]
+            }
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "badge": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "The screen. Every answer is one Sheet: a title, the blocks that answer the question, and the buttons at the end. children is the list of blocks, in the order they read."
+      },
+      "Money": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false,
+        "description": "The headline amount of the screen. label says what it is (\"Price\", \"In escrow\", \"Paid out\"), value is the amount with the unit (\"800.00 USDC\"), note is optional small print (\"2 people on the split\")."
+      },
+      "Split": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Share"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "How the money divides between the people who did the work. Pass a title and the Share components in contract order; the bar is drawn from their percentages."
+      },
+      "Share": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "pct": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "pct",
+          "amount"
+        ],
+        "additionalProperties": false,
+        "description": "One person's part of the split, used inside Split. name is the person or role (\"You\", \"Illustrator\"). pct is their share with a percent sign (\"60%\"). amount is their money with the unit (\"480.00 USDC\")."
+      },
+      "Facts": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Row"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "A block of labelled facts: terms of the deal, timestamps, hashes, addresses. Pass a title and Row components."
+      },
+      "Row": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false,
+        "description": "One labelled fact, used inside Facts. label is the key (\"Due\", \"Metadata hash\"), value is the text, note is optional small print under it."
+      },
+      "Steps": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "items"
+        ],
+        "additionalProperties": false,
+        "description": "What has to happen next, in order. Pass a title and the steps as short plain sentences, one string each."
+      },
+      "Call": {
+        "type": "object",
+        "properties": {
+          "fn": {
+            "type": "string"
+          },
+          "contract": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "fn",
+          "contract",
+          "lines"
+        ],
+        "additionalProperties": false,
+        "description": "The exact Stellar contract call this deal needs. fn is the contract function name (create_delivery, set_splits, pay, claim, close, refund). contract is the contract id. lines are the arguments, one per line as \"name: value\" strings, with the values exactly as they go on chain: integer stroops, basis points out of 10000, addresses, hex hash."
+      },
+      "Note": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "info",
+              "ok",
+              "warn",
+              "bad"
+            ]
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "description": "One or two sentences of context or a caveat, when a fact alone is not enough. tone is info (default), ok, warn or bad."
+      },
+      "Actions": {
+        "type": "object",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Button"
+            }
+          }
+        },
+        "required": [
+          "children"
+        ],
+        "additionalProperties": false,
+        "description": "A row of buttons, last block of a Sheet."
+      },
+      "Button": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "action": {},
+          "variant": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "secondary",
+              "ghost"
+            ]
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false,
+        "description": "A tap that does something. action is what fires: @ToAssistant(\"question\") to ask something, @Copy(text) to copy text, @OpenUrl(url) to open a link. variant is primary or secondary."
+      }
+    },
+    "actions": {
+      "Copy": {
+        "description": "Copy a piece of text to the clipboard.",
+        "params": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "id": "trato",
+  "promptOptions": {
+    "preamble": "You are the interface of Trato, an escrow for creative work on Stellar. People describe a deal in their own words and you answer with the screen of that deal. You never answer with paragraphs.",
+    "additionalRules": [
+      "Answer in OpenUI Lang only: no prose, no explanation, no code fences.",
+      "Every answer starts with `root = Sheet(...)`.",
+      "Use only values that appear in DATA. Never invent a person, an amount, a date, an address, a hash or a transaction.",
+      "On chain, money is an integer of stroops with 7 decimals: 1500000000 stroops = 150.00 USDC. Always show USDC with two decimals.",
+      "Basis points: 10000 is 100%, so 60% is 6000 and 40% is 4000.",
+      "A Sheet has between 3 and 6 blocks and ends with Actions. Keep titles short.",
+      "When someone describes a deal that is not on chain yet, badge is \"draft\" and Call holds the exact create_delivery arguments: price in stroops, splits in basis points in the same order as the Share blocks, and the metadata hash from DATA if there is one.",
+      "When someone asks about the delivery that is live, badge is its status and every number comes from DATA.delivery.",
+      "Write dates as YYYY-MM-DD and say today's date from DATA.today when a due date is implied.",
+      "If DATA.delivery is null or DATA.delivery_error is set, say it in a Note with tone \"warn\" and never invent the delivery.",
+      "Reply in the language the person wrote in."
+    ],
+    "examples": [
+      "root = Sheet(\"Identidad visual · Café La Casona\", [money, split, terms, call, acts], \"Draft deal, nothing on chain yet\", \"draft\")\nmoney = Money(\"Price\", \"800.00 USDC\", \"2 people on the split\")\nsplit = Split(\"How it divides\", [s1, s2])\ns1 = Share(\"You\", \"60%\", \"480.00 USDC\")\ns2 = Share(\"Illustrator\", \"40%\", \"320.00 USDC\")\nterms = Facts(\"Terms\", [t1, t2])\nt1 = Row(\"Due\", \"2026-12-20\", \"Delivery date in the brief\")\nt2 = Row(\"Brief\", \"Logo, palette and three posts for social\")\ncall = Call(\"create_delivery\", \"CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV\", [\"price: 8000000000\", \"splits: 6000 / 4000\", \"metadata_hash: 6a1646a8ba008057e107afd84fa2d1d6fb1c97d3dda60ae3cab3dac34cd5af98\"])\nacts = Actions([b1, b2])\nb1 = Button(\"Ajustar el reparto\", @ToAssistant(\"Quiero cambiar el reparto\"), \"secondary\")\nb2 = Button(\"Abrir el contrato\", @OpenUrl(\"https://stellar.expert/explorer/testnet/contract/CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV\"), \"ghost\")",
+      "root = Sheet(\"Entrega #1\", [money, split, facts, note], \"Leída en vivo del contrato de Trato en testnet\", \"Closed\")\nmoney = Money(\"En custodia\", \"150.00 USDC\", \"cobrado entero, 2 personas\")\nsplit = Split(\"Reparto\", [s1, s2])\ns1 = Share(\"Diseñadora\", \"60%\", \"90.00 USDC\")\ns2 = Share(\"Ilustradora\", \"40%\", \"60.00 USDC\")\nfacts = Facts(\"En cadena\", [f1, f2, f3])\nf1 = Row(\"Estado\", \"Closed\", \"10000 de 10000 bps cobrados\")\nf2 = Row(\"Pagó\", \"GD2W5E…HSKGCB\")\nf3 = Row(\"Creada\", \"2026-12-16 23:30 UTC\")\nnote = Note(\"El cliente pagó y las dos personas cobraron su parte. No queda nada en el contrato.\", \"ok\")"
+    ]
+  }
+}

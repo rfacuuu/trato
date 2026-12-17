@@ -1,0 +1,100 @@
+import * as StellarSdk from "@stellar/stellar-sdk";
+
+export const CONTRACT_ID =
+  process.env.TRATO_CONTRACT_ID ?? "CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV";
+
+const RPC_URL = process.env.STELLAR_RPC_URL ?? "https://soroban-testnet.stellar.org";
+// Any existing account works as the simulation source: nothing is signed.
+const READ_SOURCE = "GA5FZOIFXWIQJXAZBVHPJGQEZNXEQWIW6DB632RLAMPTBFV3Q6PWOLO3";
+
+export const EXPLORER_CONTRACT = `https://stellar.expert/explorer/testnet/contract/${CONTRACT_ID}`;
+
+export type DeliverySplit = {
+  collaborator: string;
+  bps: number;
+  pct: number;
+  amount_usdc: string;
+};
+
+export type DeliveryView = {
+  id: number;
+  status: string;
+  contract: string;
+  price_usdc: string;
+  paid_out_usdc: string;
+  claimed_bps: number;
+  claimed_pct: number;
+  claimed_count: number;
+  splits: DeliverySplit[];
+  owner: string;
+  payer: string | null;
+  created_at: string;
+  paid_at: string | null;
+  closed_at: string | null;
+  metadata_hash: string;
+};
+
+function usdc(stroops: bigint | string | number): string {
+  const value = Number(stroops) / 1e7;
+  return value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function iso(seconds: bigint | string | number | null | undefined): string | null {
+  const n = Number(seconds ?? 0);
+  if (!n) return null;
+  return new Date(n * 1000).toISOString().replace("T", " ").replace(".000Z", " UTC");
+}
+
+function hex(bytes: unknown): string {
+  if (!bytes) return "";
+  const data = (bytes as { data?: number[] }).data ?? (bytes as number[]);
+  if (!Array.isArray(data)) return "";
+  return data.map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Reads one delivery straight from the Trato contract on Stellar testnet. Read-only, nothing is signed. */
+export async function readDelivery(id = 1): Promise<DeliveryView> {
+  const server = new StellarSdk.rpc.Server(RPC_URL);
+  const contract = new StellarSdk.Contract(CONTRACT_ID);
+  const account = new StellarSdk.Account(READ_SOURCE, "0");
+  const tx = new StellarSdk.TransactionBuilder(account, {
+    fee: "1000000",
+    networkPassphrase: StellarSdk.Networks.TESTNET,
+  })
+    .addOperation(contract.call("get_delivery", StellarSdk.nativeToScVal(id, { type: "u64" })))
+    .setTimeout(30)
+    .build();
+
+  const sim = await server.simulateTransaction(tx);
+  if ("error" in sim && sim.error) throw new Error(String(sim.error));
+  const result = (sim as { result?: { retval?: unknown } }).result;
+  if (!result?.retval) throw new Error("the contract returned nothing for that delivery");
+
+  const raw = StellarSdk.scValToNative(result.retval as StellarSdk.xdr.ScVal) as Record<string, unknown>;
+  const price = BigInt(String(raw.price ?? 0));
+  const claimedBps = Number(raw.claimed_bps ?? 0);
+  const status = Array.isArray(raw.status) ? String(raw.status[0]) : String(raw.status ?? "");
+
+  return {
+    id: Number(raw.id ?? id),
+    status,
+    contract: CONTRACT_ID,
+    price_usdc: usdc(price),
+    paid_out_usdc: usdc(String(raw.paid_out ?? 0)),
+    claimed_bps: claimedBps,
+    claimed_pct: Math.round(claimedBps / 100),
+    claimed_count: Number(raw.claimed_count ?? 0),
+    splits: ((raw.splits as Array<{ collaborator: string; bps: number }>) ?? []).map((split) => ({
+      collaborator: split.collaborator,
+      bps: Number(split.bps),
+      pct: Number(split.bps) / 100,
+      amount_usdc: usdc((price * BigInt(split.bps)) / 10000n),
+    })),
+    owner: String(raw.owner ?? ""),
+    payer: raw.payer ? String(raw.payer) : null,
+    created_at: iso(raw.created_at as number) ?? "-",
+    paid_at: iso(raw.paid_at as number),
+    closed_at: iso(raw.closed_at as number),
+    metadata_hash: hex(raw.metadata_hash),
+  };
+}

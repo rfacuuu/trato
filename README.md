@@ -147,6 +147,32 @@ Dos funciones más, cada una desplegada en su propia instancia y con su transacc
 
 `top_up` deja que cualquiera sume XLM mientras la bóveda siga abierta y devuelve el total nuevo: en la primera instancia sumó 500 XLM y la dejó en 5.605 XLM. Rechaza montos en cero o negativos y una bóveda ya reclamada. `reopen` deja que el creador ponga un código nuevo y vuelva a armar la bóveda, así el mismo contrato se puede prestar dos veces. Las dos instancias se desplegaron desde una cuenta de testnet nueva fondeada con Friendbot, que es la que firma las llamadas.
 
+## La app: describís el trato y la pantalla se dibuja
+
+En **https://rfacuuu.github.io/trato/app/** hay una app donde el trato no se carga en un formulario: se cuenta con palabras y el modelo responde con la pantalla. Precio, reparto con la barra de cada uno, términos, y el bloque con la llamada exacta al contrato (`create_delivery` con los stroops y los puntos básicos ya convertidos).
+
+Está construida con **OpenUI**: el modelo no escribe párrafos, escribe OpenUI Lang, y una librería de once componentes propia de Trato (`Sheet`, `Money`, `Split`, `Share`, `Facts`, `Row`, `Steps`, `Call`, `Note`, `Actions`, `Button`) lo dibuja a medida que llega.
+
+- **Lo que se ve son pantallas generadas de verdad** por el modelo, guardadas en `web/src/lib/screens.json` para que la página ande sin key y sin servidor. El sitio es estático: GitHub Pages no corre backend.
+- **Los datos de la entrega no los inventa el modelo.** La app lee `get_delivery(1)` del contrato desde el navegador por Soroban RPC (simulación, no firma nada) y le pasa ese JSON al modelo, que solo puede usar esos valores.
+- **Para generar una pantalla nueva** hay dos caminos: pegar una key propia de OpenUI Gateway en el botón *modelo* de la app (queda solo en ese navegador), o regenerar las pantallas del repo con `npm run screens` desde `web/` (necesita `THESYS_API_KEY` en el entorno, nunca en el repo).
+
+### Correr la app
+
+```bash
+cd web
+npm install
+NEXT_PUBLIC_BASE_PATH= npm run dev        # http://localhost:3000
+NEXT_PUBLIC_BASE_PATH=/trato/app npm run build
+cp -r out/. ../docs/app/                  # publicar en GitHub Pages
+```
+
+`/preview` muestra la librería de componentes renderizada desde OpenUI Lang escrito a mano, sin modelo en el medio.
+
+### Estado del flujo
+
+Leer la cadena y dibujar la pantalla anda hoy. Firmar (crear la entrega, pagar, reclamar) todavía no: eso necesita la wallet en el navegador, que es el paso siguiente del producto. La pantalla ya prepara y copia la llamada exacta que hay que firmar.
+
 ## Design decisions
 
 - **The token is fixed per deployment.** `create_delivery` takes no token argument, so the token is set once in the constructor and every delivery in a deployment settles in the same asset. It keeps the call small and the contract's accounting simple.
