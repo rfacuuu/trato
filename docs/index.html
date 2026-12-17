@@ -99,6 +99,8 @@
   .wallet-msg { margin-top: 14px; font-size: 13px; color: var(--muted); }
   .wallet-msg.ok { color: var(--accent); }
   .wallet-msg.warn { color: var(--warn); }
+  .vault-input { width: 100%; margin-top: 10px; padding: 14px 16px; border: 0; border-radius: 18px; background: #efeff1; font: inherit; font-size: 16px; color: inherit; }
+  .vault-input:focus { outline: 2px solid #111; outline-offset: 1px; }
   details.more > summary { cursor: pointer; color: var(--muted); font-size: 15px; list-style: none; margin-top: 18px; }
   details.more > summary::-webkit-details-marker { display: none; }
   details.more > summary::after { content: " \203A"; }
@@ -185,6 +187,28 @@
         <div class="raw-label">JSON crudo</div>
         <pre id="raw">&mdash;</pre>
       </div>
+    </details>
+  </section>
+
+  <section class="card" id="boveda-card">
+    <div class="wallet-top">
+      <div>
+        <div class="wallet-label">La b&oacute;veda</div>
+        <div class="wallet-summary" id="boveda-summary">5.555 XLM</div>
+      </div>
+    </div>
+    <p class="wallet-msg">Dejamos 5.555 XLM de testnet en un contrato. Si ten&eacute;s el c&oacute;digo, son tuyos.</p>
+    <label class="wallet-label" for="boveda-code">C&oacute;digo</label>
+    <input class="vault-input" id="boveda-code" type="text" placeholder="Escrib&iacute; el c&oacute;digo" autocomplete="off" />
+    <button class="btn primary" id="boveda-claim" type="button" style="margin-top:14px">Reclamar</button>
+    <div class="wallet-msg" id="boveda-msg"></div>
+    <details class="more" id="boveda-more">
+      <summary>Ver m&aacute;s</summary>
+      <dl>
+        <dt>Contrato</dt><dd class="mono" id="boveda-id">&mdash;</dd>
+        <dt>Red</dt><dd>testnet</dd>
+      </dl>
+      <p class="wallet-msg">Para reclamar necesit&aacute;s una cuenta de testnet con unos XLM para la comisi&oacute;n.</p>
     </details>
   </section>
 
@@ -420,6 +444,8 @@
     return { funded: true, lines: lines };
   }
 
+  let walletState = null;
+
   function renderWallet(state) {
     const picker = wEl("wallet-picker");
     const more = wEl("wallet-more");
@@ -460,6 +486,7 @@
       } catch (e) {
         balanceError = "Saldo no disponible";
       }
+      walletState = { address: res.address, network: res.network, wallet: name };
       renderWallet({ address: res.address, network: res.network, balances: balances, error: balanceError });
       if (balanceError) {
         walletMsg("Conectamos la cuenta, pero no pudimos leer el saldo.", "warn");
@@ -488,7 +515,87 @@
     btn.addEventListener("click", function () { connectWallet(btn.getAttribute("data-wallet")); });
   });
 
+  // La bóveda: contrato de testnet que guarda XLM y lo entrega a quien tenga el código.
+  const VAULT_ID = "CCU5XT5NMF4DVZNEXTN4SH37EHOMGOFHXOGOGDH4OKCM7W7CWV5EOWHC";
+  const NETWORK_PASSPHRASE = "Test SDF Network ; September 2015";
+
+  function vaultMsg(text, kind) {
+    const el = wEl("boveda-msg");
+    el.textContent = text || "";
+    el.className = "wallet-msg" + (kind ? " " + kind : "");
+  }
+
+  function vaultErrorText(e) {
+    const raw = textFromError(e).toLowerCase();
+    if (raw.indexOf("codigo incorrecto") >= 0) return "Ese código no abre la bóveda. Fijate cómo está escrito.";
+    if (raw.indexOf("boveda vacia") >= 0) return "La bóveda ya está vacía: alguien llegó primero.";
+    if (/reject|denied|cancel|declin/.test(raw)) return "Cancelaste la firma. Probá de nuevo cuando quieras.";
+    if (raw.indexOf("wallet_sin_firma") === 0) return "Esta wallet no puede firmar desde la página. Probá con Albedo o Freighter.";
+    if (/not found|404/.test(raw)) return "La cuenta no existe en testnet. Fondeala y volvé.";
+    if (/insufficient|underfunded/.test(raw)) return "No te alcanza el saldo para la comisión de la red.";
+    return "No pudimos reclamar. Probá de nuevo en un momento.";
+  }
+
+  async function signVault(xdr) {
+    const name = walletState && walletState.wallet;
+    if (name === "albedo" && window.albedo) {
+      const res = await window.albedo.tx({ xdr: xdr, network: "testnet", submit: false });
+      return res.signed_envelope_xdr || res.xdr;
+    }
+    if (name === "freighter") {
+      const api = window.freighterApi || window.freighter;
+      if (!api || typeof api.signTransaction !== "function") throw new Error("wallet_sin_firma:freighter");
+      const res = await api.signTransaction(xdr, { networkPassphrase: NETWORK_PASSPHRASE });
+      return typeof res === "string" ? res : (res && res.signedTxXdr);
+    }
+    if (name === "xbull" && window.xBullSDK && typeof window.xBullSDK.signXDR === "function") {
+      return await window.xBullSDK.signXDR(xdr, { network: "TESTNET" });
+    }
+    throw new Error("wallet_sin_firma:" + (name || "ninguna"));
+  }
+
+  async function claimVault() {
+    const S = window.StellarSdk;
+    const code = (wEl("boveda-code").value || "").trim();
+    if (!walletState || !walletState.address) { vaultMsg("Primero conectá tu cuenta.", "warn"); return; }
+    if (!code) { vaultMsg("Escribí el código.", "warn"); return; }
+    if (!S) { vaultMsg("No pudimos cargar la librería de Stellar.", "warn"); return; }
+    vaultMsg("Preparando el reclamo…");
+    try {
+      const server = new S.rpc.Server(RPC_URL);
+      const account = await server.getAccount(walletState.address);
+      let tx = new S.TransactionBuilder(account, { fee: S.BASE_FEE, networkPassphrase: NETWORK_PASSPHRASE })
+        .addOperation(new S.Contract(VAULT_ID).call("claim",
+          new S.Address(walletState.address).toScVal(),
+          S.nativeToScVal(code, { type: "string" })))
+        .setTimeout(180)
+        .build();
+      tx = await server.prepareTransaction(tx);
+      const signedXdr = await signVault(tx.toXDR());
+      if (!signedXdr) throw new Error("wallet_sin_firma");
+      const signed = S.TransactionBuilder.fromXDR(signedXdr, NETWORK_PASSPHRASE);
+      const sent = await server.sendTransaction(signed);
+      if (sent.status === "ERROR") throw new Error("send_error");
+      let got = null;
+      for (let i = 0; i < 30; i++) {
+        await new Promise(function (r) { setTimeout(r, 2000); });
+        got = await server.getTransaction(sent.hash);
+        if (got.status !== "NOT_FOUND") break;
+      }
+      if (!got || got.status !== "SUCCESS") throw new Error("tx_failed");
+      vaultMsg("Listo: los XLM ya están en tu cuenta.", "ok");
+    } catch (e) {
+      vaultMsg(vaultErrorText(e), "warn");
+    }
+  }
+
+  if (wEl("boveda-claim")) {
+    wEl("boveda-claim").addEventListener("click", claimVault);
+    if (VAULT_ID.indexOf("PLACEHOLDER") < 0) wEl("boveda-id").textContent = VAULT_ID;
+  }
+
   wEl("wallet-disconnect").addEventListener("click", function () {
+    walletState = null;
     renderWallet(null);
     walletMsg("");
   });
