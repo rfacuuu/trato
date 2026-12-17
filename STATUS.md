@@ -13,6 +13,7 @@ Actualizado el 18 de diciembre de 2026. Todo en **testnet**, nada en mainnet, no
 - Página de demo leyendo la entrega en vivo desde Soroban RPC: https://rfacuuu.github.io/trato/
 - Conexión de wallet en la demo (Freighter, xBull, Albedo): pide la clave pública, detecta la red y muestra la dirección y el saldo leídos de Horizon. No firma ni manda transacciones.
 - Repo público: https://github.com/rfacuuu/trato
+- Integración con OpenClaw (rama `feat/openclaw-agent`): skill `trato-delivery`, servidor MCP con 6 herramientas y una pantalla mobile para aprobar la entrega. Probado contra el contrato en testnet con 16 tests y una entrega creada por la ruta del agente. Detalle en `openclaw/README.md`. No está publicado en ninguna hackathon todavía.
 
 ## OpenUI (Burn the Chat, cierra el 21/12 04:59 ART)
 

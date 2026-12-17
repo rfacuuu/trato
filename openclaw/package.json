@@ -5,7 +5,10 @@
   "version": "0.1.0",
   "scripts": {
     "mcp": "node mcp/trato-mcp.mjs",
-    "console": "node console/server.mjs"
+    "console": "node console/server.mjs",
+    "test": "node test/mcp-tests.mjs",
+    "test:chain": "node test/mcp-tests.mjs --chain",
+    "smoke": "node test/mcp-client.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"

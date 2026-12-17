@@ -83,12 +83,42 @@ npm run console        # http://127.0.0.1:4173
 
 The console reads the same `.state/state.json`. Drafts the agent built appear under "Esperando tu ok" with a green badge; pressing "Crear entrega" signs the same transaction the agent would.
 
-## Check the tools without a model
+## Tests
 
-```bash
-node test/mcp-client.mjs              # parse + build, no chain write
-node test/mcp-client.mjs --create     # also creates the delivery on testnet
-```
+`npm test` starts the MCP server and speaks to it the way an agent runtime does. 15 checks:
+
+- the tool list, and that `trato_create_delivery` is annotated as a write
+- brief parsing on three phrasings (60/40, 50/30/20 with two names, a date with a month name), and that it reports what is missing instead of guessing
+- splits converted to basis points with the amount each person receives, and the deterministic metadata hash
+- the error paths: a split that does not sum 100, a duplicated share, an invalid price, a missing wallet address, `create_delivery` without `confirm`, an unknown draft id
+- reading a delivery back from the contract and listing ids by owner
+
+It needs a funded owner key but writes nothing on chain.
+
+`npm run test:chain` adds one real delivery of 1 USDC and checks that the hash stored on chain matches the one computed before signing. Run it after any change to the contract call.
+
+`npm run smoke` is the short version: parse, build, and optionally create, printing what a person would see.
+
+## Tool reference
+
+| Tool | Input | Output |
+| --- | --- | --- |
+| `trato_parse_brief` | `brief` | `price_usdc`, `splits[{label,pct}]`, `client`, `deliverable`, `due`, `title`, `missing[]` |
+| `trato_build_delivery` | `brief`, `title`, `price_usdc`, `splits[{label,pct|bps,address?}]`, `client?`, `deliverable?`, `due?` | `draft_id`, `price_stroops`, `splits[{label,address,bps,pct,amount_usdc}]`, `metadata_json`, `metadata_hash`, `warnings[]` |
+| `trato_list_drafts` | none | `drafts[]` not yet created on chain |
+| `trato_create_delivery` | `draft_id`, `confirm: true` | `delivery_id`, `tx_hash`, `ledger`, `explorer` |
+| `trato_get_delivery` | `id` | on-chain state: `status`, `price_usdc`, `splits`, `claimed_bps`, `payer` |
+| `trato_list_by_owner` | `owner?` | `owner`, `delivery_ids[]` |
+
+## When something goes wrong
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| `Falta TRATO_OWNER_SECRET` | no key configured | set the env var or write `.state/owner.env` |
+| `Sin direccion Stellar para: X` | that label is not in `.state/contacts.json` | add it, or pass `address` in the split |
+| `Los splits suman N bps` | percentages do not add to 100 | fix the split; the tool will not adjust it for you |
+| `La transaccion no confirmo` | testnet congestion or a rejected simulation | read the error; the tx hash is in the message |
+| The console shows no drafts | the MCP server and the console point at different state | give both the same `TRATO_STATE_DIR` |
 
 ## Notes for judges and for anyone reusing this
 
