@@ -330,6 +330,34 @@
     el.className = "wallet-msg" + (kind ? " " + kind : "");
   }
 
+  function textFromError(e) {
+    if (!e) return "";
+    if (typeof e === "string") return e.trim();
+    const candidates = [e.message, e.reason, e.code, e.error && e.error.message, e.error && e.error.code, e.error];
+    for (const c of candidates) {
+      if (typeof c === "string" && c.trim()) return c.trim();
+    }
+    return "";
+  }
+
+  function walletErrorText(e, name) {
+    const raw = textFromError(e);
+    const wallet = WALLET_NAMES[name] || "La wallet";
+    if (raw.indexOf("not_installed:") === 0) return wallet + " no est\u00e1 instalado en este navegador.";
+    if (raw.indexOf("no_account:") === 0) return wallet + " no comparti\u00f3 ninguna cuenta. Prob\u00e1 de nuevo y eleg\u00ed una.";
+    if (raw.indexOf("load_failed:") === 0) return "No pudimos cargar " + wallet + ". Revis\u00e1 la conexi\u00f3n y prob\u00e1 de nuevo.";
+    const low = raw.toLowerCase();
+    if (!raw) return "No pudimos conectar la cuenta. Prob\u00e1 de nuevo.";
+    if (/reject|cancel|denied|deny|refus|declin|closed|abort|dismiss/.test(low)) {
+      return "Rechazaste la conexi\u00f3n. Prob\u00e1 de nuevo cuando quieras.";
+    }
+    if (/404|not[_ ]?found|not funded|no funds|sin fondos/.test(low)) {
+      return "Esa cuenta no existe en testnet o no tiene fondos.";
+    }
+    if (/install|not available|not defined/.test(low)) return wallet + " no est\u00e1 instalado en este navegador.";
+    return "No pudimos conectar la cuenta. Prob\u00e1 de nuevo.";
+  }
+
   function normaliseNetwork(value) {
     const s = String(value || "").toLowerCase();
     if (s.includes("public") || s.includes("main")) return "mainnet";
@@ -338,14 +366,14 @@
 
   async function connectFreighter() {
     const api = window.freighterApi || window.freighter;
-    if (!api) throw new Error("Freighter no est\u00e1 instalado en este navegador.");
+    if (!api) throw new Error("not_installed:freighter");
     if (typeof api.requestAccess === "function") {
       const access = await api.requestAccess();
-      if (access && access.error) throw new Error(String(access.error));
+      if (access && access.error) throw new Error(textFromError(access.error) || "unknown");
     }
     const key = typeof api.getPublicKey === "function" ? await api.getPublicKey() : null;
     const address = typeof key === "string" ? key : key && (key.publicKey || key.address);
-    if (!address) throw new Error("Freighter no comparti\u00f3 una cuenta.");
+    if (!address) throw new Error("no_account:freighter");
     let network;
     if (typeof api.getNetwork === "function") {
       const n = await api.getNetwork();
@@ -355,10 +383,10 @@
   }
 
   async function connectXbull() {
-    if (!window.xBullSDK) throw new Error("xBull no est\u00e1 instalado en este navegador.");
+    if (!window.xBullSDK) throw new Error("not_installed:xbull");
     const res = await window.xBullSDK.connect({ canRequestPublicKey: true, canRequestSign: false });
     const address = res && (res.publicKey || res.address);
-    if (!address) throw new Error("xBull no comparti\u00f3 una cuenta.");
+    if (!address) throw new Error("no_account:xbull");
     let network;
     try {
       if (typeof window.xBullSDK.getNetwork === "function") network = await window.xBullSDK.getNetwork();
@@ -368,11 +396,11 @@
 
   async function connectAlbedo() {
     if (!window.albedo || typeof window.albedo.publicKey !== "function") {
-      throw new Error("Albedo no carg\u00f3. Revis\u00e1 la conexi\u00f3n y prob\u00e1 de nuevo.");
+      throw new Error("load_failed:albedo");
     }
     const res = await window.albedo.publicKey({});
     const address = res && res.pubkey;
-    if (!address) throw new Error("Albedo no comparti\u00f3 una cuenta.");
+    if (!address) throw new Error("no_account:albedo");
     return { address: address, network: normaliseNetwork(res.network) };
   }
 
@@ -430,12 +458,18 @@
       try {
         balances = await loadBalance(res.address, res.network);
       } catch (e) {
-        balanceError = e && e.message ? e.message : String(e);
+        balanceError = "Saldo no disponible";
       }
       renderWallet({ address: res.address, network: res.network, balances: balances, error: balanceError });
-      walletMsg(balanceError ? "Conectada, pero no pudimos leer el saldo." : "Conectada.", balanceError ? "warn" : "ok");
+      if (balanceError) {
+        walletMsg("Conectamos la cuenta, pero no pudimos leer el saldo.", "warn");
+      } else if (!balances.funded) {
+        walletMsg("La cuenta no existe en testnet o no tiene fondos todav\u00eda.", "warn");
+      } else {
+        walletMsg("Conectada.", "ok");
+      }
     } catch (e) {
-      walletMsg(e && e.message ? e.message : String(e), "warn");
+      walletMsg(walletErrorText(e, name), "warn");
     }
   }
 
