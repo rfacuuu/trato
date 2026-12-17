@@ -99,11 +99,40 @@ stellar contract invoke --id $CONTRACT --source <client> --network testnet -- \
 
 ## The demo page
 
-`docs/index.html` is a single static file with no backend and no wallet. It builds a `get_delivery(1)` call, simulates it against Soroban RPC, and renders the result. Open it in a browser, or serve the folder:
+`docs/index.html` is a single static file with no backend. It builds a `get_delivery(1)` call, simulates it against Soroban RPC, and renders the result. It also connects a Stellar wallet (Freighter, xBull or Albedo) to show your address and balance, and has the vault screen described below. Open it in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server --directory docs 8000
 ```
+
+## La Bóveda
+
+Built for the Ship It Argentina express challenge on December 17: a second contract, `contracts/vault`, that holds 5.555 XLM of testnet XLM and hands all of it to whoever sends the right code. The demo page has the screen: connect a wallet, type the code, sign, and the XLM move to your account.
+
+| What | Value |
+| --- | --- |
+| Vault contract | `CCU5XT5NMF4DVZNEXTN4SH37EHOMGOFHXOGOGDH4OKCM7W7CWV5EOWHC` |
+| Locked | 5.555 XLM (testnet) |
+| Code | `Ship It` |
+| Explorer | [stellar.expert](https://stellar.expert/explorer/testnet/contract/CCU5XT5NMF4DVZNEXTN4SH37EHOMGOFHXOGOGDH4OKCM7W7CWV5EOWHC) |
+
+```rust
+pub fn claim(env: Env, claimant: Address, code: String) -> i128
+pub fn rescue(env: Env, admin: Address) -> i128   // el creador recupera lo que nadie reclamó
+pub fn amount(env: Env) -> i128
+pub fn is_open(env: Env) -> bool
+```
+
+`claim` checks the code against the one fixed in the constructor, transfers the whole balance to the caller and closes the vault, so it can only be opened once. The contract has three tests in `contracts/vault/src/test.rs`: the right code pays out, a wrong code is rejected and leaves the vault open, and the creator can rescue funds nobody claimed.
+
+Testnet runs:
+
+| Step | Transaction |
+| --- | --- |
+| Deploy | [`d0251e25…f51e7`](https://stellar.expert/explorer/testnet/tx/d0251e25ea94f24c3bb40147ea6c9a0f73d06f98ad852971154a9022a26f51e7) |
+| `claim` (code correcto) | [`9e2478ea…628e9`](https://stellar.expert/explorer/testnet/tx/9e2478ea1049f4d7d2adcf24dc8c5f58b3a7e47379242bc817d1b85a22d628e9) |
+
+The vault was built in the browser: the page builds the `claim` call with `@stellar/stellar-sdk`, simulates it against Soroban RPC, asks the connected wallet to sign, and sends it.
 
 ## Design decisions
 
@@ -142,4 +171,4 @@ C --> D[collaborator: claim share]
 D --> E[owner: close]
 ```
 
-Every step is a signed transaction against the Trato contract on Stellar testnet; the demo only reads `get_delivery(1)` through Soroban RPC, so it opens with no wallet and no backend.
+Every step is a signed transaction against the Trato contract on Stellar testnet; the demo reads `get_delivery(1)` through Soroban RPC with no backend, and only asks for a wallet when you connect one or open the vault.
