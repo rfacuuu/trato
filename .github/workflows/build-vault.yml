@@ -20,14 +20,14 @@ jobs:
           ref: feat/vault
       - uses: dtolnay/rust-toolchain@stable
         with:
-          targets: wasm32-unknown-unknown
+          targets: wasm32v1-none
       - uses: Swatinem/rust-cache@v2
       - name: cargo build wasm
-        run: cargo build -p vault --target wasm32-unknown-unknown --release
+        run: cargo build -p vault --target wasm32v1-none --release
       - name: guardar el wasm en la rama
         run: |
           mkdir -p contracts/vault/out
-          cp target/wasm32-unknown-unknown/release/vault.wasm contracts/vault/out/vault.wasm
+          cp target/wasm32v1-none/release/vault.wasm contracts/vault/out/vault.wasm
           ls -l contracts/vault/out/vault.wasm
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
