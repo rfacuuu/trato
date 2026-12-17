@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Trato · brief a entrega</title>
+<style>
+  :root{
+    --bg:#0a0c10; --card:#12161d; --card2:#171d26; --line:#1f2733;
+    --txt:#e8edf4; --muted:#8b95a5; --accent:#3ddc97; --accent-dim:#1d5c43;
+    --warn:#f0b429; --danger:#ff6b6b;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:0 16px 40px}
+  header{padding:22px 0 14px}
+  .brand{display:flex;align-items:baseline;gap:8px}
+  .brand h1{font-size:24px;margin:0;letter-spacing:-.02em}
+  .pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .sub{color:var(--muted);font-size:13px;margin-top:4px}
+  .addr{font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);margin-top:10px;word-break:break-all}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:26px 0 10px;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+  .card.agent{border-color:#2a4a3c;background:linear-gradient(180deg,#12201a,#12161d)}
+  .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .title{font-weight:600;font-size:15px;min-width:0}
+  .price{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent);white-space:nowrap}
+  .meta{color:var(--muted);font-size:12px;margin-top:2px}
+  .splits{margin-top:10px;display:grid;gap:6px}
+  .split{display:grid;grid-template-columns:1fr auto;font-size:13px;gap:8px}
+  .bar{height:4px;border-radius:2px;background:var(--line);margin-top:4px;overflow:hidden}
+  .bar > i{display:block;height:100%;background:var(--accent)}
+  .hash{font:10px/1.5 ui-monospace,Menlo,monospace;color:#6f7a8a;margin-top:10px;word-break:break-all}
+  textarea,input{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:11px 12px;font:inherit;font-size:14px}
+  textarea{min-height:88px;resize:vertical}
+  textarea:focus,input:focus{outline:none;border-color:var(--accent-dim)}
+  label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 5px}
+  button{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);padding:11px 14px;width:100%;cursor:pointer}
+  button.primary{background:var(--accent);color:#04120c;border-color:var(--accent)}
+  button.primary:disabled{background:#1c3a2c;color:#5c7f6f;border-color:#1c3a2c;cursor:default}
+  button.ghost{background:transparent;color:var(--muted)}
+  .actions{display:flex;gap:8px;margin-top:12px}
+  .actions button{flex:1}
+  .warn{color:var(--warn);font-size:12px;margin-top:8px}
+  .err{color:var(--danger);font-size:12px;margin-top:8px}
+  a{color:var(--accent)}
+  .empty{color:#5c6577;font-size:13px;padding:6px 2px}
+  .tag{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent-dim);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+  .editable{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .split-edit{display:grid;grid-template-columns:1fr 64px;gap:8px;margin-top:6px}
+  .foot{color:#4d5766;font-size:11px;margin-top:26px;text-align:center}
+  .tx{font:10px/1.5 ui-monospace,Menlo,monospace;word-break:break-all;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>Trato</h1><span class="pill">testnet</span></div>
+  <div class="sub">El brief entra, la entrega sale con su reparto y su hash.</div>
+  <div class="addr" id="addr">leyendo la cuenta…</div>
+</header>
+
+<h2 id="inboxTitle" style="display:none">Esperando tu ok</h2>
+<div id="inbox"></div>
+
+<h2>Nuevo brief</h2>
+<div class="card">
+  <textarea id="brief" placeholder="le hice la identidad visual a Café La Casona por 800 USDC, 60/40 con la ilustradora, entrego el 20"></textarea>
+  <div class="actions"><button class="primary" id="parseBtn">Armar entrega</button></div>
+  <div id="parseErr" class="err"></div>
+</div>
+
+<div id="preview"></div>
+
+<h2>En la cadena</h2>
+<div id="chain"></div>
+
+<div class="foot">Trato · Soroban en Stellar · el agente arma, vos aprobás</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const usd = (n) => `USDC ${Number(n).toLocaleString('es-AR')}`;
+let current = null;
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : undefined);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'error');
+  return data;
+}
+
+function splitRows(splits) {
+  return splits.map((s) => `
+    <div>
+      <div class="split"><span>${s.label}${s.address ? '' : ' · sin dirección'}</span><span>${s.pct}% · ${usd(s.amount_usdc)}</span></div>
+      <div class="bar"><i style="width:${s.pct}%"></i></div>
+    </div>`).join('');
+}
+
+function draftCard(d) {
+  const agent = d.source === 'agent';
+  return `<div class="card ${agent ? 'agent' : ''}" data-id="${d.draft_id}">
+    <div class="row"><span class="title">${d.title}${agent ? '<span class="tag">agente</span>' : ''}</span><span class="price">${usd(d.price_usdc)}</span></div>
+    <div class="meta">${[d.client, d.due ? 'entrega ' + d.due : null].filter(Boolean).join(' · ') || 'sin cliente ni fecha'}</div>
+    <div class="splits">${splitRows(d.splits)}</div>
+    ${d.warnings && d.warnings.length ? `<div class="warn">${d.warnings.join(' ')}</div>` : ''}
+    <div class="hash">sha256 ${d.metadata_hash.slice(0, 32)}…</div>
+    <div class="actions">
+      <button class="primary" data-create="${d.draft_id}">Crear entrega</button>
+      <button class="ghost" data-drop="${d.draft_id}">Descartar</button>
+    </div>
+    <div class="err" data-err="${d.draft_id}"></div>
+  </div>`;
+}
+
+function render(state) {
+  const owner = state.owner && state.owner.public_key;
+  $('addr').textContent = owner
+    ? `owner ${owner.slice(0, 6)}…${owner.slice(-4)} · contrato ${state.contract_id.slice(0, 6)}…${state.contract_id.slice(-4)}`
+    : 'sin clave de owner configurada';
+
+  const agentDrafts = state.drafts.filter((d) => d.source === 'agent');
+  $('inboxTitle').style.display = agentDrafts.length ? 'block' : 'none';
+  $('inbox').innerHTML = agentDrafts.length ? agentDrafts.map(draftCard).join('') : '';
+  agentDrafts.forEach((d) => wireCard(d.draft_id));
+
+  $('chain').innerHTML = state.deliveries.length
+    ? state.deliveries.map((d) => `<div class="card">
+        <div class="row"><span class="title">#${d.delivery_id} · ${d.title || 'entrega'}</span><span class="price">${usd(d.price_usdc)}</span></div>
+        <div class="meta">creada ${new Date(d.created_at).toLocaleString('es-AR')}</div>
+        <div class="tx"><a href="${d.explorer}" target="_blank" rel="noreferrer">${d.tx_hash.slice(0, 20)}…</a></div>
+      </div>`).join('')
+    : '<div class="empty">Todavía no creaste ninguna entrega desde acá.</div>';
+}
+
+async function refresh() {
+  try { render(await api('/api/state')); } catch (e) { /* silencio */ }
+}
+
+$('parseBtn').addEventListener('click', async () => {
+  $('parseErr').textContent = '';
+  $('preview').innerHTML = '';
+  const brief = $('brief').value.trim();
+  if (!brief) { $('parseErr').textContent = 'Escribí el brief primero.'; return; }
+  try {
+    const p = await api('/api/parse', { brief });
+    current = p;
+    $('preview').innerHTML = `<div class="card">
+      <div class="row"><span class="title">Lo que entendí</span><span class="pill">revisá y corregí</span></div>
+      <label>Título</label><input id="f_title" value="${p.title || ''}" />
+      <div class="editable">
+        <div><label>Cliente</label><input id="f_client" value="${p.client || ''}" /></div>
+        <div><label>Entrega</label><input id="f_due" value="${p.due || ''}" /></div>
+      </div>
+      <div class="editable">
+        <div><label>Precio USDC</label><input id="f_price" value="${p.price_usdc || ''}" inputmode="decimal" /></div>
+        <div><label>Trabajo</label><input id="f_deliverable" value="${p.deliverable || ''}" /></div>
+      </div>
+      <label>Reparto (%)</label>
+      <div id="f_splits">${(p.splits || []).map((s) => `<div class="split-edit"><input data-label value="${s.label}" /><input data-pct value="${s.pct}" inputmode="numeric" /></div>`).join('')}</div>
+      ${p.missing && p.missing.length ? `<div class="warn">Falta: ${p.missing.join(', ')}</div>` : ''}
+      <div class="actions"><button class="primary" id="buildBtn">Armar y guardar borrador</button></div>
+      <div class="err" id="buildErr"></div>
+    </div>`;
+    $('buildBtn').addEventListener('click', buildDraft);
+  } catch (e) {
+    $('parseErr').textContent = e.message;
+  }
+});
+
+async function buildDraft() {
+  $('buildErr').textContent = '';
+  const splits = [...document.querySelectorAll('#f_splits .split-edit')].map((row) => ({
+    label: row.querySelector('[data-label]').value,
+    pct: Number(row.querySelector('[data-pct]').value),
+  }));
+  try {
+    const draft = await api('/api/build', {
+      brief: $('brief').value.trim(),
+      title: $('f_title').value.trim(),
+      client: $('f_client').value.trim(),
+      due: $('f_due').value.trim(),
+      deliverable: $('f_deliverable').value.trim(),
+      price_usdc: $('f_price').value.trim(),
+      splits,
+      source: 'console',
+    });
+    $('preview').innerHTML = draftCard(draft);
+    wireCard(draft.draft_id);
+    refresh();
+  } catch (e) {
+    $('buildErr').textContent = e.message;
+  }
+}
+
+function wireCard(id) {
+  const card = document.querySelector(`[data-id="${id}"]`);
+  if (!card) return;
+  const btn = card.querySelector('[data-create]');
+  const drop = card.querySelector('[data-drop]');
+  const err = card.querySelector('[data-err]');
+  if (btn) btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    btn.textContent = 'Firmando…';
+    err.textContent = '';
+    try {
+      const r = await api('/api/create', { draft_id: id });
+      card.innerHTML = `<div class="row"><span class="title">Entrega #${r.delivery_id}</span><span class="price">creada</span></div>
+        <div class="meta">ledger ${r.ledger} · ${new Date(r.created_at).toLocaleTimeString('es-AR')}</div>
+        <div class="tx"><a href="${r.explorer}" target="_blank" rel="noreferrer">ver en stellar.expert →</a></div>`;
+      refresh();
+    } catch (e) {
+      err.textContent = e.message;
+      btn.disabled = false;
+      btn.textContent = 'Crear entrega';
+    }
+  });
+  if (drop) drop.addEventListener('click', () => { card.style.display = 'none'; });
+}
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>
