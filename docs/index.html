@@ -18,8 +18,8 @@
     --card: #ffffff;
     --ink: #101114;
     --muted: #6e7079;
-    --accent: #0f7a4d;
-    --accent-soft: #e7f4ec;
+    --accent: #634ec1;
+    --accent-soft: #d5cdf9;
     --warn: #9a6206;
     --err: #b3261e;
     --track: #ececef;
@@ -34,9 +34,39 @@
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 72px; }
-  header h1 { font-size: 34px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.025em; }
-  header p { margin: 0; color: var(--muted); max-width: 52ch; }
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  main { max-width: 430px; margin: 0 auto; padding: 14px 10px 0; }
+  header { padding: 6px 6px 2px; }
+  header h1 { font-size: 24px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(245,245,247,.94);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    box-shadow: 0 -1px 0 rgba(16,17,20,.06);
+  }
+  .bottom-bar .btn { width: 100%; padding: 16px 22px; font-size: 16px; }
+  .sheet-wrap { position: fixed; inset: 0; z-index: 50; }
+  .sheet-backdrop { position: absolute; inset: 0; background: rgba(16,17,20,.34); opacity: 0; transition: opacity .22s ease; }
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; max-height: 86vh; overflow: auto;
+    background: #fff; border-radius: 28px 28px 0 0;
+    padding: 10px 20px calc(24px + env(safe-area-inset-bottom));
+    transform: translateY(100%); transition: transform .26s cubic-bezier(.2,.9,.25,1);
+    box-shadow: 0 -8px 40px rgba(16,17,20,.18);
+  }
+  .sheet-wrap.open .sheet-backdrop { opacity: 1; }
+  .sheet-wrap.open .sheet { transform: translateY(0); }
+  .sheet-grab { width: 40px; height: 4px; border-radius: 999px; background: #e2e2e7; margin: 4px auto 14px; }
+  .sheet h3 { font-size: 19px; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .sheet .sheet-kicker { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .more-btn {
+    appearance: none; border: 0; background: transparent; color: var(--accent);
+    font: inherit; font-size: 15px; font-weight: 600; padding: 14px 0 2px; cursor: pointer;
+  }
+  .more-btn::after { content: " \203A"; }
   .pill {
     display: inline-block; padding: 4px 12px; border-radius: 999px;
     font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
@@ -46,7 +76,7 @@
   .pill-row { margin-top: 12px; }
   .card {
     background: var(--card); border: 0; border-radius: 28px;
-    padding: 24px 26px; margin-top: 20px;
+    padding: 24px 22px; margin-top: 10px;
     box-shadow: 0 1px 2px rgba(16,17,20,.04), 0 14px 40px rgba(16,17,20,.06);
   }
   .head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -110,10 +140,8 @@
   .raw-wrap { margin-top: 20px; }
   .raw-label { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
   @media (max-width: 640px) {
-    main { padding: 28px 16px 56px; }
-    header h1 { font-size: 27px; }
-    header p { font-size: 15px; }
-    .card { padding: 22px 20px; border-radius: 28px; margin-top: 16px; }
+    main { padding: 10px 8px 0; }
+    .card { padding: 22px 20px; border-radius: 28px; margin-top: 10px; }
     dl { grid-template-columns: 104px 1fr; gap: 10px 12px; }
     .price { font-size: 32px; }
     .facts { gap: 26px; }
@@ -129,32 +157,18 @@
 <main>
   <header>
     <h1>Trato</h1>
-    <p>Pago en garant&iacute;a para trabajo creativo. El cliente paga en USDC, la plata se libera cuando entreg&aacute;s y el reparto entre quienes hicieron el trabajo queda registrado.</p>
-    <div class="pill-row"><span class="pill" id="net">testnet</span></div>
+    <p>Pago en garant&iacute;a para trabajo creativo</p>
   </header>
 
   <section class="card" id="wallet-card">
     <div class="wallet-top">
       <div>
-        <div class="wallet-label">Tu cuenta</div>
+        <div class="wallet-label">Tu cuenta <span class="pill live" id="net" style="margin-left:6px">testnet</span></div>
         <div class="wallet-summary" id="wallet-summary">Sin conectar</div>
       </div>
-      <button class="btn primary" id="wallet-connect" type="button">Conectar cuenta</button>
-    </div>
-    <div class="picker" id="wallet-picker" hidden>
-      <button class="btn" data-wallet="freighter" type="button">Freighter</button>
-      <button class="btn" data-wallet="xbull" type="button">xBull</button>
-      <button class="btn" data-wallet="albedo" type="button">Albedo</button>
     </div>
     <div class="wallet-msg" id="wallet-msg"></div>
-    <details class="more" id="wallet-more" hidden>
-      <summary>Ver m&aacute;s</summary>
-      <dl>
-        <dt>Direcci&oacute;n</dt><dd class="mono" id="wallet-address">&mdash;</dd>
-        <dt>Red</dt><dd id="wallet-network">&mdash;</dd>
-      </dl>
-      <button class="btn ghost" id="wallet-disconnect" type="button">Desconectar</button>
-    </details>
+    <button class="more-btn" id="wallet-more-btn" type="button">Ver m&aacute;s</button>
   </section>
 
   <section class="card" id="card">
@@ -168,8 +182,65 @@
       <div class="fact"><span class="k">Cobraron</span><span class="v" id="claimed-line">&mdash;</span></div>
     </div>
     <div class="bar"><span id="progress-bar"></span></div>
-    <details class="more">
-      <summary>Ver m&aacute;s</summary>
+    <button class="more-btn" id="delivery-more-btn" type="button">Ver m&aacute;s</button>
+  </section>
+
+  <section class="card" id="boveda-card">
+    <div class="wallet-top">
+      <div>
+        <div class="wallet-label">La b&oacute;veda</div>
+        <div class="wallet-summary" id="boveda-summary">5.555 XLM</div>
+      </div>
+    </div>
+    <p class="wallet-msg">Dejamos 5.555 XLM de testnet en un contrato. Si ten&eacute;s el c&oacute;digo, son tuyos.</p>
+    <label class="wallet-label" for="boveda-code">C&oacute;digo</label>
+    <input class="vault-input" id="boveda-code" type="text" placeholder="Escrib&iacute; el c&oacute;digo" autocomplete="off" />
+    <button class="btn primary" id="boveda-claim" type="button" style="margin-top:14px">Reclamar</button>
+    <div class="wallet-msg" id="boveda-msg"></div>
+    <button class="more-btn" id="boveda-more-btn" type="button">Ver m&aacute;s</button>
+  </section>
+
+  <section class="card" id="error"><strong>No pudimos leer el contrato.</strong> <span id="error-msg"></span></section>
+
+
+  <footer>
+    <div class="foot">
+      <span id="read-at">&mdash;</span>
+    </div>
+  </footer>
+
+  <div class="bottom-bar">
+    <button class="btn primary" id="bar-action" type="button">Conectar cuenta</button>
+  </div>
+
+  <div class="sheet-wrap" id="sheet-account" hidden>
+    <div class="sheet-backdrop" data-close="1"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Tu cuenta">
+      <div class="sheet-grab"></div>
+      <div class="sheet-kicker">Tu cuenta</div>
+      <h3 id="sheet-account-title">Conectar una wallet</h3>
+      <div class="picker" id="wallet-picker">
+        <button class="btn" data-wallet="freighter" type="button">Freighter</button>
+        <button class="btn" data-wallet="xbull" type="button">xBull</button>
+        <button class="btn" data-wallet="albedo" type="button">Albedo</button>
+      </div>
+      <div id="wallet-more" hidden>
+        <dl>
+          <dt>Direcci&oacute;n</dt><dd class="mono" id="wallet-address">&mdash;</dd>
+          <dt>Red</dt><dd id="wallet-network">&mdash;</dd>
+        </dl>
+        <button class="btn ghost" id="wallet-disconnect" type="button">Desconectar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet-wrap" id="sheet-delivery" hidden>
+    <div class="sheet-backdrop" data-close="1"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Detalle de la entrega">
+      <div class="sheet-grab"></div>
+      <div class="sheet-kicker">Entrega <span id="sheet-delivery-id" class="mono">#1</span></div>
+      <h3>Detalle</h3>
+      
       <dl>
         <dt>Qui&eacute;n la cre&oacute;</dt><dd class="mono" id="owner">&mdash;</dd>
         <dt>Qui&eacute;n pag&oacute;</dt><dd class="mono" id="payer">&mdash;</dd>
@@ -187,39 +258,22 @@
         <div class="raw-label">JSON crudo</div>
         <pre id="raw">&mdash;</pre>
       </div>
-    </details>
-  </section>
-
-  <section class="card" id="boveda-card">
-    <div class="wallet-top">
-      <div>
-        <div class="wallet-label">La b&oacute;veda</div>
-        <div class="wallet-summary" id="boveda-summary">5.555 XLM</div>
-      </div>
     </div>
-    <p class="wallet-msg">Dejamos 5.555 XLM de testnet en un contrato. Si ten&eacute;s el c&oacute;digo, son tuyos.</p>
-    <label class="wallet-label" for="boveda-code">C&oacute;digo</label>
-    <input class="vault-input" id="boveda-code" type="text" placeholder="Escrib&iacute; el c&oacute;digo" autocomplete="off" />
-    <button class="btn primary" id="boveda-claim" type="button" style="margin-top:14px">Reclamar</button>
-    <div class="wallet-msg" id="boveda-msg"></div>
-    <details class="more" id="boveda-more">
-      <summary>Ver m&aacute;s</summary>
+  </div>
+
+  <div class="sheet-wrap" id="sheet-vault" hidden>
+    <div class="sheet-backdrop" data-close="1"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="La bóveda">
+      <div class="sheet-grab"></div>
+      <div class="sheet-kicker">La b&oacute;veda</div>
+      <h3>C&oacute;mo abrirla</h3>
       <dl>
         <dt>Contrato</dt><dd class="mono" id="boveda-id">&mdash;</dd>
         <dt>Red</dt><dd>testnet</dd>
       </dl>
       <p class="wallet-msg">Para reclamar necesit&aacute;s una cuenta de testnet con unos XLM para la comisi&oacute;n.</p>
-    </details>
-  </section>
-
-  <section class="card" id="error"><strong>No pudimos leer el contrato.</strong> <span id="error-msg"></span></section>
-
-
-  <footer>
-    <div class="foot">
-      <span id="read-at">&mdash;</span>
     </div>
-  </footer>
+  </div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@albedo-link/intent/lib/albedo.intent.js"></script>
@@ -449,20 +503,21 @@
   function renderWallet(state) {
     const picker = wEl("wallet-picker");
     const more = wEl("wallet-more");
-    const primary = wEl("wallet-connect");
+    const bar = wEl("bar-action");
     if (!state) {
-      picker.hidden = true;
+      picker.hidden = false;
       more.hidden = true;
-      primary.hidden = false;
-      primary.textContent = "Conectar cuenta";
+      wEl("sheet-account-title").textContent = "Conectar una wallet";
+      if (bar) bar.textContent = "Conectar cuenta";
       wEl("wallet-summary").textContent = "Sin conectar";
       wEl("wallet-address").textContent = "\u2014";
       wEl("wallet-network").textContent = "\u2014";
       return;
     }
     picker.hidden = true;
-    primary.hidden = true;
     more.hidden = false;
+    wEl("sheet-account-title").textContent = "Tu cuenta";
+    if (bar) bar.textContent = "Ver mi cuenta";
     wEl("wallet-address").textContent = state.address;
     wEl("wallet-network").textContent = state.network;
     if (state.error) {
@@ -499,17 +554,6 @@
       walletMsg(walletErrorText(e, name), "warn");
     }
   }
-
-  wEl("wallet-connect").addEventListener("click", function () {
-    const picker = wEl("wallet-picker");
-    if (picker.hidden) {
-      picker.hidden = false;
-      this.textContent = "Cancelar";
-    } else {
-      picker.hidden = true;
-      this.textContent = "Conectar cuenta";
-    }
-  });
 
   document.querySelectorAll("[data-wallet]").forEach(function (btn) {
     btn.addEventListener("click", function () { connectWallet(btn.getAttribute("data-wallet")); });
@@ -593,6 +637,37 @@
     wEl("boveda-claim").addEventListener("click", claimVault);
     if (VAULT_ID.indexOf("PLACEHOLDER") < 0) wEl("boveda-id").textContent = VAULT_ID;
   }
+
+
+  // Hojas que suben desde abajo.
+  let openSheetId = null;
+  function openSheet(id) {
+    const wrap = wEl(id);
+    if (!wrap) return;
+    if (openSheetId && openSheetId !== id) closeSheet();
+    wrap.hidden = false;
+    requestAnimationFrame(function () { wrap.classList.add("open"); });
+    openSheetId = id;
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheet() {
+    if (!openSheetId) return;
+    const wrap = wEl(openSheetId);
+    if (wrap) {
+      wrap.classList.remove("open");
+      setTimeout(function () { wrap.hidden = true; }, 260);
+    }
+    openSheetId = null;
+    document.body.style.overflow = "";
+  }
+  document.querySelectorAll("[data-close]").forEach(function (el) {
+    el.addEventListener("click", closeSheet);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  wEl("wallet-more-btn").addEventListener("click", function () { openSheet("sheet-account"); });
+  wEl("delivery-more-btn").addEventListener("click", function () { openSheet("sheet-delivery"); });
+  wEl("boveda-more-btn").addEventListener("click", function () { openSheet("sheet-vault"); });
+  wEl("bar-action").addEventListener("click", function () { openSheet("sheet-account"); });
 
   wEl("wallet-disconnect").addEventListener("click", function () {
     walletState = null;
