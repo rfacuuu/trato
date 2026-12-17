@@ -30,6 +30,8 @@ jobs:
           tar -xzf /tmp/stellar-cli.tar.gz -C /tmp
           sudo install -m 755 /tmp/stellar /usr/local/bin/stellar
           stellar --version
+      - name: cargo test
+        run: cargo test -p vault
       - name: cargo build wasm
         run: cargo build -p vault --target wasm32v1-none --release
       - name: guardar el wasm en la rama
