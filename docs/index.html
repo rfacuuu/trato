@@ -62,17 +62,38 @@
   .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
   .hint { color: var(--muted); font-size: 14px; margin: 10px 0 0; max-width: 62ch; }
-  .wallet-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-  .wbtn {
+  .wallet-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .wallet-label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .wallet-summary { font-size: 22px; font-weight: 650; letter-spacing: -0.01em; margin-top: 4px; }
+  .btn {
     appearance: none; border: 1px solid var(--line); background: #1a1e28; color: var(--ink);
-    padding: 9px 16px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer;
+    padding: 11px 18px; border-radius: 12px; font: inherit; font-size: 15px; cursor: pointer;
   }
-  .wbtn:hover { border-color: #33405a; background: #1f2431; }
-  .wbtn.ghost { color: var(--muted); }
-  .wallet-out { margin-top: 6px; }
-  .wallet-msg { margin-top: 14px; font-size: 13px; color: var(--muted); min-height: 18px; }
+  .btn:hover { border-color: #33405a; background: #1f2431; }
+  .btn.primary { background: #1d3a2c; border-color: #2c4a3a; color: #d8f3e2; }
+  .btn.ghost { color: var(--muted); }
+  .picker { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .wallet-msg { margin-top: 12px; font-size: 13px; color: var(--muted); }
   .wallet-msg.ok { color: var(--accent); }
   .wallet-msg.warn { color: var(--warn); }
+  details.more > summary { cursor: pointer; color: var(--muted); font-size: 14px; list-style: none; }
+  details.more > summary::-webkit-details-marker { display: none; }
+  details.more > summary::after { content: " \203A"; }
+  details.more[open] > summary::after { content: " \2304"; }
+  details.more dl { margin-top: 14px; }
+  @media (max-width: 640px) {
+    main { padding: 26px 14px 56px; }
+    header h1 { font-size: 26px; }
+    header p { font-size: 15px; }
+    .card { padding: 18px 16px; border-radius: 12px; margin-top: 14px; }
+    dl { grid-template-columns: 104px 1fr; gap: 8px 10px; }
+    .price { font-size: 26px; }
+    .wallet-top { flex-direction: column; align-items: stretch; }
+    .btn.primary { width: 100%; }
+    .picker .btn { flex: 1 1 30%; }
+    th, td { padding: 8px 6px; font-size: 13px; }
+    .foot { font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -84,25 +105,27 @@
 
 
   <section class="card" id="wallet-card">
-    <div class="head">
-      <h2>Wallet</h2>
-      <div class="mono" id="wallet-net">&mdash;</div>
+    <div class="wallet-top">
+      <div>
+        <div class="wallet-label">Your account</div>
+        <div class="wallet-summary" id="wallet-summary">Not connected</div>
+      </div>
+      <button class="btn primary" id="wallet-connect" type="button">Connect account</button>
     </div>
-    <p class="hint">Connect a Stellar wallet to see who is using this page. Only the public address and its balance are read; nothing is signed and no transaction is sent.</p>
-    <div class="wallet-row">
-      <button class="wbtn" data-wallet="freighter" type="button">Freighter</button>
-      <button class="wbtn" data-wallet="xbull" type="button">xBull</button>
-      <button class="wbtn" data-wallet="albedo" type="button">Albedo</button>
-      <button class="wbtn ghost" id="wallet-disconnect" type="button" hidden>Disconnect</button>
-    </div>
-    <div class="wallet-out" id="wallet-out" hidden>
-      <dl>
-        <dt>Address</dt><dd class="mono" id="wallet-address">&mdash;</dd>
-        <dt>Balance</dt><dd id="wallet-balance">&mdash;</dd>
-        <dt>Network</dt><dd id="wallet-network">&mdash;</dd>
-      </dl>
+    <div class="picker" id="wallet-picker" hidden>
+      <button class="btn" data-wallet="freighter" type="button">Freighter</button>
+      <button class="btn" data-wallet="xbull" type="button">xBull</button>
+      <button class="btn" data-wallet="albedo" type="button">Albedo</button>
     </div>
     <div class="wallet-msg" id="wallet-msg"></div>
+    <details class="more" id="wallet-more" hidden>
+      <summary>See more</summary>
+      <dl>
+        <dt>Address</dt><dd class="mono" id="wallet-address">&mdash;</dd>
+        <dt>Network</dt><dd id="wallet-network">&mdash;</dd>
+      </dl>
+      <button class="btn ghost" id="wallet-disconnect" type="button">Disconnect</button>
+    </details>
   </section>
 
   <section class="card" id="card">
@@ -136,8 +159,11 @@
   <section class="card" id="error"><strong>Could not read the contract.</strong> <span id="error-msg"></span></section>
 
   <section class="card">
-    <div class="head"><h2>Raw state</h2><span class="mono" id="raw-note">get_delivery(1)</span></div>
-    <pre id="raw">—</pre>
+    <details class="more">
+      <summary>See the raw data</summary>
+      <div class="head"><h2>Raw state</h2><span class="mono" id="raw-note">get_delivery(1)</span></div>
+      <pre id="raw">—</pre>
+    </details>
   </section>
 
   <footer>
@@ -250,17 +276,18 @@
 
   main();
 
-  // --- wallet connect: reads the public address and its balance, signs nothing ---
+  // --- wallet: one action on the surface, the technical detail behind "See more" ---
   const HORIZON = {
     testnet: "https://horizon-testnet.stellar.org",
     mainnet: "https://horizon.stellar.org",
   };
   const WALLET_NAMES = { freighter: "Freighter", xbull: "xBull", albedo: "Albedo" };
-  const walletMsgEl = $("wallet-msg");
+  const wEl = (id) => document.getElementById(id);
 
   function walletMsg(text, kind) {
-    walletMsgEl.textContent = text || "";
-    walletMsgEl.className = "wallet-msg" + (kind ? " " + kind : "");
+    const el = wEl("wallet-msg");
+    el.textContent = text || "";
+    el.className = "wallet-msg" + (kind ? " " + kind : "");
   }
 
   function normaliseNetwork(value) {
@@ -271,42 +298,42 @@
 
   async function connectFreighter() {
     const api = window.freighterApi || window.freighter;
-    if (!api) throw new Error("Freighter is not installed in this browser. Install it from freighter.app, reload and try again.");
+    if (!api) throw new Error("Freighter is not installed in this browser.");
     if (typeof api.requestAccess === "function") {
       const access = await api.requestAccess();
       if (access && access.error) throw new Error(String(access.error));
     }
     const key = typeof api.getPublicKey === "function" ? await api.getPublicKey() : null;
     const address = typeof key === "string" ? key : key && (key.publicKey || key.address);
-    if (!address) throw new Error("Freighter did not return an address.");
+    if (!address) throw new Error("Freighter did not share an account.");
     let network;
     if (typeof api.getNetwork === "function") {
       const n = await api.getNetwork();
       network = typeof n === "string" ? n : n && (n.network || n.networkPassphrase);
     }
-    return { address, network: normaliseNetwork(network) };
+    return { address: address, network: normaliseNetwork(network) };
   }
 
   async function connectXbull() {
-    if (!window.xBullSDK) throw new Error("xBull is not installed in this browser. Install the xBull extension, reload and try again.");
+    if (!window.xBullSDK) throw new Error("xBull is not installed in this browser.");
     const res = await window.xBullSDK.connect({ canRequestPublicKey: true, canRequestSign: false });
     const address = res && (res.publicKey || res.address);
-    if (!address) throw new Error("xBull did not return an address.");
+    if (!address) throw new Error("xBull did not share an account.");
     let network;
     try {
       if (typeof window.xBullSDK.getNetwork === "function") network = await window.xBullSDK.getNetwork();
     } catch (_) {}
-    return { address, network: normaliseNetwork(network && (network.network || network)) };
+    return { address: address, network: normaliseNetwork(network && (network.network || network)) };
   }
 
   async function connectAlbedo() {
     if (!window.albedo || typeof window.albedo.publicKey !== "function") {
-      throw new Error("The Albedo helper did not load. Check your connection and reload the page.");
+      throw new Error("Albedo could not load. Check your connection and try again.");
     }
     const res = await window.albedo.publicKey({});
     const address = res && res.pubkey;
-    if (!address) throw new Error("Albedo did not return an address.");
-    return { address, network: normaliseNetwork(res.network) };
+    if (!address) throw new Error("Albedo did not share an account.");
+    return { address: address, network: normaliseNetwork(res.network) };
   }
 
   const CONNECTORS = { freighter: connectFreighter, xbull: connectXbull, albedo: connectAlbedo };
@@ -314,7 +341,7 @@
   async function loadBalance(address, network) {
     const res = await fetch(HORIZON[network] + "/accounts/" + encodeURIComponent(address));
     if (res.status === 404) return { funded: false, lines: [] };
-    if (!res.ok) throw new Error("Horizon (" + network + ") answered " + res.status + ".");
+    if (!res.ok) throw new Error("Balance unavailable (" + res.status + ").");
     const data = await res.json();
     const lines = (data.balances || []).map(function (b) {
       return {
@@ -326,34 +353,36 @@
   }
 
   function renderWallet(state) {
-    const out = $("wallet-out");
-    $("wallet-disconnect").hidden = !state;
+    const picker = wEl("wallet-picker");
+    const more = wEl("wallet-more");
+    const primary = wEl("wallet-connect");
     if (!state) {
-      out.hidden = true;
-      $("wallet-net").textContent = "—";
-      $("wallet-address").textContent = "—";
-      $("wallet-balance").textContent = "—";
-      $("wallet-network").textContent = "—";
+      picker.hidden = true;
+      more.hidden = true;
+      primary.hidden = false;
+      primary.textContent = "Connect account";
+      wEl("wallet-summary").textContent = "Not connected";
+      wEl("wallet-address").textContent = "\u2014";
+      wEl("wallet-network").textContent = "\u2014";
       return;
     }
-    out.hidden = false;
-    $("wallet-net").textContent = state.network;
-    $("wallet-address").textContent = state.address;
-    $("wallet-network").textContent = state.network;
+    picker.hidden = true;
+    primary.hidden = true;
+    more.hidden = false;
+    wEl("wallet-address").textContent = state.address;
+    wEl("wallet-network").textContent = state.network;
     if (state.error) {
-      $("wallet-balance").textContent = state.error;
+      wEl("wallet-summary").textContent = "Balance unavailable";
     } else if (!state.balances.funded) {
-      $("wallet-balance").textContent = "account not funded on " + state.network;
+      wEl("wallet-summary").textContent = "No funds yet";
     } else {
-      $("wallet-balance").textContent = state.balances.lines.length
-        ? state.balances.lines.map(function (l) { return l.amount + " " + l.code; }).join(" · ")
-        : "no balances";
+      wEl("wallet-summary").textContent =
+        state.balances.lines.map(function (l) { return l.amount + " " + l.code; }).join(" \u00b7 ") || "No funds yet";
     }
   }
 
   async function connectWallet(name) {
-    renderWallet(null);
-    walletMsg("Connecting to " + WALLET_NAMES[name] + "…");
+    walletMsg("Connecting\u2026");
     try {
       const res = await CONNECTORS[name]();
       let balances = { funded: false, lines: [] };
@@ -364,20 +393,30 @@
         balanceError = e && e.message ? e.message : String(e);
       }
       renderWallet({ address: res.address, network: res.network, balances: balances, error: balanceError });
-      walletMsg(balanceError ? "Connected, but the balance could not be read." : "Connected with " + WALLET_NAMES[name] + ".", balanceError ? "warn" : "ok");
+      walletMsg(balanceError ? "Connected, but the balance could not be read." : "Connected.", balanceError ? "warn" : "ok");
     } catch (e) {
-      renderWallet(null);
       walletMsg(e && e.message ? e.message : String(e), "warn");
     }
   }
+
+  wEl("wallet-connect").addEventListener("click", function () {
+    const picker = wEl("wallet-picker");
+    if (picker.hidden) {
+      picker.hidden = false;
+      this.textContent = "Cancel";
+    } else {
+      picker.hidden = true;
+      this.textContent = "Connect account";
+    }
+  });
 
   document.querySelectorAll("[data-wallet]").forEach(function (btn) {
     btn.addEventListener("click", function () { connectWallet(btn.getAttribute("data-wallet")); });
   });
 
-  $("wallet-disconnect").addEventListener("click", function () {
+  wEl("wallet-disconnect").addEventListener("click", function () {
     renderWallet(null);
-    walletMsg("Disconnected. Reload the page if the wallet keeps its session open.", "");
+    walletMsg("");
   });
 </script>
 </body>
