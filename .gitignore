@@ -18,3 +18,7 @@ web/t.mjs
 web/t2.mjs
 web/t3.mjs
 worker/.wrangler/
+
+# openclaw: dependencias y estado local (drafts, contactos, clave de testnet)
+openclaw/node_modules/
+openclaw/.state/

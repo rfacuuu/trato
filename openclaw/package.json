@@ -1,0 +1,13 @@
+{
+  "name": "trato-openclaw",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "mcp": "node mcp/trato-mcp.mjs",
+    "console": "node console/server.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}
