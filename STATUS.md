@@ -42,11 +42,10 @@ Cuentas de testnet usadas (solo las públicas; las claves secretas quedaron en e
 
 ## Qué falta
 
-1. Conectar el repo en Stellar Passport con tu cuenta de GitHub (rfacuuu). Es requisito de Build Your Bridge: sin perfil de builder con GitHub conectado quedás descalificado.
-2. Revisar si quedaste inscripto en Build Your Bridge. Los registros figuraban del 30 nov al 7 dic.
-3. Crear el BUIDL de Full Orbit en DoraHacks y enviarlo antes del 29 dic 20:00 UTC.
-4. Video demo y posteo: opcionales en Full Orbit; quedan para vos, no los publiqué.
-5. No hay auditoría y el contrato no está pensado para plata real todavía.
+1. **Crear el perfil de builder en Stellar Passport** (https://stellarpassport.xyz): entrar con passkey, conectar GitHub `rfacuuu` y vincular el repo `https://github.com/rfacuuu/trato`. Sin ese perfil quedás descalificado de Build Your Bridge. Es tuyo: necesita tu cuenta.
+2. Crear el BUIDL de Full Orbit en DoraHacks y enviarlo antes del 29 dic 20:00 UTC.
+3. Video demo y posteo: opcionales en Full Orbit; quedan para vos, no los publiqué.
+4. No hay auditoría y el contrato no está pensado para plata real todavía.
 
 ## Pasos exactos para presentarlo
 
@@ -56,12 +55,12 @@ Cuentas de testnet usadas (solo las públicas; las claves secretas quedaron en e
 2. Botón de envío de BUIDL. Completá: nombre **Trato**, descripción corta, repo público `https://github.com/rfacuuu/trato`, link de la demo `https://rfacuuu.github.io/trato/`, contract ID `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` y la tx de ejemplo `f9eee30e44db0c6cc096abcee5264d91cf0912b8393907ba3a60126b7c63e56a`.
 3. Guardá como borrador, revisá y enviá. DoraHacks pide el link de GitHub del proyecto: el repo tiene que seguir público.
 
-### Build Your Bridge (Stellar Passport + Rise In) — submission hasta el 20/12
+### Build Your Bridge (Stellar Passport + Rise In)
 
-1. Entrá a https://stellarpassport.xyz y creá tu perfil de builder (passkey) o entrá al que tengas. Conectá GitHub `rfacuuu` en el perfil. Este paso es obligatorio y es tuyo: necesita tu cuenta.
+1. Entrá a https://stellarpassport.xyz, creá tu perfil de builder con passkey (te da una wallet Stellar propia, sin extensión) o usá el que tengas, y conectá GitHub `rfacuuu`. Este paso es obligatorio y es tuyo: necesita tu cuenta.
 2. En el perfil, vinculá el repo `https://github.com/rfacuuu/trato`.
-3. En Rise In, https://www.risein.com/programs/build-your-bridge-hackathon: si no estás registrado, la página muestra el registro abierto hasta el 21/12, pero el cronograma del evento decía 30 nov – 7 dic. Confirmá ahí mismo antes de mandar.
-4. Enviá la submission antes del 20/12 con el repo, un pitch corto y, si querés, el link de la demo.
+3. En Rise In, https://www.risein.com/programs/build-your-bridge-hackathon, la página muestra el registro abierto: confirmá ahí el cierre antes de mandar.
+4. Enviá la submission con el repo, un pitch corto y, si querés, el link de la demo.
 
 ### Ship It Argentina (BAF × Stellar)
 
