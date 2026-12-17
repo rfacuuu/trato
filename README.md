@@ -135,7 +135,7 @@ That is the public demo at https://rfacuuu.github.io/trato/ reading delivery #1 
 ## How it connects to Stellar
 
 ```mermaid
-flowchart LR
+flowchart TD
 A[owner: create_delivery] --> B[client: pay in USDC]
 B --> C[Trato contract holds the USDC]
 C --> D[collaborator: claim share]
