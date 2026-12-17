@@ -45,6 +45,23 @@ impl Vault {
         amount
     }
 
+
+    /// Si nadie abrió la bóveda, el creador puede recuperar lo que quedó adentro.
+    pub fn rescue(env: Env, admin: Address) -> i128 {
+        admin.require_auth();
+        let open: bool = env.storage().instance().get(&OPEN).unwrap_or(false);
+        if !open {
+            panic!("boveda vacia");
+        }
+        let token: Address = env.storage().instance().get(&TOKEN).unwrap();
+        let client = token::Client::new(&env, &token);
+        let balance = client.balance(&env.current_contract_address());
+        client.transfer(&env.current_contract_address(), &admin, &balance);
+        env.storage().instance().set(&OPEN, &false);
+        env.storage().instance().extend_ttl(100_000, 1_000_000);
+        balance
+    }
+
     /// Cuánto guarda la bóveda.
     pub fn amount(env: Env) -> i128 {
         env.storage().instance().get(&AMOUNT).unwrap_or(0)
