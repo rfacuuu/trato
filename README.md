@@ -125,3 +125,21 @@ MIT
 ## Shipping on December 20
 
 On Sunday, December 20 we ship the version anyone can use: the demo stops being read-only and gets a wallet, so a client can create a delivery, pay in USDC and each collaborator can claim their share on testnet. It all runs against the contract above; the repo, the public demo and this README are the submission.
+
+## What it looks like
+
+![Delivery #1 read live from the Trato contract on Stellar testnet](docs/screenshot.png)
+
+That is the public demo at https://rfacuuu.github.io/trato/ reading delivery #1 from testnet.
+
+## How it connects to Stellar
+
+```mermaid
+flowchart LR
+A[owner: create_delivery] --> B[client: pay in USDC]
+B --> C[Trato contract holds the USDC]
+C --> D[collaborator: claim share]
+D --> E[owner: close]
+```
+
+Every step is a signed transaction against the Trato contract on Stellar testnet; the demo only reads `get_delivery(1)` through Soroban RPC, so it opens with no wallet and no backend.
