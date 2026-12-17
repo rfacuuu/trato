@@ -63,7 +63,9 @@
   footer { margin-top: 26px; color: var(--muted); font-size: 13px; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  pre { background: #0e1117; border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow: auto; font-size: 12px; }
+  pre { background: #0e1117; border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow: auto; font-size: 12px; max-height: 300px; }
+  .raw-wrap { margin-top: 18px; }
+  .raw-label { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
   #error { display: none; border-color: #4a2c2c; color: var(--err); }
   .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
@@ -159,17 +161,15 @@
         <tbody id="splits"><tr><td colspan="3">leyendo el contrato&hellip;</td></tr></tbody>
       </table>
       <p class="foot-link"><a id="contract-link" href="#" target="_blank" rel="noopener">Ver el contrato en stellar.expert</a></p>
+      <div class="raw-wrap">
+        <div class="raw-label">JSON crudo</div>
+        <pre id="raw">&mdash;</pre>
+      </div>
     </details>
   </section>
 
   <section class="card" id="error"><strong>No pudimos leer el contrato.</strong> <span id="error-msg"></span></section>
 
-  <section class="card">
-    <details class="more">
-      <summary>Ver los datos crudos</summary>
-      <pre id="raw">&mdash;</pre>
-    </details>
-  </section>
 
   <footer>
     <div class="foot">
