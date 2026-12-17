@@ -62,6 +62,36 @@ impl Vault {
         balance
     }
 
+
+    /// Cualquiera puede sumar XLM a la bóveda mientras siga abierta.
+    pub fn top_up(env: Env, from: Address, amount: i128) -> i128 {
+        from.require_auth();
+        if amount <= 0 {
+            panic!("monto invalido");
+        }
+        let open: bool = env.storage().instance().get(&OPEN).unwrap_or(false);
+        if !open {
+            panic!("boveda cerrada");
+        }
+        let token: Address = env.storage().instance().get(&TOKEN).unwrap();
+        let client = token::Client::new(&env, &token);
+        client.transfer(&from, &env.current_contract_address(), &amount);
+        let total: i128 = env.storage().instance().get(&AMOUNT).unwrap();
+        let nuevo = total + amount;
+        env.storage().instance().set(&AMOUNT, &nuevo);
+        env.storage().instance().extend_ttl(100_000, 1_000_000);
+        nuevo
+    }
+
+    /// El creador vuelve a armar la bóveda con un código nuevo, para prestarla otra vez.
+    pub fn reopen(env: Env, admin: Address, code: String) -> bool {
+        admin.require_auth();
+        env.storage().instance().set(&CODE, &code);
+        env.storage().instance().set(&OPEN, &true);
+        env.storage().instance().extend_ttl(100_000, 1_000_000);
+        true
+    }
+
     /// Cuánto guarda la bóveda.
     pub fn amount(env: Env) -> i128 {
         env.storage().instance().get(&AMOUNT).unwrap_or(0)
