@@ -119,11 +119,13 @@ Built for the Ship It Argentina express challenge on December 17: a second contr
 ```rust
 pub fn claim(env: Env, claimant: Address, code: String) -> i128
 pub fn rescue(env: Env, admin: Address) -> i128   // el creador recupera lo que nadie reclamó
+pub fn top_up(env: Env, from: Address, amount: i128) -> i128   // cualquiera suma XLM mientras siga abierta
+pub fn reopen(env: Env, admin: Address, code: String) -> bool  // el creador la rearma con otro código
 pub fn amount(env: Env) -> i128
 pub fn is_open(env: Env) -> bool
 ```
 
-`claim` checks the code against the one fixed in the constructor, transfers the whole balance to the caller and closes the vault, so it can only be opened once. The contract has three tests in `contracts/vault/src/test.rs`: the right code pays out, a wrong code is rejected and leaves the vault open, and the creator can rescue funds nobody claimed.
+`claim` checks the code against the one fixed in the constructor, transfers the whole balance to the caller and closes the vault, so it can only be opened once. The contract has six tests in `contracts/vault/src/test.rs`: the right code pays out, a wrong code is rejected and leaves the vault open, the creator can rescue funds nobody claimed, anyone can add XLM while the vault is open, `top_up` is rejected once the vault has been claimed, and `reopen` arms it again with a new code that replaces the old one.
 
 Testnet runs:
 
@@ -133,6 +135,17 @@ Testnet runs:
 | `claim` (code correcto) | [`9e2478ea…628e9`](https://stellar.expert/explorer/testnet/tx/9e2478ea1049f4d7d2adcf24dc8c5f58b3a7e47379242bc817d1b85a22d628e9) |
 
 The vault was built in the browser: the page builds the `claim` call with `@stellar/stellar-sdk`, simulates it against Soroban RPC, asks the connected wallet to sign, and sends it.
+
+### `top_up` y `reopen`
+
+Dos funciones más, cada una desplegada en su propia instancia y con su transacción:
+
+| Instancia | Función | Transacciones |
+| --- | --- | --- |
+| [`CACBSFER7LII3EF7LALZKCOEIBLJ2MZFN7767LTH7V5NUFEFAPJ6EEK`](https://stellar.expert/explorer/testnet/contract/CACBSFER7LII3EF7LALZKCOEIBLJ2MZFN7767LTH7V5NUFEFAPJ6EEK) | `top_up` | [deploy](https://stellar.expert/explorer/testnet/tx/be0eef6334869987b9f52e4bc0520cd5e58309631da80e6ae68be7bb94a3f06e) · [`top_up`](https://stellar.expert/explorer/testnet/tx/4dff47ed03d91adffe95b2cf4228a21925f2b93e079c42a698655ba2763ccdd5) |
+| [`CBPAMB67LSJQDLPPFLIZYUNZ4V4RE4VDEFUE54HAL554JCJK7GJTPRJL`](https://stellar.expert/explorer/testnet/contract/CBPAMB67LSJQDLPPFLIZYUNZ4V4RE4VDEFUE54HAL554JCJK7GJTPRJL) | `reopen` | [deploy](https://stellar.expert/explorer/testnet/tx/236f425f2f9f6a4d2a780ea4aa8d630eaaf8bf2b7f71f7b0942253cd7af9fe53) · [`reopen`](https://stellar.expert/explorer/testnet/tx/eb3bbe4f56e252153f4c682633f7c9272e79a7f1b2300e8462b5c1346190133d) |
+
+`top_up` deja que cualquiera sume XLM mientras la bóveda siga abierta y devuelve el total nuevo: en la primera instancia sumó 500 XLM y la dejó en 5.605 XLM. Rechaza montos en cero o negativos y una bóveda ya reclamada. `reopen` deja que el creador ponga un código nuevo y vuelva a armar la bóveda, así el mismo contrato se puede prestar dos veces. Las dos instancias se desplegaron desde una cuenta de testnet nueva fondeada con Friendbot, que es la que firma las llamadas.
 
 ## Design decisions
 
