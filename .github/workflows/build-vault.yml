@@ -22,6 +22,12 @@ jobs:
         with:
           targets: wasm32v1-none
       - uses: Swatinem/rust-cache@v2
+      - name: instalar stellar-cli
+        run: |
+          curl -sSL -o /tmp/stellar-cli.tar.gz https://github.com/stellar/stellar-cli/releases/download/v30.0.1/stellar-cli-30.0.1-x86_64-unknown-linux-gnu.tar.gz
+          tar -xzf /tmp/stellar-cli.tar.gz -C /tmp
+          sudo install -m 755 /tmp/stellar /usr/local/bin/stellar
+          stellar --version
       - name: cargo build wasm
         run: cargo build -p vault --target wasm32v1-none --release
       - name: guardar el wasm en la rama
