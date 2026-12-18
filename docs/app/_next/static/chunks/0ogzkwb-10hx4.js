@@ -33704,6 +33704,7 @@ const promptOptions = {
         "When someone describes a deal that is not on chain yet, badge is \"draft\" and Call holds the exact create_delivery arguments: price in stroops, splits in basis points in the same order as the Share blocks, and the metadata hash from DATA if there is one.",
         "When someone asks about the delivery that is live, badge is its status and every number comes from DATA.delivery.",
         "Write dates as YYYY-MM-DD and say today's date from DATA.today when a due date is implied.",
+        "Stellar addresses are 56 characters long: show them cut to six characters, an ellipsis and the last six, like GD2W5E…HSKGCB. Never print a whole address.",
         "If DATA.delivery is null or DATA.delivery_error is set, say it in a Note with tone \"warn\" and never invent the delivery.",
         "Reply in the language the person wrote in."
     ],

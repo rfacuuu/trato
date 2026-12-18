@@ -486,6 +486,10 @@ body {
 
 .t-share .nm {
   color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .t-share .pct {

@@ -301,7 +301,7 @@ body {
   padding: 11px 0 0;
   font-size: 14.5px;
 }
-.t-share .nm { color: var(--ink); }
+.t-share .nm { color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .t-share .pct { color: var(--accent); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .t-share .amt { color: var(--ink); font-size: 14px; min-width: 96px; text-align: right; font-variant-numeric: tabular-nums; }
 .t-split-legend .t-share:nth-of-type(2) .pct { color: #8b74e0; }
