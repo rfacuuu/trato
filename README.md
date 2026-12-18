@@ -6,6 +6,7 @@ A studio or a freelancer publishes a delivery with a price and a split between t
 
 Live on Stellar testnet: **`CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV`**
 Demo page: **https://rfacuuu.github.io/trato/**
+Demo video, 90 seconds with voice: **https://rfacuuu.github.io/trato/trato-demo-voz.mp4**
 
 ## Who it is for
 
