@@ -27,7 +27,7 @@ var __TURBOPACK__imported__module__47167__ = /*#__PURE__*/ __turbopack_context__
 const SCREENS = __TURBOPACK__imported__module__25121__["default"];
 const KEY_STORAGE = "trato.openui.key";
 const GATEWAY = __TURBOPACK__imported__module__47167__["default"].env.NEXT_PUBLIC_GATEWAY ?? "https://api.thesys.dev/v1";
-const PROXY = __TURBOPACK__imported__module__47167__["default"].env.NEXT_PUBLIC_GATEWAY_PROXY ?? "";
+const PROXY = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
 const MODEL = __TURBOPACK__imported__module__47167__["default"].env.NEXT_PUBLIC_MODEL ?? "google/gemini-4-hydrogen-free";
 function hasProxy() {
     return Boolean(PROXY);
@@ -68,14 +68,15 @@ function fallbackScreen(question) {
     ].join("\n");
 }
 function endpoint() {
-    return PROXY ? `${PROXY.replace(/\/+$/, "")}/chat/completions` : `${GATEWAY.replace(/\/+$/, "")}/chat/completions`;
+    return ("TURBOPACK compile-time truthy", 1) ? `${PROXY.replace(/\/+$/, "")}/chat/completions` : "TURBOPACK unreachable";
 }
 function headers() {
     const base = {
         "Content-Type": "application/json"
     };
     // Behind the proxy the key stays on the server: the browser never sees it.
-    if (!PROXY) base.Authorization = `Bearer ${storedKey()}`;
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
     return base;
 }
 function body(question, system, stream) {
@@ -104,7 +105,8 @@ function readDelta(payload) {
     }
 }
 async function generateLive(question, system, onDelta) {
-    if (!PROXY && !storedKey()) throw new Error("no key");
+    if (!PROXY && !storedKey()) //TURBOPACK unreachable
+    ;
     const response = await fetch(endpoint(), {
         method: "POST",
         headers: headers(),
