@@ -6,7 +6,7 @@ import { Renderer } from "@openuidev/react-lang";
 import spec from "@/generated/spec.json";
 import { library } from "@/lib/library";
 import { promptOptions } from "@/lib/prompt-options";
-import { fallbackScreen, generateLive, match, play, saveKey, SCREENS, storedKey } from "@/lib/demo";
+import { fallbackScreen, generateLive, hasProxy, match, MODEL, play, saveKey, SCREENS, storedKey } from "@/lib/demo";
 import { CONTRACT_ID, readDelivery } from "@/lib/trato";
 
 type Turn = { id: string; role: "user" | "assistant"; content: string; error?: string };
@@ -47,6 +47,7 @@ export default function Shell() {
   const [keyOpen, setKeyOpen] = useState(false);
   const [keyDraft, setKeyDraft] = useState("");
   const [hasKey, setHasKey] = useState(false);
+  const [proxy] = useState(hasProxy);
   const turnsRef = useRef<Turn[]>([]);
   const areaRef = useRef<HTMLTextAreaElement | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
@@ -82,21 +83,22 @@ export default function Shell() {
       setStreamingId(agentTurn.id);
 
       try {
-        let program = "";
-        if (storedKey()) {
+        if (hasProxy() || storedKey()) {
+          // Live: the model writes the screen and the renderer builds it as the answer streams in.
           try {
-            program = await generateLive(text, await systemPrompt());
+            const program = await generateLive(text, await systemPrompt(), (soFar) =>
+              patch(agentTurn.id, (turn) => ({ ...turn, content: soFar })),
+            );
+            if (!program.trim()) throw new Error("el modelo no devolvió una pantalla");
           } catch (error) {
-            program = fallbackScreen(text);
+            const program = fallbackScreen(text);
             patch(agentTurn.id, (turn) => ({ ...turn, error: error instanceof Error ? error.message : String(error) }));
+            await play(program, (soFar) => patch(agentTurn.id, (turn) => ({ ...turn, content: soFar })));
           }
         } else {
           const screen = match(text);
           const score = screen.words.filter((word) => text.toLowerCase().includes(word)).length;
-          program = score > 0 ? screen.program : fallbackScreen(text);
-        }
-
-        if (program.trim()) {
+          const program = score > 0 ? screen.program : fallbackScreen(text);
           await play(program.trim(), (soFar) => patch(agentTurn.id, (turn) => ({ ...turn, content: soFar })));
         }
       } finally {
@@ -156,8 +158,8 @@ export default function Shell() {
           </div>
           <span className="pill live">testnet</span>
           <span className="spacer" />
-          <button className={hasKey ? "pill key on" : "pill key"} onClick={() => setKeyOpen((open) => !open)}>
-            {hasKey ? "modelo conectado" : "modelo"}
+          <button className={proxy || hasKey ? "pill key on" : "pill key"} onClick={() => setKeyOpen((open) => !open)}>
+            {proxy || hasKey ? "modelo conectado" : "modelo"}
           </button>
           <a className="mono" href={EXPLORER} target="_blank" rel="noopener">
             {CONTRACT_ID.slice(0, 5)}…{CONTRACT_ID.slice(-5)}
@@ -166,11 +168,19 @@ export default function Shell() {
 
         {keyOpen ? (
           <div className="keypanel">
-            <p>
-              Las pantallas de esta página las escribió el modelo y quedaron guardadas, así que anda sin key. Para generar
-              una pantalla nueva, pegá tu key de OpenUI Gateway: se guarda solo en este navegador.
-            </p>
-            <div className="keyrow">
+            {proxy ? (
+              <p>
+                El modelo ya está conectado: esta página pide las pantallas a OpenUI Gateway a través de un proxy que
+                guarda la key del lado del servidor, así que la key nunca llega al navegador. Modelo:{" "}
+                <span className="mono">{MODEL}</span>.
+              </p>
+            ) : (
+              <p>
+                Las pantallas de esta página las escribió el modelo y quedaron guardadas, así que anda sin key. Para
+                generar una pantalla nueva, pegá tu key de OpenUI Gateway: se guarda solo en este navegador.
+              </p>
+            )}
+            <div className="keyrow" hidden={proxy}>
               <input
                 type="password"
                 value={keyDraft}

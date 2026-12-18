@@ -11,17 +11,27 @@ var __TURBOPACK__imported__module__2567__ = __turbopack_context__.i(2567);
 var __TURBOPACK__imported__module__22948__ = __turbopack_context__.i(22948);
 // MERGED MODULE: [project]/src/lib/demo.ts [app-client] (ecmascript)
 ;
+var __TURBOPACK__imported__module__47167__ = /*#__PURE__*/ __turbopack_context__.i(47167);
 /**
- * The demo ships with screens the model already wrote (src/lib/screens.json), so the page works
- * with no key and no server. Anyone who wants live generation can paste their own OpenUI Gateway
- * key: it stays in this browser's localStorage and never touches the repo.
+ * The app draws its screens with OpenUI Gateway.
+ *
+ * There are three ways it gets a model, in this order:
+ *  1. A proxy (NEXT_PUBLIC_GATEWAY_PROXY, a Cloudflare Worker in front of Gateway): the key lives in the
+ *     Worker and never reaches the browser, so anyone who opens the page gets a live screen.
+ *  2. A key the visitor pastes with the "modelo" button: it stays in this browser's localStorage and is
+ *     sent straight to Gateway, which allows browser calls.
+ *  3. With neither, the screens the model already wrote (src/lib/screens.json), so the page still works.
  */ var __TURBOPACK__imported__module__25121__ = __turbopack_context__.i(25121);
 "use client";
 ;
 const SCREENS = __TURBOPACK__imported__module__25121__["default"];
 const KEY_STORAGE = "trato.openui.key";
-const GATEWAY = "https://api.thesys.dev/v1";
-const MODEL = "google/gemini-4-hydrogen-free";
+const GATEWAY = __TURBOPACK__imported__module__47167__["default"].env.NEXT_PUBLIC_GATEWAY ?? "https://api.thesys.dev/v1";
+const PROXY = __TURBOPACK__imported__module__47167__["default"].env.NEXT_PUBLIC_GATEWAY_PROXY ?? "";
+const MODEL = __TURBOPACK__imported__module__47167__["default"].env.NEXT_PUBLIC_MODEL ?? "google/gemini-4-hydrogen-free";
+function hasProxy() {
+    return Boolean(PROXY);
+}
 function storedKey() {
     if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
     ;
@@ -52,41 +62,93 @@ function match(question) {
 function fallbackScreen(question) {
     return [
         `root = Sheet("Todavía no tengo esa pantalla", [note, steps], "Demo sin modelo conectado", "demo")`,
-        `note = Note("Esta página viene con las pantallas que el modelo ya escribió para los tres ejemplos de abajo. Para cualquier otra pregunta hace falta conectar tu propia key de OpenUI Gateway.", "warn")`,
+        `note = Note("Esta página viene con las pantallas que el modelo ya escribió para los tres ejemplos de abajo. Para cualquier otra pregunta hace falta conectar el modelo.", "warn")`,
         `steps = Steps("Qué podés hacer", ["Tocar uno de los tres ejemplos de arriba, que son pantallas generadas de verdad", "Conectar tu key de OpenUI Gateway con el botón Modelo, arriba a la derecha", "Leer el README del repo para regenerar estas pantallas con npm run screens"])`,
         `asked = Note("Preguntaste: ${question.replace(/["\\]/g, "").slice(0, 120)}", "info")`
     ].join("\n");
 }
-async function generateLive(question, system) {
-    const key = storedKey();
-    if (!key) throw new Error("no key");
-    const response = await fetch(`${GATEWAY}/chat/completions`, {
+function endpoint() {
+    return PROXY ? `${PROXY.replace(/\/+$/, "")}/chat/completions` : `${GATEWAY.replace(/\/+$/, "")}/chat/completions`;
+}
+function headers() {
+    const base = {
+        "Content-Type": "application/json"
+    };
+    // Behind the proxy the key stays on the server: the browser never sees it.
+    if (!PROXY) base.Authorization = `Bearer ${storedKey()}`;
+    return base;
+}
+function body(question, system, stream) {
+    return JSON.stringify({
+        model: MODEL,
+        temperature: 0.4,
+        stream,
+        messages: [
+            {
+                role: "system",
+                content: system
+            },
+            {
+                role: "user",
+                content: question
+            }
+        ]
+    });
+}
+function readDelta(payload) {
+    try {
+        const json = JSON.parse(payload);
+        return json.choices?.[0]?.delta?.content ?? json.choices?.[0]?.message?.content ?? "";
+    } catch  {
+        return "";
+    }
+}
+async function generateLive(question, system, onDelta) {
+    if (!PROXY && !storedKey()) throw new Error("no key");
+    const response = await fetch(endpoint(), {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${key}`
-        },
-        body: JSON.stringify({
-            model: MODEL,
-            temperature: 0.4,
-            messages: [
-                {
-                    role: "system",
-                    content: system
-                },
-                {
-                    role: "user",
-                    content: question
-                }
-            ]
-        })
+        headers: headers(),
+        body: body(question, system, true)
     });
     if (!response.ok) {
         const detail = await response.text();
         throw new Error(`${response.status}: ${detail.slice(0, 200)}`);
     }
-    const data = await response.json();
-    return data.choices?.[0]?.message?.content ?? "";
+    const type = response.headers.get("content-type") ?? "";
+    if (!response.body || !type.includes("text/event-stream")) {
+        const data = await response.json();
+        const full = data.choices?.[0]?.message?.content ?? "";
+        if (full) onDelta?.(full);
+        return full;
+    }
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let acc = "";
+    for(;;){
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, {
+            stream: true
+        });
+        let newline = buffer.indexOf("\n");
+        while(newline >= 0){
+            const line = buffer.slice(0, newline).trim();
+            buffer = buffer.slice(newline + 1);
+            if (line.startsWith("data:")) {
+                const payload = line.slice(5).trim();
+                if (payload && payload !== "[DONE]") {
+                    const delta = readDelta(payload);
+                    if (delta) {
+                        acc += delta;
+                        onDelta?.(acc);
+                    }
+                }
+            }
+            newline = buffer.indexOf("\n");
+        }
+    }
+    return acc;
 }
 async function play(text, onChunk) {
     let index = 0;
@@ -101,11 +163,11 @@ async function play(text, onChunk) {
 }
 // MERGED MODULE: [project]/src/lib/trato.ts [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__47167__ = /*#__PURE__*/ __turbopack_context__.i(47167);
+var __TURBOPACK__imported__module__47167__1 = __TURBOPACK__imported__module__47167__;
 var __TURBOPACK__imported__module__13172__ = __turbopack_context__.i(13172);
 ;
-const CONTRACT_ID = __TURBOPACK__imported__module__47167__["default"].env.TRATO_CONTRACT_ID ?? "CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV";
-const RPC_URL = __TURBOPACK__imported__module__47167__["default"].env.STELLAR_RPC_URL ?? "https://soroban-testnet.stellar.org";
+const CONTRACT_ID = __TURBOPACK__imported__module__47167__1["default"].env.TRATO_CONTRACT_ID ?? "CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV";
+const RPC_URL = __TURBOPACK__imported__module__47167__1["default"].env.STELLAR_RPC_URL ?? "https://soroban-testnet.stellar.org";
 // Any existing account works as the simulation source: nothing is signed.
 const READ_SOURCE = "GA5FZOIFXWIQJXAZBVHPJGQEZNXEQWIW6DB632RLAMPTBFV3Q6PWOLO3";
 const EXPLORER_CONTRACT = `https://stellar.expert/explorer/testnet/contract/${CONTRACT_ID}`;
@@ -214,6 +276,7 @@ function Shell() {
     const [keyOpen, setKeyOpen] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
     const [keyDraft, setKeyDraft] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
     const [hasKey, setHasKey] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
+    const [proxy] = (0, __TURBOPACK__imported__module__71645__["useState"])(hasProxy);
     const turnsRef = (0, __TURBOPACK__imported__module__71645__["useRef"])([]);
     const areaRef = (0, __TURBOPACK__imported__module__71645__["useRef"])(null);
     const endRef = (0, __TURBOPACK__imported__module__71645__["useRef"])(null);
@@ -253,23 +316,29 @@ function Shell() {
         setBusy(true);
         setStreamingId(agentTurn.id);
         try {
-            let program = "";
-            if (storedKey()) {
+            if (hasProxy() || storedKey()) {
+                // Live: the model writes the screen and the renderer builds it as the answer streams in.
                 try {
-                    program = await generateLive(text, await systemPrompt());
+                    const program = await generateLive(text, await systemPrompt(), (soFar)=>patch(agentTurn.id, (turn)=>({
+                                ...turn,
+                                content: soFar
+                            })));
+                    if (!program.trim()) throw new Error("el modelo no devolvió una pantalla");
                 } catch (error) {
-                    program = fallbackScreen(text);
+                    const program = fallbackScreen(text);
                     patch(agentTurn.id, (turn)=>({
                             ...turn,
                             error: error instanceof Error ? error.message : String(error)
                         }));
+                    await play(program, (soFar)=>patch(agentTurn.id, (turn)=>({
+                                ...turn,
+                                content: soFar
+                            })));
                 }
             } else {
                 const screen = match(text);
                 const score = screen.words.filter((word)=>text.toLowerCase().includes(word)).length;
-                program = score > 0 ? screen.program : fallbackScreen(text);
-            }
-            if (program.trim()) {
+                const program = score > 0 ? screen.program : fallbackScreen(text);
                 await play(program.trim(), (soFar)=>patch(agentTurn.id, (turn)=>({
                             ...turn,
                             content: soFar
@@ -350,9 +419,9 @@ function Shell() {
                                 className: "spacer"
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
-                                className: hasKey ? "pill key on" : "pill key",
+                                className: proxy || hasKey ? "pill key on" : "pill key",
                                 onClick: ()=>setKeyOpen((open)=>!open),
-                                children: hasKey ? "modelo conectado" : "modelo"
+                                children: proxy || hasKey ? "modelo conectado" : "modelo"
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("a", {
                                 className: "mono",
@@ -370,11 +439,22 @@ function Shell() {
                     keyOpen ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
                         className: "keypanel",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
+                            proxy ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("p", {
+                                children: [
+                                    "El modelo ya está conectado: esta página pide las pantallas a OpenUI Gateway a través de un proxy que guarda la key del lado del servidor, así que la key nunca llega al navegador. Modelo:",
+                                    " ",
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                        className: "mono",
+                                        children: MODEL
+                                    }),
+                                    "."
+                                ]
+                            }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
                                 children: "Las pantallas de esta página las escribió el modelo y quedaron guardadas, así que anda sin key. Para generar una pantalla nueva, pegá tu key de OpenUI Gateway: se guarda solo en este navegador."
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
                                 className: "keyrow",
+                                hidden: proxy,
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("input", {
                                         type: "password",
