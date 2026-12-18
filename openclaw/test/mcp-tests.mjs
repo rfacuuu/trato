@@ -126,6 +126,15 @@ await test('parse_brief con cliente de varias palabras, & y monto grande', async
   if (p.splits[2].label !== 'estudio de animación Rodríguez Hermanos') throw new Error(`etiqueta ${p.splits[2].label}`);
 });
 
+await test('parse_brief entiende dolares, u$s y un solo 100%', async () => {
+  const a = await ok('trato_parse_brief', { brief: 'le hice el logo a Kiosco Luz por 800 dólares, 100% para mí, entrego el 20 de diciembre' });
+  if (a.price_usdc !== '800') throw new Error(`precio ${a.price_usdc}`);
+  if (a.splits.length !== 1 || a.splits[0].pct !== 100) throw new Error(`reparto ${JSON.stringify(a.splits)}`);
+  if (a.due !== '2026-12-20') throw new Error(`fecha ${a.due}`);
+  const b = await ok('trato_parse_brief', { brief: 'hice la web para Panadería Sol por u$s 1.200, 70/30 con Juli' });
+  if (b.price_usdc !== '1200') throw new Error(`precio ${b.price_usdc}`);
+});
+
 await test('parse_brief no inventa lo que falta', async () => {
   const p = await ok('trato_parse_brief', { brief: 'un logo para el kiosco' });
   if (!p.missing.includes('price_usdc')) throw new Error(`missing ${p.missing}`);

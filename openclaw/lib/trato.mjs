@@ -131,8 +131,14 @@ export function parseBrief(brief) {
   // price: "800 USDC", "1.200 dolares", "u$s 800", "por 800"
   const price =
     text.match(/(\d[\d.,]*)\s*(?:usdc|usd|u\$s|us\$|d[oó]lares|d[oó]lar|d[oó]ls)\b/i) ||
+    text.match(/(?:usdc|usd|u\$s|us\$)\s*(\d[\d.,]*)/i) ||
     text.match(/\bpor\s+(?:unos\s+|unas\s+)?(\d[\d.,]*)/i);
-  if (price) out.price_usdc = price[1].replace(/\.(?=\d{3}\b)/g, '').replace(',', '.');
+  if (price) {
+    out.price_usdc = price[1]
+      .replace(/[.,]+$/, '')
+      .replace(/\.(?=\d{3}\b)/g, '')
+      .replace(',', '.');
+  }
   else out.missing.push('price_usdc');
 
   // splits: "50/30/20" or "60% y 40%"
@@ -142,6 +148,7 @@ export function parseBrief(brief) {
   else {
     const pctMatches = [...text.matchAll(/(\d{1,3})\s*%/g)].map((m) => Number(m[1]));
     if (pctMatches.length >= 2) pcts = pctMatches.slice(0, 5);
+    else if (pctMatches.length === 1 && pctMatches[0] === 100) pcts = [100];
   }
 
   // collaborator names: the list after "con", e.g. "con la ilustradora" / "con Ana y Beto"
@@ -345,6 +352,20 @@ export async function createDelivery(draftId, { confirm } = {}) {
   }
 
   const kp = ownerKeypair();
+  try {
+    return await submitCreate(draft, kp);
+  } catch (err) {
+    if (/insufficient|underfunded|tx_insufficient_balance|op_underfunded/i.test(err.message)) {
+      throw new Error(`La cuenta que firma no tiene saldo para la comisión de red. Financiá ${kp.publicKey()} con el friendbot de testnet y volvé a intentar.`);
+    }
+    if (/timeout|timed out|ECONN|fetch failed/i.test(err.message)) {
+      throw new Error('No pude hablar con la red en ese momento. La entrega no se creó; probá de nuevo en un rato.');
+    }
+    throw err;
+  }
+}
+
+async function submitCreate(draft, kp) {
   const client = await tratoClient(kp.publicKey());
   const tx = await client.create_delivery({
     owner: kp.publicKey(),
@@ -377,9 +398,9 @@ export async function createDelivery(draftId, { confirm } = {}) {
   };
 
   const state = readState();
-  const idx = state.drafts.findIndex((d) => d.draft_id === draftId);
+  const idx = state.drafts.findIndex((d) => d.draft_id === draft.draft_id);
   if (idx >= 0) state.drafts[idx] = { ...state.drafts[idx], status: 'created', result };
-  state.deliveries = [{ ...result, draft_id: draftId, title: draft.title, price_usdc: draft.price_usdc }, ...state.deliveries];
+  state.deliveries = [{ ...result, draft_id: draft.draft_id, title: draft.title, price_usdc: draft.price_usdc }, ...state.deliveries];
   writeState(state);
   return result;
 }
