@@ -450,7 +450,7 @@ function Shell() {
                                     "."
                                 ]
                             }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
-                                children: "Las pantallas de esta página las escribió el modelo y quedaron guardadas, así que anda sin key. Para generar una pantalla nueva, pegá tu key de OpenUI Gateway: se guarda solo en este navegador."
+                                children: "Cada pantalla la escribe el modelo en el momento. Sin una key conectada la página cae en las pantallas que ya quedaron guardadas, para no quedar en blanco. Pegá tu key de OpenUI Gateway y se genera todo en vivo: se guarda solo en este navegador."
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
                                 className: "keyrow",

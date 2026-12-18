@@ -14,6 +14,13 @@ Actualizado el 18 de diciembre de 2026. Todo en **testnet**, nada en mainnet, no
 - Conexión de wallet en la demo (Freighter, xBull, Albedo): pide la clave pública, detecta la red y muestra la dirección y el saldo leídos de Horizon. No firma ni manda transacciones.
 - Repo público: https://github.com/rfacuuu/trato
 
+## OpenUI (Burn the Chat, cierra el 21/12 04:59 ART)
+
+- **La app genera las pantallas en vivo.** Cada pregunta va a OpenUI Gateway y el renderer arma la pantalla mientras el modelo la escribe (streaming SSE). Antes la app comparaba la pregunta con pantallas ya escritas; eso quedó solo como respaldo.
+- **La key no está en el repo ni en la página.** El camino limpio es el Worker de `worker/`: guarda la key como secret, solo acepta pedidos desde `rfacuuu.github.io`, limita cuerpo, modelo y frecuencia, y deja pasar el streaming. Probado en seco: 403 para orígenes ajenos, preflight 204, streaming OK.
+- **Sin Worker** la página pide una key pegada a mano en el botón "modelo" (queda en ese navegador). Con el Worker, el jurado escribe un trato y ve la pantalla sin pegar nada.
+- Probado contra el Gateway real: tres tratos distintos generados en 10 a 18 segundos, incluida la entrega #1 leída de la cadena.
+
 ## Ship It Argentina (estado al 18 de diciembre)
 
 - **145 puntos, puesto #5 de 20 proyectos** a las 14:00. El challenge cierra el domingo 20 a las 23:59.
