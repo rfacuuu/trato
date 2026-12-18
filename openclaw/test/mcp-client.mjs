@@ -7,6 +7,20 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+import fs from 'node:fs';
+
+// Tests run against a throwaway state dir so they never touch real drafts.
+if (!process.env.TRATO_STATE_DIR) {
+  const state = '/tmp/trato-test-state';
+  fs.rmSync(state, { recursive: true, force: true });
+  fs.mkdirSync(state, { recursive: true });
+  const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '.state');
+  for (const file of ['owner.env', 'contacts.json']) {
+    if (fs.existsSync(path.join(src, file))) fs.copyFileSync(path.join(src, file), path.join(state, file));
+  }
+  process.env.TRATO_STATE_DIR = state;
+}
+
 const withCreate = process.argv.includes('--create');
 
 const child = spawn(process.execPath, [path.join(HERE, '..', 'mcp', 'trato-mcp.mjs')], {

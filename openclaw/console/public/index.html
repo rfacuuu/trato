@@ -208,9 +208,17 @@ function detailHtml(d) {
           <div class="bar"><i style="width:${s.pct}%"></i></div>
         </div>`).join('')}
       </div>
-      ${d.status === 'Paid' ? `<div class="when" style="margin-top:12px">Cobraron ${claimed} de ${total}.</div>` : ''}
+      ${nextStep(d, claimed, total)}
       ${techHtml(d)}
     </div>`;
+}
+
+function nextStep(d, claimed, total) {
+  if (d.status === 'Created') return '<div class="when" style="margin-top:12px">Falta que el cliente pague. Cuando pague, cada uno puede cobrar su parte.</div>';
+  if (d.status === 'Paid') return `<div class="when" style="margin-top:12px">Cobraron ${claimed} de ${total}.</div>`;
+  if (d.status === 'Closed') return '<div class="when" style="margin-top:12px">Listo: cobraron todos.</div>';
+  if (d.status === 'Refunded') return '<div class="when" style="margin-top:12px">Se devolvió la plata al cliente.</div>';
+  return '';
 }
 
 function label2(address, splits) {
@@ -329,7 +337,10 @@ function wire(draft) {
   if (again) again.addEventListener('click', () => { justCreated = null; render(); });
 }
 
+let refreshing = false;
 async function refresh() {
+  if (refreshing) return;
+  refreshing = true;
   try {
     const s = await api('/api/state');
     state.contract_id = s.contract_id;
@@ -337,7 +348,11 @@ async function refresh() {
     state.deliveries = s.deliveries;
     contacts = s.contacts_map || contacts;
     render();
-  } catch (e) {}
+  } catch (e) {
+    // sin red: se reintenta en el proximo ciclo
+  } finally {
+    refreshing = false;
+  }
 }
 
 refresh();

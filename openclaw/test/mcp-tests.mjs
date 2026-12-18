@@ -8,6 +8,23 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+import fs from 'node:fs';
+
+// Tests run against a throwaway state dir so they never touch real drafts.
+if (!process.env.TRATO_STATE_DIR) {
+  const state = '/tmp/trato-test-state';
+  fs.rmSync(state, { recursive: true, force: true });
+  fs.mkdirSync(state, { recursive: true });
+  const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '.state');
+  if (fs.existsSync(path.join(src, 'owner.env'))) fs.copyFileSync(path.join(src, 'owner.env'), path.join(state, 'owner.env'));
+  // Only the owner is a known contact here, so the "missing address" case stays a real miss.
+  const secret = (fs.readFileSync(path.join(state, 'owner.env'), 'utf8').match(/=(\S+)/) || [])[1];
+  const { Keypair } = await import('@stellar/stellar-sdk');
+  const contacts = secret ? { owner: Keypair.fromSecret(secret).publicKey() } : {};
+  fs.writeFileSync(path.join(state, 'contacts.json'), JSON.stringify(contacts, null, 2));
+  process.env.TRATO_STATE_DIR = state;
+}
+
 const withChain = process.argv.includes('--chain');
 const child = spawn(process.execPath, [path.join(HERE, '..', 'mcp', 'trato-mcp.mjs')], {
   stdio: ['pipe', 'pipe', 'inherit'],
