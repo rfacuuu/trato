@@ -255,6 +255,9 @@ export function buildDraft(input = {}) {
 
   const warnings = [];
   if (!metadata.due) warnings.push('Sin fecha de entrega: el contrato no la exige, pero el cliente la va a querer.');
+  else if (/^\d{4}-\d{2}-\d{2}$/.test(metadata.due) && metadata.due < new Date().toISOString().slice(0, 10)) {
+    warnings.push('La fecha de entrega ya paso: revisala antes de crear.');
+  }
   if (!splits.some((s) => s.label === 'owner')) warnings.push('Ninguna parte del reparto se llama "owner".');
   if (splits.some((s) => !s.address)) warnings.push('Hay partes sin direccion Stellar: se puede crear, pero no van a poder cobrar hasta que se las asignes.');
 

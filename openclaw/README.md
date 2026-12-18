@@ -20,6 +20,16 @@ console (web, 127.0.0.1:4173) ─┘  same drafts, same create button
 | `console/` | Local web screen where the person types the brief, sees the delivery and presses "Crear entrega". |
 | `test/mcp-client.mjs` | Speaks MCP to the server the way an agent does, so you can check the tools without a model. |
 
+## Try it in two minutes
+
+```bash
+cd openclaw && npm install
+node test/mcp-client.mjs     # parses a brief and builds the draft, printing what the person would see
+npm run console              # open http://127.0.0.1:4173 on a phone-sized window
+```
+
+The console needs an owner key only when you press "Crear entrega"; parsing and building work without one.
+
 ## Requirements
 
 - Node 20 or newer (`node -v`).

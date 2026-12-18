@@ -177,6 +177,14 @@ await test('build_delivery avisa cuando falta la direccion', async () => {
   if (!d.warnings.some((w) => /direccion/i.test(w))) throw new Error(`warnings ${d.warnings}`);
 });
 
+await test('build_delivery avisa si la fecha ya paso', async () => {
+  const d = await ok('trato_build_delivery', {
+    brief: BRIEF, title: 'Vieja', price_usdc: '100',
+    splits: [{ label: 'owner', pct: 100 }], due: '2026-01-05',
+  });
+  if (!d.warnings.some((w) => /ya paso/i.test(w))) throw new Error(`warnings ${d.warnings}`);
+});
+
 await test('list_drafts devuelve los borradores pendientes', async () => {
   const { drafts } = await ok('trato_list_drafts');
   if (!Array.isArray(drafts) || drafts.length === 0) throw new Error('no hay borradores');

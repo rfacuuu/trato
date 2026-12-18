@@ -47,6 +47,19 @@ Expected result: a delivery titled "Identidad visual - Café La Casona", 800 USD
 
 The local console (`npm run console`) shows the same drafts and has the same create button, so the person can approve there instead of in chat. If they created it in the console, `trato_create_delivery` returns `already: true` - report the existing result, do not create a second delivery.
 
+## Follow-ups
+
+People come back to ask about a delivery they already created. Read the chain before answering; never repeat what the draft said.
+
+| They ask | What you do |
+| --- | --- |
+| "¿Ya pagó el cliente?" / "did the client pay?" | `trato_get_delivery` and read `status`: `Created` means nobody paid, `Paid` means the money is in the contract. |
+| "¿Cobraron todos?" | Same call, read `claimed_bps` and `claimed_count` against the number of splits. `claimed_bps` of 10000 means everyone claimed. |
+| "¿Cuánto cobró X?" | The split's `bps` times the price, in USDC. Do the arithmetic and show it, or read `paid_out` for the total paid so far. |
+| "¿Qué entregas tengo?" | `trato_list_by_owner`, then `trato_get_delivery` for the ones they ask about. |
+
+Do not say money moved unless the chain says so. If the read fails, say the read failed and give the delivery id; do not guess the state.
+
 ## Rules
 
 - **Never invent a number.** No amount, percentage, date or address that the user did not give or that `trato_parse_brief` did not extract.
