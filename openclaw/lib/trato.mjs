@@ -39,7 +39,12 @@ function writeState(state) {
 }
 export function saveDraft(draft) {
   const state = readState();
-  state.drafts = [draft, ...state.drafts.filter((d) => d.draft_id !== draft.draft_id)].slice(0, 50);
+  // A new draft for the same brief supersedes the pending ones built from it,
+  // so editing never leaves duplicates waiting for approval.
+  const keep = state.drafts.filter(
+    (d) => d.draft_id !== draft.draft_id && !(d.status === 'draft' && d.brief === draft.brief),
+  );
+  state.drafts = [draft, ...keep].slice(0, 50);
   writeState(state);
   return draft;
 }
@@ -400,7 +405,13 @@ async function submitCreate(draft, kp) {
   const state = readState();
   const idx = state.drafts.findIndex((d) => d.draft_id === draft.draft_id);
   if (idx >= 0) state.drafts[idx] = { ...state.drafts[idx], status: 'created', result };
-  state.deliveries = [{ ...result, draft_id: draft.draft_id, title: draft.title, price_usdc: draft.price_usdc }, ...state.deliveries];
+  state.deliveries = [{
+    ...result,
+    draft_id: draft.draft_id,
+    title: draft.title,
+    price_usdc: draft.price_usdc,
+    split_labels: draft.splits.map((sp) => ({ label: sp.label, pct: sp.pct })),
+  }, ...state.deliveries];
   writeState(state);
   return result;
 }

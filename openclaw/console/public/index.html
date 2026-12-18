@@ -6,89 +6,93 @@
 <meta name="theme-color" content="#0b0d12" />
 <title>Trato</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap');
   :root{
-    --bg:#0b0d12; --card:#14171f; --card2:#191d26; --line:#232733;
-    --ink:#e8eaf0; --muted:#8b93a7; --accent:#7dd3a0; --accent-ink:#0a2417;
-    --warn:#f2c94c; --err:#ff7a7a;
+    --bg:#ffffff; --card:#ffffff; --card2:#f6f5f9; --line:#e6e5ea;
+    --ink:#101114; --muted:#6b6b76; --violet:#634ec1; --lavender:#d5cdf9;
+    --err:#b3261e; --warn:#634ec1;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;background:var(--bg);color:var(--ink);
-       font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+       font:16px/1.5 Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
        padding:0 18px calc(26px + env(safe-area-inset-bottom));min-height:100vh}
-  h1{font-size:26px;letter-spacing:-.02em;margin:24px 0 2px}
+  h1{font-family:Figtree,-apple-system,sans-serif;font-weight:900;font-size:27px;letter-spacing:.04em;
+     text-transform:uppercase;margin:24px 0 2px}
   .lead{color:var(--muted);font-size:15px;margin:0 0 22px}
-  h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
-     color:#6f7a8c;margin:30px 0 8px}
+  h2{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+     color:#9a99a4;margin:30px 0 8px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
   .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-  .name{font-weight:600;font-size:17px;line-height:1.3}
-  .amount{font-size:21px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+  .name{font-weight:800;font-size:17px;line-height:1.3;letter-spacing:-.01em}
+  .amount{font-weight:900;font-size:24px;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
   .when{color:var(--muted);font-size:13px;margin-top:3px}
   .who{margin-top:16px;display:grid;gap:10px}
   .who .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:15px}
-  .who .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
-  .who .pct{color:var(--muted);font-size:13px;margin-left:7px}
-  .bar{height:3px;border-radius:2px;background:#20252f;margin-top:6px;overflow:hidden}
-  .bar>i{display:block;height:100%;background:var(--accent);opacity:.85}
+  .who .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+  .who .pct{color:var(--muted);font-size:13px;margin-left:7px;font-weight:500}
+  .bar{height:4px;border-radius:2px;background:var(--lavender);margin-top:6px;overflow:hidden}
+  .bar>i{display:block;height:100%;background:var(--violet)}
   textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--ink);
            border-radius:18px;padding:15px 16px;font:inherit;min-height:104px;resize:none}
-  textarea:focus{outline:none;border-color:#2f4a3c}
+  textarea::placeholder{color:#a8a7b2}
+  textarea:focus{outline:none;border-color:var(--violet)}
   input{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--ink);
         border-radius:11px;padding:11px 12px;font:inherit;font-size:15px}
-  input:focus{outline:none;border-color:#2f4a3c}
-  label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}
-  button{font:inherit;font-weight:600;border-radius:14px;border:1px solid var(--line);
+  input:focus{outline:none;border-color:var(--violet)}
+  label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px;font-weight:600}
+  button{font:inherit;font-weight:700;border-radius:14px;border:1px solid var(--line);
          background:var(--card2);color:var(--ink);padding:15px 16px;width:100%;cursor:pointer}
-  button.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-size:16px}
-  button.go:disabled{background:#20362b;color:#5f7d6d;border-color:#20362b}
+  button.go{background:var(--ink);color:#fff;border-color:var(--ink);font-size:16px}
+  button.go:disabled{background:#c9c8d2;color:#fff;border-color:#c9c8d2}
   .act{margin-top:16px}
   .links{display:flex;gap:18px;margin-top:4px;flex-wrap:wrap}
-  .links button{background:none;border:0;color:var(--muted);font-weight:500;font-size:14px;
+  .links button{background:none;border:0;color:var(--muted);font-weight:600;font-size:14px;
                 padding:10px 0;width:auto}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .split-edit{display:grid;grid-template-columns:1fr 74px;gap:8px;margin-top:8px}
   details{margin-top:2px}
-  summary{color:var(--muted);font-size:14px;padding:10px 0;cursor:pointer;list-style:none}
+  summary{color:var(--muted);font-size:14px;padding:10px 0;cursor:pointer;list-style:none;font-weight:600}
   summary::-webkit-details-marker{display:none}
   summary::before{content:"Ver más"}
   details[open] summary::before{content:"Ver menos"}
   .tech{font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);
         word-break:break-all;border-top:1px solid var(--line);padding-top:12px}
-  .tech a{color:var(--accent);text-decoration:none}
+  .tech a{color:var(--violet);text-decoration:none;font-weight:600}
   .tech div{margin-bottom:7px}
   button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible{
-    outline:2px solid var(--accent);outline-offset:2px}
+    outline:2px solid var(--violet);outline-offset:2px}
   .err{color:var(--err);font-size:14px;margin-top:10px}
-  .hint{color:var(--warn);font-size:13px;margin-top:12px}
-  .tag{display:inline-block;white-space:nowrap;font-size:11px;color:var(--accent);
-       border:1px solid #2b4a3b;border-radius:6px;padding:1px 7px;margin-left:8px;
-       vertical-align:middle;position:relative;top:-1px}
+  .hint{color:var(--violet);font-size:13px;margin-top:12px;font-weight:600}
+  .tag{display:inline-block;white-space:nowrap;font-size:11px;color:var(--violet);
+       background:#f1eefb;border-radius:6px;padding:2px 8px;margin-left:8px;
+       vertical-align:middle;position:relative;top:-1px;font-weight:700;letter-spacing:.02em}
   .done{text-align:center;padding:26px 18px}
-  .check{width:52px;height:52px;border-radius:50%;background:#183026;color:var(--accent);
+  .check{width:52px;height:52px;border-radius:50%;background:var(--violet);color:#fff;
          display:grid;place-items:center;margin:0 auto 14px;font-size:26px}
   .done .name{font-size:18px}
-  .done .amount{font-size:26px;margin-top:6px}
+  .done .amount{font-size:28px;margin-top:6px}
   .history{margin:0;padding:0;list-style:none}
   .history li{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;
-              border-bottom:1px solid #171b23;font-size:15px;cursor:pointer;align-items:center}
-  .history li:active{opacity:.7}
-  .history .chev{color:#4c5566;font-size:18px;margin-left:6px}
-  .history .amt{white-space:nowrap;display:flex;align-items:center}
-  .history .ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .back{background:none;border:0;color:var(--muted);font-size:15px;padding:8px 0;width:auto;margin-top:6px}
-  .stat{display:inline-block;font-size:12px;border-radius:999px;padding:3px 10px;margin-top:10px;
-        border:1px solid var(--line);color:var(--muted)}
-  .stat.paid{color:var(--accent);border-color:#2b4a3b}
-  .stat.closed{color:#9fc7ff;border-color:#26384f}
-  .stat.refunded{color:var(--warn);border-color:#4a3f22}
+              border-bottom:1px solid var(--line);font-size:15px;cursor:pointer;align-items:center}
+  .history li:active{opacity:.6}
+  .history .chev{color:#b6b5c0;font-size:18px;margin-left:6px}
+  .history .amt{white-space:nowrap;display:flex;align-items:center;font-weight:700}
+  .history .ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}
+  .back{background:none;border:0;color:var(--muted);font-size:15px;padding:8px 0;width:auto;margin-top:6px;font-weight:600}
+  .stat{display:inline-block;font-size:12px;border-radius:999px;padding:4px 11px;margin-top:10px;
+        border:1px solid var(--line);color:var(--muted);font-weight:700}
+  .stat.paid{background:var(--violet);border-color:var(--violet);color:#fff}
+  .stat.wait{background:var(--lavender);border-color:var(--lavender);color:#2c2350}
+  .stat.closed{background:var(--ink);border-color:var(--ink);color:#fff}
+  .stat.refunded{background:var(--card2);border-color:var(--line);color:var(--muted)}
   .history li:last-child{border-bottom:0}
   .history .meta{color:var(--muted);font-size:13px;margin-top:2px}
-  .empty{color:#5c6577;font-size:15px;padding:6px 2px}
-  .foot{color:#4c5566;font-size:12px;text-align:center;margin-top:32px;line-height:1.5}
+  .empty{color:#8b8a96;font-size:15px;padding:6px 2px}
+  .foot{color:#9a99a4;font-size:12px;text-align:center;margin-top:32px;line-height:1.5}
 </style>
 </head>
 <body>
-<h1>Trato</h1>
+<h1>TRATO</h1>
 <p class="lead">Contá el trabajo. La entrega se arma sola.</p>
 
 <main id="app"></main>
@@ -123,7 +127,7 @@ const label = (l) => (/^owner$/i.test(l) ? 'Vos' : l);
 function splitsHtml(splits) {
   return splits.map((s) => `
     <div>
-      <div class="row"><span>${label(s.label)}<span class="pct">${s.pct}%</span>${s.address ? '' : '<span class="pct" style="color:var(--warn)">sin cuenta para cobrar</span>'}</span><span>${money(s.amount_usdc)}</span></div>
+      <div class="row"><span>${label(s.label)}<span class="pct">${s.pct}%</span>${s.address ? '' : '<span class="pct" style="color:var(--violet);font-weight:700">sin cuenta para cobrar</span>'}</span><span>${money(s.amount_usdc)}</span></div>
       <div class="bar"><i style="width:${s.pct}%"></i></div>
     </div>`).join('');
 }
@@ -190,14 +194,14 @@ function doneHtml(d) {
 }
 
 const STATUS = {
-  Created: ['Esperando el pago', ''],
+  Created: ['Esperando el pago', 'wait'],
   Paid: ['Pagada', 'paid'],
   Closed: ['Cerrada', 'closed'],
   Refunded: ['Devuelta', 'refunded'],
 };
 
 function detailHtml(d) {
-  const [label, cls] = STATUS[d.status] || ['Creada', ''];
+  const [statusText, cls] = STATUS[d.status] || ['Creada', ''];
   const total = d.splits ? d.splits.length : 0;
   const claimed = d.claimed_count || 0;
   return `<button class="back" id="backBtn">← Volver</button>
@@ -205,10 +209,10 @@ function detailHtml(d) {
       <div class="name">${d.title || 'Entrega'}</div>
       <div class="amount" style="margin-top:6px">${money(d.price_usdc)}</div>
       <div class="when">#${d.delivery_id} · ${new Date(d.created_at).toLocaleDateString('es-AR')}</div>
-      <div><span class="stat ${cls}">${label}</span></div>
+      <div><span class="stat ${cls}">${statusText}</span></div>
       <div class="who">
-        ${(d.splits || []).map((s) => `<div>
-          <div class="row"><span>${label2(s.collaborator, d.splits)}<span class="pct">${s.pct}%</span></span>
+        ${(d.splits || []).map((s, i) => `<div>
+          <div class="row"><span>${label((d.split_labels && d.split_labels[i] && d.split_labels[i].label) || label2(s.collaborator, d.splits))}<span class="pct">${s.pct}%</span></span>
           <span>${money(Number(d.price_usdc) * s.pct / 100)}</span></div>
           <div class="bar"><i style="width:${s.pct}%"></i></div>
         </div>`).join('')}
@@ -255,10 +259,10 @@ function render() {
   const hist = state.deliveries;
   $('histTitle').style.display = hist.length ? 'block' : 'none';
   $('history').innerHTML = hist.map((d) => {
-    const [label, cls] = STATUS[d.status] || ['Creada', ''];
+    const [statusText, cls] = STATUS[d.status] || ['Creada', ''];
     return `<li data-open="${d.delivery_id}">
       <div><div class="ttl">${d.title || 'Entrega'}</div>
-        <div class="meta">${label} · ${new Date(d.created_at).toLocaleDateString('es-AR')}</div></div>
+        <div class="meta">${statusText} · ${new Date(d.created_at).toLocaleDateString('es-AR')}</div></div>
       <div class="amt">${money(d.price_usdc)}<span class="chev">›</span></div>
     </li>`;
   }).join('');
