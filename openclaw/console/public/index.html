@@ -26,7 +26,7 @@
   .when{color:var(--muted);font-size:13px;margin-top:3px}
   .who{margin-top:16px;display:grid;gap:10px}
   .who .row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:15px}
-  .who .row span:last-child{font-variant-numeric:tabular-nums}
+  .who .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
   .who .pct{color:var(--muted);font-size:13px;margin-left:7px}
   .bar{height:3px;border-radius:2px;background:#20252f;margin-top:6px;overflow:hidden}
   .bar>i{display:block;height:100%;background:var(--accent);opacity:.85}
@@ -149,6 +149,7 @@ function draftHtml(d) {
     <div class="who">${splitsHtml(d.splits)}</div>
     ${d.warnings && d.warnings.length ? `<div class="hint">${d.warnings.join(' ')}</div>` : ''}
     <div class="act"><button class="go" id="createBtn">Crear entrega</button></div>
+    <div class="err" id="createErr"></div>
     <div class="links">
       <button id="editBtn">${editing ? 'Cerrar' : 'Corregir'}</button>
       <button id="resetBtn">Empezar de nuevo</button>
@@ -293,7 +294,8 @@ function wire(draft) {
       await refresh();
     } catch (e) {
       create.disabled = false; create.textContent = 'Crear entrega';
-      alert(e.message);
+      const box = document.getElementById('createErr');
+      if (box) box.textContent = e.message;
     }
   });
 

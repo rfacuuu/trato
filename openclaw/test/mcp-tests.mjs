@@ -116,6 +116,16 @@ await test('parse_brief con 50/30/20 y dos nombres', async () => {
   if (p.due !== '2027-01-05') throw new Error(`fecha ${p.due}`);
 });
 
+await test('parse_brief con cliente de varias palabras, & y monto grande', async () => {
+  const p = await ok('trato_parse_brief', {
+    brief: 'Le hice la campaña de lanzamiento y la producción audiovisual completa a Estudio Jurídico Fernández & Asociados por 1.250.000 USDC, 40/30/30 con Cami y el estudio de animación Rodríguez Hermanos, entrego el 15 de febrero',
+  });
+  if (p.price_usdc !== '1250000') throw new Error(`precio ${p.price_usdc}`);
+  if (p.client !== 'Estudio Jurídico Fernández & Asociados') throw new Error(`cliente ${p.client}`);
+  if (p.splits.length !== 3) throw new Error(`partes ${p.splits.length}`);
+  if (p.splits[2].label !== 'estudio de animación Rodríguez Hermanos') throw new Error(`etiqueta ${p.splits[2].label}`);
+});
+
 await test('parse_brief no inventa lo que falta', async () => {
   const p = await ok('trato_parse_brief', { brief: 'un logo para el kiosco' });
   if (!p.missing.includes('price_usdc')) throw new Error(`missing ${p.missing}`);
@@ -162,6 +172,16 @@ await test('build_delivery rechaza partes repetidas', async () => {
   }, 'repetida');
 });
 
+await test('build_delivery rechaza dos partes con la misma direccion', async () => {
+  await fails('trato_build_delivery', {
+    brief: BRIEF, title: 'x', price_usdc: '100',
+    splits: [
+      { label: 'Ana', pct: 50, address: 'GCQGABPJQ6QZ7SSEE46BBFJHZKFRNMMVL7DXONULVW4JF47CKKVVXY57' },
+      { label: 'Beto', pct: 50, address: 'GCQGABPJQ6QZ7SSEE46BBFJHZKFRNMMVL7DXONULVW4JF47CKKVVXY57' },
+    ],
+  }, 'misma direcci[oó]n');
+});
+
 await test('build_delivery rechaza precio invalido', async () => {
   await fails('trato_build_delivery', {
     brief: BRIEF, title: 'x', price_usdc: '0',
@@ -174,7 +194,7 @@ await test('build_delivery avisa cuando falta la direccion', async () => {
     brief: BRIEF, title: 'Sin direcciones', price_usdc: '100',
     splits: [{ label: 'owner', pct: 50 }, { label: 'alguien-que-no-esta', pct: 50 }],
   });
-  if (!d.warnings.some((w) => /direccion/i.test(w))) throw new Error(`warnings ${d.warnings}`);
+  if (!d.warnings.some((w) => /direcci[oó]n/i.test(w))) throw new Error(`warnings ${d.warnings}`);
 });
 
 await test('build_delivery avisa si la fecha ya paso', async () => {
@@ -182,7 +202,7 @@ await test('build_delivery avisa si la fecha ya paso', async () => {
     brief: BRIEF, title: 'Vieja', price_usdc: '100',
     splits: [{ label: 'owner', pct: 100 }], due: '2026-01-05',
   });
-  if (!d.warnings.some((w) => /ya paso/i.test(w))) throw new Error(`warnings ${d.warnings}`);
+  if (!d.warnings.some((w) => /ya pas[oó]/i.test(w))) throw new Error(`warnings ${d.warnings}`);
 });
 
 await test('list_drafts devuelve los borradores pendientes', async () => {

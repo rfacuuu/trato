@@ -56,7 +56,7 @@ export function contacts() {
 }
 export function saveContact(label, address) {
   const clean = String(address || '').trim().toUpperCase();
-  if (!/^[GC][A-Z2-7]{55}$/.test(clean)) throw new Error('Esa direccion no parece una cuenta de Stellar.');
+  if (!/^[GC][A-Z2-7]{55}$/.test(clean)) throw new Error('Esa dirección no parece una cuenta de Stellar.');
   const key = String(label || '').trim().toLowerCase();
   if (!key) throw new Error('Falta el nombre de la persona.');
   const all = loadContacts();
@@ -150,7 +150,7 @@ export function parseBrief(brief) {
   if (withList) {
     for (const raw of withList[1].split(/\s+y\s+|\s*,\s*/)) {
       const name = raw.replace(/^(?:la|el|mi|nuestro|nuestra|los|las)\s+/i, '').trim();
-      if (name && name.length <= 28 && !/^\d/.test(name)) names.push(name);
+      if (name && name.length <= 40 && !/^\d/.test(name)) names.push(name);
     }
   }
 
@@ -177,15 +177,28 @@ export function parseBrief(brief) {
 
   // client: "... a Cafe La Casona por 800" / "para Verde Estudio,"
   const client =
-    text.match(/\b(?:a|para)\s+([A-ZÁÉÍÓÚÜÑ][\wÁÉÍÓÚÜÑáéíóúüñ&.'-]*(?:\s+[A-ZÁÉÍÓÚÜÑ0-9][\wÁÉÍÓÚÜÑáéíóúüñ&.'-]*){0,3})\s*(?:por|,|\.|$)/) ||
+    text.match(/\b(?:a|para)\s+([A-ZÁÉÍÓÚÜÑ][\wÁÉÍÓÚÜÑáéíóúüñ&.'-]*(?:\s+[A-ZÁÉÍÓÚÜÑ0-9&][\wÁÉÍÓÚÜÑáéíóúüñ&.'-]*){0,5})\s*(?:por|,|\.|$)/) ||
     text.match(/\bcliente\s*:?\s*([A-Za-zÁÉÍÓÚÜÑáéíóúüñ][\w .&'-]{2,40})/i);
   if (client) out.client = client[1].trim();
 
-  // deliverable: "le hice la identidad visual a ...", "disene la campana para ..."
+  // deliverable: prefer the phrase right before the client name
+  if (out.client) {
+    const at = text.toLowerCase().indexOf(out.client.toLowerCase());
+    if (at > 0) {
+      let head = text.slice(0, at).trim()
+        .replace(/\b(?:le\s+)?(?:hice|hicimos|hago|diseñ[eé]|diseñamos|arm[eé]|armamos|desarroll[eé]|escrib[ií]|ilustr[eé]|grab[eé]|edit[eé]|produje|maquet[eé])\s+/i, '')
+        .replace(/^(?:la|el|un|una)\s+/i, '')
+        .replace(/\s+(?:a|para)$/i, '')
+        .trim();
+      if (head.length >= 3 && head.length <= 80) out.deliverable = head;
+    }
+  }
+
+  // fallback: "le hice la identidad visual a ...", "disene la campana para ..."
   const work =
     text.match(/\b(?:le\s+)?(?:hice|hicimos|hago|diseñ[eé]|diseñamos|arm[eé]|armamos|desarroll[eé]|escrib[ií]|ilustr[eé]|grab[eé]|edit[eé]|produje|maquet[eé])\s+(?:la\s+|el\s+|un\s+|una\s+)?([\wÁÉÍÓÚÜÑáéíóúüñ][\wÁÉÍÓÚÜÑáéíóúüñ ]{2,40}?)\s+(?:a|para)\s/i) ||
     text.match(/^\s*([\wÁÉÍÓÚÜÑáéíóúüñ][\wÁÉÍÓÚÜÑáéíóúüñ ]{2,40}?)\s+(?:para|de)\s/i);
-  if (work) out.deliverable = work[1].trim();
+  if (!out.deliverable && work) out.deliverable = work[1].trim();
   out.title = [out.deliverable, out.client].filter(Boolean).join(' - ') || undefined;
   if (!out.title) out.warnings.push('Sin titulo claro: escribi uno antes de crear la entrega.');
   return out;
@@ -223,6 +236,14 @@ export function buildDraft(input = {}) {
   const dupes = labels.filter((l, i) => labels.indexOf(l) !== i);
   if (dupes.length) throw new Error(`Parte repetida en el reparto: ${[...new Set(dupes)].join(', ')}`);
 
+  const addresses = rawSplits
+    .map((s, i) => addressFor(labels[i], s.address ? String(s.address).trim() : null))
+    .filter(Boolean);
+  const dupAddr = addresses.filter((a, i) => addresses.indexOf(a) !== i);
+  if (dupAddr.length) {
+    throw new Error(`Dos partes tienen la misma direccion (${[...new Set(dupAddr)].join(', ')}): el contrato pide una cuenta distinta por colaborador.`);
+  }
+
   const splits = rawSplits.map((s, i) => {
     const amount = (BigInt(priceStroops) * BigInt(bpsList[i])) / BigInt(BPS);
     const address = addressFor(labels[i], s.address ? String(s.address).trim() : null);
@@ -256,10 +277,10 @@ export function buildDraft(input = {}) {
   const warnings = [];
   if (!metadata.due) warnings.push('Sin fecha de entrega: el contrato no la exige, pero el cliente la va a querer.');
   else if (/^\d{4}-\d{2}-\d{2}$/.test(metadata.due) && metadata.due < new Date().toISOString().slice(0, 10)) {
-    warnings.push('La fecha de entrega ya paso: revisala antes de crear.');
+    warnings.push('La fecha de entrega ya pasó: revisala antes de crear.');
   }
   if (!splits.some((s) => s.label === 'owner')) warnings.push('Ninguna parte del reparto se llama "owner".');
-  if (splits.some((s) => !s.address)) warnings.push('Hay partes sin direccion Stellar: se puede crear, pero no van a poder cobrar hasta que se las asignes.');
+  if (splits.some((s) => !s.address)) warnings.push('Hay partes sin dirección Stellar: se puede crear, pero no van a poder cobrar hasta que se las asignes.');
 
   const draft = {
     draft_id: `dft_${randomBytes(4).toString('hex')}`,
@@ -320,7 +341,7 @@ export async function createDelivery(draftId, { confirm } = {}) {
   if (draft.status === 'created') return { already: true, ...draft.result };
   const missing = draft.splits.filter((s) => !s.address).map((s) => s.label);
   if (missing.length) {
-    throw new Error(`Sin direccion Stellar para: ${missing.join(', ')}. Agregala en .state/contacts.json o pasala en el split.`);
+    throw new Error(`Sin dirección Stellar para: ${missing.join(', ')}. Agregala en .state/contacts.json o pasala en el split.`);
   }
 
   const kp = ownerKeypair();

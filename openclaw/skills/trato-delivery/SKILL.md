@@ -47,6 +47,22 @@ Expected result: a delivery titled "Identidad visual - Café La Casona", 800 USD
 
 The local console (`npm run console`) shows the same drafts and has the same create button, so the person can approve there instead of in chat. If they created it in the console, `trato_create_delivery` returns `already: true` - report the existing result, do not create a second delivery.
 
+## Worked example
+
+User: *le hice la identidad visual a Café La Casona por 800 USDC, 60/40 con la ilustradora, entrego el 20*
+
+1. `trato_parse_brief` with that sentence returns `price_usdc: "800"`, `splits: [{owner, 60}, {ilustradora, 40}]`, `client: "Café La Casona"`, `due: "2026-12-20"`, `missing: []`.
+2. Nothing is missing, so you go straight to `trato_build_delivery` with those values and the title "Identidad visual - Café La Casona". It returns `draft_id`, `splits` with `amount_usdc` 480 and 320, and a `metadata_hash`.
+3. You answer:
+
+> Quedó así: **Identidad visual - Café La Casona**, 800 USDC, entrega el 20/12.
+> Vos 60% (480 USDC) · Ilustradora 40% (320 USDC).
+> ¿La creo?
+
+4. Only after the yes: `trato_create_delivery` with `draft_id` and `confirm: true`, then report the delivery id and the explorer link.
+
+If instead they answer "dale, pero la ilustradora cobra 45", you build a new draft with 55/45. Do not edit the old one.
+
 ## Follow-ups
 
 People come back to ask about a delivery they already created. Read the chain before answering; never repeat what the draft said.
