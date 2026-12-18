@@ -162,7 +162,7 @@ await test('build_delivery rechaza un reparto que no suma 100', async () => {
   await fails('trato_build_delivery', {
     brief: BRIEF, title: 'x', price_usdc: '800',
     splits: [{ label: 'owner', pct: 60 }, { label: 'ilustradora', pct: 30 }],
-  }, 'suman');
+  }, 'suma');
 });
 
 await test('build_delivery rechaza partes repetidas', async () => {
@@ -194,7 +194,7 @@ await test('build_delivery avisa cuando falta la direccion', async () => {
     brief: BRIEF, title: 'Sin direcciones', price_usdc: '100',
     splits: [{ label: 'owner', pct: 50 }, { label: 'alguien-que-no-esta', pct: 50 }],
   });
-  if (!d.warnings.some((w) => /direcci[oó]n/i.test(w))) throw new Error(`warnings ${d.warnings}`);
+  if (!d.warnings.some((w) => /cuenta para cobrar/i.test(w))) throw new Error(`warnings ${d.warnings}`);
 });
 
 await test('build_delivery avisa si la fecha ya paso', async () => {

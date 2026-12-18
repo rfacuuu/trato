@@ -95,7 +95,7 @@ await test('POST /api/build rechaza un reparto que no suma 100', async () => {
     splits: [{ label: 'owner', pct: 80 }, { label: 'Sofi', pct: 10 }],
   });
   eq(status, 400, 'status');
-  if (!/suman/i.test(body.error)) throw new Error(`error: ${body.error}`);
+  if (!/suma/i.test(body.error)) throw new Error(`error: ${body.error}`);
 });
 
 await test('POST /api/build con JSON roto no tumba el servidor', async () => {

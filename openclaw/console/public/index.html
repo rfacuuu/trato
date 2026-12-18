@@ -121,7 +121,7 @@ const label = (l) => (/^owner$/i.test(l) ? 'Vos' : l);
 function splitsHtml(splits) {
   return splits.map((s) => `
     <div>
-      <div class="row"><span>${label(s.label)}<span class="pct">${s.pct}%</span>${s.address ? '' : '<span class="pct" style="color:var(--warn)">sin dirección</span>'}</span><span>${money(s.amount_usdc)}</span></div>
+      <div class="row"><span>${label(s.label)}<span class="pct">${s.pct}%</span>${s.address ? '' : '<span class="pct" style="color:var(--warn)">sin cuenta para cobrar</span>'}</span><span>${money(s.amount_usdc)}</span></div>
       <div class="bar"><i style="width:${s.pct}%"></i></div>
     </div>`).join('');
 }
@@ -169,7 +169,7 @@ function editorHtml(d) {
     <div><label>Trabajo</label><input id="f_deliverable" value="${d.deliverable || ''}" /></div></div>
     <label>Quién cobra qué (%)</label>
     <div id="f_splits">${d.splits.map((s) => `<div class="split-edit"><input data-label value="${s.label}" /><input data-pct value="${s.pct}" inputmode="numeric" /></div>`).join('')}</div>
-    ${d.splits.filter((s) => !s.address).map((s) => `<label>Dirección de ${s.label}</label><input data-addr="${s.label}" placeholder="G…" autocapitalize="characters" />`).join('')}
+    ${d.splits.filter((s) => !s.address).map((s) => `<label>Cuenta de ${s.label} para cobrar</label><input data-addr="${s.label}" placeholder="Empieza con G…" autocapitalize="characters" />`).join('')}
     <div class="act"><button id="saveBtn">Guardar</button></div>
     <div class="err" id="editErr"></div>`;
 }

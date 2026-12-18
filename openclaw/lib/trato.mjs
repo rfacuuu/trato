@@ -83,7 +83,7 @@ export function pendingDrafts() {
 // ---------- money + hashing ----------
 export function usdcToStroops(value) {
   const n = Number(String(value).replace(',', '.'));
-  if (!Number.isFinite(n) || n <= 0) throw new Error(`Precio invalido: ${value}`);
+  if (!Number.isFinite(n) || n <= 0) throw new Error(`El precio tiene que ser mayor a cero.`);
   return BigInt(Math.round(n * 1e7)).toString();
 }
 export function stroopsToUsdc(stroops) {
@@ -208,14 +208,14 @@ export function parseBrief(brief) {
 export function buildDraft(input = {}) {
   const source = input.source === 'console' ? 'console' : 'agent';
   const brief = String(input.brief || '').trim();
-  if (!brief) throw new Error('Falta el brief.');
+  if (!brief) throw new Error('Falta el brief: contá qué trabajo hiciste.');
 
   const priceUsdc = String(input.price_usdc ?? '').trim();
-  if (!priceUsdc) throw new Error('Falta price_usdc (monto en USDC).');
+  if (!priceUsdc) throw new Error('Falta el precio en USDC.');
   const priceStroops = usdcToStroops(priceUsdc);
 
   const rawSplits = Array.isArray(input.splits) ? input.splits : [];
-  if (!rawSplits.length) throw new Error('Falta splits: al menos una parte del reparto.');
+  if (!rawSplits.length) throw new Error('Falta el reparto: al menos una persona que cobre.');
   let bpsList = rawSplits.map((s) => {
     if (s.bps != null) return Math.round(Number(s.bps));
     if (s.pct != null) return Math.round(Number(s.pct) * 100);
@@ -229,12 +229,12 @@ export function buildDraft(input = {}) {
       const idx = bpsList.indexOf(Math.max(...bpsList));
       bpsList[idx] += drift;
     } else {
-      throw new Error(`Los splits suman ${sum} bps y tienen que sumar ${BPS} (${(sum / 100).toFixed(2)}%).`);
+      throw new Error(`El reparto suma ${(sum / 100).toFixed(0)}% y tiene que sumar 100%.`);
     }
   }
   const labels = rawSplits.map((s, i) => String(s.label || s.name || `parte ${i + 1}`).trim());
   const dupes = labels.filter((l, i) => labels.indexOf(l) !== i);
-  if (dupes.length) throw new Error(`Parte repetida en el reparto: ${[...new Set(dupes)].join(', ')}`);
+  if (dupes.length) throw new Error(`Hay una parte repetida en el reparto: ${[...new Set(dupes)].join(', ')}.`);
 
   const addresses = rawSplits
     .map((s, i) => addressFor(labels[i], s.address ? String(s.address).trim() : null))
@@ -258,7 +258,7 @@ export function buildDraft(input = {}) {
   });
 
   const title = String(input.title || '').trim();
-  if (!title) throw new Error('Falta title (como se llama la entrega).');
+  if (!title) throw new Error('Falta el título de la entrega.');
 
   const metadata = {
     app: 'trato',
@@ -280,7 +280,7 @@ export function buildDraft(input = {}) {
     warnings.push('La fecha de entrega ya pasó: revisala antes de crear.');
   }
   if (!splits.some((s) => s.label === 'owner')) warnings.push('Ninguna parte del reparto se llama "owner".');
-  if (splits.some((s) => !s.address)) warnings.push('Hay partes sin dirección Stellar: se puede crear, pero no van a poder cobrar hasta que se las asignes.');
+  if (splits.some((s) => !s.address)) warnings.push('Hay gente del reparto que todavía no tiene cuenta para cobrar: podés crearla igual, pero no van a poder recibir su parte hasta que la agregues.');
 
   const draft = {
     draft_id: `dft_${randomBytes(4).toString('hex')}`,
@@ -333,15 +333,15 @@ async function tratoClient(publicKey) {
 
 export async function createDelivery(draftId, { confirm } = {}) {
   if (confirm !== true) {
-    throw new Error('Falta confirm: true. Crear la entrega es una escritura on-chain y necesita confirmacion explicita.');
+    throw new Error('Falta confirm: true. Crear la entrega es una escritura on-chain y necesita confirmación explícita.');
   }
   if (NETWORK_PASSPHRASE !== Networks.TESTNET) throw new Error('Este build solo firma en testnet.');
   const draft = findDraft(draftId);
-  if (!draft) throw new Error(`No existe el draft ${draftId}.`);
+  if (!draft) throw new Error(`No existe ese borrador (${draftId}).`);
   if (draft.status === 'created') return { already: true, ...draft.result };
   const missing = draft.splits.filter((s) => !s.address).map((s) => s.label);
   if (missing.length) {
-    throw new Error(`Sin dirección Stellar para: ${missing.join(', ')}. Agregala en .state/contacts.json o pasala en el split.`);
+    throw new Error(`Todavía no tenemos la cuenta para cobrar de: ${missing.join(', ')}. Agregala en la pantalla o en .state/contacts.json.`);
   }
 
   const kp = ownerKeypair();
@@ -353,7 +353,7 @@ export async function createDelivery(draftId, { confirm } = {}) {
     metadata_hash: Buffer.from(draft.metadata_hash, 'hex'),
   });
   if (tx.simulation && tx.simulation.error) {
-    throw new Error(`La simulacion fallo: ${JSON.stringify(tx.simulation.error).slice(0, 300)}`);
+    throw new Error(`La simulación falló: ${JSON.stringify(tx.simulation.error).slice(0, 300)}`);
   }
   const sent = await tx.signAndSend({
     signTransaction: async (xdrBase64) => {
@@ -365,7 +365,7 @@ export async function createDelivery(draftId, { confirm } = {}) {
   const status = sent.getTransactionResponse && sent.getTransactionResponse.status;
   if (status !== 'SUCCESS') {
     const hash = sent.sendTransactionResponse && sent.sendTransactionResponse.hash;
-    throw new Error(`La transaccion no confirmo (${status}). ${hash ? explorerTx(hash) : ''}`);
+    throw new Error(`La transacción no confirmó (${status}). ${hash ? explorerTx(hash) : ''}`);
   }
   const hash = sent.sendTransactionResponse.hash;
   const result = {
@@ -387,7 +387,7 @@ export async function createDelivery(draftId, { confirm } = {}) {
 function unwrap(res) {
   if (res && typeof res === 'object' && res.constructor && res.constructor.name === 'Ok') return res.value;
   if (res && typeof res === 'object' && res.constructor && res.constructor.name === 'Err') {
-    throw new Error(`El contrato devolvio un error: ${JSON.stringify(res.error)}`);
+    throw new Error(`El contrato devolvió un error: ${JSON.stringify(res.error)}`);
   }
   return res;
 }
