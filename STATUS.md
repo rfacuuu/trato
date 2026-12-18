@@ -14,6 +14,15 @@ Actualizado el 18 de diciembre de 2026. Todo en **testnet**, nada en mainnet, no
 - Conexión de wallet en la demo (Freighter, xBull, Albedo): pide la clave pública, detecta la red y muestra la dirección y el saldo leídos de Horizon. No firma ni manda transacciones.
 - Repo público: https://github.com/rfacuuu/trato
 
+## Ship It Argentina (estado al 18 de diciembre)
+
+- **145 puntos, puesto #5 de 20 proyectos** a las 14:00. El challenge cierra el domingo 20 a las 23:59.
+- **Misiones aprobadas: 8 de 11** (00 a 05, 07 y 08). Quedan Mano a mano (necesita a alguien de afuera), Pulido y Ship it.
+- **Funciones aprobadas: claim, rescue, top_up y reopen**, +10 cada una. El tope es 5 por equipo, así que queda lugar para una más.
+- **Contenido aprobado: una historia (+25).** El video de la demo con voz está entregado y en revisión.
+- **La Bóveda quedó rechazada** con la observación "No se puede reclamar desde el chat": el link entregado abría la app nueva y no la pantalla de la bóveda. `docs/index.html` ahora rutea ese hash a `contract.html`.
+- Video de la demo, 90 segundos con la voz de Facundo: https://rfacuuu.github.io/trato/trato-demo-voz.mp4
+
 ## La Bóveda (reto express del 17 de diciembre)
 
 Contrato aparte, `contracts/vault`, que guarda XLM de testnet y lo entrega a quien presente el código. Cuatro funciones públicas y 6 tests en `contracts/vault/src/test.rs`:
