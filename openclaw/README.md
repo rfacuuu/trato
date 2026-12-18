@@ -139,6 +139,11 @@ It needs a funded owner key but writes nothing on chain.
 | `La transaccion no confirmo` | testnet congestion or a rejected simulation | read the error; the tx hash is in the message |
 | The console shows no drafts | the MCP server and the console point at different state | give both the same `TRATO_STATE_DIR` |
 
+## What is not tested yet
+
+- **The paid and closed states.** Creating a delivery is covered end to end. Paying it needs USDC from the client's account, and the test USDC on this deployment was issued by a key that is not in the repo, so `Paid` and `Closed` are only covered by the contract's own Rust tests, not by the console. The console reads the state from the contract either way; the mapping lives in one table in `console/public/index.html`.
+- **A model-driven turn.** Everything here was exercised through the MCP tool layer and the OpenClaw Gateway's `tools/invoke`. No LLM was configured in the environment where this was built, so the skill has not yet been run by a model. The tool contracts and the skill instructions are what a model would consume.
+
 ## Notes for judges and for anyone reusing this
 
 - The owner secret lives only in `.state/owner.env` (gitignored) or the environment. It is a testnet key with no value.
