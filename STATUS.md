@@ -1,16 +1,37 @@
 # Trato — estado del build 1
 
-Actualizado el 17 de diciembre de 2026. Todo en **testnet**, nada en mainnet, no se gastó plata y no se firmó nada por vos.
+Actualizado el 18 de diciembre de 2026. Todo en **testnet**, nada en mainnet, no se gastó plata y no se firmó nada por vos.
 
 ## Lo que está hecho
 
 - Contrato Soroban en Rust con las funciones pedidas más un constructor: `create_delivery`, `set_splits`, `pay`, `claim`, `refund`, `close`, `get_delivery`, `list_by`.
 - 12 tests que pasan (`cargo test`), incluidos los casos de error: precio inválido, splits que no suman 10.000, colaborador duplicado, doble claim, claim antes de pagar, refund después de un claim, close antes de que todos cobren.
+- Segundo contrato, `contracts/vault` (la Bóveda), con `claim`, `rescue`, `top_up` y `reopen`, y 6 tests propios.
+- Video de la demo con voz, 90 segundos: https://rfacuuu.github.io/trato/trato-demo-voz.mp4
 - CI en GitHub Actions que corre `cargo test` en cada push a `main`.
 - Deploy a testnet con `stellar contract deploy` y una entrega corrida de punta a punta: crear → pagar → dos claims → cerrar.
 - Página de demo leyendo la entrega en vivo desde Soroban RPC: https://rfacuuu.github.io/trato/
 - Conexión de wallet en la demo (Freighter, xBull, Albedo): pide la clave pública, detecta la red y muestra la dirección y el saldo leídos de Horizon. No firma ni manda transacciones.
 - Repo público: https://github.com/rfacuuu/trato
+
+## La Bóveda (reto express del 17 de diciembre)
+
+Contrato aparte, `contracts/vault`, que guarda XLM de testnet y lo entrega a quien presente el código. Cuatro funciones públicas y 6 tests en `contracts/vault/src/test.rs`:
+
+```rust
+pub fn claim(env: Env, claimant: Address, code: String) -> i128
+pub fn rescue(env: Env, admin: Address) -> i128
+pub fn top_up(env: Env, from: Address, amount: i128) -> i128
+pub fn reopen(env: Env, admin: Address, code: String) -> bool
+```
+
+| Qué | Contrato | Transacciones |
+| --- | --- | --- |
+| Bóveda de la entrega | `CCU5XT5NMF4DVZNEXTN4SH37EHOMGOFHXOGOGDH4OKCM7W7CWV5EOWHC` | deploy y claim en el README |
+| Instancia de `top_up` | `CACBSFER7LII3EF7LALZKCOEIBLJ2MZFN7767LTH7V5NUFEFAPJ6EEK` | [deploy](https://stellar.expert/explorer/testnet/tx/be0eef6334869987b9f52e4bc0520cd5e58309631da80e6ae68be7bb94a3f06e) · [top_up](https://stellar.expert/explorer/testnet/tx/4dff47ed03d91adffe95b2cf4228a21925f2b93e079c42a698655ba2763ccdd5) |
+| Instancia de `reopen` | `CBPAMB67LSJQDLPPFLIZYUNZ4V4RE4VDEFUE54HAL554JCJK7GJTPRJL` | [deploy](https://stellar.expert/explorer/testnet/tx/236f425f2f9f6a4d2a780ea4aa8d630eaaf8bf2b7f71f7b0942253cd7af9fe53) · [reopen](https://stellar.expert/explorer/testnet/tx/eb3bbe4f56e252153f4c682633f7c9272e79a7f1b2300e8462b5c1346190133d) |
+
+Las dos instancias se desplegaron desde una cuenta de testnet nueva fondeada con Friendbot, que es la que firma las llamadas.
 
 ## Direcciones y transacciones (testnet)
 
