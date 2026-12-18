@@ -19,6 +19,11 @@ What it enforces:
 - **Rate limit**: 20 requests per minute per IP, best effort per isolate.
 - Streaming is passed straight through, so the app still draws the screen as the model writes it.
 
+## Deployed
+
+Live at **https://trato-gateway.facundoromero.workers.dev** (Cloudflare account `582f82f1f1b3d53a687fa333001f48a0`).
+The app at `docs/app` is built with `NEXT_PUBLIC_GATEWAY_PROXY` pointing there, so the browser never sees a key.
+
 ## Deploy
 
 ```bash

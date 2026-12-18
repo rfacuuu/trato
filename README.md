@@ -166,7 +166,7 @@ Está construida con **OpenUI**: el modelo no escribe párrafos, escribe OpenUI 
 
 - **Las pantallas se generan en vivo.** Escribís el trato, la app le pide la pantalla a OpenUI Gateway y el renderer la arma mientras el modelo la escribe: no hay pantalla guardada de por medio. Los tres ejemplos de la portada son preguntas, no archivos.
 - **Los datos de la entrega no los inventa el modelo.** La app lee `get_delivery(1)` del contrato desde el navegador por Soroban RPC (simulación, no firma nada) y le pasa ese JSON al modelo, que solo puede usar esos valores.
-- **La key no está en la página.** El sitio es estático y GitHub Pages no corre backend, así que entre la app y Gateway hay un Worker de Cloudflare, `worker/`, que guarda la key como secret, solo acepta pedidos desde `rfacuuu.github.io`, limita tamaño, modelo y frecuencia, y deja pasar el streaming. El navegador nunca ve la key. Ver `worker/README.md`.
+- **La key no está en la página.** El sitio es estático y GitHub Pages no corre backend, así que entre la app y Gateway hay un Worker de Cloudflare, `worker/`, desplegado en **https://trato-gateway.facundoromero.workers.dev**: guarda la key como secret, solo acepta pedidos desde `rfacuuu.github.io`, limita tamaño, modelo y frecuencia, y deja pasar el streaming. El navegador nunca ve la key. Ver `worker/README.md`.
 - **Sin proxy también anda:** si la página se compila sin `NEXT_PUBLIC_GATEWAY_PROXY`, el botón *modelo* acepta una key propia que queda solo en ese navegador, y como último recurso la app cae en las pantallas ya escritas que viven en `web/src/lib/screens.json`, para que la demo nunca quede en blanco.
 
 ### Correr la app
