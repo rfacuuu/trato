@@ -6,7 +6,7 @@ workers_dev = true
 # Who may call the proxy. Only the Trato demo and local dev.
 [vars]
 ALLOWED_ORIGINS = "https://rfacuuu.github.io,http://localhost:3000,http://localhost:8000"
-ALLOWED_MODELS = "google/gemini-4-hydrogen-free,google/gemini-3.6-flash-free"
 
-# The key is a secret, never a var:
+# The keys are secrets, never vars:
 #   npx wrangler secret put THESYS_API_KEY --name trato-gateway
+#   npx wrangler secret put FIREWORKS_API_KEY --name trato-gateway

@@ -1,18 +1,36 @@
 /**
- * trato-gateway: a thin proxy in front of OpenUI Gateway.
+ * trato-gateway: a thin proxy in front of the models the Trato app uses.
  *
- * The Trato app is a static site on GitHub Pages, so it has no server of its own. Calling Gateway
+ * The app is a static site on GitHub Pages, so it has no server of its own. Calling a provider
  * straight from the browser would put the API key in the page, where anyone could read it. This
- * Worker keeps the key in a secret and forwards only what the app needs:
+ * Worker keeps both keys in secrets and forwards only what the app needs:
  *
- *   POST /chat/completions  ->  https://api.thesys.dev/v1/chat/completions
+ *   POST /chat/completions        ->  https://api.thesys.dev/v1/chat/completions        (OpenUI Gateway)
+ *   POST /nexus/chat/completions  ->  https://api.fireworks.ai/inference/v1/chat/completions  (Fireworks Nexus)
  *
  * What it enforces: an Origin allowlist, a JSON body cap, a model allowlist, a max_tokens cap and a
  * small per-IP rate limit. Streaming responses are passed through untouched, so the app still
  * renders the screen as the model writes it.
  */
 
-const UPSTREAM = "https://api.thesys.dev/v1/chat/completions";
+const PROVIDERS = {
+  "/chat/completions": {
+    upstream: "https://api.thesys.dev/v1/chat/completions",
+    secret: "THESYS_API_KEY",
+    models: ["google/gemini-4-hydrogen-free", "google/gemini-3.6-flash-free"],
+  },
+  "/v1/chat/completions": {
+    upstream: "https://api.thesys.dev/v1/chat/completions",
+    secret: "THESYS_API_KEY",
+    models: ["google/gemini-4-hydrogen-free", "google/gemini-3.6-flash-free"],
+  },
+  "/nexus/chat/completions": {
+    upstream: "https://api.fireworks.ai/inference/v1/chat/completions",
+    secret: "FIREWORKS_API_KEY",
+    models: ["auto"],
+  },
+};
+
 const MAX_BODY_BYTES = 64 * 1024;
 const MAX_MESSAGES = 12;
 const MAX_CONTENT_CHARS = 24000;
@@ -65,19 +83,17 @@ export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") ?? "";
     const allowed = list(env.ALLOWED_ORIGINS, ["https://rfacuuu.github.io"]);
-    const models = list(env.ALLOWED_MODELS, ["google/gemini-4-hydrogen-free"]);
+    const provider = PROVIDERS[new URL(request.url).pathname];
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors(origin, allowed) });
     }
     if (request.method !== "POST") return fail(405, "only POST", origin, allowed);
-
-    const url = new URL(request.url);
-    if (url.pathname !== "/chat/completions" && url.pathname !== "/v1/chat/completions") {
-      return fail(404, "unknown route", origin, allowed);
-    }
+    if (!provider) return fail(404, "unknown route", origin, allowed);
     if (!allowed.includes(origin)) return fail(403, "origin not allowed", origin, allowed);
-    if (!env.THESYS_API_KEY) return fail(500, "THESYS_API_KEY is not set", origin, allowed);
+
+    const key = env[provider.secret];
+    if (!key) return fail(500, `${provider.secret} is not set`, origin, allowed);
 
     const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
     if (limited(ip)) return fail(429, "too many requests, wait a minute", origin, allowed);
@@ -103,14 +119,15 @@ export default {
       }
     }
 
-    const model = models.includes(payload.model) ? payload.model : models[0];
+    // The allowlist lives in code, per provider: a stranger cannot point this at an expensive model.
+    const model = provider.models.includes(payload.model) ? payload.model : provider.models[0];
     const maxTokens = Math.min(Number(payload.max_tokens) || MAX_TOKENS_CAP, MAX_TOKENS_CAP);
     const temperature = Math.min(Math.max(Number(payload.temperature) || 0.4, 0), 1);
 
-    const upstream = await fetch(UPSTREAM, {
+    const upstream = await fetch(provider.upstream, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${env.THESYS_API_KEY}`,
+        Authorization: `Bearer ${key}`,
         "Content-Type": "application/json",
         Accept: payload.stream ? "text/event-stream" : "application/json",
       },

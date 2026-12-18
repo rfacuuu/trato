@@ -4,9 +4,12 @@ A Cloudflare Worker in front of OpenUI Gateway, so the static Trato app can gene
 without the API key ever reaching the browser.
 
 ```
-browser (GitHub Pages)  ->  trato-gateway  ->  api.thesys.dev/v1/chat/completions
-                                ^ THESYS_API_KEY lives here, as a Worker secret
+browser (GitHub Pages)  ->  trato-gateway  ->  api.thesys.dev/v1/chat/completions        (THESYS_API_KEY)
+                                          ->  api.fireworks.ai/inference/v1/chat/completions  (FIREWORKS_API_KEY)
 ```
+
+Both keys live in the Worker as secrets. Routes: `POST /chat/completions` (OpenUI Gateway, the one the
+screens use) and `POST /nexus/chat/completions` (Fireworks Nexus, `model: "auto"`).
 
 What it enforces:
 
@@ -21,7 +24,8 @@ What it enforces:
 ```bash
 cd worker
 npx wrangler deploy
-npx wrangler secret put THESYS_API_KEY --name trato-gateway   # paste the OpenUI Gateway key
+npx wrangler secret put THESYS_API_KEY --name trato-gateway     # OpenUI Gateway key
+npx wrangler secret put FIREWORKS_API_KEY --name trato-gateway  # Fireworks Nexus key
 ```
 
 The key is created at https://console.thesys.dev/keys (name it `trato-web`) and lives in Instinct's
