@@ -100,11 +100,21 @@ stellar contract invoke --id $CONTRACT --source <client> --network testnet -- \
 
 ## The demo page
 
-`docs/index.html` is a single static file with no backend. It builds a `get_delivery(1)` call, simulates it against Soroban RPC, and renders the result. It also connects a Stellar wallet (Freighter, xBull or Albedo) to show your address and balance, and has the vault screen described below. Open it in a browser, or serve the folder:
+The site at https://rfacuuu.github.io/trato/ has three pages:
+
+| Page | What it is |
+| --- | --- |
+| `docs/app/` | The app: you describe the deal in your own words and the screen is drawn for you. |
+| `docs/contract.html` | The contract view: reads delivery #1 live from Soroban RPC with no backend, connects a wallet (Freighter, xBull or Albedo) to show address and balance, and has the vault screen. |
+| `docs/index.html` | A router of a few lines: sends you to `app/`, except when the URL carries the `#baf-boveda` hash used in the challenge submission, which opens `contract.html` with the vault screen. |
+
+To serve the whole thing locally:
 
 ```bash
 python3 -m http.server --directory docs 8000
 ```
+
+Then open http://localhost:8000/ for the app, or http://localhost:8000/contract.html for the contract view and the vault.
 
 ## La Bóveda
 
