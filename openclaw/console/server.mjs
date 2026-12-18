@@ -5,19 +5,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  buildDraft, createDelivery, getDelivery, ownerAccount, parseBrief, readState,
-  CONTRACT_ID, NETWORK,
+  buildDraft, contacts, createDelivery, deliveryStatus, getDelivery, ownerAccount,
+  parseBrief, readState, saveContact, CONTRACT_ID, NETWORK,
 } from '../lib/trato.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4173);
+const STATUS_LOOKBACK = 5; // how many recent deliveries get a live status
 
 const json = (res, code, body) => {
   res.writeHead(code, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });
   res.end(JSON.stringify(body, (k, v) => (typeof v === 'bigint' ? v.toString() : v)));
 };
 
-function snapshot() {
+async function snapshot() {
   const state = readState();
   let owner = null;
   try {
@@ -25,12 +26,25 @@ function snapshot() {
   } catch (err) {
     owner = { error: err.message };
   }
+  const deliveries = await Promise.all(
+    state.deliveries.slice(0, STATUS_LOOKBACK).map(async (d) => {
+      try {
+        const live = await deliveryStatus(d.delivery_id);
+        return { ...d, ...live };
+      } catch (err) {
+        return { ...d, status_error: err.message };
+      }
+    }),
+  );
+  const contactMap = contacts();
   return {
     owner,
     contract_id: CONTRACT_ID,
     network: NETWORK,
     drafts: state.drafts.filter((d) => d.status !== 'created').slice(0, 12),
-    deliveries: state.deliveries.slice(0, 12),
+    deliveries: [...deliveries, ...state.deliveries.slice(STATUS_LOOKBACK, 12)],
+    contacts: Object.keys(contactMap).length,
+    contacts_map: contactMap,
   };
 }
 
@@ -49,10 +63,15 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
       return res.end(html);
     }
-    if (req.method === 'GET' && url.pathname === '/api/state') return json(res, 200, snapshot());
+    if (req.method === 'GET' && url.pathname === '/api/state') return json(res, 200, await snapshot());
     if (req.method === 'GET' && url.pathname.startsWith('/api/delivery/')) {
       const id = Number(url.pathname.split('/').pop());
-      return json(res, 200, await getDelivery(id));
+      return json(res, 200, await deliveryStatus(id));
+    }
+    if (req.method === 'GET' && url.pathname === '/api/contacts') return json(res, 200, contacts());
+    if (req.method === 'POST' && url.pathname === '/api/contacts') {
+      const body = await readBody(req);
+      return json(res, 200, saveContact(body.label, body.address));
     }
     if (req.method === 'POST' && url.pathname === '/api/parse') {
       const body = await readBody(req);

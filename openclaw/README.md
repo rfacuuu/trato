@@ -81,11 +81,18 @@ Verified with OpenClaw 2026.12.14: `openclaw mcp probe trato` reports 6 tools wi
 npm run console        # http://127.0.0.1:4173
 ```
 
-The console reads the same `.state/state.json`. Drafts the agent built appear under "Esperando tu ok" with a green badge; pressing "Crear entrega" signs the same transaction the agent would.
+The console reads the same `.state/state.json`. A draft the agent built opens as the main screen with the badge "del agente"; pressing "Crear entrega" signs the same transaction the agent would.
+
+Two things worth knowing:
+
+- **Unresolved collaborators.** If a name in the split has no wallet address yet, the card says "sin dirección" and "Corregir" opens a field to paste one. It is saved to `.state/contacts.json`, so the next brief with the same name resolves by itself.
+- **Following a delivery.** Tap any row under "Entregas" to open it: the state read live from the contract ("Esperando el pago", "Pagada", "Cerrada", "Devuelta"), each share with its amount, and how many collaborators already claimed. The last five rows refresh every 30 seconds.
 
 ## Tests
 
-`npm test` starts the MCP server and speaks to it the way an agent runtime does. 15 checks:
+`npm test` runs both suites: the MCP tool matrix and the console HTTP API.
+
+`npm run test:mcp` starts the MCP server and speaks to it the way an agent runtime does. 15 checks:
 
 - the tool list, and that `trato_create_delivery` is annotated as a write
 - brief parsing on three phrasings (60/40, 50/30/20 with two names, a date with a month name), and that it reports what is missing instead of guessing
@@ -94,6 +101,8 @@ The console reads the same `.state/state.json`. Drafts the agent built appear un
 - reading a delivery back from the contract and listing ids by owner
 
 It needs a funded owner key but writes nothing on chain.
+
+`npm run test:console` boots the console server on port 4199 against a throwaway state directory and checks 10 behaviours: the state snapshot, parsing, building a draft, a split that does not sum 100, malformed JSON not taking the server down, saving a collaborator address and the next build resolving it, an invalid address, the contacts map, reading a delivery from the contract, and a 404. It never touches your real drafts.
 
 `npm run test:chain` adds one real delivery of 1 USDC and checks that the hash stored on chain matches the one computed before signing. Run it after any change to the contract call.
 

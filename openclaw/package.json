@@ -6,7 +6,9 @@
   "scripts": {
     "mcp": "node mcp/trato-mcp.mjs",
     "console": "node console/server.mjs",
-    "test": "node test/mcp-tests.mjs",
+    "test": "node test/mcp-tests.mjs && node test/console-tests.mjs",
+    "test:mcp": "node test/mcp-tests.mjs",
+    "test:console": "node test/console-tests.mjs",
     "test:chain": "node test/mcp-tests.mjs --chain",
     "smoke": "node test/mcp-client.mjs"
   },

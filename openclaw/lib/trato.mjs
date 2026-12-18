@@ -51,6 +51,21 @@ export function loadContacts() {
     return {};
   }
 }
+export function contacts() {
+  return loadContacts();
+}
+export function saveContact(label, address) {
+  const clean = String(address || '').trim().toUpperCase();
+  if (!/^[GC][A-Z2-7]{55}$/.test(clean)) throw new Error('Esa direccion no parece una cuenta de Stellar.');
+  const key = String(label || '').trim().toLowerCase();
+  if (!key) throw new Error('Falta el nombre de la persona.');
+  const all = loadContacts();
+  all[key] = clean;
+  fs.mkdirSync(STATE_DIR, { recursive: true });
+  fs.writeFileSync(CONTACTS_FILE, JSON.stringify(all, null, 2));
+  return { label: String(label).trim(), address: clean };
+}
+
 function addressFor(label, explicit) {
   if (explicit) return explicit;
   const contacts = loadContacts();
@@ -390,4 +405,25 @@ export async function listByOwner(owner) {
   const client = await tratoClient(ownerPublicKey());
   const tx = await client.list_by({ owner });
   return (unwrap(tx.result) || []).map(Number);
+}
+
+// ---------- read-side helpers for the console ----------
+const statusCache = new Map();
+export async function deliveryStatus(id) {
+  const hit = statusCache.get(Number(id));
+  if (hit && Date.now() - hit.at < 30_000) return hit.data;
+  const d = await getDelivery(id);
+  const data = {
+    id: d.id,
+    status: d.status,
+    price_usdc: d.price_usdc,
+    claimed_bps: d.claimed_bps,
+    claimed_count: d.claimed_count,
+    paid_out_usdc: d.paid_out_usdc,
+    payer: d.payer,
+    created_at: d.created_at,
+    splits: d.splits,
+  };
+  statusCache.set(Number(id), { at: Date.now(), data });
+  return data;
 }

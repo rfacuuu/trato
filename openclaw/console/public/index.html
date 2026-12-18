@@ -68,7 +68,15 @@
   .done .amount{font-size:26px;margin-top:6px}
   .history{margin:0;padding:0;list-style:none}
   .history li{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;
-              border-bottom:1px solid #171b23;font-size:15px}
+              border-bottom:1px solid #171b23;font-size:15px;cursor:pointer;align-items:center}
+  .history li:active{opacity:.7}
+  .history .chev{color:#4c5566;font-size:18px;margin-left:6px}
+  .back{background:none;border:0;color:var(--muted);font-size:15px;padding:8px 0;width:auto;margin-top:6px}
+  .stat{display:inline-block;font-size:12px;border-radius:999px;padding:3px 10px;margin-top:10px;
+        border:1px solid var(--line);color:var(--muted)}
+  .stat.paid{color:var(--accent);border-color:#2b4a3b}
+  .stat.closed{color:#9fc7ff;border-color:#26384f}
+  .stat.refunded{color:var(--warn);border-color:#4a3f22}
   .history li:last-child{border-bottom:0}
   .history .meta{color:var(--muted);font-size:13px;margin-top:2px}
   .empty{color:#5c6577;font-size:15px;padding:6px 2px}
@@ -93,6 +101,8 @@ const short = (s, a = 10, b = 6) => (s ? s.slice(0, a) + '…' + s.slice(-b) : '
 const fecha = (d) => (d ? d.split('-').reverse().join('/') : null);
 
 let state = { drafts: [], deliveries: [], contract_id: '' };
+let contacts = {};
+let view = { id: null };
 let draftIndex = 0;
 let justCreated = null;
 let editing = false;
@@ -109,7 +119,7 @@ const label = (l) => (/^owner$/i.test(l) ? 'Vos' : l);
 function splitsHtml(splits) {
   return splits.map((s) => `
     <div>
-      <div class="row"><span>${label(s.label)}<span class="pct">${s.pct}%</span></span><span>${money(s.amount_usdc)}</span></div>
+      <div class="row"><span>${label(s.label)}<span class="pct">${s.pct}%</span>${s.address ? '' : '<span class="pct" style="color:var(--warn)">sin dirección</span>'}</span><span>${money(s.amount_usdc)}</span></div>
       <div class="bar"><i style="width:${s.pct}%"></i></div>
     </div>`).join('');
 }
@@ -156,6 +166,7 @@ function editorHtml(d) {
     <div><label>Trabajo</label><input id="f_deliverable" value="${d.deliverable || ''}" /></div></div>
     <label>Quién cobra qué (%)</label>
     <div id="f_splits">${d.splits.map((s) => `<div class="split-edit"><input data-label value="${s.label}" /><input data-pct value="${s.pct}" inputmode="numeric" /></div>`).join('')}</div>
+    ${d.splits.filter((s) => !s.address).map((s) => `<label>Dirección de ${s.label}</label><input data-addr="${s.label}" placeholder="G…" autocapitalize="characters" />`).join('')}
     <div class="act"><button id="saveBtn">Guardar</button></div>
     <div class="err" id="editErr"></div>`;
 }
@@ -173,7 +184,52 @@ function doneHtml(d) {
   </div>`;
 }
 
+const STATUS = {
+  Created: ['Esperando el pago', ''],
+  Paid: ['Pagada', 'paid'],
+  Closed: ['Cerrada', 'closed'],
+  Refunded: ['Devuelta', 'refunded'],
+};
+
+function detailHtml(d) {
+  const [label, cls] = STATUS[d.status] || ['Creada', ''];
+  const total = d.splits ? d.splits.length : 0;
+  const claimed = d.claimed_count || 0;
+  return `<button class="back" id="backBtn">← Volver</button>
+    <div class="card">
+      <div class="name">${d.title || 'Entrega'}</div>
+      <div class="amount" style="margin-top:6px">${money(d.price_usdc)}</div>
+      <div class="when">#${d.delivery_id} · ${new Date(d.created_at).toLocaleDateString('es-AR')}</div>
+      <div><span class="stat ${cls}">${label}</span></div>
+      <div class="who">
+        ${(d.splits || []).map((s) => `<div>
+          <div class="row"><span>${label2(s.collaborator, d.splits)}<span class="pct">${s.pct}%</span></span>
+          <span>${money(Number(d.price_usdc) * s.pct / 100)}</span></div>
+          <div class="bar"><i style="width:${s.pct}%"></i></div>
+        </div>`).join('')}
+      </div>
+      ${d.status === 'Paid' ? `<div class="when" style="margin-top:12px">Cobraron ${claimed} de ${total}.</div>` : ''}
+      ${techHtml(d)}
+    </div>`;
+}
+
+function label2(address, splits) {
+  const known = Object.entries(contacts || {}).find(([, a]) => a === address);
+  return known ? label(known[0]) : short(address, 4, 4);
+}
+
 function render() {
+  if (view.id) {
+    const d = state.deliveries.find((x) => x.delivery_id === view.id);
+    if (d) {
+      $('app').innerHTML = detailHtml(d);
+      $('histTitle').style.display = 'none';
+      $('history').innerHTML = '';
+      $('backBtn').addEventListener('click', () => { view.id = null; render(); });
+      return;
+    }
+    view.id = null;
+  }
   const pending = state.drafts;
   const draft = pending[Math.min(draftIndex, pending.length - 1)];
   let html;
@@ -185,10 +241,18 @@ function render() {
 
   const hist = state.deliveries;
   $('histTitle').style.display = hist.length ? 'block' : 'none';
-  $('history').innerHTML = hist.map((d) => `<li>
-      <div><div>${d.title || 'Entrega'}</div><div class="meta">${new Date(d.created_at).toLocaleDateString('es-AR')} · #${d.delivery_id}</div></div>
-      <div>${money(d.price_usdc)}</div>
-    </li>`).join('');
+  $('history').innerHTML = hist.map((d) => {
+    const [label, cls] = STATUS[d.status] || ['Creada', ''];
+    return `<li data-open="${d.delivery_id}">
+      <div><div>${d.title || 'Entrega'}</div>
+        <div class="meta">${label} · ${new Date(d.created_at).toLocaleDateString('es-AR')}</div></div>
+      <div style="display:flex;align-items:center">${money(d.price_usdc)}<span class="chev">›</span></div>
+    </li>`;
+  }).join('');
+  document.querySelectorAll('[data-open]').forEach((el) => el.addEventListener('click', () => {
+    view.id = Number(el.getAttribute('data-open'));
+    render();
+  }));
 }
 
 function wire(draft) {
@@ -242,6 +306,11 @@ function wire(draft) {
       pct: Number(row.querySelector('[data-pct]').value),
     }));
     try {
+      for (const input of document.querySelectorAll('[data-addr]')) {
+        const address = input.value.trim();
+        if (!address) continue;
+        await api('/api/contacts', { label: input.getAttribute('data-addr'), address });
+      }
       const built = await api('/api/build', {
         brief: draft.brief,
         title: $('f_title').value.trim(), client: $('f_client').value.trim(),
@@ -266,6 +335,7 @@ async function refresh() {
     state.contract_id = s.contract_id;
     state.drafts = s.drafts;
     state.deliveries = s.deliveries;
+    contacts = s.contacts_map || contacts;
     render();
   } catch (e) {}
 }
