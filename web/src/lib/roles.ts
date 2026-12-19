@@ -33,8 +33,12 @@ export function guardarRol(rol: Rol | null) {
   window.dispatchEvent(new Event(EVENTO));
 }
 
-export function useRol(): [Rol | null, (rol: Rol | null) => void] {
-  const [rol, setRol] = useState<Rol | null>(null);
+/**
+ * `undefined` es "todavía no se leyó" y `null` es "no eligió". La diferencia importa: si el
+ * onboarding se abre con el valor inicial, vuelve a aparecer en cada recarga aunque ya haya rol.
+ */
+export function useRol(): [Rol | null | undefined, (rol: Rol | null) => void] {
+  const [rol, setRol] = useState<Rol | null | undefined>(undefined);
   useEffect(() => {
     setRol(leerRol());
     const cambia = () => setRol(leerRol());

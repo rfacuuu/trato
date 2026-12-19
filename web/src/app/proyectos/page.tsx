@@ -142,7 +142,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
   const [tx, setTx] = useState<{ text: string; hash?: string; uncertain?: boolean; error?: boolean } | null>(null);
   const pendingAction = useRef<DeliveryAction | null>(null);
 
-  useEffect(() => { if (!rol) setOnboarding(true); }, [rol]);
+  useEffect(() => { if (rol === null) setOnboarding(true); }, [rol]);
 
   useEffect(() => {
     const value = Number(new URLSearchParams(location.search).get("entrega"));

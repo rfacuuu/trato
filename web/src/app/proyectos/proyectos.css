@@ -414,7 +414,7 @@
 .proy .project-group { display: flex; flex-direction: column; gap: 10px; }
 .proy .project-find { display: grid; grid-template-columns: 1fr auto; align-items: end; }
 .proy .project-find .link { align-self: center; }
-.proy .project-split-fields { display: grid; grid-template-columns: minmax(0, 1fr) 82px; gap: 8px; }
+.proy .project-split-fields { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 8px; }
 .proy .project-split-list { list-style: none; padding: 0; margin: 0; }
 .proy .project-split-list li { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #ececf1; font-size: 13px; }
 .proy .project-live .of { color: var(--muted); font-size: 13px; line-height: 1.4; }
