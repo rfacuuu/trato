@@ -6380,7 +6380,7 @@ function Proyectos() {
         go(destino);
     }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
-        className: "app",
+        className: "app grad-page",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__73761__["d"], {}),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("main", {

@@ -156,7 +156,7 @@ export default function Proyectos() {
   }
 
   return (
-    <div className="app">
+    <div className="app grad-page">
       <Topbar />
       <main className="main">
         <div className={"proy" + (screen === "lista" ? " sin-topbar" : "")} onClick={handleClick} onKeyDown={handleKey}>

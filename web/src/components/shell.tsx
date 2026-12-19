@@ -35,7 +35,7 @@ export default function Shell() {
   }, []);
 
   return (
-    <div className="app">
+    <div className={"app" + (tab === "inicio" ? "" : " grad-page")}>
       {tab === "inicio" ? null : <Topbar />}
 
       <main className="main">

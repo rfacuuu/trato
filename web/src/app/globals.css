@@ -57,11 +57,34 @@ body {
 .topbar.grad-top {
   margin: -10px -10px 0;
   padding: 22px 10px 0;
-  /* El mismo gradiente del hero, con el mismo alto y los mismos stops. */
-  height: var(--hero-h);
   align-items: flex-start;
-  background: linear-gradient(180deg, #634ec1 0%, #6653c4 34%, #7f6ccd 58%, #a99be0 76%, #d5cfee 90%, #f5f5f7 100%);
 }
+
+/* El gradiente del Inicio, del mismo alto y con los mismos stops, pintado detrás del
+   header y del arranque de cada pantalla: el título y las primeras tarjetas quedan
+   encima del violeta, como en Inicio. */
+.app.grad-page { position: relative; }
+.app.grad-page::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--hero-h);
+  background: linear-gradient(180deg, #634ec1 0%, #6653c4 34%, #7f6ccd 58%, #a99be0 76%, #d5cfee 90%, #f5f5f7 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+.app.grad-page > *:not(.tabbar) { position: relative; z-index: 1; }
+
+/* Sobre el violeta el texto va en blanco: título pleno, secundarios con opacidad. */
+.grad-page .panel .screen-title { color: #fff; }
+.grad-page .panel .screen-sub { color: rgba(255, 255, 255, 0.78); }
+.grad-page .proy h1.screen-title { color: #fff; }
+.grad-page .proy p.screen-sub { color: rgba(255, 255, 255, 0.78); }
+.grad-page .proy .ptitle { color: #fff; }
+.grad-page .proy .pmeta { color: rgba(255, 255, 255, 0.72); }
+.grad-page .proy .iconbtn.plain { color: #fff; }
 .grad-av {
   background: rgba(255, 255, 255, 0.22);
   color: #fff;
