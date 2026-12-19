@@ -344,3 +344,6 @@
 .proy .fl-legend { margin-top:18px; display:flex; gap:22px; align-items:center; font-size:12.5px; color:var(--muted); flex-wrap:wrap; }
 .proy .fl-legend span { display:flex; align-items:center; gap:7px; }
 .proy .fl-legend i { width:13px; height:13px; border-radius:4px; display:block; }
+/* Las pantallas son columnas flex de 932px: un pillbtn hijo directo no debe estirarse. */
+.proy .main > .pillbtn,
+.proy .screen > .pillbtn { flex: none; }

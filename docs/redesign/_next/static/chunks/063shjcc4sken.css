@@ -1759,3 +1759,7 @@
   display: block;
 }
 
+.proy .main > .pillbtn, .proy .screen > .pillbtn {
+  flex: none;
+}
+
