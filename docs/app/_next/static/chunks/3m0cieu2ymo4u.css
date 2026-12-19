@@ -473,7 +473,7 @@ body {
 }
 
 .demo-aviso {
-  color: var(--accent);
+  color: #ffffffe0;
   align-items: center;
   gap: 8px;
   margin: 4px 0 0;
@@ -486,11 +486,11 @@ body {
 }
 
 .demo-aviso button {
-  background: var(--wash);
-  color: var(--accent);
+  color: #fff;
   height: 28px;
   font: inherit;
   cursor: pointer;
+  background: #ffffff29;
   border: 0;
   border-radius: 999px;
   padding: 0 10px;
