@@ -467,11 +467,22 @@ body {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   align-items: center;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: saturate(180%) blur(14px);
-  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  /* Blanca y opaca: con el fondo translúcido el contenido que pasa abajo (el botón de
+     Enviar en pantallas cortas) se leía encima de los nombres de las pestañas. */
+  background: #fff;
   box-shadow: 0 -1px 0 var(--line);
   z-index: 45;
+}
+/* Lo que sube por abajo se desvanece antes de llegar a la barra, así no se ve cortado. */
+.tabbar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -20px;
+  height: 20px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+  pointer-events: none;
 }
 .tab {
   display: flex;
