@@ -309,3 +309,55 @@ export async function readClaimed(id: number, address: string): Promise<boolean>
   }));
   return (await server.getLedgerEntries(key)).entries.length > 0;
 }
+
+export type Reputacion = {
+  address: string;
+  entregas: number;
+  cerradas: number;
+  depositadas: number;
+  cobrado_usdc: string;
+  clientes: number;
+  desde: string | null;
+  cerradas_lista: { id: number; nombre: string; monto: string; fecha: string | null }[];
+  leidas: number;
+  fallidas: number;
+};
+
+/**
+ * La reputación que un cliente puede leer antes de pagar: cuántas entregas creó una cuenta, cuántas
+ * se depositaron y se cerraron, cuánta plata pasó por el contrato y cuántos clientes distintos le
+ * pagaron. Todo sale de la cadena (`list_by` + `get_delivery`), sin login y sin un índice propio:
+ * la misma consulta que hace la app la puede hacer cualquiera con la dirección.
+ */
+export async function readReputacion(address: string, limite = 40): Promise<Reputacion> {
+  const ids = (await readOwnerDeliveries(address)).slice(-limite);
+  const vistas: DeliveryView[] = [];
+  let fallidas = 0;
+  for (let i = 0; i < ids.length; i += 4) {
+    const lote = await Promise.allSettled(ids.slice(i, i + 4).map((id) => readDelivery(id)));
+    for (const r of lote) {
+      if (r.status === "fulfilled") vistas.push(r.value);
+      else fallidas += 1;
+    }
+  }
+  const cerradas = vistas.filter((d) => d.status === "Closed");
+  const depositadas = vistas.filter((d) => d.status === "Paid" || d.status === "Closed");
+  const totalCobrado = cerradas.reduce((suma, d) => suma + BigInt(d.price_raw), 0n);
+  const clientes = new Set(depositadas.map((d) => d.payer).filter((p): p is string => Boolean(p)));
+  const fechas = vistas.map((d) => d.created_at).filter((f) => f && f !== "-").sort();
+  return {
+    address,
+    entregas: vistas.length,
+    cerradas: cerradas.length,
+    depositadas: depositadas.length,
+    cobrado_usdc: usdc(totalCobrado),
+    clientes: clientes.size,
+    desde: fechas[0] ?? null,
+    cerradas_lista: cerradas
+      .sort((a, b) => b.id - a.id)
+      .slice(0, 6)
+      .map((d) => ({ id: d.id, nombre: d.metadata_text || `Entrega #${d.id}`, monto: d.price_usdc, fecha: d.closed_at })),
+    leidas: vistas.length,
+    fallidas,
+  };
+}

@@ -1,0 +1,482 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,(()=>{"use strict";return[71922,3258, 
+((__turbopack_context__) => {
+
+
+// MERGED MODULE: [project]/src/components/login.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__43476__ = __turbopack_context__.i(43476);
+/**
+ * La puerta de entrada: usuario y clave, sin registro ni recuperación. Los valida el worker y
+ * devuelve un token de sesión; acá solo se guarda. Se dibuja recién cuando React está montado,
+ * así que si el botón se ve, el toque responde.
+ */ var __TURBOPACK__imported__module__71645__ = __turbopack_context__.i(71645);
+// MERGED MODULE: [project]/src/components/portal.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__74080__ = __turbopack_context__.i(74080);
+"use client";
+;
+;
+function Portal({ children }) {
+    const [montado, setMontado] = (0, __TURBOPACK__imported__module__71645__1["useState"])(false);
+    (0, __TURBOPACK__imported__module__71645__1["useEffect"])(()=>setMontado(true), []);
+    if (!montado) return null;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__74080__["createPortal"])(children, document.body);
+}
+__turbopack_context__.s([
+    "f",
+    0,
+    Portal
+], 3258);
+var __TURBOPACK__imported__module__1502__ = __turbopack_context__.i(1502);
+var __TURBOPACK__imported__module__43974__ = __turbopack_context__.i(43974);
+"use client";
+;
+;
+;
+;
+;
+const PROXY = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+function Login({ onPick }) {
+    const [usuario, setUsuario] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
+    const [clave, setClave] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
+    const [error, setError] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
+    const [enviando, setEnviando] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
+    async function entrar() {
+        if (enviando) return;
+        setError(null);
+        setEnviando(true);
+        try {
+            const respuesta = await fetch(`${PROXY.replace(/\/+$/, "")}/login`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    usuario,
+                    clave
+                })
+            });
+            const cuerpo = await respuesta.json().catch(()=>({}));
+            if (!respuesta.ok || !cuerpo.token || !cuerpo.cuenta) {
+                setError(respuesta.status === 401 ? "Usuario o clave incorrectos." : respuesta.status === 429 ? "Muchos intentos seguidos. Esperá un minuto." : "No pude entrar. Probá de nuevo.");
+                return;
+            }
+            const sesion = {
+                token: cuerpo.token,
+                cuenta: cuerpo.cuenta,
+                nombre: cuerpo.nombre ?? ""
+            };
+            (0, __TURBOPACK__imported__module__1502__["e"])(sesion);
+            onPick(sesion);
+        } catch  {
+            setError("No pude hablar con el servidor. Probá de nuevo.");
+        } finally{
+            setEnviando(false);
+        }
+    }
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Portal, {
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+            className: "sheet-backdrop login-velo",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                className: "sheet login",
+                role: "dialog",
+                "aria-modal": "true",
+                "aria-label": "Entrar a Trato",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+                        className: "sheet-grab"
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                        className: "login-head",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                className: "login-mark",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__["_"], {
+                                    size: 20
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+                                        className: "profile-name",
+                                        children: "Entrá a Trato"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+                                        className: "profile-sub",
+                                        children: "Con el usuario y la clave que te pasaron"
+                                    })
+                                ]
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("label", {
+                        className: "field",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                children: "Usuario"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("input", {
+                                value: usuario,
+                                autoCapitalize: "none",
+                                autoCorrect: "off",
+                                spellCheck: false,
+                                onChange: (event)=>setUsuario(event.target.value)
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("label", {
+                        className: "field",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                children: "Clave"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("input", {
+                                type: "password",
+                                value: clave,
+                                autoCapitalize: "none",
+                                autoCorrect: "off",
+                                spellCheck: false,
+                                onChange: (event)=>setClave(event.target.value),
+                                onKeyDown: (event)=>{
+                                    if (event.key === "Enter") void entrar();
+                                }
+                            })
+                        ]
+                    }),
+                    error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
+                        className: "login-error",
+                        children: error
+                    }) : null,
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                        className: "primary-btn",
+                        disabled: enviando || !usuario.trim() || !clave,
+                        onClick: ()=>void entrar(),
+                        children: enviando ? "Entrando…" : "Entrar"
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
+                        className: "login-pie",
+                        children: "Nada de esto toca mainnet: es plata de prueba."
+                    })
+                ]
+            })
+        })
+    });
+}
+__turbopack_context__.s([
+    "f",
+    0,
+    Login
+], 71922);
+}),43974,((__turbopack_context__) => {
+
+
+var __TURBOPACK__imported__module__43476__ = __turbopack_context__.i(43476);
+"use client";
+;
+/** Logo marks. Official files, unmodified: Stellar and USDC come from their own brand kits. */ const base = ("TURBOPACK compile-time value", "/trato/app") ?? "";
+function asset(path) {
+    return `${base}${path}`;
+}
+function TratoLockup({ height = 19 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
+        className: "mark trato-lockup",
+        src: asset("/brand/trato-lockup-blanco.svg"),
+        height: height,
+        alt: "Trato"
+    });
+}
+function TratoMark({ size = 20 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
+        className: "mark trato-mark",
+        src: asset("/brand/trato-simbolo.svg"),
+        width: size,
+        height: size,
+        alt: ""
+    });
+}
+function StellarMark({ size = 20 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
+        className: "mark",
+        src: asset("/brand/stellar.svg"),
+        width: size,
+        height: size,
+        alt: "Stellar"
+    });
+}
+function UsdcMark({ size = 20 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
+        className: "mark",
+        src: asset("/brand/usdc.svg"),
+        width: size,
+        height: size,
+        alt: "USDC"
+    });
+}
+function GithubMark({ size = 20 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
+        className: "mark",
+        src: asset("/brand/github.svg"),
+        width: size,
+        height: size,
+        alt: "GitHub"
+    });
+}
+__turbopack_context__.s([
+    "H",
+    0,
+    UsdcMark,
+    "N",
+    0,
+    TratoLockup,
+    "_",
+    0,
+    StellarMark,
+    "q",
+    0,
+    GithubMark
+]);
+}),1502,((__turbopack_context__) => {
+
+
+/**
+ * La sesión de la app: se entra con usuario y clave contra el worker, y la sesión dice con qué
+ * cuenta se firma. Nada de esto decide permisos acá: el worker valida las credenciales y firma
+ * solo si el token de la sesión corresponde a la cuenta pedida.
+ */ var __TURBOPACK__imported__module__71645__ = __turbopack_context__.i(71645);
+var __TURBOPACK__imported__module__64705__ = __turbopack_context__.i(64705);
+"use client";
+;
+;
+const CUENTAS = [
+    {
+        id: "demo",
+        nombre: "Cuenta demo",
+        detalle: "Para jurados · ya fondeada en testnet",
+        direccion: __TURBOPACK__imported__module__64705__["default"].accounts.demo
+    },
+    {
+        id: "mia",
+        nombre: "Mi cuenta",
+        detalle: "La que uso para probar los tratos",
+        direccion: __TURBOPACK__imported__module__64705__["default"].accounts.mia
+    }
+];
+const CLAVE = "trato.sesion";
+const EVENTO = "trato-cuenta";
+function sesion() {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    try {
+        const crudo = window.localStorage.getItem(CLAVE);
+        if (!crudo) return null;
+        const datos = JSON.parse(crudo);
+        if (!datos?.token || !CUENTAS.some((cuenta)=>cuenta.id === datos.cuenta)) return null;
+        return datos;
+    } catch  {
+        return null;
+    }
+}
+function guardarSesion(nueva) {
+    window.localStorage.setItem(CLAVE, JSON.stringify(nueva));
+    window.dispatchEvent(new Event(EVENTO));
+}
+function salir() {
+    window.localStorage.removeItem(CLAVE);
+    window.dispatchEvent(new Event(EVENTO));
+}
+function cuentaActual() {
+    const actual = sesion();
+    return actual ? CUENTAS.find((cuenta)=>cuenta.id === actual.cuenta) ?? null : null;
+}
+function useSesion() {
+    const [actual, setActual] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
+    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
+        setActual(sesion());
+        const cambia = ()=>setActual(sesion());
+        window.addEventListener(EVENTO, cambia);
+        return ()=>window.removeEventListener(EVENTO, cambia);
+    }, []);
+    return actual;
+}
+function useCuenta() {
+    const actual = useSesion();
+    return actual ? CUENTAS.find((cuenta)=>cuenta.id === actual.cuenta) ?? null : null;
+}
+async function estadoJurado(token) {
+    const proxy = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+    try {
+        const r = await fetch(`${proxy.replace(/\/+$/, "")}/admin/jurado`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+        if (!r.ok) return null;
+        const cuerpo = await r.json();
+        return Boolean(cuerpo.activo);
+    } catch  {
+        return null;
+    }
+}
+async function cambiarJurado(token, activo) {
+    const proxy = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+    try {
+        const r = await fetch(`${proxy.replace(/\/+$/, "")}/admin/jurado`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                activo
+            })
+        });
+        if (!r.ok) return null;
+        const cuerpo = await r.json();
+        return Boolean(cuerpo.activo);
+    } catch  {
+        return null;
+    }
+}
+__turbopack_context__.s([
+    "$",
+    0,
+    estadoJurado,
+    "H",
+    0,
+    CUENTAS,
+    "N",
+    0,
+    cambiarJurado,
+    "c",
+    0,
+    salir,
+    "d",
+    0,
+    sesion,
+    "e",
+    0,
+    guardarSesion,
+    "s",
+    0,
+    cuentaActual,
+    "t",
+    0,
+    useSesion,
+    "z",
+    0,
+    useCuenta
+]);
+}),77167,((__turbopack_context__) => {
+
+
+/**
+ * El precio en pesos, al lado del precio en el token.
+ *
+ * La app es estática, así que la cotización la sirve el worker (`/rates`, cacheada diez minutos
+ * contra dolarapi.com). Si el worker no contesta, se usa la última que quedó en esta pestaña y se
+ * dice que es vieja: el número en token siempre está, el de pesos es una referencia.
+ */ var __TURBOPACK__imported__module__71645__ = __turbopack_context__.i(71645);
+"use client";
+;
+const PROXY = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+const CLAVE = "trato.dolar.v1";
+const TTL = 10 * 60 * 1000;
+function leerCache() {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    try {
+        const crudo = window.sessionStorage.getItem(CLAVE);
+        if (!crudo) return null;
+        const datos = JSON.parse(crudo);
+        return Number.isFinite(datos?.ars) && datos.ars > 0 ? datos : null;
+    } catch  {
+        return null;
+    }
+}
+function guardarCache(dolar) {
+    try {
+        window.sessionStorage.setItem(CLAVE, JSON.stringify(dolar));
+    } catch  {
+    /* sin storage la cotización se vuelve a pedir: no rompe nada */ }
+}
+function useDolar() {
+    const [dolar, setDolar] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
+    const [estado, setEstado] = (0, __TURBOPACK__imported__module__71645__["useState"])("cargando");
+    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
+        const cache = leerCache();
+        if (cache) {
+            setDolar(cache);
+            setEstado("listo");
+            if (Date.now() - cache.at < TTL) return;
+        }
+        let vivo = true;
+        (async ()=>{
+            try {
+                const r = await fetch(`${PROXY.replace(/\/+$/, "")}/rates`, {
+                    signal: AbortSignal.timeout(7000)
+                });
+                if (!r.ok) throw new Error(String(r.status));
+                const datos = await r.json();
+                if (!Number.isFinite(datos.ars) || Number(datos.ars) <= 0) throw new Error("sin cotización");
+                const fresco = {
+                    ars: Number(datos.ars),
+                    fuente: datos.fuente ?? "dólar blue",
+                    at: Date.now(),
+                    vieja: Boolean(datos.vieja)
+                };
+                guardarCache(fresco);
+                if (vivo) {
+                    setDolar(fresco);
+                    setEstado("listo");
+                }
+            } catch  {
+                if (vivo && !cache) setEstado("sin dato");
+            }
+        })();
+        return ()=>{
+            vivo = false;
+        };
+    }, []);
+    return {
+        dolar,
+        estado
+    };
+}
+function aNumero(texto) {
+    const limpio = String(texto).trim().replace(/\./g, "").replace(",", ".");
+    const n = Number(limpio);
+    return Number.isFinite(n) ? n : 0;
+}
+function pesos(monto, ars) {
+    const valor = monto * ars;
+    return valor.toLocaleString("es-AR", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: valor >= 1000 ? 0 : 2
+    });
+}
+__turbopack_context__.s([
+    "S",
+    0,
+    useDolar,
+    "r",
+    0,
+    aNumero,
+    "s",
+    0,
+    pesos
+]);
+})]})(),64705,((__turbopack_context__, module, exports) => {
+
+module.exports = {
+    "contractId": "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E",
+    "rpcUrl": "https://soroban-testnet.stellar.org",
+    "readSource": "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI",
+    "tokenId": "CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI",
+    "tokenSymbol": "TST",
+    "accounts": {
+        "demo": "GCOOYPF6UOJVGCKTPJCGMUGZ7RZEMXI2ZKG7ZUB4NRQFQDWAAXZEH572",
+        "mia": "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI"
+    }
+};
+})]);

@@ -1,0 +1,49 @@
+# Trato
+
+> Escrow para trabajo creativo sobre Stellar: el cliente paga, la plata queda en un contrato y el reparto entre socios se cobra desde la cadena.
+
+Trato es una app web estática más un gateway en Cloudflare Workers. Todo corre en Stellar
+**testnet** con un token de prueba (TST): no mueve dinero real. El contrato Soroban es
+`CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E`.
+
+## Qué hace
+
+- Una entrega tiene dueño, precio, reparto en puntos básicos y un nombre de hasta 32 bytes.
+- El cliente deposita con una firma (`pay`); cada socio cobra su parte (`claim`); el dueño cierra
+  (`close`) cuando se cobró el 100%. Antes de cualquier cobro, el dueño puede devolver (`refund`).
+- Todo el historial queda público: cada paso es una transacción firmada.
+
+## App
+
+- Demo: https://rfacuuu.github.io/trato/
+- Proyectos: https://rfacuuu.github.io/trato/app/proyectos/
+- Reputación pública de una cuenta (sin login): https://rfacuuu.github.io/trato/app/reputacion/?cuenta=G…
+- Contrato y bóveda: https://rfacuuu.github.io/trato/contract.html
+
+## API
+
+Gateway: https://trato-gateway.facundoromero.workers.dev
+
+- `POST /login` con `{usuario, clave}` devuelve `{token}`. El token va en `Authorization: Bearer`.
+- `GET /api/deliveries` lista las entregas de la cuenta.
+- `POST /api/deliveries` crea una entrega: `{title, price, splits:[{address,bps}]}`. Acepta
+  `Idempotency-Key`.
+- `GET /api/webhooks` y `POST /api/webhooks` (`{url}`, `{url, quitar:true}`, `{url, ping:true}`).
+  Eventos `deposito`, `cobro`, `cierre`; firma `X-Trato-Signature: sha256=<hmac>`.
+- `GET /rates` devuelve la cotización del dólar blue usada para mostrar pesos.
+
+Referencia completa: https://github.com/rfacuuu/trato/blob/main/docs/API.md
+
+## Reglas
+
+- `splits` suma exactamente 10.000 bps, hasta 10 cuentas distintas.
+- El precio va en unidades base del token (7 decimales).
+- Un segundo `pay` o un segundo `claim` de la misma cuenta falla: la idempotencia no es opcional.
+- El título son 32 bytes en `metadata_hash`; si no es texto, la app muestra el número de entrega.
+
+## Código
+
+- Repositorio: https://github.com/rfacuuu/trato
+- Contrato: `contracts/trato/src/lib.rs` (Rust, Soroban)
+- App: `web/` (Next.js estático, exportado a `docs/app/`)
+- Gateway: `worker/src/index.js` (Cloudflare Workers, KV para sesiones, invitaciones, webhooks)

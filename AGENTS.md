@@ -1,0 +1,67 @@
+# AGENTS.md
+
+Guía para agentes de código que trabajen en Trato. Está en inglés porque la mayoría de las
+herramientas lo leen así; el producto y los comentarios del código están en español rioplatense.
+
+## What this repo is
+
+Escrow for creative work on Stellar testnet. A Soroban contract holds the client's payment and pays
+each collaborator their share. Three pieces:
+
+| Path | What | Stack |
+| --- | --- | --- |
+| `contracts/trato` | The escrow contract | Rust, Soroban SDK |
+| `contracts/vault` | The express-challenge vault (separate, unrelated) | Rust, Soroban SDK |
+| `web/` | The app | Next.js 16 static export, React 19, `@stellar/stellar-sdk` |
+| `worker/` | Gateway: model proxy, login, signing, API, webhooks, FX rate | Cloudflare Workers, KV |
+| `docs/` | GitHub Pages root: `docs/app` is the exported app | static |
+
+The app is **fully static**: there is no server of its own. Anything that needs a secret (session
+tokens, signing, provider keys) goes through the worker.
+
+## Commands
+
+```bash
+# app
+cd web && npm ci && sh scripts/build.sh      # builds web/out with the Pages base path
+npx tsc --noEmit                              # typecheck
+
+# worker
+cd worker && npm ci && npm test               # node:test suites
+npx wrangler deploy                           # needs CLOUDFLARE_API_TOKEN
+
+# contract
+cargo test && stellar contract build
+```
+
+To publish the app, copy `web/out/` over `docs/app/` and push `main`: Pages serves `docs/`.
+
+## Conventions
+
+- Comments and UI copy are Spanish (voseo). Keep them short and concrete; explain *why*, not *what*.
+- No new runtime dependencies without a reason: the bundle is served from Pages.
+- Reads go straight to Soroban RPC from the browser. Writes are signed by the worker, which holds
+  the demo keys; the browser never sees a secret key.
+- Every state-changing call is one signed transaction. The contract is the source of truth: the UI
+  re-reads it instead of trusting local state.
+- Money is stroops (`bigint`) until it is formatted for display. Never mix floats into amounts.
+- `web/src/lib/testnet.json` is the single place with the contract id, token and demo addresses.
+
+## Don't break the demo
+
+- The contract is deployed and the app reads it live. Do not change `contracts/trato` semantics
+  without deploying a new instance and updating `testnet.json`.
+- `Idempotency-Key` on `POST /delivery/transaction` is what makes a retry safe. Keep it.
+- The judge account (`demo`) only logs in while the jury switch is open; the owner toggles it.
+- Test with `npm test`, `tsc --noEmit` and a local build before pushing. If a flow cannot be
+  verified, do not publish it.
+
+## Where things are
+
+- `web/src/app/proyectos/page.tsx` — the workspace: list, detail, create, pay, claim, batch claim.
+- `web/src/lib/trato.ts` — every read from the chain, including the public reputation.
+- `web/src/lib/delivery-actions.ts` — the one write path (worker signs) and the idempotency key.
+- `web/src/lib/lote.ts` — batch claim sequencing, no React and no network.
+- `worker/src/delivery.js` — operation building, pre-checks, submit, wait, reads.
+- `worker/src/idempotency.js`, `worker/src/webhooks.js`, `worker/src/rates.js` — the small pieces.
+- `docs/API.md` — the public API and webhook contract.

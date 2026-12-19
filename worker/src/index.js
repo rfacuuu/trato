@@ -1,5 +1,8 @@
 import testnet from "../../web/src/lib/testnet.json" with { type: "json" };
-import { DeliveryError, submitDelivery } from "./delivery.js";
+import { DeliveryError, listDeliveries, readDeliveryView, submitDelivery, waitForTransaction } from "./delivery.js";
+import { claveValida, enCurso, guardarResultado, leerIdempotencia, marcarEnCurso, olvidar, yaResuelta } from "./idempotency.js";
+import { agregarWebhook, avisar, leerWebhooks, quitarWebhook, urlValida } from "./webhooks.js";
+import { cotizacionArs } from "./rates.js";
 
 /**
  * trato-gateway: a thin proxy in front of the models the Trato app uses.
@@ -630,6 +633,22 @@ async function firmarTransaccion(request, env, origin, allowed) {
     return fail(400, "that transaction does not create a delivery", origin, allowed);
   }
 
+  // La clave de idempotencia la manda la app por intención: misma entrega, misma acción. Un
+  // reintento con la misma clave devuelve la transacción que ya salió, sin firmar otra.
+  const idem = String(request.headers.get("Idempotency-Key") ?? "").trim();
+  const conClave = claveValida(idem) && ["pay", "claim", "close"].includes(String(input?.action));
+  if (conClave) {
+    const previo = await leerIdempotencia(env, cuenta, idem);
+    if (yaResuelta(previo)) {
+      return new Response(JSON.stringify({ hash: previo.hash, repetida: true }), {
+        status: 200,
+        headers: { ...cors(origin, allowed), "Content-Type": "application/json", "Cache-Control": "no-store", "X-Trato-Replay": "1" },
+      });
+    }
+    if (enCurso(previo)) return fail(409, "Esa operación ya está en curso. Esperá la confirmación antes de reintentar.", origin, allowed);
+    await marcarEnCurso(env, cuenta, idem, input.action);
+  }
+
   const hoy = new Date().toISOString().slice(0, 10);
   if (firmadas.dia !== hoy) firmadas = { dia: hoy, cuantas: 0 };
   if (firmadas.cuantas >= MAX_SIGNED_PER_DAY) {
@@ -656,7 +675,172 @@ async function firmarTransaccion(request, env, origin, allowed) {
   });
 }
 
-async function transactDelivery(request, env, origin, allowed) {
+
+// ---------- cotización, API y webhooks para estudios ----------
+
+/** Dirección de Stellar -> cuenta de la app. Solo hay dos, las del demo. */
+function cuentaDeDireccion(direccion) {
+  for (const [id, address] of Object.entries(testnet.accounts)) if (address === direccion) return id;
+  return null;
+}
+
+async function cotizacion(request, env, origin, allowed) {
+  try {
+    const d = await cotizacionArs(env);
+    return jsonDe(
+      {
+        ars: d.ars,
+        compra: d.compra ?? null,
+        casa: d.casa ?? "blue",
+        fuente: d.fuente ?? "dolarapi.com",
+        actualizado: d.actualizado ?? null,
+        leido: new Date(d.at).toISOString(),
+        vieja: Boolean(d.vieja),
+      },
+      origin,
+      allowed,
+    );
+  } catch {
+    return fail(503, "No pude leer la cotización del dólar. Probá en un minuto.", origin, allowed);
+  }
+}
+
+/**
+ * La API para estudios: crear una entrega y leer las de la cuenta con el token de sesión.
+ * Es la misma firma que usa la app, así que el contrato y sus reglas no cambian: solo cambia
+ * quién arma la llamada.
+ */
+async function apiDeliveries(request, env, origin, allowed) {
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  if (limited(ip)) return fail(429, "too many requests, wait a minute", origin, allowed);
+  const cuenta = await cuentaDeLaSesion(request, env);
+  if (!cuenta) return fail(401, "Falta el token de sesión: Authorization: Bearer <token>.", origin, allowed);
+  if (cuenta === "demo" && !(await juradoActivo(env))) return fail(403, "La cuenta de jurado está cerrada.", origin, allowed);
+  const direccion = testnet.accounts[cuenta];
+
+  if (request.method === "GET") {
+    try {
+      const entregas = await listDeliveries(direccion, 20);
+      return jsonDe({ cuenta, direccion, entregas }, origin, allowed);
+    } catch {
+      return fail(502, "No pude leer Stellar testnet.", origin, allowed);
+    }
+  }
+
+  let body;
+  try {
+    const raw = await request.text();
+    if (raw.length > 4096) return fail(413, "Solicitud demasiado larga.", origin, allowed);
+    body = JSON.parse(raw);
+  } catch {
+    return fail(400, "El cuerpo no es JSON.", origin, allowed);
+  }
+
+  const idem = String(request.headers.get("Idempotency-Key") ?? "").trim();
+  const conClave = claveValida(idem);
+  if (conClave) {
+    const previo = await leerIdempotencia(env, cuenta, idem);
+    if (yaResuelta(previo)) {
+      return jsonDe({ id: previo.id ?? null, hash: previo.hash, estado: "SUCCESS", repetida: true }, origin, allowed);
+    }
+    if (enCurso(previo)) return fail(409, "Esa operación ya está en curso. Esperá la confirmación.", origin, allowed);
+    await marcarEnCurso(env, cuenta, idem, "create_delivery");
+  }
+
+  const entrada = {
+    action: "create_delivery",
+    title: typeof body.title === "string" ? body.title : "",
+    price: String(body.price ?? ""),
+    splits: Array.isArray(body.splits)
+      ? body.splits.map((s) => ({ address: String(s?.address ?? "").trim().toUpperCase(), bps: Number(s?.bps) }))
+      : [],
+  };
+
+  try {
+    const { hash } = await submitDelivery(entrada, env[CUENTAS[cuenta]], direccion);
+    const confirmada = await waitForTransaction(hash);
+    const id = confirmada.status === "SUCCESS" && Number.isSafeInteger(Number(confirmada.value)) ? Number(confirmada.value) : null;
+    if (conClave) await guardarResultado(env, cuenta, idem, { hash, id });
+    return jsonDe({ id, hash, estado: confirmada.status }, origin, allowed);
+  } catch (error) {
+    if (conClave && !(error instanceof DeliveryError && error.hash)) await olvidar(env, cuenta, idem);
+    if (!(error instanceof DeliveryError)) return fail(502, "No pude consultar Stellar testnet.", origin, allowed);
+    return new Response(JSON.stringify({ error: { message: error.message }, hash: error.hash }), {
+      status: error.status,
+      headers: { ...cors(origin, allowed), "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
+  }
+}
+
+async function apiWebhooks(request, env, origin, allowed) {
+  const cuenta = await cuentaDeLaSesion(request, env);
+  if (!cuenta) return fail(401, "Falta el token de sesión: Authorization: Bearer <token>.", origin, allowed);
+  if (!env.DEMO) return fail(503, "Falta el almacenamiento de webhooks.", origin, allowed);
+
+  if (request.method === "GET") return jsonDe({ webhooks: await leerWebhooks(env, cuenta) }, origin, allowed);
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "El cuerpo no es JSON.", origin, allowed);
+  }
+  const url = String(body?.url ?? "").trim();
+  if (!urlValida(url)) return fail(400, "Mandá una URL https pública (no localhost).", origin, allowed);
+
+  if (body?.quitar === true) return jsonDe({ webhooks: await quitarWebhook(env, cuenta, url) }, origin, allowed);
+  try {
+    const webhooks = await agregarWebhook(env, cuenta, url);
+    if (body?.ping === true) {
+      const envio = await avisar(
+        env,
+        [cuenta],
+        {
+          evento: "ping",
+          entrega: 0,
+          proyecto: "Prueba de webhook de Trato",
+          estado: "Created",
+          monto: "0",
+          quien: testnet.accounts[cuenta],
+          hash: "",
+          cuando: new Date().toISOString(),
+        },
+        url,
+      );
+      return jsonDe({ webhooks, ping: envio[0] ?? null }, origin, allowed);
+    }
+    return jsonDe({ webhooks }, origin, allowed);
+  } catch (error) {
+    return fail(409, error.message ?? "No pude guardar el webhook.", origin, allowed);
+  }
+}
+
+/**
+ * El aviso que sale cuando una entrega se paga, se cobra o se cierra. Va a los webhooks de la
+ * cuenta que firmó y a los del dueño de la entrega. Corre con ctx.waitUntil: la respuesta al
+ * navegador no espera a que el estudio conteste.
+ */
+async function avisarDeOperacion(env, cuenta, input, hash) {
+  try {
+    const vista = await readDeliveryView(input.id);
+    const evento = {
+      evento: input.action === "pay" ? "deposito" : input.action === "claim" ? "cobro" : "cierre",
+      entrega: vista.id,
+      proyecto: vista.metadata,
+      estado: vista.status,
+      monto: vista.price,
+      cobrado: vista.paidOut,
+      quien: testnet.accounts[cuenta],
+      hash,
+      cuando: new Date().toISOString(),
+    };
+    await avisar(env, [cuenta, cuentaDeDireccion(vista.owner)], evento);
+  } catch {
+    /* el aviso no puede tumbar la operación que lo disparó */
+  }
+}
+
+async function transactDelivery(request, env, origin, allowed, ctx) {
   const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
   if (limited(ip)) return fail(429, "too many requests, wait a minute", origin, allowed);
   const cuenta = await cuentaDeLaSesion(request, env);
@@ -669,13 +853,37 @@ async function transactDelivery(request, env, origin, allowed) {
     input = JSON.parse(raw);
   } catch { return fail(400, "Solicitud inválida.", origin, allowed); }
 
+  // La clave de idempotencia la manda la app por intención: misma entrega, misma acción. Un
+  // reintento con la misma clave devuelve la transacción que ya salió, sin firmar otra.
+  const idem = String(request.headers.get("Idempotency-Key") ?? "").trim();
+  const conClave = claveValida(idem) && ["pay", "claim", "close"].includes(String(input?.action));
+  if (conClave) {
+    const previo = await leerIdempotencia(env, cuenta, idem);
+    if (yaResuelta(previo)) {
+      return new Response(JSON.stringify({ hash: previo.hash, repetida: true }), {
+        status: 200,
+        headers: { ...cors(origin, allowed), "Content-Type": "application/json", "Cache-Control": "no-store", "X-Trato-Replay": "1" },
+      });
+    }
+    if (enCurso(previo)) return fail(409, "Esa operación ya está en curso. Esperá la confirmación antes de reintentar.", origin, allowed);
+    await marcarEnCurso(env, cuenta, idem, input.action);
+  }
+
   const hoy = new Date().toISOString().slice(0, 10);
   if (firmadas.dia !== hoy) firmadas = { dia: hoy, cuantas: 0 };
   if (firmadas.cuantas >= MAX_SIGNED_PER_DAY) return fail(429, "Límite diario de firmas alcanzado.", origin, allowed);
   firmadas.cuantas += 1;
   try {
-    return jsonDe(await submitDelivery(input, env[CUENTAS[cuenta]], testnet.accounts[cuenta]), origin, allowed);
+    const salida = await submitDelivery(input, env[CUENTAS[cuenta]], testnet.accounts[cuenta]);
+    if (conClave) await guardarResultado(env, cuenta, idem, { hash: salida.hash });
+    if (["pay", "claim", "close"].includes(input.action)) {
+      const aviso = avisarDeOperacion(env, cuenta, input, salida.hash);
+      if (ctx?.waitUntil) ctx.waitUntil(aviso);
+      else await aviso;
+    }
+    return jsonDe(salida, origin, allowed);
   } catch (error) {
+    if (conClave && !(error instanceof DeliveryError && error.hash)) await olvidar(env, cuenta, idem);
     if (!(error instanceof DeliveryError) || !error.hash) firmadas.cuantas -= 1;
     if (!(error instanceof DeliveryError)) return fail(502, "No pude consultar Stellar testnet.", origin, allowed);
     return new Response(JSON.stringify({ error: { message: error.message }, hash: error.hash }), {
@@ -698,8 +906,9 @@ function list(value, fallback) {
 
 function cors(origin, allowed) {
   const headers = {
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, Idempotency-Key",
+    "Access-Control-Expose-Headers": "X-Trato-Replay",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
@@ -730,7 +939,7 @@ function limited(ip) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get("Origin") ?? "";
     const allowed = list(env.ALLOWED_ORIGINS, ["https://rfacuuu.github.io"]);
     const ruta = new URL(request.url).pathname;
@@ -739,7 +948,9 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors(origin, allowed) });
     }
-    const rutaGet = ["/admin/jurado", "/invite", "/invites"].includes(new URL(request.url).pathname);
+    const rutaGet = ["/admin/jurado", "/invite", "/invites", "/rates", "/api/deliveries", "/api/webhooks"].includes(
+      new URL(request.url).pathname,
+    );
     if (request.method !== "POST" && !(rutaGet && request.method === "GET")) {
       return fail(405, "only POST", origin, allowed);
     }
@@ -756,7 +967,10 @@ export default {
     if (ruta === "/admin/jurado") {
       return request.method === "GET" ? estadoJurado(request, env, origin, allowed) : cambiarJurado(request, env, origin, allowed);
     }
-    if (ruta === "/delivery/transaction") return transactDelivery(request, env, origin, allowed);
+    if (ruta === "/rates") return cotizacion(request, env, origin, allowed);
+    if (ruta === "/api/deliveries") return apiDeliveries(request, env, origin, allowed);
+    if (ruta === "/api/webhooks") return apiWebhooks(request, env, origin, allowed);
+    if (ruta === "/delivery/transaction") return transactDelivery(request, env, origin, allowed, ctx);
     if (ruta === "/sign") return firmarTransaccion(request, env, origin, allowed);
     if (!provider) return fail(404, "unknown route", origin, allowed);
 

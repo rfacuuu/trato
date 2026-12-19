@@ -8,6 +8,7 @@
 
 import { useState } from "react";
 
+import Portal from "@/components/portal";
 import { guardarSesion, type Sesion } from "@/lib/accounts";
 import { StellarMark } from "@/components/marks";
 
@@ -51,6 +52,7 @@ export default function Login({ onPick }: { onPick: (sesion: Sesion) => void }) 
   }
 
   return (
+    <Portal>
     <div className="sheet-backdrop login-velo">
       <div className="sheet login" role="dialog" aria-modal="true" aria-label="Entrar a Trato">
         <div className="sheet-grab" />
@@ -98,5 +100,6 @@ export default function Login({ onPick }: { onPick: (sesion: Sesion) => void }) 
         <p className="login-pie">Nada de esto toca mainnet: es plata de prueba.</p>
       </div>
     </div>
+    </Portal>
   );
 }

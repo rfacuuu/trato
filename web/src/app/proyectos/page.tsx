@@ -4,9 +4,23 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Tabbar, Topbar } from "@/components/chrome";
 import Login from "@/components/login";
+import Onboarding from "@/components/onboarding";
 import { CUENTAS, useCuenta, type Cuenta } from "@/lib/accounts";
-import { CONTRACT_ID, EXPLORER_CONTRACT, TOKEN_SYMBOL, readClaimed, readDelivery, readOwnerDeliveries, type DeliveryView } from "@/lib/trato";
+import {
+  CONTRACT_ID,
+  EXPLORER_CONTRACT,
+  TOKEN_SYMBOL,
+  readClaimed,
+  readDelivery,
+  readOwnerDeliveries,
+  readReputacion,
+  type DeliveryView,
+  type Reputacion,
+} from "@/lib/trato";
 import { TransactionError, confirmDelivery, runDeliveryAction, transactionLink, type DeliveryAction } from "@/lib/delivery-actions";
+import { aNumero, pesos, useDolar } from "@/lib/rates";
+import { NOMBRE_ROL, useRol } from "@/lib/roles";
+import { cobrarEnLote } from "@/lib/lote";
 import "./proyectos.css";
 
 const states: Record<string, string> = { Created: "Esperando depósito", Paid: "Depositada", Closed: "Cerrada", Refunded: "Reembolsada" };
@@ -22,17 +36,50 @@ function readReview(id: number): Review {
   catch { return noReview; }
 }
 
-function ProjectCard({ d, onClick }: { d: DeliveryView; onClick: () => void }) {
+function ProjectCard({ d, ars, onClick }: { d: DeliveryView; ars?: number; onClick: () => void }) {
   return <button className="pcard project-row" onClick={onClick}>
     <div className="head"><div className="txt"><div className="nm">{name(d)}</div><div className="who">#{d.id} · {d.splits.length} en el reparto</div></div>
       <span className={d.status === "Paid" ? "chip ok" : "chip"}>{states[d.status] ?? d.status}</span></div>
     <div className="fig"><span className="big">{d.paid_out_usdc} {TOKEN_SYMBOL}</span><span className="of">de {d.price_usdc}</span></div>
+    {ars ? <div className="ars">≈ $ {pesos(aNumero(d.price_usdc), ars)} ARS</div> : null}
     <div className="bar"><i style={{ width: `${d.claimed_pct}%` }} /></div>
   </button>;
 }
 
+function ReputacionCard({ address, ars }: { address: string; ars?: number }) {
+  const [rep, setRep] = useState<Reputacion | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let vivo = true;
+    setRep(null);
+    setError("");
+    readReputacion(address)
+      .then((r) => { if (vivo) setRep(r); })
+      .catch(() => { if (vivo) setError("No pude leer la reputación de esta cuenta en la cadena."); });
+    return () => { vivo = false; };
+  }, [address]);
+  return <article className="pcard">
+    <div className="head"><div className="txt"><h2 className="nm">Reputación del que arma el trato</h2>
+      <div className="who">Leída de la cadena, sin login. Se puede compartir con el cliente.</div></div></div>
+    {error && <p className="login-error" role="alert">{error}</p>}
+    {!rep && !error && <p className="of" role="status">Leyendo Stellar testnet…</p>}
+    {rep && <>
+      <div className="rep-grid">
+        <div className="rep-cell"><div className="n">{rep.cerradas}</div><div className="k">cerradas</div></div>
+        <div className="rep-cell"><div className="n">{rep.depositadas}</div><div className="k">con depósito</div></div>
+        <div className="rep-cell"><div className="n">{rep.clientes}</div><div className="k">clientes</div></div>
+      </div>
+      <div className="fig"><span className="big">{rep.cobrado_usdc}</span><span className="of">{TOKEN_SYMBOL} cobrados en total</span></div>
+      {ars && aNumero(rep.cobrado_usdc) > 0 ? <div className="ars">≈ $ {pesos(aNumero(rep.cobrado_usdc), ars)} ARS</div> : null}
+      <p className="of">{rep.entregas} {rep.entregas === 1 ? "entrega creada" : "entregas creadas"}{rep.desde ? ` · desde ${rep.desde}` : ""}.</p>
+    </>}
+    <Link className="link" href={`/reputacion/?cuenta=${address}`}>Ver la constancia pública</Link>
+  </article>;
+}
+
 function NewDelivery({ account, busy, cancel, create }: { account: Cuenta; busy: boolean; cancel: () => void; create: (input: DeliveryAction) => void }) {
   const other = CUENTAS.find((a) => a.id !== account.id)!;
+  const { dolar } = useDolar();
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState("");
   const [splits, setSplits] = useState([{ address: account.direccion, pct: "60" }, { address: "", pct: "40" }]);
@@ -47,10 +94,13 @@ function NewDelivery({ account, busy, cancel, create }: { account: Cuenta; busy:
     setValidation("");
     create({ action: "create_delivery", title: title.trim(), price: price.trim(), splits: next });
   }
+  const enPesos = aNumero(price);
   return <form className="pcard project-forms" onSubmit={submit}>
     <h2 className="nm">Nueva entrega</h2>
     <label className="field"><span>Nombre de la entrega</span><input required maxLength={32} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
-    <label className="field"><span>Precio en {TOKEN_SYMBOL} de prueba</span><input required inputMode="decimal" placeholder="0,01" value={price} onChange={(e) => setPrice(e.target.value)} /></label>
+    <label className="field"><span>Precio en {TOKEN_SYMBOL} de prueba</span><input required inputMode="decimal" placeholder="0,01" value={price} onChange={(e) => setPrice(e.target.value)} />
+      {dolar && enPesos > 0 ? <span className="ars">≈ $ {pesos(enPesos, dolar.ars)} ARS · {dolar.fuente}</span> : null}
+    </label>
     {splits.map((s, i) => <div className="project-split-fields" key={i}>
       <label className="field"><span>Cuenta {i + 1}</span><input required className="mono" value={s.address} placeholder="Dirección de Stellar" onChange={(e) => setSplits((all) => all.map((x, j) => j === i ? { ...x, address: e.target.value } : x))} /></label>
       <label className="field"><span>Porcentaje</span><input required inputMode="decimal" value={s.pct} onChange={(e) => setSplits((all) => all.map((x, j) => j === i ? { ...x, pct: e.target.value } : x))} /></label>
@@ -67,6 +117,9 @@ function NewDelivery({ account, busy, cancel, create }: { account: Cuenta; busy:
 }
 
 function ProjectWorkspace({ account }: { account: Cuenta }) {
+  const [rol, setRol] = useRol();
+  const { dolar } = useDolar();
+  const [onboarding, setOnboarding] = useState(false);
   const [rows, setRows] = useState<DeliveryView[]>([]);
   const [listing, setListing] = useState(true);
   const [listError, setListError] = useState("");
@@ -81,9 +134,15 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
   const [confirmation, setConfirmation] = useState<DeliveryAction | null>(null);
   const [version, setVersion] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [cobrables, setCobrables] = useState<number[]>([]);
+  const [lote, setLote] = useState<{ total: number; hecho: number } | null>(null);
+  const [copiado, setCopiado] = useState("");
   const lock = useRef(false);
+  const findRef = useRef<HTMLFormElement>(null);
   const [tx, setTx] = useState<{ text: string; hash?: string; uncertain?: boolean; error?: boolean } | null>(null);
   const pendingAction = useRef<DeliveryAction | null>(null);
+
+  useEffect(() => { if (!rol) setOnboarding(true); }, [rol]);
 
   useEffect(() => {
     const value = Number(new URLSearchParams(location.search).get("entrega"));
@@ -100,9 +159,17 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       const batch: PromiseSettledResult<DeliveryView>[] = [];
       for (let i = 0; i < ids.length && current; i += 8) batch.push(...await Promise.allSettled(ids.slice(i, i + 8).map(readDelivery)));
       if (!current) return;
-      setRows(batch.flatMap((r) => r.status === "fulfilled" ? [r.value] : []).filter((d) => d.owner === account.direccion || d.payer === account.direccion || d.splits.some((s) => s.collaborator === account.direccion)));
+      const filas = batch.flatMap((r) => r.status === "fulfilled" ? [r.value] : []).filter((d) => d.owner === account.direccion || d.payer === account.direccion || d.splits.some((s) => s.collaborator === account.direccion));
+      setRows(filas);
       setListing(false);
       if (owners.some((r) => r.status === "rejected") || batch.some((r) => r.status === "rejected")) setListError("No pude leer parte de la lista de Stellar. Podés actualizar o abrir una entrega por número.");
+      // Lo que se puede cobrar de una: entregas depositadas donde esta cuenta está en el reparto y
+      // todavía no cobró. Se pregunta a la cadena, no al navegador.
+      const candidatas = filas.filter((d) => d.status === "Paid" && d.splits.some((s) => s.collaborator === account.direccion)).slice(0, 10);
+      if (!candidatas.length) { if (current) setCobrables([]); return; }
+      const estados = await Promise.allSettled(candidatas.map((d) => readClaimed(d.id, account.direccion)));
+      if (!current) return;
+      setCobrables(candidatas.filter((_, i) => estados[i].status === "fulfilled" && estados[i].value === false).map((d) => d.id));
     })();
     return () => { current = false; };
   }, [account.direccion, version]);
@@ -113,6 +180,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
     setClaimed(null);
     setDetailError("");
     setReviewMessage("");
+    setCopiado("");
     if (!selected) return;
     setReview(readReview(selected));
     readDelivery(selected).then(async(d) => {
@@ -181,6 +249,53 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       setTx({ text: description(error), hash, uncertain: error instanceof TransactionError && error.uncertain, error: true });
     } finally { lock.current = false; setBusy(false); }
   }
+  async function cobrarTodo() {
+    if (lock.current || !cobrables.length) return;
+    lock.current = true;
+    setBusy(true);
+    setConfirmation(null);
+    setLote({ total: cobrables.length, hecho: 0 });
+    setTx({ text: `Cobrando ${cobrables.length} ${cobrables.length === 1 ? "entrega" : "entregas"} en orden…` });
+    try {
+      const resultados = await cobrarEnLote(
+        cobrables,
+        async (id) => {
+          const r = await runDeliveryAction({ action: "claim", id }, (hash) => setTx({ text: `Cobrando la entrega #${id}…`, hash }));
+          return { hash: r.hash };
+        },
+        {
+          yaCobrada: (id) => readClaimed(id, account.direccion),
+          esIncierto: (error) => error instanceof TransactionError && error.uncertain,
+          alAvanzar: (hecho, total) => setLote({ total, hecho }),
+        },
+      );
+      const cobradas = resultados.filter((r) => r.estado === "cobrada");
+      const fallas = resultados.filter((r) => r.estado === "error" || r.estado === "sin-confirmar");
+      setTx({
+        text: cobradas.length
+          ? `${cobradas.length} de ${resultados.length} cobradas${fallas.length ? ` · ${fallas.length} sin cobrar: ${fallas[0].mensaje ?? ""}` : "."}`
+          : `No se cobró ninguna: ${fallas[0]?.mensaje ?? "no había nada pendiente"}.`,
+        hash: cobradas[cobradas.length - 1]?.hash,
+        error: cobradas.length === 0,
+        uncertain: resultados.some((r) => r.estado === "sin-confirmar"),
+      });
+    } finally {
+      setLote(null);
+      lock.current = false;
+      setBusy(false);
+      setVersion((v) => v + 1);
+    }
+  }
+  async function copiarEnlace(id: number) {
+    const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+    const enlace = `${location.origin}${base}/proyectos/?entrega=${id}`;
+    try {
+      await navigator.clipboard.writeText(enlace);
+      setCopiado("Enlace copiado. Se lo podés pasar a quien paga.");
+    } catch {
+      setCopiado(enlace);
+    }
+  }
 
   const final = (d: DeliveryView) => d.status === "Closed" || d.status === "Refunded";
   const owner = detail?.owner === account.direccion;
@@ -190,33 +305,59 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
     if (!detail || stopped) return;
     setConfirmation(action === "pay" ? { action, id: detail.id, expectedPrice: detail.price_raw } : { action, id: detail.id });
   };
+  const grupos = [
+    ["En el reparto", rows.filter((d) => !final(d) && d.owner !== account.direccion && d.splits.some((s) => s.collaborator === account.direccion))],
+    ["Administro los pagos", rows.filter((d) => !final(d) && d.owner === account.direccion)],
+    ["Depósitos que hice", rows.filter((d) => !final(d) && d.payer === account.direccion && d.owner !== account.direccion && !d.splits.some((s) => s.collaborator === account.direccion))],
+    ["Cerradas o reembolsadas", rows.filter(final)],
+  ] as const;
+  const orden = rol === "cliente"
+    ? ["Depósitos que hice", "En el reparto", "Administro los pagos", "Cerradas o reembolsadas"]
+    : ["Administro los pagos", "En el reparto", "Depósitos que hice", "Cerradas o reembolsadas"];
+  const gruposOrdenados = [...grupos].sort((a, b) => orden.indexOf(a[0]) - orden.indexOf(b[0]));
+
   return <div className="main project-live">
-    <header><span className="label">Stellar testnet · {TOKEN_SYMBOL} de prueba</span><h1 className="screen-title">Proyectos</h1><p className="screen-sub">{account.nombre} · {short(account.direccion)}</p></header>
+    <header><span className="label">Stellar testnet · {TOKEN_SYMBOL} de prueba</span><h1 className="screen-title">Proyectos</h1>
+      <p className="screen-sub">{account.nombre} · {short(account.direccion)}{rol ? ` · ${NOMBRE_ROL[rol]}` : ""}</p>
+      <button type="button" className="link rol-link" onClick={() => setOnboarding(true)}>Cambiar rol</button>
+    </header>
     {tx && <div className="pcard project-result" role={tx.error ? "alert" : "status"}>{tx.text}
       {tx.hash && <a className="link" href={transactionLink(tx.hash)} target="_blank" rel="noreferrer">Ver transacción · {short(tx.hash)}</a>}
       {tx.hash && tx.uncertain && <button className="link" disabled={busy} onClick={() => void verify(tx.hash!)}>Consultar confirmación</button>}
       {!tx.hash && tx.uncertain && <button className="link" disabled={busy} onClick={() => { setVersion((v) => v + 1); setTx(null); }}>Actualizar datos en Stellar</button>}
+    </div>}
+    {lote && <div className="pcard lote" role="status"><strong>Cobrando {lote.hecho} de {lote.total}</strong>
+      <div className="bar"><i style={{ width: `${lote.total ? Math.round((lote.hecho / lote.total) * 100) : 0}%` }} /></div>
+      <p className="of">Una firma por entrega: el contrato paga de a una cuenta. No cierres esta pantalla.</p>
     </div>}
     {create ? <NewDelivery account={account} busy={stopped} cancel={() => setCreate(false)} create={(input) => void run(input)} /> : selected ? <>
       <div className="project-links"><button type="button" className="link" disabled={busy} onClick={() => show(null)}>‹ Todos los proyectos</button><button className="link" type="button" disabled={busy} onClick={() => setVersion((v) => v + 1)}>Actualizar</button></div>
       {detailError && <p className="login-error" role="alert">{detailError}</p>}
       {!detail && !detailError && <p role="status">Leyendo la entrega #{selected}…</p>}
       {detail && <>
-        <article className="pcard"><div className="head"><div className="txt"><h2 className="nm">{name(detail)}</h2><div className="who">Entrega #{detail.id} · {owner ? "Administrás el trato" : share ? "Estás en el reparto" : "Vista del trato"}</div></div><span className="chip">{states[detail.status] ?? detail.status}</span></div>
+        <article className="pcard"><div className="head"><div className="txt"><h2 className="nm">{name(detail)}</h2><div className="who">{owner ? "Administrás el trato" : share ? "Estás en el reparto" : "Vista del trato"}</div></div><span className="chip">{states[detail.status] ?? detail.status}</span></div>
           <div className="fig"><strong className="big">{detail.price_usdc} {TOKEN_SYMBOL}</strong></div>
+          {dolar ? <div className="ars">≈ $ {pesos(aNumero(detail.price_usdc), dolar.ars)} ARS · {dolar.fuente}</div> : null}
           <p className="of">Cobrado: {detail.paid_out_usdc} {TOKEN_SYMBOL} · {detail.claimed_count} de {detail.splits.length} cuentas</p>
           <div className="bar"><i style={{ width: `${detail.claimed_pct}%` }} /></div>
           <ul className="project-split-list">{detail.splits.map((s) => <li key={s.collaborator}><span className="mono" title={s.collaborator}>{s.collaborator === account.direccion ? "Vos" : short(s.collaborator)}</span><span>{s.pct}%</span><strong>{s.amount_usdc} {TOKEN_SYMBOL}</strong></li>)}</ul>
           {detail.payer && <p className="of">Depositó: {detail.payer === account.direccion ? "vos" : short(detail.payer)}</p>}
-          {detail.status === "Created" && <button type="button" className="primary-btn" disabled={stopped} onClick={() => transaction("pay")}>{owner ? "Depositar con mi cuenta" : `Depositar ${detail.price_usdc} ${TOKEN_SYMBOL}`}</button>}
+          {detail.status === "Created" && <button type="button" className="primary-btn" disabled={stopped} onClick={() => transaction("pay")}>{rol === "cliente" ? `Pagar ${detail.price_usdc} ${TOKEN_SYMBOL}` : owner ? "Depositar con mi cuenta" : `Depositar ${detail.price_usdc} ${TOKEN_SYMBOL}`}</button>}
           {detail.status === "Created" && owner && <p className="of">Podés depositar vos o pasarle el enlace a quien vaya a pagar.</p>}
+          {detail.status === "Created" && <button type="button" className="link" onClick={() => void copiarEnlace(detail.id)}>Copiar enlace para pagar</button>}
+          {copiado && <p className="of" role="status">{copiado}</p>}
           {detail.status === "Paid" && share && claimed === false && <button type="button" className="primary-btn" disabled={stopped} onClick={() => transaction("claim")}>Cobrar mi parte</button>}
           {detail.status === "Paid" && share && claimed === true && <p className="of">Tu parte ya fue cobrada.</p>}
           {detail.status === "Paid" && share && claimed === null && !detailError && <p className="of">Consultando tu cobro…</p>}
           {detail.status === "Paid" && owner && detail.claimed_bps === 10000 && <button type="button" className="primary-btn" disabled={stopped} onClick={() => transaction("close")}>Cerrar entrega</button>}
-          <a className="link" href={EXPLORER_CONTRACT} target="_blank" rel="noreferrer">Ver contrato en el explorador</a>
+          <details className="tech"><summary>Opciones técnicas</summary>
+            <p className="of">Entrega #{detail.id} · contrato <span className="mono">{short(CONTRACT_ID)}</span></p>
+            <p className="of">Hash de metadata <span className="mono">{detail.metadata_hash.slice(0, 24)}…</span></p>
+            <a className="link" href={EXPLORER_CONTRACT} target="_blank" rel="noreferrer">Ver contrato en el explorador</a>
+          </details>
         </article>
         {confirmation && <div className="pcard project-result" aria-label="Confirmar operación"><strong>{confirmation.action === "pay" ? `¿Depositar ${detail.price_usdc} ${TOKEN_SYMBOL}?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"}</strong><p>Se firma con {account.nombre} en testnet. No usa dinero real.</p>{confirmation.action === "pay" && owner && <p>El depósito sale de la misma cuenta que creó la entrega.</p>}<div className="project-links"><button className="primary-btn" type="button" disabled={stopped} onClick={() => void run(confirmation)}>Confirmar</button><button className="link" type="button" onClick={() => setConfirmation(null)}>Cancelar</button></div></div>}
+        {(owner || share) && <ReputacionCard address={detail.owner} ars={dolar?.ars} />}
         {(owner || share) && <article className="pcard">
           <h2 className="nm">Entrega del trabajo · registro local</h2>
           <p className="of">Esto se guarda solo en este navegador. No se comparte ni cambia el contrato. El depósito habilita el cobro sin esperar esta aprobación.</p>
@@ -228,18 +369,22 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
         </article>}
       </>}
     </> : <>
-      <div className="project-links"><button className="primary-btn" type="button" disabled={stopped} onClick={() => setCreate(true)}>Nueva entrega</button><button className="link" type="button" disabled={busy} onClick={() => setVersion((v) => v + 1)}>Actualizar</button></div>
-      <form className="pcard project-find" onSubmit={(e) => { e.preventDefault(); const id = Number(deliveryId); if (Number.isSafeInteger(id) && id > 0) show(id); }}><label className="field"><span>Número de entrega</span><input type="number" required min={1} step={1} value={deliveryId} onChange={(e) => setDeliveryId(e.target.value)} placeholder="Ej. 17" /></label><button type="submit" className="link" disabled={busy}>Abrir entrega</button></form>
+      <div className="project-links">
+        {rol === "cliente"
+          ? <button className="primary-btn" type="button" disabled={stopped} onClick={() => { findRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); findRef.current?.querySelector("input")?.focus(); }}>Pagar una entrega</button>
+          : <button className="primary-btn" type="button" disabled={stopped} onClick={() => setCreate(true)}>Nueva entrega</button>}
+        {cobrables.length > 0 && <button className="link cobrar-todo" type="button" disabled={stopped} onClick={() => void cobrarTodo()}>Cobrar todo ({cobrables.length})</button>}
+        {rol === "equipo" && <button className="link" type="button" disabled={stopped} onClick={() => { findRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); findRef.current?.querySelector("input")?.focus(); }}>Pagar una entrega</button>}
+        <button className="link" type="button" disabled={busy} onClick={() => setVersion((v) => v + 1)}>Actualizar</button>
+      </div>
+      {cobrables.length > 0 && <p className="of">Tenés {cobrables.length} {cobrables.length === 1 ? "cobro pendiente" : "cobros pendientes"}: se firman de a uno, en orden.</p>}
+      <form ref={findRef} className="pcard project-find" onSubmit={(e) => { e.preventDefault(); const id = Number(deliveryId); if (Number.isSafeInteger(id) && id > 0) show(id); }}><label className="field"><span>Número de entrega</span><input type="number" required min={1} step={1} value={deliveryId} onChange={(e) => setDeliveryId(e.target.value)} placeholder="Ej. 17" /></label><button type="submit" className="link" disabled={busy}>Abrir entrega</button></form>
       {listing && <p role="status">Leyendo proyectos en Stellar testnet…</p>}
       {listError && <p className="login-error" role="alert">{listError}</p>}
       {!listing && !listError && !rows.length && <p className="screen-sub">Todavía no aparecen entregas para tu cuenta. Podés abrir una por número.</p>}
-      {([
-        ["En el reparto", rows.filter((d) => !final(d) && d.owner !== account.direccion && d.splits.some((s) => s.collaborator === account.direccion))],
-        ["Administro los pagos", rows.filter((d) => !final(d) && d.owner === account.direccion)],
-        ["Depósitos que hice", rows.filter((d) => !final(d) && d.payer === account.direccion && d.owner !== account.direccion && !d.splits.some((s) => s.collaborator === account.direccion))],
-        ["Cerradas o reembolsadas", rows.filter(final)],
-      ] as const).map(([heading, group]) => group.length > 0 && <section key={heading} className="project-group"><h2 className="label">{heading}</h2>{group.map((d) => <ProjectCard key={d.id} d={d} onClick={() => show(d.id)} />)}</section>)}
+      {gruposOrdenados.map(([heading, group]) => group.length > 0 && <section key={heading} className="project-group"><h2 className="label">{heading}</h2>{group.map((d) => <ProjectCard key={d.id} d={d} ars={dolar?.ars} onClick={() => show(d.id)} />)}</section>)}
     </>}
+    {onboarding && <Onboarding actual={rol} onDone={() => setOnboarding(false)} />}
   </div>;
 }
 

@@ -56,11 +56,13 @@ Para Ship It Argentina (BAF × Stellar):
 - El video de 90 segundos con el cobro completo.
 - Queda afuera: mainnet y auditoría. Todo corre en testnet con un token de prueba.
 
-Hoy la app de la entrega lee la cadena y conecta la wallet (Freighter, xBull, Albedo) para mostrar dirección y saldo, pero todavía no firma: prepara y copia la llamada exacta. La pantalla de la Bóveda sí firma su `claim`.
+Hoy hay dos caminos: la app (`/app/`) firma de verdad en testnet con las cuentas del demo, que firma el gateway; y `contract.html` lee la cadena y conecta la wallet (Freighter, xBull, Albedo) para mostrar dirección y saldo y preparar la llamada exacta, sin firmar. La pantalla de la Bóveda sí firma su `claim`.
 
 ## Probalo
 
 - **Demo:** https://rfacuuu.github.io/trato/ — se recorre sin wallet.
+- **La app:** https://rfacuuu.github.io/trato/app/proyectos/ — entrar, crear una entrega, pagar y cobrar; cada paso es una transacción firmada en testnet.
+- **Reputación de una cuenta, sin login:** https://rfacuuu.github.io/trato/app/reputacion/?cuenta=GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI
 - **Video (90 s, con voz):** https://rfacuuu.github.io/trato/trato-demo-voz.mp4
 - **Contrato activo en testnet:** [`CDVMCCOV…LR44E`](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E). La entrega #1 se corrió de punta a punta: crear → pagar → dos claims → cerrar (transacciones abajo).
 - **La Bóveda**, el reto express del 17/12: [docs/BOVEDA.md](docs/BOVEDA.md)
@@ -175,6 +177,56 @@ cp -r out/. ../docs/app/ # publicar en GitHub Pages
 ```
 
 `/preview` muestra la librería de componentes renderizada desde OpenUI Lang escrito a mano, sin modelo en el medio.
+
+## API y webhooks para estudios
+
+El gateway expone la misma firma que usa la app, así un estudio puede crear entregas desde su
+sistema y recibir un aviso cuando el cliente deposita, cuando un socio cobra y cuando se cierra.
+
+```bash
+TOKEN=$(curl -s -X POST https://trato-gateway.facundoromero.workers.dev/login \
+  -H 'content-type: application/json' -d '{"usuario":"…","clave":"…"}' | jq -r .token)
+
+curl -s -X POST https://trato-gateway.facundoromero.workers.dev/api/deliveries \
+  -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -d '{"title":"Landing SaltaDev","price":"450,00","splits":[{"address":"G…","bps":6000},{"address":"G…","bps":4000}]}'
+
+curl -s -X POST https://trato-gateway.facundoromero.workers.dev/api/webhooks \
+  -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' \
+  -d '{"url":"https://estudio.example/trato"}'
+```
+
+Cada aviso lleva `X-Trato-Signature: sha256=<hmac del cuerpo>` para que el estudio compruebe que
+sale de acá. La referencia completa (cuerpos, errores, límites y firma) está en
+[`docs/API.md`](docs/API.md), y el resumen para agentes en [`docs/llms.txt`](docs/llms.txt) y
+[`AGENTS.md`](AGENTS.md).
+
+## En la app
+
+- **Precio en pesos.** Cada monto en TST muestra al lado su equivalente en pesos con la cotización
+  del blue, que el worker cachea diez minutos (`GET /rates`). Si el proveedor no contesta, se dice
+  que la referencia quedó vieja en vez de inventar un número.
+- **Reputación portable.** La constancia de una cuenta (entregas cerradas, depósitos, clientes
+  distintos, total cobrado) se lee de la cadena y se comparte con un link: `/app/reputacion/?cuenta=G…`.
+  No hay índice nuestro en el medio.
+- **Cobro en lote.** Si hay varias entregas depositadas con una parte sin cobrar, "Cobrar todo" las
+  firma en orden. Es una firma por entrega porque el contrato paga de a una cuenta; la secuencia
+  saltea lo ya cobrado y se corta si la red no confirma.
+- **Idempotencia.** La app manda una `Idempotency-Key` por intención y el worker guarda el hash que
+  ya salió: un reintento devuelve la misma transacción en vez de firmar otra. Antes de firmar se
+  mira el estado real de la entrega, así un segundo depósito o un segundo cobro se explican en
+  castellano en vez de fallar en el contrato.
+- **Onboarding por rol.** Al entrar, la app pregunta si sos cliente o del equipo: cambia el
+  vocabulario y el orden de Proyectos. No cambia permisos. Lo técnico (contrato, hash) queda en
+  "Opciones técnicas".
+
+## Lo que le falta al verificador de evidencia
+
+El verificador (recalcular el hash de un archivo entregado y compararlo con el de la cadena) todavía
+no se puede cerrar: el contrato tiene **un solo** campo de 32 bytes (`metadata_hash`) y la app lo usa
+para el nombre de la entrega. Para comparar un archivo hace falta un segundo campo en el contrato,
+o resignar el nombre on-chain. Queda para después del submit: es un contrato nuevo.
 
 ## Stack
 
