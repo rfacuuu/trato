@@ -14,6 +14,10 @@
   --track: #ececef;
   --line: rgba(16, 17, 20, 0.08);
   --tabbar: 64px;
+  /* Margen lateral único de la app: todo el contenido arranca acá (header, saludo,
+     saldo, títulos, tarjetas y listas). El hero y los carruseles sangran a los bordes
+     con -var(--lado) y vuelven a alinear con este mismo valor adentro. */
+  --lado: 20px;
   /* Alto del gradiente del Inicio. El header del resto de las pantallas mide lo mismo,
      así el degradado se ve igual en todas; si cambia el contenido del hero, se ajusta acá. */
   --hero-h: 272px;
@@ -42,21 +46,21 @@ body {
   max-width: 430px;
   margin: 0 auto;
   min-height: 100vh;
-  padding: 0 10px calc(var(--tabbar) + 22px + env(safe-area-inset-bottom));
+  padding: 0 var(--lado) calc(var(--tabbar) + 22px + env(safe-area-inset-bottom));
 }
 
 .topbar {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 16px 6px 6px;
+  padding: 16px 0 6px;
 }
 
 /* El gradiente del Inicio, en el header de todas las pantallas: sangra hasta los bordes
    como el hero y se desvanece al fondo de la página, así el contenido de abajo arranca limpio. */
 .topbar.grad-top {
-  margin: -10px -10px 0;
-  padding: 22px 10px 0;
+  margin: -10px calc(-1 * var(--lado)) 0;
+  padding: 22px var(--lado) 0;
   align-items: flex-start;
 }
 
@@ -179,7 +183,7 @@ body {
   font-size: 19px;
   font-weight: 650;
   letter-spacing: -0.02em;
-  padding: 0 2px 12px;
+  padding: 0 0 12px;
 }
 
 .art {
@@ -232,7 +236,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding: 14px 6px 2px;
+  padding: 14px 0 2px;
   font-size: 13px;
   color: var(--muted);
   text-decoration: none;
@@ -516,7 +520,7 @@ a.tab.on { color: var(--accent); }
 .pstrip .card-head .label { flex: 1; }
 .pstrip .label { font-size: 10.5px; letter-spacing: 0.11em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
 .pstrip .link { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
-.pstrip .strip { display: flex; gap: 10px; margin: 8px 0 0; padding: 0 0 4px; overflow-x: auto; scrollbar-width: none; }
+.pstrip .strip { display: flex; gap: 10px; margin: 8px calc(-1 * var(--lado)) 0; padding: 0 var(--lado) 4px; overflow-x: auto; scrollbar-width: none; }
 .pstrip .strip::-webkit-scrollbar { display: none; }
 .pstrip .mini-card {
   flex: 0 0 200px; background: var(--card); border-radius: 22px; padding: 13px 14px 12px;
@@ -557,7 +561,9 @@ a.tab.on { color: var(--accent); }
 .saldo-bar { height: 8px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
 .saldo-bar .on { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
 .saldo-legend { display: flex; align-items: center; gap: 16px; font-size: 12.5px; color: var(--muted); }
-.saldo-legend span { display: flex; align-items: center; gap: 6px; }
+.saldo-legend span { display: flex; align-items: center; gap: 6px; min-width: 0; white-space: nowrap; }
+.saldo-legend .saldo-red { flex: none; }
+.saldo-cuenta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .saldo-legend b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
 .saldo-legend .dot { width: 8px; height: 8px; border-radius: 50%; display: block; }
 .saldo-legend .dot.on { background: var(--accent); }
@@ -567,8 +573,8 @@ a.tab.on { color: var(--accent); }
 /* ---------- hero del Inicio (referencia de Facu) ---------- */
 
 .hero {
-  margin: -10px -10px 0;
-  padding: 8px 10px 62px;
+  margin: -10px calc(-1 * var(--lado)) 0;
+  padding: 8px var(--lado) 62px;
   background: linear-gradient(180deg, #634ec1 0%, #6653c4 34%, #7f6ccd 58%, #a99be0 76%, #d5cfee 90%, #f5f5f7 100%);
   display: flex;
   flex-direction: column;
@@ -843,7 +849,7 @@ a.tab.on { color: var(--accent); }
 .rep-campo span { font-size: 12.5px; color: var(--muted); }
 
 /* ---------- página de la invitación ---------- */
-.invite-page { padding: 24px 10px 40px; min-height: 100vh; }
+.invite-page { padding: 24px var(--lado) 40px; min-height: 100vh; }
 .invite-panel { gap: 14px; }
 .invite-card { display: flex; flex-direction: column; gap: 2px; background: var(--card); border-radius: 22px; padding: 18px; box-shadow: 0 1px 2px rgba(16,17,20,.04), 0 14px 40px rgba(16,17,20,.06); }
 .invite-k { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }

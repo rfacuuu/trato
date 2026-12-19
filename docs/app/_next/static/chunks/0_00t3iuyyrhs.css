@@ -44,7 +44,7 @@
   flex: none;
   align-items: center;
   gap: 8px;
-  padding: 16px 6px 6px;
+  padding: 16px 0 6px;
   display: flex;
 }
 
@@ -116,7 +116,7 @@
 
 .proy h1.screen-title {
   letter-spacing: -.035em;
-  margin: 6px 6px 0;
+  margin: 6px 0 0;
   font-size: 28px;
   font-weight: 700;
   line-height: 1.15;
@@ -125,7 +125,7 @@
 .proy p.screen-sub {
   color: var(--muted);
   max-width: 330px;
-  margin: 6px 6px 4px;
+  margin: 6px 0 4px;
   font-size: 14px;
   line-height: 1.45;
 }
@@ -415,7 +415,7 @@
 .proy .actions {
   align-items: center;
   gap: 8px;
-  padding: 2px 2px 0;
+  padding: 2px 0 0;
   display: flex;
 }
 
@@ -942,7 +942,7 @@
   color: var(--muted);
   align-items: flex-start;
   gap: 8px;
-  padding: 2px 8px 0;
+  padding: 2px 0 0;
   font-size: 12.5px;
   line-height: 1.45;
   display: flex;
@@ -1265,7 +1265,7 @@
 
 .proy .block-title {
   letter-spacing: -.02em;
-  padding: 0 2px 12px;
+  padding: 0 0 12px;
   font-size: 19px;
   font-weight: 650;
   display: block;
@@ -1333,9 +1333,9 @@
 }
 
 .proy .strip {
+  margin: 8px calc(-1 * var(--lado)) 0;
+  padding: 0 var(--lado) 4px;
   gap: 10px;
-  margin: 8px -10px 0;
-  padding: 0 10px 4px;
   display: flex;
   overflow: hidden;
 }
@@ -1428,7 +1428,7 @@
 .proy .prev-top {
   align-items: baseline;
   gap: 8px;
-  padding: 0 6px;
+  padding: 0;
   display: flex;
 }
 
@@ -1678,7 +1678,7 @@
 
 .proy .cap {
   color: var(--muted);
-  padding: 0 2px;
+  padding: 0;
   font-size: 13px;
   line-height: 1.5;
 }

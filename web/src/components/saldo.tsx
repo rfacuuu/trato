@@ -36,7 +36,9 @@ export default function Saldo({ hero = false }: { hero?: boolean }) {
       <div className="saldo-legend">
         <span>
           <i className="dot on" />
-          {cuenta ? `${cuenta.nombre} · ${corta(cuenta.direccion)}` : "sin cuenta"}
+          <span className="saldo-cuenta">
+            {cuenta ? `${cuenta.nombre} · ${corta(cuenta.direccion)}` : "sin cuenta"}
+          </span>
         </span>
         <span className="saldo-red">Stellar testnet</span>
       </div>

@@ -12051,7 +12051,10 @@ function Saldo({ hero = false }) {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("i", {
                                 className: "dot on"
                             }),
-                            cuenta ? `${cuenta.nombre} · ${corta(cuenta.direccion)}` : "sin cuenta"
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                className: "saldo-cuenta",
+                                children: cuenta ? `${cuenta.nombre} · ${corta(cuenta.direccion)}` : "sin cuenta"
+                            })
                         ]
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
