@@ -1,0 +1,5 @@
+:HL["/trato/redesign/_next/static/chunks/1b6uityl5t1j3.css","style"]
+:HL["/trato/redesign/_next/static/chunks/15sl6sqxi7x_h.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"proyectos","h":96,"c":"$Q2"}]]
+0:{"b":"_J9-VYu3EMzvLYIUU2Uqn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
