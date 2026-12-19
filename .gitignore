@@ -5,3 +5,16 @@ target/
 node_modules/
 .next/
 out/
+
+# scripts locales de capturas y pruebas (no van al repo)
+web/cap*.mjs
+web/dbg*.mjs
+web/diag.mjs
+web/ev.mjs
+web/flow*.mjs
+web/probe*.mjs
+web/shot*.mjs
+web/t.mjs
+web/t2.mjs
+web/t3.mjs
+worker/.wrangler/
