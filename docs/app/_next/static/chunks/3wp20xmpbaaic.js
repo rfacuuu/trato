@@ -13651,6 +13651,7 @@ const Close = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__1["f"])(
 });
 ;
 const __TURBOPACK__default__export__1 = Close;
+/** Enviar: the admin side. Price, who gets paid and how much, and the deal the model draws. */ var __TURBOPACK__imported__module__34428__ = __turbopack_context__.i(34428);
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/plus.js [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__91591__2 = __TURBOPACK__imported__module__91591__;
@@ -13687,6 +13688,7 @@ const Plus = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__2["f"])("
 ;
 const __TURBOPACK__default__export__2 = Plus;
 var __TURBOPACK__imported__module__71645__6 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71081__ = __turbopack_context__.i(71081);
 // MERGED MODULE: [project]/src/components/sheet-view.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__8 = __TURBOPACK__imported__module__43476__;
@@ -13859,38 +13861,96 @@ function claimProgram(delivery, wallet) {
 ;
 ;
 ;
+;
 function Enviar({ onFollow }) {
     const [work, setWork] = (0, __TURBOPACK__imported__module__71645__6["useState"])("");
     const [price, setPrice] = (0, __TURBOPACK__imported__module__71645__6["useState"])("");
     const [parts, setParts] = (0, __TURBOPACK__imported__module__71645__6["useState"])([
         {
-            wallet: "",
+            nombre: "",
             pct: "60"
         },
         {
-            wallet: "",
+            nombre: "",
             pct: "40"
         }
     ]);
+    const [aviso, setAviso] = (0, __TURBOPACK__imported__module__71645__6["useState"])(null);
     const drawer = useDrawer();
     const total = parts.reduce((sum, part)=>sum + (Number(part.pct) || 0), 0);
-    const ready = work.trim().length > 0 && Number(price) > 0 && parts.length > 0 && total === 100 && !drawer.streaming;
+    const aprobadas = parts.filter((part)=>part.inv?.estado === "aprobada").length;
+    const faltan = parts.length - aprobadas;
+    const ready = work.trim().length > 0 && Number(price) > 0 && parts.length > 0 && total === 100 && faltan === 0 && !drawer.streaming;
     function update(index, patch) {
         setParts((current)=>current.map((part, at)=>at === index ? {
                     ...part,
                     ...patch
                 } : part));
     }
+    async function invitar(index) {
+        const part = parts[index];
+        if (!part.nombre.trim()) {
+            update(index, {
+                error: "Ponele un nombre primero"
+            });
+            return;
+        }
+        update(index, {
+            creando: true,
+            error: undefined
+        });
+        try {
+            const inv = await (0, __TURBOPACK__imported__module__71081__["B"])({
+                trabajo: work.trim() || "un trato",
+                precio: price || "0",
+                moneda: "USDC",
+                creador: "Facundo",
+                persona: {
+                    nombre: part.nombre.trim(),
+                    pct: Number(part.pct) || 0
+                }
+            });
+            update(index, {
+                inv,
+                creando: false
+            });
+        } catch (problema) {
+            update(index, {
+                creando: false,
+                error: problema instanceof Error ? problema.message : "No pude crear la invitación"
+            });
+        }
+    }
+    async function aprobar(index) {
+        const inv = parts[index].inv;
+        if (!inv) return;
+        try {
+            const actualizada = await (0, __TURBOPACK__imported__module__71081__["q"])(inv.id, true);
+            update(index, {
+                inv: {
+                    ...inv,
+                    ...actualizada
+                }
+            });
+        } catch (problema) {
+            update(index, {
+                error: problema instanceof Error ? problema.message : "No pude aprobarla"
+            });
+        }
+    }
     function build() {
         if (!(0, __TURBOPACK__imported__module__80246__2["d"])() && !(0, __TURBOPACK__imported__module__80246__2["x"])()) {
             void drawer.show(draftProgram({
                 work,
                 price,
-                parts
+                parts: parts.map((p)=>({
+                        wallet: p.inv?.direccion ?? "",
+                        pct: p.pct
+                    }))
             }));
             return;
         }
-        const split = parts.map((part, index)=>`${part.wallet.trim() || `Colaborador ${index + 1}`} ${part.pct}%`).join(", ");
+        const split = parts.map((part, index)=>`${part.nombre.trim() || `Colaborador ${index + 1}`} ${part.pct}% (${part.inv?.direccion ?? "sin dirección"})`).join(", ");
         void drawer.run(`Armá el trato: ${work.trim()} por ${price} USDC. Reparto: ${split}. Todavía no está en cadena.`);
     }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
@@ -13952,36 +14012,102 @@ function Enviar({ onFollow }) {
                         children: "Reparto"
                     }),
                     parts.map((part, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
-                            className: "part",
+                            className: "part-row",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("input", {
-                                    className: "mono",
-                                    value: part.wallet,
-                                    onChange: (event)=>update(index, {
-                                            wallet: event.target.value
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
+                                    className: "part",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("input", {
+                                            value: part.nombre,
+                                            onChange: (event)=>update(index, {
+                                                    nombre: event.target.value
+                                                }),
+                                            placeholder: "Nombre",
+                                            spellCheck: false
                                         }),
-                                    placeholder: "Dirección de Stellar",
-                                    spellCheck: false
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("input", {
+                                            className: "pct",
+                                            inputMode: "numeric",
+                                            value: part.pct,
+                                            onChange: (event)=>update(index, {
+                                                    pct: event.target.value.replace(/[^0-9]/g, "").slice(0, 3)
+                                                })
+                                        }),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
+                                            className: "pct-sign",
+                                            children: "%"
+                                        }),
+                                        parts.length > 1 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("button", {
+                                            className: "icon-btn",
+                                            onClick: ()=>setParts((current)=>current.filter((_, at)=>at !== index)),
+                                            "aria-label": "Sacar",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(Close, {
+                                                size: 16
+                                            })
+                                        }) : null
+                                    ]
                                 }),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("input", {
-                                    className: "pct",
-                                    inputMode: "numeric",
-                                    value: part.pct,
-                                    onChange: (event)=>update(index, {
-                                            pct: event.target.value.replace(/[^0-9]/g, "").slice(0, 3)
-                                        })
-                                }),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
-                                    className: "pct-sign",
-                                    children: "%"
-                                }),
-                                parts.length > 1 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("button", {
-                                    className: "icon-btn",
-                                    onClick: ()=>setParts((current)=>current.filter((_, at)=>at !== index)),
-                                    "aria-label": "Sacar",
-                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(Close, {
-                                        size: 16
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("div", {
+                                    className: "part-estado",
+                                    children: !part.inv ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("button", {
+                                        className: "link-btn",
+                                        disabled: part.creando,
+                                        onClick: ()=>void invitar(index),
+                                        children: part.creando ? "Creando el link…" : "Invitar"
+                                    }) : part.inv.estado === "aprobada" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("span", {
+                                        className: "chip-estado ok",
+                                        children: [
+                                            "Aprobada · ",
+                                            part.inv.direccion?.slice(0, 5),
+                                            "…",
+                                            part.inv.direccion?.slice(-4)
+                                        ]
+                                    }) : part.inv.estado === "cargada" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])(__TURBOPACK__imported__module__43476__7["Fragment"], {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
+                                                className: "chip-estado listo",
+                                                children: "Cargó su dirección"
+                                            }),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("button", {
+                                                className: "link-btn",
+                                                onClick: ()=>void aprobar(index),
+                                                children: "Aprobar"
+                                            })
+                                        ]
+                                    }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
+                                        className: "chip-estado falta",
+                                        children: "Falta que cargue la dirección"
                                     })
+                                }),
+                                part.inv && part.inv.estado !== "aprobada" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
+                                    className: "part-link",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("button", {
+                                            className: "link-btn",
+                                            onClick: ()=>{
+                                                void navigator.clipboard.writeText(part.inv?.url ?? "");
+                                                setAviso("Link copiado");
+                                                window.setTimeout(()=>setAviso(null), 1600);
+                                            },
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(__TURBOPACK__imported__module__34428__["f"], {
+                                                    size: 14
+                                                }),
+                                                " Copiar link"
+                                            ]
+                                        }),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("a", {
+                                            className: "link-btn",
+                                            href: (0, __TURBOPACK__imported__module__71081__["A"])(part.inv.url ?? "", part.nombre, work.trim() || "un trato", Number(part.pct) || 0),
+                                            target: "_blank",
+                                            rel: "noopener",
+                                            children: "Mandar por WhatsApp"
+                                        })
+                                    ]
+                                }) : null,
+                                part.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("p", {
+                                    className: "login-error",
+                                    children: part.error
                                 }) : null
                             ]
                         }, index)),
@@ -13993,7 +14119,7 @@ function Enviar({ onFollow }) {
                                 onClick: ()=>setParts((current)=>[
                                             ...current,
                                             {
-                                                wallet: "",
+                                                nombre: "",
                                                 pct: ""
                                             }
                                         ]),
@@ -14023,9 +14149,13 @@ function Enviar({ onFollow }) {
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(__TURBOPACK__imported__module__78291__1["f"], {
                         size: 18
                     }),
-                    "Armar el trato"
+                    faltan > 0 ? `Faltan ${faltan} ${faltan === 1 ? "dirección" : "direcciones"}` : "Armar el trato"
                 ]
             }),
+            aviso ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("div", {
+                className: "toast",
+                children: aviso
+            }) : null,
             drawer.content || drawer.streaming || drawer.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(SheetView, {
                 content: drawer.content,
                 streaming: drawer.streaming,

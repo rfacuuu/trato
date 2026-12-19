@@ -671,8 +671,8 @@ function stringifyError(error) {
 69552, 
 78291, 
 83653, 
+34428, 
 70793, 
-1502, 
 15284, 
 81266, 
 80246, 
@@ -1038,6 +1038,11 @@ const Copy = /* @__PURE__ */ createWonderIcon("Copy", {
 });
 ;
 const __TURBOPACK__default__export__7 = Copy;
+__turbopack_context__.s([
+    "f",
+    0,
+    Copy
+], 34428);
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/external-link.js [app-client] (ecmascript)
 ;
 ;
@@ -1080,130 +1085,10 @@ __turbopack_context__.s([
 var __TURBOPACK__imported__module__71645__2 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__74080__ = __turbopack_context__.i(74080);
 var __TURBOPACK__imported__module__43974__ = __turbopack_context__.i(43974);
-// MERGED MODULE: [project]/src/lib/accounts.ts [app-client] (ecmascript)
-;
-var __TURBOPACK__imported__module__71645__3 = __TURBOPACK__imported__module__71645__;
-"use client";
-;
-const CUENTAS = [
-    {
-        id: "demo",
-        nombre: "Cuenta demo",
-        detalle: "Para jurados · ya fondeada en testnet",
-        direccion: "GCOOYPF6UOJVGCKTPJCGMUGZ7RZEMXI2ZKG7ZUB4NRQFQDWAAXZEH572"
-    },
-    {
-        id: "mia",
-        nombre: "Mi cuenta",
-        detalle: "La que uso para probar los tratos",
-        direccion: "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI"
-    }
-];
-const CLAVE = "trato.sesion";
-const EVENTO = "trato-cuenta";
-function sesion() {
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    try {
-        const crudo = window.localStorage.getItem(CLAVE);
-        if (!crudo) return null;
-        const datos = JSON.parse(crudo);
-        if (!datos?.token || !CUENTAS.some((cuenta)=>cuenta.id === datos.cuenta)) return null;
-        return datos;
-    } catch  {
-        return null;
-    }
-}
-function guardarSesion(nueva) {
-    window.localStorage.setItem(CLAVE, JSON.stringify(nueva));
-    window.dispatchEvent(new Event(EVENTO));
-}
-function salir() {
-    window.localStorage.removeItem(CLAVE);
-    window.dispatchEvent(new Event(EVENTO));
-}
-function cuentaActual() {
-    const actual = sesion();
-    return actual ? CUENTAS.find((cuenta)=>cuenta.id === actual.cuenta) ?? null : null;
-}
-function useSesion() {
-    const [actual, setActual] = (0, __TURBOPACK__imported__module__71645__3["useState"])(null);
-    (0, __TURBOPACK__imported__module__71645__3["useEffect"])(()=>{
-        setActual(sesion());
-        const cambia = ()=>setActual(sesion());
-        window.addEventListener(EVENTO, cambia);
-        return ()=>window.removeEventListener(EVENTO, cambia);
-    }, []);
-    return actual;
-}
-function useCuenta() {
-    const actual = useSesion();
-    return actual ? CUENTAS.find((cuenta)=>cuenta.id === actual.cuenta) ?? null : null;
-}
-async function estadoJurado(token) {
-    const proxy = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
-    try {
-        const r = await fetch(`${proxy.replace(/\/+$/, "")}/admin/jurado`, {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        });
-        if (!r.ok) return null;
-        const cuerpo = await r.json();
-        return Boolean(cuerpo.activo);
-    } catch  {
-        return null;
-    }
-}
-async function cambiarJurado(token, activo) {
-    const proxy = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
-    try {
-        const r = await fetch(`${proxy.replace(/\/+$/, "")}/admin/jurado`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`
-            },
-            body: JSON.stringify({
-                activo
-            })
-        });
-        if (!r.ok) return null;
-        const cuerpo = await r.json();
-        return Boolean(cuerpo.activo);
-    } catch  {
-        return null;
-    }
-}
-__turbopack_context__.s([
-    "$",
-    0,
-    estadoJurado,
-    "N",
-    0,
-    cambiarJurado,
-    "c",
-    0,
-    salir,
-    "d",
-    0,
-    sesion,
-    "e",
-    0,
-    guardarSesion,
-    "s",
-    0,
-    cuentaActual,
-    "t",
-    0,
-    useSesion,
-    "z",
-    0,
-    useCuenta
-], 1502);
+var __TURBOPACK__imported__module__1502__ = __turbopack_context__.i(1502);
 // MERGED MODULE: [project]/src/lib/use-saldo.ts [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__71645__4 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__3 = __TURBOPACK__imported__module__71645__;
 // MERGED MODULE: [project]/src/lib/trato.ts [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__47167__ = /*#__PURE__*/ __turbopack_context__.i(47167);
@@ -1456,12 +1341,12 @@ __turbopack_context__.s([
 ;
 ;
 function useSaldo(direccion) {
-    const [saldo, setSaldo] = (0, __TURBOPACK__imported__module__71645__4["useState"])({
+    const [saldo, setSaldo] = (0, __TURBOPACK__imported__module__71645__3["useState"])({
         monto: null,
         simbolo: "",
         estado: "cargando"
     });
-    (0, __TURBOPACK__imported__module__71645__4["useEffect"])(()=>{
+    (0, __TURBOPACK__imported__module__71645__3["useEffect"])(()=>{
         if (!direccion) return;
         let vivo = true;
         setSaldo((previo)=>({
@@ -1701,14 +1586,14 @@ __turbopack_context__.s([
 const REPO = "https://github.com/rfacuuu/trato";
 function Account1({ onClose }) {
     const proxy = hasProxy();
-    const cuenta = useCuenta();
-    const sesionActual = useSesion();
+    const cuenta = (0, __TURBOPACK__imported__module__1502__["z"])();
+    const sesionActual = (0, __TURBOPACK__imported__module__1502__["t"])();
     const [jurado, setJurado] = (0, __TURBOPACK__imported__module__71645__2["useState"])(null);
     const [cambiando, setCambiando] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
     (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
         if (sesionActual?.cuenta !== "mia") return;
         let vivo = true;
-        void estadoJurado(sesionActual.token).then((valor)=>{
+        void (0, __TURBOPACK__imported__module__1502__["$"])(sesionActual.token).then((valor)=>{
             if (vivo) setJurado(valor);
         });
         return ()=>{
@@ -1755,9 +1640,9 @@ function Account1({ onClose }) {
             alive = false;
         };
     }, []);
-    function salir1() {
+    function salir() {
         saveKey("");
-        salir();
+        (0, __TURBOPACK__imported__module__1502__["c"])();
         const base = ("TURBOPACK compile-time value", "/trato/app") ?? "";
         window.location.href = `${base}/`;
     }
@@ -1900,7 +1785,7 @@ function Account1({ onClose }) {
                             onClick: async ()=>{
                                 if (!sesionActual || jurado === null) return;
                                 setCambiando(true);
-                                const nuevo = await cambiarJurado(sesionActual.token, !jurado);
+                                const nuevo = await (0, __TURBOPACK__imported__module__1502__["N"])(sesionActual.token, !jurado);
                                 setCambiando(false);
                                 if (nuevo !== null) setJurado(nuevo);
                             },
@@ -1910,7 +1795,7 @@ function Account1({ onClose }) {
                 }) : null,
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
                     className: "profile-out",
-                    onClick: salir1,
+                    onClick: salir,
                     children: "Salir"
                 }),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("button", {
@@ -2212,7 +2097,7 @@ __turbopack_context__.s([
 ], 73761);
 // MERGED MODULE: [project]/src/lib/demo-store.ts [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__71645__5 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__4 = __TURBOPACK__imported__module__71645__;
 "use client";
 ;
 const KEY = "trato.demo.v3";
@@ -2363,7 +2248,7 @@ function commit(next) {
     subs.forEach((notify)=>notify());
 }
 function useDemo() {
-    return (0, __TURBOPACK__imported__module__71645__5["useSyncExternalStore"])((notify)=>{
+    return (0, __TURBOPACK__imported__module__71645__4["useSyncExternalStore"])((notify)=>{
         subs.add(notify);
         return ()=>subs.delete(notify);
     }, current, ()=>SEMILLA);
