@@ -12358,10 +12358,11 @@ function LatticeLoader({ status = "working", label = "Thinking", doneLabel = "Do
     ]);
     const active = status === "working" ? tick % (grid * grid) : -1;
     const lit = status === "done" ? doneColor : status === "error" ? errorColor : color;
-    const seconds = (status === "working" ? elapsed : frozen.current ?? elapsed).toFixed(1);
+    // En castellano el decimal va con coma y la unidad separada: "0,8 s".
+    const seconds = (status === "working" ? elapsed : frozen.current ?? elapsed).toFixed(1).replace(".", ",");
     const cells = order(pattern, grid);
     const radius = shape === "circle" ? "50%" : Math.max(1, Math.round(cellSize / 4));
-    const suffix = showTimer ? ` ${seconds}s` : "";
+    const suffix = showTimer ? ` ${seconds} s` : "";
     const text = status === "done" ? doneLabel + suffix : status === "error" ? errorLabel + suffix : label + suffix;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
         role: "status",
