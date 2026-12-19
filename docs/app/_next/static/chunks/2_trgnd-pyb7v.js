@@ -14165,7 +14165,14 @@ function Shell() {
     const [tab, setTab] = (0, __TURBOPACK__imported__module__71645__["useState"])("inicio");
     // La cuenta se elige una vez y queda en el navegador; sin cuenta, la app no arranca.
     const [cuenta, setCuenta] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
-    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>setCuenta((0, __TURBOPACK__imported__module__1502__3["s"])()), []);
+    // La puerta se dibuja recién cuando React ya está enganchado: si sale en el HTML estático,
+    // el botón se ve pero el toque no hace nada hasta que hidrata (en el celular eso se siente
+    // como que el login no responde).
+    const [montado, setMontado] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
+    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
+        setCuenta((0, __TURBOPACK__imported__module__1502__3["s"])());
+        setMontado(true);
+    }, []);
     const [pending, setPending] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
     // /?tab=enviar comes from the Proyectos screens' own navbar.
     (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
@@ -14282,9 +14289,9 @@ function Shell() {
                 active: tab,
                 onSelect: setTab
             }),
-            cuenta ? null : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Login, {
+            montado && !cuenta ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Login, {
                 onPick: setCuenta
-            })
+            }) : null
         ]
     });
 }

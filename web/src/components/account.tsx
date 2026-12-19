@@ -132,7 +132,10 @@ export default function Account({ onClose }: { onClose: () => void }) {
             <button
               key={opcion.id}
               className={opcion.id === cuenta?.id ? "cuenta-op on" : "cuenta-op"}
-              onClick={() => elegirCuenta(opcion.id)}
+              onClick={() => {
+                elegirCuenta(opcion.id);
+                onClose();
+              }}
             >
               {opcion.nombre}
             </button>

@@ -24,7 +24,14 @@ export default function Shell() {
   const [tab, setTab] = useState<AppTab>("inicio");
   // La cuenta se elige una vez y queda en el navegador; sin cuenta, la app no arranca.
   const [cuenta, setCuenta] = useState<Cuenta | null>(null);
-  useEffect(() => setCuenta(cuentaActual()), []);
+  // La puerta se dibuja recién cuando React ya está enganchado: si sale en el HTML estático,
+  // el botón se ve pero el toque no hace nada hasta que hidrata (en el celular eso se siente
+  // como que el login no responde).
+  const [montado, setMontado] = useState(false);
+  useEffect(() => {
+    setCuenta(cuentaActual());
+    setMontado(true);
+  }, []);
 
   const [pending, setPending] = useState<string | null>(null);
 
@@ -92,7 +99,7 @@ export default function Shell() {
 
       <Tabbar active={tab} onSelect={setTab} />
 
-      {cuenta ? null : <Login onPick={setCuenta} />}
+      {montado && !cuenta ? <Login onPick={setCuenta} /> : null}
     </div>
   );
 }

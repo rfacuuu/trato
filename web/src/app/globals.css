@@ -633,13 +633,16 @@ a.tab.on { color: var(--accent); }
 .cuenta-op {
   flex: 1; height: 40px; border: 0; border-radius: 999px; background: #f6f6f8;
   color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .cuenta-op.on { background: var(--accent-soft); color: var(--accent); }
 
 /* ---------- puerta de entrada: dos cuentas de testnet ---------- */
 
 .login-velo { background: rgba(16, 17, 20, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.sheet.login { gap: 10px; padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+/* Sin scroll interno: en iOS el primer toque en un contenedor scrolleable se consume al
+   frenar el scroll, y el botón parecía no responder. La hoja del login entra entera. */
+.sheet.login { gap: 10px; padding-bottom: calc(22px + env(safe-area-inset-bottom)); overflow: visible; }
 .login-head { display: flex; align-items: center; gap: 12px; padding: 4px 0 10px; }
 .login-mark {
   width: 42px; height: 42px; border-radius: 50%; background: var(--accent); color: #fff;
@@ -649,6 +652,7 @@ a.tab.on { color: var(--accent); }
   display: flex; flex-direction: column; gap: 2px; text-align: left; width: 100%;
   background: #f6f6f8; border: 0; border-radius: 20px; padding: 14px 16px; cursor: pointer;
   font: inherit; color: var(--ink);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .login-cuenta:active { transform: scale(0.995); }
 .login-nombre { font-size: 15.5px; font-weight: 650; letter-spacing: -0.01em; }

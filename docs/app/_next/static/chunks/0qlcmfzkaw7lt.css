@@ -1128,6 +1128,8 @@ a.tab.on {
   color: var(--ink);
   font: inherit;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   background: #f6f6f8;
   border: 0;
   border-radius: 999px;
@@ -1150,6 +1152,7 @@ a.tab.on {
 .sheet.login {
   padding-bottom: calc(22px + env(safe-area-inset-bottom));
   gap: 10px;
+  overflow: visible;
 }
 
 .login-head {
@@ -1176,6 +1179,8 @@ a.tab.on {
   width: 100%;
   font: inherit;
   color: var(--ink);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   background: #f6f6f8;
   border: 0;
   border-radius: 20px;

@@ -1805,7 +1805,10 @@ function Account1({ onClose }) {
                     className: "cuenta-cambiar",
                     children: CUENTAS.map((opcion)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
                             className: opcion.id === cuenta?.id ? "cuenta-op on" : "cuenta-op",
-                            onClick: ()=>elegirCuenta(opcion.id),
+                            onClick: ()=>{
+                                elegirCuenta(opcion.id);
+                                onClose();
+                            },
                             children: opcion.nombre
                         }, opcion.id))
                 }),
