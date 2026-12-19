@@ -10,6 +10,8 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { GithubMark, StellarMark, UsdcMark } from "@/components/marks";
+import { CUENTAS, elegirCuenta, salir as salirCuenta, useCuenta } from "@/lib/accounts";
+import { useSaldo } from "@/lib/use-saldo";
 import { hasProxy, MODEL, saveKey, storedKey } from "@/lib/demo";
 import { CONTRACT_ID, EXPLORER_CONTRACT, readToken } from "@/lib/trato";
 
@@ -17,6 +19,8 @@ const REPO = "https://github.com/rfacuuu/trato";
 
 export default function Account({ onClose }: { onClose: () => void }) {
   const proxy = hasProxy();
+  const cuenta = useCuenta();
+  const { monto, simbolo, estado } = useSaldo(cuenta?.direccion);
   const [draft, setDraft] = useState("");
   const [saved, setSaved] = useState(false);
   const [open, setOpen] = useState(false);
@@ -59,9 +63,13 @@ export default function Account({ onClose }: { onClose: () => void }) {
 
   function salir() {
     saveKey("");
+    salirCuenta();
     const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
     window.location.href = `${base}/`;
   }
+
+  const saldoTexto =
+    estado === "error" ? "sin datos" : monto === null ? "—" : `${monto.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${simbolo}`;
 
   if (!montado) return null;
 
@@ -85,19 +93,50 @@ export default function Account({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="sheet-row">
-          <span className="sheet-k">Wallet</span>
+          <span className="sheet-k">Cuenta</span>
           <span className="sheet-v row-mark">
-            <Card size={16} />
-            no conectada
+            <StellarMark size={16} />
+            {cuenta ? cuenta.nombre : "sin cuenta"}
           </span>
         </div>
 
         <div className="sheet-row">
-          <span className="sheet-k">Moneda</span>
+          <span className="sheet-k">Dirección</span>
+          <button
+            className="sheet-v mono copy-row"
+            onClick={() => void navigator.clipboard.writeText(cuenta?.direccion ?? "")}
+          >
+            {cuenta ? `${cuenta.direccion.slice(0, 6)}…${cuenta.direccion.slice(-6)}` : "—"}
+            <Copy size={14} />
+          </button>
+        </div>
+
+        <div className="sheet-row">
+          <span className="sheet-k">Saldo</span>
           <span className="sheet-v row-mark">
-            {moneda === "USDC" ? <UsdcMark size={16} /> : null}
-            {moneda}
+            {simbolo === "USDC" ? <UsdcMark size={16} /> : null}
+            {saldoTexto}
           </span>
+        </div>
+
+        <div className="sheet-row">
+          <span className="sheet-k">Red</span>
+          <span className="sheet-v row-mark">
+            <StellarMark size={16} />
+            Stellar testnet
+          </span>
+        </div>
+
+        <div className="cuenta-cambiar">
+          {CUENTAS.map((opcion) => (
+            <button
+              key={opcion.id}
+              className={opcion.id === cuenta?.id ? "cuenta-op on" : "cuenta-op"}
+              onClick={() => elegirCuenta(opcion.id)}
+            >
+              {opcion.nombre}
+            </button>
+          ))}
         </div>
 
         <button className="profile-out" onClick={salir}>

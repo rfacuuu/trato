@@ -594,7 +594,9 @@ a.tab.on { color: var(--accent); }
 .hero-saldo .saldo-total { color: #fff; font-size: 46px; line-height: 1; letter-spacing: -0.045em; }
 .hero-saldo .saldo-bar { height: 6px; background: rgba(255, 255, 255, 0.28); }
 .hero-saldo .saldo-bar .on { background: #fff; }
-.hero-saldo .saldo-legend { color: rgba(255, 255, 255, 0.82); font-size: 12.5px; }
+.hero-saldo .saldo-legend { color: rgba(255, 255, 255, 0.82); font-size: 12.5px; justify-content: space-between; }
+.hero-saldo .saldo-moneda { font-size: 15px; font-weight: 600; letter-spacing: 0; margin-left: 8px; color: rgba(255, 255, 255, 0.85); }
+.hero-saldo .saldo-red { color: rgba(255, 255, 255, 0.62); font-size: 12px; }
 .hero-saldo .saldo-legend b { color: #fff; }
 .hero-saldo .dot.on { background: #fff; }
 .hero-saldo .dot.off { background: rgba(255, 255, 255, 0.45); }
@@ -624,6 +626,35 @@ a.tab.on { color: var(--accent); }
 .hist-nm { font-size: 14.5px; font-weight: 650; letter-spacing: -0.02em; }
 .hist-sub { font-size: 12px; color: var(--muted); }
 .hist-amt { font-size: 14.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* ---------- cuenta elegida: saldo y cambio de cuenta ---------- */
+
+.cuenta-cambiar { display: flex; gap: 8px; margin: 4px 0 2px; }
+.cuenta-op {
+  flex: 1; height: 40px; border: 0; border-radius: 999px; background: #f6f6f8;
+  color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.cuenta-op.on { background: var(--accent-soft); color: var(--accent); }
+
+/* ---------- puerta de entrada: dos cuentas de testnet ---------- */
+
+.login-velo { background: rgba(16, 17, 20, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sheet.login { gap: 10px; padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+.login-head { display: flex; align-items: center; gap: 12px; padding: 4px 0 10px; }
+.login-mark {
+  width: 42px; height: 42px; border-radius: 50%; background: var(--accent); color: #fff;
+  display: grid; place-items: center; flex: none;
+}
+.login-cuenta {
+  display: flex; flex-direction: column; gap: 2px; text-align: left; width: 100%;
+  background: #f6f6f8; border: 0; border-radius: 20px; padding: 14px 16px; cursor: pointer;
+  font: inherit; color: var(--ink);
+}
+.login-cuenta:active { transform: scale(0.995); }
+.login-nombre { font-size: 15.5px; font-weight: 650; letter-spacing: -0.01em; }
+.login-detalle { font-size: 12.5px; color: var(--muted); }
+.login-dir { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.login-pie { margin: 6px 2px 0; font-size: 11.5px; color: var(--muted); }
 
 /* ---------- account sheet ---------- */
 

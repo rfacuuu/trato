@@ -121,6 +121,26 @@ export async function readToken(): Promise<TokenInfo> {
 }
 
 
+/** El saldo real de una cuenta en el token del contrato, leído de la cadena. */
+export async function readBalance(address: string): Promise<{ monto: number; simbolo: string; bruto: string }> {
+  const token = await readToken();
+  const server = new StellarSdk.rpc.Server(RPC_URL);
+  const account = new StellarSdk.Account(READ_SOURCE, "0");
+  const tx = new StellarSdk.TransactionBuilder(account, {
+    fee: "1000000",
+    networkPassphrase: StellarSdk.Networks.TESTNET,
+  })
+    .addOperation(new StellarSdk.Contract(token.address).call("balance", new StellarSdk.Address(address).toScVal()))
+    .setTimeout(30)
+    .build();
+  const sim = await server.simulateTransaction(tx);
+  if ("error" in sim && sim.error) throw new Error(String(sim.error));
+  const retval = (sim as { result?: { retval?: unknown } }).result?.retval;
+  if (!retval) throw new Error("el token no devolvió saldo");
+  const bruto = BigInt(String(StellarSdk.scValToNative(retval as StellarSdk.xdr.ScVal)));
+  return { monto: Number(bruto) / 10 ** token.decimals, simbolo: token.symbol, bruto: bruto.toString() };
+}
+
 export type Actividad = {
   tipo: "creada" | "pagada" | "cobrada" | "cerrada" | "devuelta";
   entrega: number;

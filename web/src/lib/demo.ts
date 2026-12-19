@@ -112,11 +112,26 @@ export async function generateLive(
 ): Promise<string> {
   if (!PROXY && !storedKey()) throw new Error("no key");
 
-  const response = await fetch(endpoint(), {
-    method: "POST",
-    headers: headers(),
-    body: body(question, system, true),
-  });
+  // Un corte de red en el primer intento no debería costar la pantalla: se reintenta una vez.
+  // (Si el worker rechaza el origen, el navegador también lo reporta como error de red.)
+  async function pedir(): Promise<Response> {
+    try {
+      return await fetch(endpoint(), {
+        method: "POST",
+        headers: headers(),
+        body: body(question, system, true),
+      });
+    } catch (error) {
+      await new Promise((listo) => setTimeout(listo, 700));
+      return fetch(endpoint(), {
+        method: "POST",
+        headers: headers(),
+        body: body(question, system, true),
+      });
+    }
+  }
+
+  const response = await pedir();
 
   if (!response.ok) {
     const detail = await response.text();

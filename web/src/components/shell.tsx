@@ -10,16 +10,21 @@ import { useCallback, useEffect, useState } from "react";
 
 import { Tabbar, Topbar, type AppTab } from "@/components/chrome";
 import ProyectosStrip from "@/components/proyectos-strip";
+import Login from "@/components/login";
 import Saldo from "@/components/saldo";
 import Historial from "@/components/historial";
 import AgentView from "@/components/agent";
 import Enviar from "@/components/enviar";
 import Recibir from "@/components/recibir";
 import { StellarMark, UsdcMark } from "@/components/marks";
+import { cuentaActual, type Cuenta } from "@/lib/accounts";
 
 
 export default function Shell() {
   const [tab, setTab] = useState<AppTab>("inicio");
+  // La cuenta se elige una vez y queda en el navegador; sin cuenta, la app no arranca.
+  const [cuenta, setCuenta] = useState<Cuenta | null>(null);
+  useEffect(() => setCuenta(cuentaActual()), []);
 
   const [pending, setPending] = useState<string | null>(null);
 
@@ -87,6 +92,7 @@ export default function Shell() {
 
       <Tabbar active={tab} onSelect={setTab} />
 
+      {cuenta ? null : <Login onPick={setCuenta} />}
     </div>
   );
 }
