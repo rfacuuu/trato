@@ -197,7 +197,7 @@ export default function Proyectos() {
                 style={{ display: "flex", alignItems: "center", width: "100%", gap: 10, padding: "14px 6px", border: 0, borderTop: "1px solid #ececf1", background: "transparent", fontSize: 15, fontWeight: 550, color: "#101114", textAlign: "left", cursor: "pointer" }}
               >
                 <span style={{ flex: 1 }}>{texto}</span>
-                <svg className="i sm" style={{ color: "#6e7079" }}><use href="#i-caret-right" /></svg>
+                <svg viewBox="0 0 24 24" style={{ width: 18, height: 18, color: "#6e7079", flex: "none" }}><use href="#i-caret-right" /></svg>
               </button>
             ))}
           </div>

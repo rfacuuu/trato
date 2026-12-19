@@ -6661,9 +6661,12 @@ function Proyectos() {
                                         children: texto
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("svg", {
-                                        className: "i sm",
+                                        viewBox: "0 0 24 24",
                                         style: {
-                                            color: "#6e7079"
+                                            width: 18,
+                                            height: 18,
+                                            color: "#6e7079",
+                                            flex: "none"
                                         },
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("use", {
                                             href: "#i-caret-right"
