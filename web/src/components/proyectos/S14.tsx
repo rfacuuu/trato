@@ -49,14 +49,6 @@ export default function S14() {
       <span>Si no respondés en 5 días el colaborador recibe un aviso y puede recordártelo. La plata no se libera sola.</span>
     </div>
   </main>
-
-  <nav className="tabbar">
-    <button className="tab"><svg className="i"><use href="#i-house"/></svg><span>Inicio</span></button>
-    <button className="tab"><svg className="i"><use href="#i-paper-plane-tilt"/></svg><span>Enviar</span></button>
-    <button className="tab"><svg className="i"><use href="#i-download-simple"/></svg><span>Recibir</span></button>
-    <button className="tab on"><svg className="i"><use href="#i-users-three"/></svg><span>Proyectos</span></button>
-    <button className="tab"><svg className="i"><use href="#i-robot"/></svg><span>Agente</span></button>
-  </nav>
 </section>
 
   );

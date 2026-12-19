@@ -65,14 +65,6 @@ export default function S26() {
       <span>Una entrega solo se puede cancelar mientras nadie cobró. Si alguien ya cobró su parte, el reembolso no está disponible.</span>
     </div>
   </main>
-
-  <nav className="tabbar">
-    <button className="tab"><svg className="i"><use href="#i-house"/></svg><span>Inicio</span></button>
-    <button className="tab"><svg className="i"><use href="#i-paper-plane-tilt"/></svg><span>Enviar</span></button>
-    <button className="tab"><svg className="i"><use href="#i-download-simple"/></svg><span>Recibir</span></button>
-    <button className="tab on"><svg className="i"><use href="#i-users-three"/></svg><span>Proyectos</span></button>
-    <button className="tab"><svg className="i"><use href="#i-robot"/></svg><span>Agente</span></button>
-  </nav>
 </section>
 
   );

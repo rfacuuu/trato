@@ -62,14 +62,6 @@ export default function S25() {
       <span>Preferimos mostrarte un dato viejo y marcado antes que un número inventado. Los botones de plata quedan apagados hasta que la lectura vuelva.</span>
     </div>
   </main>
-
-  <nav className="tabbar">
-    <button className="tab"><svg className="i"><use href="#i-house"/></svg><span>Inicio</span></button>
-    <button className="tab"><svg className="i"><use href="#i-paper-plane-tilt"/></svg><span>Enviar</span></button>
-    <button className="tab"><svg className="i"><use href="#i-download-simple"/></svg><span>Recibir</span></button>
-    <button className="tab on"><svg className="i"><use href="#i-users-three"/></svg><span>Proyectos</span></button>
-    <button className="tab"><svg className="i"><use href="#i-robot"/></svg><span>Agente</span></button>
-  </nav>
 </section>
 
   );

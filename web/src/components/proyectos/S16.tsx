@@ -67,14 +67,6 @@ export default function S16() {
       <span>Cada parte se libera cuando aprobás la entrega de esa persona. El reparto no cambia sin tu firma.</span>
     </div>
   </main>
-
-  <nav className="tabbar">
-    <button className="tab"><svg className="i"><use href="#i-house"/></svg><span>Inicio</span></button>
-    <button className="tab"><svg className="i"><use href="#i-paper-plane-tilt"/></svg><span>Enviar</span></button>
-    <button className="tab"><svg className="i"><use href="#i-download-simple"/></svg><span>Recibir</span></button>
-    <button className="tab on"><svg className="i"><use href="#i-users-three"/></svg><span>Proyectos</span></button>
-    <button className="tab"><svg className="i"><use href="#i-robot"/></svg><span>Agente</span></button>
-  </nav>
 </section>
 
   );

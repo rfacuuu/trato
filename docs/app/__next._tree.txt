@@ -1,3 +1,3 @@
 :HL["/trato/app/_next/static/chunks/1ny1_a9rk-u3y.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"rwDSv9GwDb10VZXrZ9YKG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"CJkAgCIa3RUfrkYSd0o4u","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

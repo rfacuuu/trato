@@ -64,14 +64,6 @@ export default function S12() {
       <span>Si no responde en 5 días te avisamos. A los 10 días podés pedir que revise otro admin del proyecto. La plata no se libera sola.</span>
     </div>
   </main>
-
-  <nav className="tabbar">
-    <button className="tab"><svg className="i"><use href="#i-house"/></svg><span>Inicio</span></button>
-    <button className="tab"><svg className="i"><use href="#i-paper-plane-tilt"/></svg><span>Enviar</span></button>
-    <button className="tab"><svg className="i"><use href="#i-download-simple"/></svg><span>Recibir</span></button>
-    <button className="tab on"><svg className="i"><use href="#i-users-three"/></svg><span>Proyectos</span></button>
-    <button className="tab"><svg className="i"><use href="#i-robot"/></svg><span>Agente</span></button>
-  </nav>
 </section>
 
   );

@@ -1,11 +1,6 @@
 export default function S08() {
   return (
 <section className="screen" >
-  <header className="topbar">
-    <span className="brand">Trato</span>
-    <span className="spacer"></span>
-    <button className="avatar mono-av">FR</button>
-  </header>
 
   <main className="main">
     <div className="blocks">
@@ -54,13 +49,6 @@ export default function S08() {
       </div>
     </div>
   </main>
-
-  <nav className="tabbar four">
-    <button className="tab on"><svg className="i"><use href="#i-house"/></svg><span>Inicio</span></button>
-    <button className="tab"><svg className="i"><use href="#i-paper-plane-tilt"/></svg><span>Enviar</span></button>
-    <button className="tab"><svg className="i"><use href="#i-download-simple"/></svg><span>Recibir</span></button>
-    <button className="tab"><svg className="i"><use href="#i-robot"/></svg><span>Agente</span></button>
-  </nav>
 </section>
 
   );
