@@ -672,7 +672,6 @@ function stringifyError(error) {
 78291, 
 83653, 
 34428, 
-70793, 
 15284, 
 81266, 
 80246, 
@@ -1078,11 +1077,6 @@ const ExternalLink = /* @__PURE__ */ createWonderIcon("ExternalLink", {
 });
 ;
 const __TURBOPACK__default__export__8 = ExternalLink;
-__turbopack_context__.s([
-    "f",
-    0,
-    ExternalLink
-], 70793);
 var __TURBOPACK__imported__module__71645__2 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__74080__ = __turbopack_context__.i(74080);
 var __TURBOPACK__imported__module__43974__ = __turbopack_context__.i(43974);
@@ -2371,7 +2365,16 @@ function plata(n) {
         maximumFractionDigits: 2
     });
 }
+function plataUSDC(n) {
+    return n.toLocaleString("es-AR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }) + " USDC";
+}
 __turbopack_context__.s([
+    "B",
+    0,
+    plataUSDC,
     "_",
     0,
     plata,

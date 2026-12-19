@@ -14132,7 +14132,7 @@ function Enviar({ onFollow }) {
                 className: "field",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
-                        children: "Precio"
+                        children: "Precio en USDC"
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
                         className: "field-row",
@@ -14181,7 +14181,7 @@ function Enviar({ onFollow }) {
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("div", {
                                         className: "rep-t2",
-                                        children: Number(price) > 0 ? `${(0, __TURBOPACK__imported__module__52700__2["_"])(Number(price))} entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}` : `entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`
+                                        children: Number(price) > 0 ? `${(0, __TURBOPACK__imported__module__52700__2["B"])(Number(price))} entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}` : `entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`
                                     })
                                 ]
                             }),
@@ -14258,7 +14258,7 @@ function Enviar({ onFollow }) {
                                                             index === 0 ? "Admin" : "Colaborador",
                                                             " · cobra",
                                                             " ",
-                                                            (0, __TURBOPACK__imported__module__52700__2["_"])((Number(price) || 0) * (Number(part.pct) || 0) / 100)
+                                                            (0, __TURBOPACK__imported__module__52700__2["B"])((Number(price) || 0) * (Number(part.pct) || 0) / 100)
                                                         ]
                                                     })
                                                 ]
@@ -14430,17 +14430,9 @@ var __TURBOPACK__imported__module__71645__8 = __TURBOPACK__imported__module__716
 // MERGED MODULE: [project]/src/components/chain.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__10 = __TURBOPACK__imported__module__43476__;
-/**
- * La única línea de estado en vivo del Inicio: una entrega leída del contrato en testnet.
- * No es un proyecto de la lista, es la entrega de prueba del contrato; el texto lo dice y el
- * link lleva al explorer, no a otra pantalla de la app.
- */ var __TURBOPACK__imported__module__70793__ = __turbopack_context__.i(70793);
 var __TURBOPACK__imported__module__71645__9 = __TURBOPACK__imported__module__71645__;
-var __TURBOPACK__imported__module__43974__2 = __TURBOPACK__imported__module__43974__;
 var __TURBOPACK__imported__module__15284__6 = __TURBOPACK__imported__module__15284__;
 "use client";
-;
-;
 ;
 ;
 ;
@@ -14452,17 +14444,12 @@ const ESTADO = {
 };
 function ChainStrip() {
     const [delivery, setDelivery] = (0, __TURBOPACK__imported__module__71645__9["useState"])(null);
-    const [moneda, setMoneda] = (0, __TURBOPACK__imported__module__71645__9["useState"])("USDC");
     (0, __TURBOPACK__imported__module__71645__9["useEffect"])(()=>{
         (0, __TURBOPACK__imported__module__15284__6["L"])(1).then(setDelivery).catch(()=>setDelivery(null));
-        (0, __TURBOPACK__imported__module__15284__6["$"])().then((info)=>{
-            if (info.symbol) setMoneda(info.symbol);
-        }).catch(()=>{
-        /* si la cadena no responde queda la del despliegue */ });
     }, []);
     if (!delivery) return null;
     // price_usdc ya viene con el formato de acá (1.200,00): no hay que retocarlo.
-    const monto = "$" + delivery.price_usdc;
+    const monto = `${delivery.price_usdc} USDC`;
     const estado = ESTADO[delivery.status] ?? delivery.status;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("a", {
         className: "chain",
@@ -14481,36 +14468,24 @@ function ChainStrip() {
                             delivery.id
                         ]
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("span", {
                         className: "chain-amount",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])(__TURBOPACK__imported__module__43974__2["H"], {
-                                size: 15
-                            }),
-                            monto
-                        ]
+                        children: monto
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("span", {
                         className: delivery.status === "Closed" ? "chain-state ok" : "chain-state",
                         children: estado
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])(__TURBOPACK__imported__module__70793__["f"], {
-                        size: 14
                     })
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("span", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("span", {
                 className: "chain-note",
-                children: [
-                    "Del contrato de prueba en Stellar testnet, en ",
-                    moneda,
-                    " · se abre en el explorer"
-                ]
+                children: "Del contrato de prueba en Stellar testnet · se abre en el explorer"
             })
         ]
     });
 }
-var __TURBOPACK__imported__module__43974__3 = __TURBOPACK__imported__module__43974__;
+var __TURBOPACK__imported__module__43974__2 = __TURBOPACK__imported__module__43974__;
 var __TURBOPACK__imported__module__80246__3 = __TURBOPACK__imported__module__80246__;
 var __TURBOPACK__imported__module__15284__7 = __TURBOPACK__imported__module__15284__;
 "use client";
@@ -14568,7 +14543,7 @@ function Recibir({ onFollow }) {
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("span", {
                                 className: "unit",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(__TURBOPACK__imported__module__43974__3["_"], {
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(__TURBOPACK__imported__module__43974__2["_"], {
                                     size: 16
                                 })
                             })

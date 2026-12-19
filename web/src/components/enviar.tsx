@@ -19,7 +19,7 @@ import SplitBar, { rampa, textoSobre } from "@/components/split-bar";
 import { SheetView, useDrawer } from "@/components/sheet-view";
 import { UsdcMark } from "@/components/marks";
 import { hasProxy, storedKey } from "@/lib/demo";
-import { plata } from "@/lib/demo-store";
+import { plataUSDC } from "@/lib/demo-store";
 import { draftProgram } from "@/lib/compose";
 
 type Part = { nombre: string; pct: string; inv?: Invitacion; creando?: boolean; error?: string; cambio?: boolean };
@@ -224,7 +224,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
       </label>
 
       <label className="field">
-        <span>Precio</span>
+        <span>Precio en USDC</span>
         <div className="field-row">
           <input
             inputMode="decimal"
@@ -248,7 +248,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
             <div className="rep-asig">asignado</div>
             <div className="rep-t2">
               {Number(price) > 0
-                ? `${plata(Number(price))} entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`
+                ? `${plataUSDC(Number(price))} entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`
                 : `entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`}
             </div>
           </div>
@@ -293,7 +293,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
                   </div>
                   <div className="rep-rol">
                     {index === 0 ? "Admin" : "Colaborador"} · cobra{" "}
-                    {plata(((Number(price) || 0) * (Number(part.pct) || 0)) / 100)}
+                    {plataUSDC(((Number(price) || 0) * (Number(part.pct) || 0)) / 100)}
                   </div>
                 </div>
                 <label className="rep-campo">

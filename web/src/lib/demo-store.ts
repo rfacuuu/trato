@@ -231,3 +231,9 @@ export const demo = {
 export function plata(n: number): string {
   return "$" + n.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
+
+/* Los montos que son precio o pago del trato se dicen en USDC, con el nombre de la moneda:
+   la app cobra y paga en USDC y no hay que adivinarlo por el símbolo. */
+export function plataUSDC(n: number): string {
+  return n.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " USDC";
+}
