@@ -564,8 +564,10 @@ function S01() {
 var __TURBOPACK__imported__module__43476__3 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__83653__ = __turbopack_context__.i(83653);
 var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__14820__ = __turbopack_context__.i(14820);
 var __TURBOPACK__imported__module__52700__1 = __TURBOPACK__imported__module__52700__;
 "use client";
+;
 ;
 ;
 ;
@@ -576,13 +578,6 @@ const AV1 = [
     "av-c",
     "av-d",
     "av-e"
-];
-const COLORES = [
-    "#634ec1",
-    "#7a63d6",
-    "#9179e0",
-    "#a992ea",
-    "#c0aef1"
 ];
 function repartir(pcts, index, valor) {
     const objetivo = Math.max(0, Math.min(100, Math.round(valor)));
@@ -612,6 +607,7 @@ function S03() {
         proyecto.id
     ]);
     const suma = pcts.reduce((sum, pct)=>sum + pct, 0);
+    const COLORES = (0, __TURBOPACK__imported__module__14820__["j"])(proyecto.personas.length);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("section", {
         className: "screen",
         children: [

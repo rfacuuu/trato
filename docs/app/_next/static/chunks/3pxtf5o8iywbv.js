@@ -677,6 +677,7 @@ function stringifyError(error) {
 81266, 
 80246, 
 52700, 
+14820, 
 ((__turbopack_context__) => {
 
 
@@ -2340,6 +2341,175 @@ __turbopack_context__.s([
     0,
     demo
 ], 52700);
+// MERGED MODULE: [project]/src/components/split-bar.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__43476__2 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__71645__5 = __TURBOPACK__imported__module__71645__;
+"use client";
+;
+;
+const VIOLETA = [
+    0x63,
+    0x4e,
+    0xc1
+];
+const ROSA = [
+    0xc1,
+    0x40,
+    0x7f
+];
+function rampa(cantidad) {
+    if (cantidad <= 1) return [
+        "#634ec1"
+    ];
+    return Array.from({
+        length: cantidad
+    }, (_, indice)=>{
+        const paso = indice / (cantidad - 1);
+        const canales = VIOLETA.map((valor, canal)=>Math.round(valor + (ROSA[canal] - valor) * paso).toString(16).padStart(2, "0"));
+        return `#${canales.join("")}`;
+    });
+}
+function SplitBar({ partes, onRepartir, fina = false }) {
+    const barra = (0, __TURBOPACK__imported__module__71645__5["useRef"])(null);
+    const [ancho, setAncho] = (0, __TURBOPACK__imported__module__71645__5["useState"])(0);
+    const [arrastre, setArrastre] = (0, __TURBOPACK__imported__module__71645__5["useState"])(null);
+    (0, __TURBOPACK__imported__module__71645__5["useEffect"])(()=>{
+        const el = barra.current;
+        if (!el) return;
+        const medir = ()=>setAncho(el.getBoundingClientRect().width || 0);
+        medir();
+        const observador = new ResizeObserver(medir);
+        observador.observe(el);
+        return ()=>observador.disconnect();
+    }, []);
+    (0, __TURBOPACK__imported__module__71645__5["useEffect"])(()=>{
+        if (!arrastre) return;
+        const { indice, x, a, b } = arrastre;
+        const tope = a + b;
+        function mover(evento) {
+            if (!ancho) return;
+            const delta = (evento.clientX - x) / ancho * 100;
+            const nuevoA = Math.min(tope - 1, Math.max(1, Math.round(a + delta)));
+            onRepartir(indice, nuevoA, tope - nuevoA);
+        }
+        function soltar() {
+            setArrastre(null);
+        }
+        window.addEventListener("pointermove", mover);
+        window.addEventListener("pointerup", soltar);
+        window.addEventListener("pointercancel", soltar);
+        return ()=>{
+            window.removeEventListener("pointermove", mover);
+            window.removeEventListener("pointerup", soltar);
+            window.removeEventListener("pointercancel", soltar);
+        };
+    }, [
+        arrastre,
+        ancho,
+        onRepartir
+    ]);
+    const colores = rampa(partes.length);
+    const suma = partes.reduce((total, parte)=>total + (Number.isFinite(parte.pct) ? parte.pct : 0), 0);
+    const escala = suma > 100 ? 100 / suma : 1;
+    const falta = Math.max(0, 100 - suma);
+    const bloques = partes.map((parte, indice)=>{
+        const pct = Math.max(0, parte.pct) * escala;
+        return {
+            parte,
+            indice,
+            pct
+        };
+    });
+    let corrido = 0;
+    const posiciones = bloques.map((bloque)=>{
+        const desde = corrido;
+        corrido += bloque.pct;
+        return {
+            ...bloque,
+            desde
+        };
+    });
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+        className: `split${fina ? " fina" : ""}${arrastre ? " arrastrando" : ""}`,
+        ref: barra,
+        children: [
+            posiciones.map(({ parte, indice, pct, desde })=>{
+                const anchoPx = pct / 100 * ancho;
+                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+                    className: "split-bloque",
+                    style: {
+                        left: `${desde}%`,
+                        width: fina ? `calc(${pct}% - 3px)` : `${pct}%`,
+                        background: colores[indice % colores.length],
+                        minWidth: pct > 0 ? 4 : 0
+                    },
+                    children: [
+                        !fina && anchoPx > 64 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
+                            className: "split-nombre",
+                            children: parte.nombre || `Persona ${indice + 1}`
+                        }) : null,
+                        !fina && anchoPx > 26 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
+                            className: "split-pct",
+                            children: [
+                                Math.round(parte.pct),
+                                "%"
+                            ]
+                        }) : null
+                    ]
+                }, indice);
+            }),
+            falta > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
+                className: "split-falta",
+                style: {
+                    left: `${corrido}%`,
+                    width: `${falta}%`
+                },
+                children: ancho * (falta / 100) > 46 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
+                    children: [
+                        "Falta ",
+                        Math.round(falta),
+                        "%"
+                    ]
+                }) : null
+            }) : null,
+            posiciones.map(({ parte, indice, pct, desde })=>{
+                const siguiente = partes[indice + 1];
+                if (!siguiente || parte.fijo || siguiente.fijo) return null;
+                const frontera = desde + pct;
+                const tope = parte.pct + siguiente.pct;
+                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("button", {
+                    className: "split-asa",
+                    style: {
+                        left: `${frontera}%`
+                    },
+                    "aria-label": `Repartir entre ${parte.nombre || `persona ${indice + 1}`} y ${siguiente.nombre || `persona ${indice + 2}`}`,
+                    "aria-valuemin": 1,
+                    "aria-valuemax": Math.max(1, tope - 1),
+                    "aria-valuenow": Math.round(parte.pct),
+                    role: "separator",
+                    onPointerDown: (evento)=>{
+                        evento.preventDefault();
+                        setArrastre({
+                            indice,
+                            x: evento.clientX,
+                            a: parte.pct,
+                            b: siguiente.pct
+                        });
+                    }
+                }, `asa-${indice}`);
+            })
+        ]
+    });
+}
+__turbopack_context__.s([
+    "U",
+    0,
+    SplitBar,
+    "j",
+    0,
+    rampa
+], 14820);
 })]})(),25121,((__turbopack_context__, module, exports) => {
 
 module.exports = [

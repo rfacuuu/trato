@@ -3,10 +3,12 @@
 import { ChevronLeft } from "@wonder-design/icons-react";
 import { useEffect, useState } from "react";
 
+import { rampa } from "@/components/split-bar";
 import { demo, plata, useDemo } from "@/lib/demo-store";
 
 const AV = ["av-a", "av-b", "av-c", "av-d", "av-e"];
-const COLORES = ["#634ec1", "#7a63d6", "#9179e0", "#a992ea", "#c0aef1"];
+
+
 
 function repartir(pcts: number[], index: number, valor: number): number[] {
   const objetivo = Math.max(0, Math.min(100, Math.round(valor)));
@@ -37,6 +39,7 @@ export default function S03() {
   }, [proyecto.id]);
 
   const suma = pcts.reduce((sum, pct) => sum + pct, 0);
+  const COLORES = rampa(proyecto.personas.length);
 
   return (
 <section className="screen" >

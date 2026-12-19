@@ -1,4 +1,4 @@
 :HL["/trato/app/_next/static/chunks/1jocw_yqq507y.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"4yt5NiQBRNDKQLIeANpBn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"YNnYF0EU53D5yu6HSAhSi","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

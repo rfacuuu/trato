@@ -13689,172 +13689,12 @@ const Plus = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__2["f"])("
 const __TURBOPACK__default__export__2 = Plus;
 var __TURBOPACK__imported__module__71645__6 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__71081__ = __turbopack_context__.i(71081);
-// MERGED MODULE: [project]/src/components/split-bar.tsx [app-client] (ecmascript)
-;
-var __TURBOPACK__imported__module__43476__8 = __TURBOPACK__imported__module__43476__;
-var __TURBOPACK__imported__module__71645__7 = __TURBOPACK__imported__module__71645__;
-"use client";
-;
-;
-const VIOLETA = [
-    0x63,
-    0x4e,
-    0xc1
-];
-const ROSA = [
-    0xc1,
-    0x40,
-    0x7f
-];
-function rampa(cantidad) {
-    if (cantidad <= 1) return [
-        "#634ec1"
-    ];
-    return Array.from({
-        length: cantidad
-    }, (_, indice)=>{
-        const paso = indice / (cantidad - 1);
-        const canales = VIOLETA.map((valor, canal)=>Math.round(valor + (ROSA[canal] - valor) * paso).toString(16).padStart(2, "0"));
-        return `#${canales.join("")}`;
-    });
-}
-function SplitBar({ partes, onRepartir, fina = false }) {
-    const barra = (0, __TURBOPACK__imported__module__71645__7["useRef"])(null);
-    const [ancho, setAncho] = (0, __TURBOPACK__imported__module__71645__7["useState"])(0);
-    const [arrastre, setArrastre] = (0, __TURBOPACK__imported__module__71645__7["useState"])(null);
-    (0, __TURBOPACK__imported__module__71645__7["useEffect"])(()=>{
-        const el = barra.current;
-        if (!el) return;
-        const medir = ()=>setAncho(el.getBoundingClientRect().width || 0);
-        medir();
-        const observador = new ResizeObserver(medir);
-        observador.observe(el);
-        return ()=>observador.disconnect();
-    }, []);
-    (0, __TURBOPACK__imported__module__71645__7["useEffect"])(()=>{
-        if (!arrastre) return;
-        const { indice, x, a, b } = arrastre;
-        const tope = a + b;
-        function mover(evento) {
-            if (!ancho) return;
-            const delta = (evento.clientX - x) / ancho * 100;
-            const nuevoA = Math.min(tope - 1, Math.max(1, Math.round(a + delta)));
-            onRepartir(indice, nuevoA, tope - nuevoA);
-        }
-        function soltar() {
-            setArrastre(null);
-        }
-        window.addEventListener("pointermove", mover);
-        window.addEventListener("pointerup", soltar);
-        window.addEventListener("pointercancel", soltar);
-        return ()=>{
-            window.removeEventListener("pointermove", mover);
-            window.removeEventListener("pointerup", soltar);
-            window.removeEventListener("pointercancel", soltar);
-        };
-    }, [
-        arrastre,
-        ancho,
-        onRepartir
-    ]);
-    const colores = rampa(partes.length);
-    const suma = partes.reduce((total, parte)=>total + (Number.isFinite(parte.pct) ? parte.pct : 0), 0);
-    const escala = suma > 100 ? 100 / suma : 1;
-    const falta = Math.max(0, 100 - suma);
-    const bloques = partes.map((parte, indice)=>{
-        const pct = Math.max(0, parte.pct) * escala;
-        return {
-            parte,
-            indice,
-            pct
-        };
-    });
-    let corrido = 0;
-    const posiciones = bloques.map((bloque)=>{
-        const desde = corrido;
-        corrido += bloque.pct;
-        return {
-            ...bloque,
-            desde
-        };
-    });
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("div", {
-        className: `split${fina ? " fina" : ""}${arrastre ? " arrastrando" : ""}`,
-        ref: barra,
-        children: [
-            posiciones.map(({ parte, indice, pct, desde })=>{
-                const anchoPx = pct / 100 * ancho;
-                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("div", {
-                    className: "split-bloque",
-                    style: {
-                        left: `${desde}%`,
-                        width: fina ? `calc(${pct}% - 3px)` : `${pct}%`,
-                        background: colores[indice % colores.length],
-                        minWidth: pct > 0 ? 4 : 0
-                    },
-                    children: [
-                        !fina && anchoPx > 64 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("span", {
-                            className: "split-nombre",
-                            children: parte.nombre || `Persona ${indice + 1}`
-                        }) : null,
-                        !fina && anchoPx > 26 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("span", {
-                            className: "split-pct",
-                            children: [
-                                Math.round(parte.pct),
-                                "%"
-                            ]
-                        }) : null
-                    ]
-                }, indice);
-            }),
-            falta > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("div", {
-                className: "split-falta",
-                style: {
-                    left: `${corrido}%`,
-                    width: `${falta}%`
-                },
-                children: ancho * (falta / 100) > 46 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("span", {
-                    children: [
-                        "Falta ",
-                        Math.round(falta),
-                        "%"
-                    ]
-                }) : null
-            }) : null,
-            posiciones.map(({ parte, indice, pct, desde })=>{
-                const siguiente = partes[indice + 1];
-                if (!siguiente || parte.fijo || siguiente.fijo) return null;
-                const frontera = desde + pct;
-                const tope = parte.pct + siguiente.pct;
-                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("button", {
-                    className: "split-asa",
-                    style: {
-                        left: `${frontera}%`
-                    },
-                    "aria-label": `Repartir entre ${parte.nombre || `persona ${indice + 1}`} y ${siguiente.nombre || `persona ${indice + 2}`}`,
-                    "aria-valuemin": 1,
-                    "aria-valuemax": Math.max(1, tope - 1),
-                    "aria-valuenow": Math.round(parte.pct),
-                    role: "separator",
-                    onPointerDown: (evento)=>{
-                        evento.preventDefault();
-                        setArrastre({
-                            indice,
-                            x: evento.clientX,
-                            a: parte.pct,
-                            b: siguiente.pct
-                        });
-                    }
-                }, `asa-${indice}`);
-            })
-        ]
-    });
-}
+var __TURBOPACK__imported__module__14820__ = __turbopack_context__.i(14820);
 // MERGED MODULE: [project]/src/components/sheet-view.tsx [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__43476__9 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__43476__8 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__50765__1 = __TURBOPACK__imported__module__50765__;
-var __TURBOPACK__imported__module__71645__8 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__7 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__2567__1 = __TURBOPACK__imported__module__2567__;
 var __TURBOPACK__imported__module__80246__1 = __TURBOPACK__imported__module__80246__;
 "use client";
@@ -13865,9 +13705,9 @@ var __TURBOPACK__imported__module__80246__1 = __TURBOPACK__imported__module__802
 ;
 ;
 function SheetView({ content, streaming, error, onFollow }) {
-    const [toast, setToast] = (0, __TURBOPACK__imported__module__71645__8["useState"])(null);
-    const slotRef = (0, __TURBOPACK__imported__module__71645__8["useRef"])(null);
-    (0, __TURBOPACK__imported__module__71645__8["useEffect"])(()=>{
+    const [toast, setToast] = (0, __TURBOPACK__imported__module__71645__7["useState"])(null);
+    const slotRef = (0, __TURBOPACK__imported__module__71645__7["useRef"])(null);
+    (0, __TURBOPACK__imported__module__71645__7["useEffect"])(()=>{
         if (streaming || !content) return;
         slotRef.current?.scrollIntoView({
             behavior: "smooth",
@@ -13877,7 +13717,7 @@ function SheetView({ content, streaming, error, onFollow }) {
         streaming,
         content
     ]);
-    const onAction = (0, __TURBOPACK__imported__module__71645__8["useCallback"])((event)=>{
+    const onAction = (0, __TURBOPACK__imported__module__71645__7["useCallback"])((event)=>{
         const action = event;
         if (action.type === "Copy" && action.params?.text) {
             void navigator.clipboard.writeText(String(action.params.text));
@@ -13894,27 +13734,27 @@ function SheetView({ content, streaming, error, onFollow }) {
     }, [
         onFollow
     ]);
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsxs"])("div", {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("div", {
         className: "sheet-slot",
         ref: slotRef,
         children: [
-            error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsxs"])("div", {
+            error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("div", {
                 className: "t-error",
                 children: [
                     error,
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("span", {
                         className: "mono",
                         children: "pantalla de ejemplo; revisá la key del modelo"
                     })
                 ]
             }) : null,
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(__TURBOPACK__imported__module__50765__1["V"], {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])(__TURBOPACK__imported__module__50765__1["V"], {
                 response: content,
                 library: __TURBOPACK__imported__module__2567__1["f"],
                 isStreaming: streaming,
                 onAction: onAction
             }),
-            toast ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("div", {
+            toast ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("div", {
                 className: "toast",
                 children: toast
             }) : null
@@ -13922,17 +13762,17 @@ function SheetView({ content, streaming, error, onFollow }) {
     });
 }
 function useDrawer() {
-    const [content, setContent] = (0, __TURBOPACK__imported__module__71645__8["useState"])("");
-    const [streaming, setStreaming] = (0, __TURBOPACK__imported__module__71645__8["useState"])(false);
-    const [error, setError] = (0, __TURBOPACK__imported__module__71645__8["useState"])(null);
-    const show = (0, __TURBOPACK__imported__module__71645__8["useCallback"])(async (program)=>{
+    const [content, setContent] = (0, __TURBOPACK__imported__module__71645__7["useState"])("");
+    const [streaming, setStreaming] = (0, __TURBOPACK__imported__module__71645__7["useState"])(false);
+    const [error, setError] = (0, __TURBOPACK__imported__module__71645__7["useState"])(null);
+    const show = (0, __TURBOPACK__imported__module__71645__7["useCallback"])(async (program)=>{
         setError(null);
         setContent("");
         setStreaming(true);
         await (0, __TURBOPACK__imported__module__80246__1["t"])(program, setContent);
         setStreaming(false);
     }, []);
-    const run = (0, __TURBOPACK__imported__module__71645__8["useCallback"])(async (question)=>{
+    const run = (0, __TURBOPACK__imported__module__71645__7["useCallback"])(async (question)=>{
         setError(null);
         setContent("");
         setStreaming(true);
@@ -14346,7 +14186,7 @@ function Enviar({ onFollow }) {
                             })
                         ]
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(SplitBar, {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(__TURBOPACK__imported__module__14820__["U"], {
                         fina: true,
                         partes: parts.map((part)=>({
                                 nombre: part.nombre.trim(),
@@ -14360,7 +14200,7 @@ function Enviar({ onFollow }) {
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("b", {
                                         style: {
-                                            background: rampa(parts.length)[index % rampa(parts.length).length]
+                                            background: (0, __TURBOPACK__imported__module__14820__["j"])(parts.length)[index % (0, __TURBOPACK__imported__module__14820__["j"])(parts.length).length]
                                         }
                                     }),
                                     part.nombre.trim() || `Persona ${index + 1}`,
@@ -14381,7 +14221,7 @@ function Enviar({ onFollow }) {
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
                                                 className: "rep-av",
                                                 style: {
-                                                    background: rampa(parts.length)[index % rampa(parts.length).length]
+                                                    background: (0, __TURBOPACK__imported__module__14820__["j"])(parts.length)[index % (0, __TURBOPACK__imported__module__14820__["j"])(parts.length).length]
                                                 },
                                                 children: (part.nombre.trim()[0] ?? "?").toUpperCase()
                                             }),
@@ -14578,18 +14418,18 @@ function Enviar({ onFollow }) {
 }
 // MERGED MODULE: [project]/src/components/recibir.tsx [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__43476__10 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__43476__9 = __TURBOPACK__imported__module__43476__;
 /** Recibir: the collaborator side. Put your Stellar address and read what the contract says is yours. */ var __TURBOPACK__imported__module__69552__ = __turbopack_context__.i(69552);
-var __TURBOPACK__imported__module__71645__9 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__8 = __TURBOPACK__imported__module__71645__;
 // MERGED MODULE: [project]/src/components/chain.tsx [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__43476__11 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__43476__10 = __TURBOPACK__imported__module__43476__;
 /**
  * La única línea de estado en vivo del Inicio: una entrega leída del contrato en testnet.
  * No es un proyecto de la lista, es la entrega de prueba del contrato; el texto lo dice y el
  * link lleva al explorer, no a otra pantalla de la app.
  */ var __TURBOPACK__imported__module__70793__ = __turbopack_context__.i(70793);
-var __TURBOPACK__imported__module__71645__10 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__9 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__43974__2 = __TURBOPACK__imported__module__43974__;
 var __TURBOPACK__imported__module__15284__6 = __TURBOPACK__imported__module__15284__;
 "use client";
@@ -14605,9 +14445,9 @@ const ESTADO = {
     Refunded: "Devuelta"
 };
 function ChainStrip() {
-    const [delivery, setDelivery] = (0, __TURBOPACK__imported__module__71645__10["useState"])(null);
-    const [moneda, setMoneda] = (0, __TURBOPACK__imported__module__71645__10["useState"])("USDC");
-    (0, __TURBOPACK__imported__module__71645__10["useEffect"])(()=>{
+    const [delivery, setDelivery] = (0, __TURBOPACK__imported__module__71645__9["useState"])(null);
+    const [moneda, setMoneda] = (0, __TURBOPACK__imported__module__71645__9["useState"])("USDC");
+    (0, __TURBOPACK__imported__module__71645__9["useEffect"])(()=>{
         (0, __TURBOPACK__imported__module__15284__6["L"])(1).then(setDelivery).catch(()=>setDelivery(null));
         (0, __TURBOPACK__imported__module__15284__6["$"])().then((info)=>{
             if (info.symbol) setMoneda(info.symbol);
@@ -14617,42 +14457,42 @@ function ChainStrip() {
     if (!delivery) return null;
     const monto = "$" + delivery.price_usdc.replace(".", ",");
     const estado = ESTADO[delivery.status] ?? delivery.status;
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsxs"])("a", {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("a", {
         className: "chain",
         href: __TURBOPACK__imported__module__15284__6["_"],
         target: "_blank",
         rel: "noopener",
         title: "Abre el contrato en el explorer de Stellar",
         children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsxs"])("span", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("span", {
                 className: "chain-row",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsxs"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("span", {
                         className: "chain-id",
                         children: [
                             "Entrega #",
                             delivery.id
                         ]
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsxs"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("span", {
                         className: "chain-amount",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])(__TURBOPACK__imported__module__43974__2["H"], {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])(__TURBOPACK__imported__module__43974__2["H"], {
                                 size: 15
                             }),
                             monto
                         ]
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("span", {
                         className: delivery.status === "Closed" ? "chain-state ok" : "chain-state",
                         children: estado
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])(__TURBOPACK__imported__module__70793__["f"], {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])(__TURBOPACK__imported__module__70793__["f"], {
                         size: 14
                     })
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsxs"])("span", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("span", {
                 className: "chain-note",
                 children: [
                     "Del contrato de prueba en Stellar testnet, en ",
@@ -14677,11 +14517,11 @@ var __TURBOPACK__imported__module__15284__7 = __TURBOPACK__imported__module__152
 ;
 ;
 function Recibir({ onFollow }) {
-    const [wallet, setWallet] = (0, __TURBOPACK__imported__module__71645__9["useState"])("");
-    const [delivery, setDelivery] = (0, __TURBOPACK__imported__module__71645__9["useState"])(null);
+    const [wallet, setWallet] = (0, __TURBOPACK__imported__module__71645__8["useState"])("");
+    const [delivery, setDelivery] = (0, __TURBOPACK__imported__module__71645__8["useState"])(null);
     const drawer = useDrawer();
     const ready = wallet.trim().length >= 6 && !drawer.streaming;
-    (0, __TURBOPACK__imported__module__71645__9["useEffect"])(()=>{
+    (0, __TURBOPACK__imported__module__71645__8["useEffect"])(()=>{
         (0, __TURBOPACK__imported__module__15284__7["L"])(1).then(setDelivery).catch(()=>setDelivery(null));
     }, []);
     function read() {
@@ -14691,37 +14531,37 @@ function Recibir({ onFollow }) {
         }
         void drawer.run(`Mi wallet es ${wallet.trim()}. ¿Qué parte me toca de la entrega #${delivery?.id ?? 1} y ya la cobré?`);
     }
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("div", {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsxs"])("div", {
         className: "panel",
         children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("h1", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("h1", {
                 className: "screen-title",
                 children: "Recibir"
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("p", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("p", {
                 className: "screen-sub",
                 children: "Ponés tu dirección y el contrato te dice qué parte de la entrega es tuya y si ya la cobraste."
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])(ChainStrip, {}),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("label", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(ChainStrip, {}),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsxs"])("label", {
                 className: "field",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("span", {
                         children: "Tu dirección de Stellar"
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("div", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsxs"])("div", {
                         className: "field-row",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("input", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("input", {
                                 className: "mono",
                                 value: wallet,
                                 onChange: (event)=>setWallet(event.target.value),
                                 placeholder: "Pegá tu dirección",
                                 spellCheck: false
                             }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("span", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("span", {
                                 className: "unit",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])(__TURBOPACK__imported__module__43974__3["_"], {
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(__TURBOPACK__imported__module__43974__3["_"], {
                                     size: 16
                                 })
                             })
@@ -14729,18 +14569,18 @@ function Recibir({ onFollow }) {
                     })
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("button", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsxs"])("button", {
                 className: "primary-btn",
                 disabled: !ready,
                 onClick: read,
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])(__TURBOPACK__imported__module__69552__["f"], {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(__TURBOPACK__imported__module__69552__["f"], {
                         size: 18
                     }),
                     "Ver mi parte"
                 ]
             }),
-            drawer.content || drawer.streaming || drawer.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])(SheetView, {
+            drawer.content || drawer.streaming || drawer.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(SheetView, {
                 content: drawer.content,
                 streaming: drawer.streaming,
                 error: drawer.error,
