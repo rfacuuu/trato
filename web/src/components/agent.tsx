@@ -4,6 +4,7 @@
 
 import { Renderer } from "@openuidev/react-lang";
 import LatticeLoader from "@/components/lattice-loader";
+import Orb from "@/components/orb";
 import { ArrowUp } from "@wonder-design/icons-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -29,11 +30,22 @@ export default function AgentView({
   const [toast, setToast] = useState<string | null>(null);
   const [phase, setPhase] = useState<"idle" | "working" | "done" | "error">("idle");
   const [statusTurn, setStatusTurn] = useState<string | null>(null);
+  // El orbe muestra el tiempo que lleva el turno, igual que el "Listo en X s" del final.
+  const [segundos, setSegundos] = useState("0,0");
   const turnsRef = useRef<Turn[]>([]);
   // Cuándo arrancó cada turno del agente, para el contador del loader.
   const arranque = useRef<Record<string, number>>({});
   const areaRef = useRef<HTMLTextAreaElement | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (phase !== "working" || !statusTurn) return;
+    const desde = arranque.current[statusTurn] ?? Date.now();
+    const id = window.setInterval(() => {
+      setSegundos(((Date.now() - desde) / 1000).toFixed(1).replace(".", ","));
+    }, 100);
+    return () => window.clearInterval(id);
+  }, [phase, statusTurn]);
 
   const commit = useCallback((next: Turn[]) => {
     turnsRef.current = next;
@@ -195,6 +207,9 @@ export default function AgentView({
               <div className="turn-agent" key={turn.id}>
                 {turn.id === statusTurn && phase !== "idle" ? (
                   <div className="agent-status">
+                    {phase === "working" ? (
+                      <Orb variant="B5" size={18} pill label={`Pensando ${segundos} s`} />
+                    ) : (
                     <LatticeLoader
                       status={phase === "error" ? "error" : phase === "done" ? "done" : "working"}
                       label={turn.pasos?.length ? turn.pasos[turn.pasos.length - 1].label : "Pensando"}
@@ -216,6 +231,7 @@ export default function AgentView({
                       since={arranque.current[turn.id]}
                       color="#a855f7"
                     />
+                    )}
                   </div>
                 ) : (
                   <div className="who">

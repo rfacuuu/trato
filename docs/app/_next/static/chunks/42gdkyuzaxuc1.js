@@ -4577,7 +4577,7 @@ function S20() {
                                             fontWeight: 650,
                                             letterSpacing: '-.035em'
                                         },
-                                        children: "$600,00"
+                                        children: "600,00"
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])("span", {
                                         style: {
@@ -4753,7 +4753,7 @@ function S20() {
                                 })
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])("span", {
-                                children: "El proyecto pasa de $1.200,00 a $1.800,00. El cliente paga esta entrega aparte y la plata entra al mismo contrato."
+                                children: "El proyecto pasa de 1.200,00 a 1.800,00 USDC. El cliente paga esta entrega aparte y la plata entra al mismo contrato."
                             })
                         ]
                     })

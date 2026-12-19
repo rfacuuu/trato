@@ -21,7 +21,7 @@ export default function S20() {
       <div style={{fontSize:'16px',fontWeight:600,padding:'2px 0 12px'}}>Fotografía de producto</div>
       <div className="card-head" style={{padding:'6px 0 2px',borderTop:'1px solid var(--line)'}}><span className="label">Precio</span></div>
       <div style={{display:'flex',alignItems:'baseline',gap:'8px',padding:'2px 0 0'}}>
-        <span style={{fontSize:'27px',fontWeight:650,letterSpacing:'-.035em'}}>$600,00</span>
+        <span style={{fontSize:'27px',fontWeight:650,letterSpacing:'-.035em'}}>600,00</span>
         <span style={{color:'var(--muted)',fontSize:'12.5px'}}>USDC</span>
       </div>
     </div>
@@ -47,7 +47,7 @@ export default function S20() {
 
     <div className="footnote">
       <svg className="i"><use href="#i-info"/></svg>
-      <span>El proyecto pasa de $1.200,00 a $1.800,00. El cliente paga esta entrega aparte y la plata entra al mismo contrato.</span>
+      <span>El proyecto pasa de 1.200,00 a 1.800,00 USDC. El cliente paga esta entrega aparte y la plata entra al mismo contrato.</span>
     </div>
   </main>
 </section>

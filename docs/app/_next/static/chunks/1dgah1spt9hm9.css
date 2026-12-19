@@ -2307,7 +2307,7 @@ a.tab.on {
 }
 
 .t-note.warn {
-  color: var(--warn);
+  color: #8f2a63;
 }
 
 .t-note.bad {
@@ -2391,6 +2391,110 @@ a.tab.on {
 
 .agent-status {
   padding: 6px 6px 8px;
+}
+
+.orb {
+  align-items: center;
+  gap: calc(9px * var(--orb-k));
+  line-height: 1;
+  display: inline-flex;
+}
+
+.orb-lens {
+  width: calc(28px * var(--orb-k));
+  height: calc(28px * var(--orb-k));
+  box-shadow: inset 0 0 0 calc(1px * var(--orb-k)) #634ec129;
+  background: radial-gradient(circle at 34% 28%, #fff 0%, #f3efff 42%, #ded4fb 100%);
+  border-radius: 50%;
+  flex: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.orb-shape {
+  animation: 4s linear infinite orb-giro;
+  position: absolute;
+  inset: 0;
+}
+
+.orb-shape:before {
+  content: "";
+  border-radius: 50%;
+  display: block;
+  position: absolute;
+}
+
+.orb-shapeA {
+  animation-duration: 4.6s;
+}
+
+.orb-shapeA:before {
+  background: linear-gradient(150deg, #8b78d6, #634ec1);
+  width: 46%;
+  height: 46%;
+  top: 27%;
+  left: 7%;
+}
+
+.orb-shapeB {
+  animation-duration: 6.4s;
+  animation-direction: reverse;
+}
+
+.orb-shapeB:before {
+  background: #a992ea;
+  width: 34%;
+  height: 34%;
+  top: 13%;
+  right: 6%;
+}
+
+.orb-shapeC {
+  animation-duration: 3.4s;
+}
+
+.orb-shapeC:before {
+  background: #d5cdf9;
+  width: 22%;
+  height: 22%;
+  bottom: 9%;
+  left: 40%;
+}
+
+.orb-shapeD {
+  animation-duration: 8s;
+}
+
+.orb-shapeD:before {
+  opacity: .55;
+  background: #634ec1;
+  width: 16%;
+  height: 16%;
+  top: 8%;
+  left: 44%;
+}
+
+@keyframes orb-giro {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orb-label {
+  color: var(--accent);
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-shape {
+    animation: none;
+  }
 }
 
 .panel h1.screen-title {
