@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trato - a delivery on Stellar testnet</title>
+<title>Trato — La Bóveda · testnet</title>
 <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face {
@@ -188,14 +188,15 @@
   <section class="card" id="boveda-card">
     <div class="wallet-top">
       <div>
-        <div class="wallet-label">La b&oacute;veda</div>
+        <div class="wallet-label">La b&oacute;veda <span class="pill live" id="boveda-state" style="margin-left:6px">testnet</span></div>
         <div class="wallet-summary" id="boveda-summary">5.555 XLM</div>
       </div>
     </div>
-    <p class="wallet-msg">Dejamos 5.555 XLM de testnet en un contrato. Si ten&eacute;s el c&oacute;digo, son tuyos.</p>
+    <p class="wallet-msg" id="boveda-blurb">Dejamos 5.555 XLM de testnet en un contrato. Si ten&eacute;s el c&oacute;digo, son tuyos.</p>
     <label class="wallet-label" for="boveda-code">C&oacute;digo</label>
-    <input class="vault-input" id="boveda-code" type="text" placeholder="Escrib&iacute; el c&oacute;digo" autocomplete="off" />
-    <button class="btn primary" id="boveda-claim" type="button" style="margin-top:14px">Reclamar</button>
+    <input class="vault-input" id="boveda-code" type="text" placeholder="Escrib&iacute; el c&oacute;digo" autocomplete="off" spellcheck="false" />
+    <p class="wallet-msg" style="margin-top:8px">El c&oacute;digo distingue may&uacute;sculas y espacios.</p>
+    <button class="btn primary" id="boveda-claim" type="button" style="margin-top:10px">Reclamar</button>
     <div class="wallet-msg" id="boveda-msg"></div>
     <button class="more-btn" id="boveda-more-btn" type="button">Ver m&aacute;s</button>
   </section>
@@ -223,7 +224,9 @@
         <button class="btn" data-wallet="freighter" type="button">Freighter</button>
         <button class="btn" data-wallet="xbull" type="button">xBull</button>
         <button class="btn" data-wallet="albedo" type="button">Albedo</button>
+        <button class="btn" data-wallet="prueba" type="button">Cuenta de prueba</button>
       </div>
+      <p class="wallet-msg" id="wallet-hint">Sin extensi&oacute;n: eleg&iacute; <b>Cuenta de prueba</b> y te creamos una wallet de testnet en este navegador, ya fondeada.</p>
       <div id="wallet-more" hidden>
         <dl>
           <dt>Direcci&oacute;n</dt><dd class="mono" id="wallet-address">&mdash;</dd>
@@ -507,6 +510,7 @@
     if (!state) {
       picker.hidden = false;
       more.hidden = true;
+      if (wEl("wallet-hint")) wEl("wallet-hint").hidden = false;
       wEl("sheet-account-title").textContent = "Conectar una wallet";
       if (bar) bar.textContent = "Conectar cuenta";
       wEl("wallet-summary").textContent = "Sin conectar";
@@ -516,6 +520,7 @@
     }
     picker.hidden = true;
     more.hidden = false;
+    if (wEl("wallet-hint")) wEl("wallet-hint").hidden = true;
     wEl("sheet-account-title").textContent = "Tu cuenta";
     if (bar) bar.textContent = "Ver mi cuenta";
     wEl("wallet-address").textContent = state.address;
@@ -562,6 +567,7 @@
   // La bóveda: contrato de testnet que guarda XLM y lo entrega a quien tenga el código.
   const VAULT_ID = "CCU5XT5NMF4DVZNEXTN4SH37EHOMGOFHXOGOGDH4OKCM7W7CWV5EOWHC";
   const NETWORK_PASSPHRASE = "Test SDF Network ; September 2015";
+  const TEST_WALLET_KEY = "trato.boveda.cuenta";
 
   function vaultMsg(text, kind) {
     const el = wEl("boveda-msg");
@@ -569,15 +575,94 @@
     el.className = "wallet-msg" + (kind ? " " + kind : "");
   }
 
+  function vaultMsgLink(html) {
+    const el = wEl("boveda-msg");
+    el.innerHTML = html;
+    el.className = "wallet-msg ok";
+  }
+
   function vaultErrorText(e) {
     const raw = textFromError(e).toLowerCase();
-    if (raw.indexOf("codigo incorrecto") >= 0) return "Ese código no abre la bóveda. Fijate cómo está escrito.";
-    if (raw.indexOf("boveda vacia") >= 0) return "La bóveda ya está vacía: alguien llegó primero.";
+    if (raw.indexOf("codigo incorrecto") >= 0 || raw.indexOf("codigo_incorrecto") >= 0) return "Ese código no abre la bóveda. Fijate cómo está escrito.";
+    if (raw.indexOf("boveda vacia") >= 0 || raw.indexOf("boveda_vacia") >= 0) return "La bóveda ya está vacía: alguien llegó primero.";
     if (/reject|denied|cancel|declin/.test(raw)) return "Cancelaste la firma. Probá de nuevo cuando quieras.";
-    if (raw.indexOf("wallet_sin_firma") === 0) return "Esta wallet no puede firmar desde la página. Probá con Albedo o Freighter.";
+    if (raw.indexOf("wallet_sin_firma") === 0) return "Esta wallet no puede firmar desde la página. Probá con Albedo, Freighter o la cuenta de prueba.";
     if (/not found|404/.test(raw)) return "La cuenta no existe en testnet. Fondeala y volvé.";
     if (/insufficient|underfunded/.test(raw)) return "No te alcanza el saldo para la comisión de la red.";
     return "No pudimos reclamar. Probá de nuevo en un momento.";
+  }
+
+  // --- cuenta de prueba: una wallet de testnet creada acá, sin instalar nada ---
+  function loadTestWallet() {
+    try {
+      const secret = window.localStorage.getItem(TEST_WALLET_KEY);
+      return secret ? StellarSdk.Keypair.fromSecret(secret) : null;
+    } catch (_) { return null; }
+  }
+
+  function saveTestWallet(kp) {
+    try { window.localStorage.setItem(TEST_WALLET_KEY, kp.secret()); } catch (_) {}
+  }
+
+  async function accountExists(address) {
+    const res = await fetch(HORIZON.testnet + "/accounts/" + encodeURIComponent(address));
+    return res.ok;
+  }
+
+  async function fundWithFriendbot(address) {
+    const res = await fetch("https://friendbot.stellar.org?addr=" + encodeURIComponent(address));
+    if (!res.ok && res.status !== 400) throw new Error("friendbot_" + res.status);
+    for (let i = 0; i < 12; i++) {
+      if (await accountExists(address)) return true;
+      await new Promise(function (r) { setTimeout(r, 1500); });
+    }
+    return false;
+  }
+
+  async function connectTestWallet() {
+    let kp = loadTestWallet();
+    if (!kp) {
+      kp = StellarSdk.Keypair.random();
+      saveTestWallet(kp);
+    }
+    const address = kp.publicKey();
+    if (!(await accountExists(address))) await fundWithFriendbot(address);
+    return { address: address, network: "testnet" };
+  }
+
+  // --- estado real de la bóveda: cuánto guarda y si sigue abierta ---
+  async function vaultState() {
+    const S = window.StellarSdk;
+    const server = new S.rpc.Server(RPC_URL);
+    const account = new S.Account(SOURCE, "0");
+    async function call(fn) {
+      const tx = new S.TransactionBuilder(account, { fee: "1000000", networkPassphrase: NETWORK_PASSPHRASE })
+        .addOperation(new S.Contract(VAULT_ID).call(fn))
+        .setTimeout(30)
+        .build();
+      const sim = await server.simulateTransaction(tx);
+      if (sim.error) throw new Error(String(sim.error));
+      return S.scValToNative(sim.result.retval);
+    }
+    return { amount: await call("amount"), open: await call("is_open") };
+  }
+
+  async function paintVault() {
+    try {
+      const st = await vaultState();
+      const pill = wEl("boveda-state");
+      wEl("boveda-summary").textContent = amount(st.amount) + " XLM";
+      if (st.open) {
+        pill.textContent = "abierta";
+        pill.className = "pill live";
+      } else {
+        pill.textContent = "ya la abrieron";
+        pill.className = "pill";
+        wEl("boveda-blurb").textContent = "Esta bóveda ya se abrió. Podés ver la transacción en el detalle.";
+        wEl("boveda-claim").disabled = true;
+        wEl("boveda-claim").style.opacity = ".5";
+      }
+    } catch (_) {}
   }
 
   async function signVault(xdr) {
@@ -595,25 +680,56 @@
     if (name === "xbull" && window.xBullSDK && typeof window.xBullSDK.signXDR === "function") {
       return await window.xBullSDK.signXDR(xdr, { network: "TESTNET" });
     }
+    if (name === "prueba") {
+      const kp = loadTestWallet();
+      if (!kp) throw new Error("wallet_sin_firma:prueba");
+      const tx = StellarSdk.TransactionBuilder.fromXDR(xdr, NETWORK_PASSPHRASE);
+      tx.sign(kp);
+      return tx.toXDR();
+    }
     throw new Error("wallet_sin_firma:" + (name || "ninguna"));
   }
 
   async function claimVault() {
     const S = window.StellarSdk;
     const code = (wEl("boveda-code").value || "").trim();
-    if (!walletState || !walletState.address) { vaultMsg("Primero conectá tu cuenta.", "warn"); return; }
-    if (!code) { vaultMsg("Escribí el código.", "warn"); return; }
     if (!S) { vaultMsg("No pudimos cargar la librería de Stellar.", "warn"); return; }
+    if (!walletState || !walletState.address) {
+      vaultMsg("Primero conectá tu cuenta: elegí una wallet acá abajo.", "warn");
+      openSheet("sheet-account");
+      return;
+    }
+    if (!code) { vaultMsg("Escribí el código.", "warn"); wEl("boveda-code").focus(); return; }
+    if (walletState.network === "mainnet") {
+      vaultMsg("La bóveda vive en testnet: cambiá tu wallet a testnet y volvé.", "warn");
+      return;
+    }
     vaultMsg("Preparando el reclamo…");
     try {
       const server = new S.rpc.Server(RPC_URL);
-      const account = await server.getAccount(walletState.address);
+      let account = null;
+      try {
+        account = await server.getAccount(walletState.address);
+      } catch (_) {
+        vaultMsg("Tu cuenta no existe en testnet todavía. La fondeamos y seguimos…");
+        const funded = await fundWithFriendbot(walletState.address);
+        if (!funded) throw new Error("sin_fondos");
+        account = await server.getAccount(walletState.address);
+      }
       let tx = new S.TransactionBuilder(account, { fee: S.BASE_FEE, networkPassphrase: NETWORK_PASSPHRASE })
         .addOperation(new S.Contract(VAULT_ID).call("claim",
           new S.Address(walletState.address).toScVal(),
           S.nativeToScVal(code, { type: "string" })))
         .setTimeout(180)
         .build();
+      // El contrato contesta con un panic de la VM, así que el motivo se deduce
+      // del estado de la bóveda: si sigue abierta, el código no era el correcto.
+      const pre = await server.simulateTransaction(tx);
+      if (pre.error) {
+        const st = await vaultState().catch(function () { return null; });
+        if (st && !st.open) throw new Error("boveda_vacia");
+        throw new Error("codigo_incorrecto");
+      }
       tx = await server.prepareTransaction(tx);
       const signedXdr = await signVault(tx.toXDR());
       if (!signedXdr) throw new Error("wallet_sin_firma");
@@ -627,15 +743,32 @@
         if (got.status !== "NOT_FOUND") break;
       }
       if (!got || got.status !== "SUCCESS") throw new Error("tx_failed");
-      vaultMsg("Listo: los XLM ya están en tu cuenta.", "ok");
+      wEl("boveda-code").value = "";
+      wEl("boveda-claim").disabled = true;
+      wEl("boveda-claim").style.opacity = ".5";
+      vaultMsgLink('Listo: los XLM ya están en tu cuenta. <a href="https://stellar.expert/explorer/testnet/tx/' +
+        sent.hash + '" target="_blank" rel="noopener">Ver la transacción</a>');
+      paintVault();
+      if (walletState && walletState.address) {
+        loadBalance(walletState.address, "testnet").then(function (b) {
+          renderWallet({ address: walletState.address, network: "testnet", balances: b, error: null });
+        }).catch(function () {});
+      }
     } catch (e) {
+      if (textFromError(e) === "sin_fondos") {
+        vaultMsg("No pudimos fondear la cuenta de prueba. Probá de nuevo en un minuto.", "warn");
+        return;
+      }
       vaultMsg(vaultErrorText(e), "warn");
     }
   }
 
+  CONNECTORS.prueba = connectTestWallet;
+
   if (wEl("boveda-claim")) {
     wEl("boveda-claim").addEventListener("click", claimVault);
     if (VAULT_ID.indexOf("PLACEHOLDER") < 0) wEl("boveda-id").textContent = VAULT_ID;
+    paintVault();
   }
 
 
