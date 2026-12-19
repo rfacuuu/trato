@@ -425,11 +425,11 @@ a.tab.on { color: var(--accent); }
 
 /* ---------- tira "Tus proyectos" del Inicio (port del mockup 08) ---------- */
 
-.pstrip .card-head { display: flex; align-items: center; gap: 8px; padding: 14px 6px 0; }
+.pstrip .card-head { display: flex; align-items: center; gap: 8px; padding: 14px 0 0; }
 .pstrip .card-head .label { flex: 1; }
 .pstrip .label { font-size: 10.5px; letter-spacing: 0.11em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
 .pstrip .link { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
-.pstrip .strip { display: flex; gap: 10px; margin: 8px 0 0 -10px; padding: 0 10px 4px; overflow-x: auto; scrollbar-width: none; }
+.pstrip .strip { display: flex; gap: 10px; margin: 8px 0 0; padding: 0 0 4px; overflow-x: auto; scrollbar-width: none; }
 .pstrip .strip::-webkit-scrollbar { display: none; }
 .pstrip .mini-card {
   flex: 0 0 200px; background: var(--card); border-radius: 22px; padding: 13px 14px 12px;
@@ -481,7 +481,7 @@ a.tab.on { color: var(--accent); }
 
 .hero {
   margin: -10px -10px 0;
-  padding: 8px 16px 62px;
+  padding: 8px 10px 62px;
   background: linear-gradient(180deg, #634ec1 0%, #6653c4 34%, #7f6ccd 58%, #a99be0 76%, #d5cfee 90%, #f5f5f7 100%);
   display: flex;
   flex-direction: column;
@@ -522,7 +522,7 @@ a.tab.on { color: var(--accent); }
 /* ---------- historial de trabajos ---------- */
 
 .historial { margin-top: 18px; }
-.hist-head { display: flex; align-items: center; gap: 8px; padding: 0 6px 8px; }
+.hist-head { display: flex; align-items: center; gap: 8px; padding: 0 0 8px; }
 .hist-label {
   flex: 1;
   font-size: 10.5px;
