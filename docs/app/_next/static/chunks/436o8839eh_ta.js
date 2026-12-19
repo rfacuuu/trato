@@ -46,17 +46,11 @@ function Preview() {
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
                 className: "topbar",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
                         className: "brand",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__["f"], {
-                                size: 17
-                            }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                className: "brand-word",
-                                children: "Trato"
-                            })
-                        ]
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__["N"], {
+                            height: 19
+                        })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                         className: "pill live",
@@ -123,6 +117,14 @@ var __TURBOPACK__imported__module__43476__ = __turbopack_context__.i(43476);
 function asset(path) {
     return `${base}${path}`;
 }
+function TratoLockup({ height = 19 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
+        className: "mark trato-lockup",
+        src: asset("/brand/trato-lockup-claro.svg"),
+        height: height,
+        alt: "Trato"
+    });
+}
 function TratoMark({ size = 20 }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
         className: "mark trato-mark",
@@ -163,12 +165,12 @@ __turbopack_context__.s([
     "H",
     0,
     UsdcMark,
+    "N",
+    0,
+    TratoLockup,
     "_",
     0,
     StellarMark,
-    "f",
-    0,
-    TratoMark,
     "q",
     0,
     GithubMark

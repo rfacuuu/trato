@@ -8,6 +8,14 @@ var __TURBOPACK__imported__module__43476__ = __turbopack_context__.i(43476);
 function asset(path) {
     return `${base}${path}`;
 }
+function TratoLockup({ height = 19 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
+        className: "mark trato-lockup",
+        src: asset("/brand/trato-lockup-claro.svg"),
+        height: height,
+        alt: "Trato"
+    });
+}
 function TratoMark({ size = 20 }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
         className: "mark trato-mark",
@@ -48,12 +56,12 @@ __turbopack_context__.s([
     "H",
     0,
     UsdcMark,
+    "N",
+    0,
+    TratoLockup,
     "_",
     0,
     StellarMark,
-    "f",
-    0,
-    TratoMark,
     "q",
     0,
     GithubMark

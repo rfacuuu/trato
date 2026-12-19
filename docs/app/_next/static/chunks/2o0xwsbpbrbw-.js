@@ -1840,17 +1840,11 @@ function Topbar({ hero = false }) {
             }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
                 className: "topbar",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                         className: "brand",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__1["f"], {
-                                size: 17
-                            }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                className: "brand-word",
-                                children: "Trato"
-                            })
-                        ]
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__1["N"], {
+                            height: 19
+                        })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
                         className: "avatar",

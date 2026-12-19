@@ -63,11 +63,10 @@ body {
   display: inline-flex;
 }
 
-.brand .trato-mark {
+.brand .trato-lockup {
   flex: none;
-  width: 17px;
-  height: 17px;
-  transform: translateY(.3px);
+  width: auto;
+  height: 19px;
 }
 
 .brand-word {

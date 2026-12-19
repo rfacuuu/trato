@@ -5,7 +5,7 @@
  * It exists so the library can be checked on its own: `npm run dev` and open /preview.
  */
 
-import { TratoMark } from "@/components/marks";
+import { TratoLockup } from "@/components/marks";
 import { Renderer } from "@openuidev/react-lang";
 
 import { library } from "@/lib/library";
@@ -43,8 +43,7 @@ export default function Preview() {
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          <TratoMark size={17} />
-          <span className="brand-word">Trato</span>
+          <TratoLockup height={19} />
         </div>
         <span className="pill live">preview</span>
       </header>

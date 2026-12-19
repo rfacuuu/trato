@@ -10,7 +10,7 @@ import Link from "next/link";
 import { Fragment, useEffect, useState } from "react";
 
 import AccountSheet from "@/components/account";
-import { TratoMark } from "@/components/marks";
+import { TratoLockup } from "@/components/marks";
 
 export type AppTab = "inicio" | "enviar" | "recibir" | "agente";
 export type ActiveTab = AppTab | "proyectos";
@@ -46,8 +46,7 @@ export function Topbar({ hero = false }: { hero?: boolean }) {
       ) : (
         <header className="topbar">
           <span className="brand">
-            <TratoMark size={17} />
-            <span className="brand-word">Trato</span>
+            <TratoLockup height={19} />
           </span>
           <button className="avatar" onClick={() => setAccount(true)} aria-label="Cuenta">
             <Account size={20} />

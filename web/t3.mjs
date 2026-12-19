@@ -1,0 +1,11 @@
+import fs from "fs";
+fs.mkdirSync("/tmp/ic", { recursive: true });
+fs.copyFileSync("src/app/icon.svg", "/tmp/ic/icon.svg");
+fs.writeFileSync("/tmp/ic/index.html", `<!doctype html><meta charset=utf-8><style>body{margin:0;background:#e9e8ee;display:flex;gap:24px;align-items:center;padding:24px}img{image-rendering:auto}</style><img src="icon.svg" width=16><img src="icon.svg" width=32><img src="icon.svg" width=64><img src="icon.svg" width=128>`);
+const puppeteer = (await import("puppeteer-core")).default;
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const p = await b.newPage();
+await p.setViewport({ width: 400, height: 200, deviceScaleFactor: 2 });
+await p.goto("file:///tmp/ic/index.html", { waitUntil: "load" });
+await p.screenshot({ path: "/tmp/icon-test.png" });
+await b.close(); console.log("ok");
