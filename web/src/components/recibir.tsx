@@ -46,7 +46,7 @@ export default function Recibir({ onFollow }: { onFollow: (question: string) => 
             className="mono"
             value={wallet}
             onChange={(event) => setWallet(event.target.value)}
-            placeholder="G…"
+            placeholder="Pegá tu dirección"
             spellCheck={false}
           />
           <span className="unit">

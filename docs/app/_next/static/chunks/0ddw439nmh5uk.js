@@ -1522,7 +1522,7 @@ function Recibir({ onFollow }) {
                                 className: "mono",
                                 value: wallet,
                                 onChange: (event)=>setWallet(event.target.value),
-                                placeholder: "G…",
+                                placeholder: "Pegá tu dirección",
                                 spellCheck: false
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("span", {
