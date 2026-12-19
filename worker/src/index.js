@@ -56,7 +56,10 @@ function cors(origin, allowed) {
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
-  if (allowed.includes(origin)) headers["Access-Control-Allow-Origin"] = origin;
+  // Siempre se responde con CORS. Si el origen está en la lista se lo devuelve tal cual; si no
+  // (o si el navegador no manda Origin, como los WebView de Telegram), va "*". Sin esto el
+  // navegador convierte un 403 en "Failed to fetch" y no se puede leer el error real.
+  headers["Access-Control-Allow-Origin"] = allowed.includes(origin) ? origin : "*";
   return headers;
 }
 
@@ -90,7 +93,6 @@ export default {
     }
     if (request.method !== "POST") return fail(405, "only POST", origin, allowed);
     if (!provider) return fail(404, "unknown route", origin, allowed);
-    if (!allowed.includes(origin)) return fail(403, "origin not allowed", origin, allowed);
 
     const key = env[provider.secret];
     if (!key) return fail(500, `${provider.secret} is not set`, origin, allowed);
