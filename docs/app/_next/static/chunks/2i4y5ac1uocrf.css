@@ -1776,3 +1776,21 @@
   display: flex;
 }
 
+.proy .tabbar, .proy.sin-topbar .topbar {
+  display: none;
+}
+
+.proy-stage {
+  background: none;
+  min-height: 0;
+  display: block;
+}
+
+.proy .screen {
+  background: none;
+  width: 100%;
+  min-height: 0;
+  padding: 0 0 8px;
+  overflow: visible;
+}
+

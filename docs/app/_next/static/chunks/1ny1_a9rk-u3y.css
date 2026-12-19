@@ -595,6 +595,159 @@ a.tab.on {
   color: var(--accent);
 }
 
+.pstrip .card-head {
+  align-items: center;
+  gap: 8px;
+  padding: 14px 6px 0;
+  display: flex;
+}
+
+.pstrip .card-head .label {
+  flex: 1;
+}
+
+.pstrip .label {
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.pstrip .link {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pstrip .strip {
+  scrollbar-width: none;
+  gap: 10px;
+  margin: 8px -10px 0;
+  padding: 0 10px 4px;
+  display: flex;
+  overflow-x: auto;
+}
+
+.pstrip .strip::-webkit-scrollbar {
+  display: none;
+}
+
+.pstrip .mini-card {
+  background: var(--card);
+  color: inherit;
+  border-radius: 22px;
+  flex-direction: column;
+  flex: 0 0 200px;
+  gap: 6px;
+  padding: 13px 14px 12px;
+  text-decoration: none;
+  display: flex;
+  box-shadow: 0 1px 2px #1011140a, 0 12px 30px #1011140f;
+}
+
+.pstrip .mini-top {
+  align-items: center;
+  display: flex;
+}
+
+.pstrip .mini-av {
+  flex: 1;
+  display: flex;
+}
+
+.pstrip .mini-av .av {
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: -7px;
+  font-size: 9.5px;
+  font-weight: 700;
+  display: grid;
+}
+
+.pstrip .mini-av .av:first-child {
+  margin-left: 0;
+}
+
+.pstrip .av-a {
+  background: #634ec1;
+}
+
+.pstrip .av-b {
+  background: #7a63d6;
+}
+
+.pstrip .av-c {
+  background: #9179e0;
+}
+
+.pstrip .av-d {
+  background: #a992ea;
+}
+
+.pstrip .av-e {
+  color: #3a2d6b;
+  background: #c0aef1;
+}
+
+.pstrip .mini-nm {
+  letter-spacing: -.02em;
+  font-size: 14.5px;
+  font-weight: 650;
+}
+
+.pstrip .mini-amt {
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.pstrip .mini-amt span {
+  color: var(--muted);
+  letter-spacing: 0;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.pstrip .mini-card .bar {
+  background: var(--track);
+  border-radius: 999px;
+  width: 100%;
+  height: 5px;
+  display: block;
+  overflow: hidden;
+}
+
+.pstrip .mini-card .bar i {
+  background: var(--accent);
+  border-radius: 999px;
+  height: 100%;
+  display: block;
+}
+
+.pstrip .chip {
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  background: #eaeaee;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.pstrip .chip.ok {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 .sheet-backdrop {
   z-index: 60;
   background: #10111447;

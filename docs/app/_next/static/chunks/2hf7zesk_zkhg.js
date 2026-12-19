@@ -12,271 +12,6 @@ exports._ = _interop_require_default;
 
 var _global_process, _global_process1;
 module.exports = ((_global_process = /*TURBOPACK member replacement*/ __turbopack_context__.g.process) == null ? void 0 : _global_process.env) && typeof ((_global_process1 = /*TURBOPACK member replacement*/ __turbopack_context__.g.process) == null ? void 0 : _global_process1.env) === 'object' ? /*TURBOPACK member replacement*/ __turbopack_context__.g.process : __turbopack_context__.r(35451);
-}),18576,((__turbopack_context__, module, exports) => {
-
-
-Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-0 && (module.exports = {
-    WarningIcon: null,
-    errorStyles: null,
-    errorThemeCss: null
-});
-function _export(target, all) {
-    for(var name in all)Object.defineProperty(target, name, {
-        enumerable: true,
-        get: all[name]
-    });
-}
-_export(exports, {
-    WarningIcon: function() {
-        return WarningIcon;
-    },
-    errorStyles: function() {
-        return errorStyles;
-    },
-    errorThemeCss: function() {
-        return errorThemeCss;
-    }
-});
-const _interop_require_default = __turbopack_context__.r(55682);
-const _jsxruntime = __turbopack_context__.r(43476);
-const _react = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r(71645));
-const errorStyles = {
-    container: {
-        fontFamily: 'system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji"',
-        height: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center'
-    },
-    card: {
-        marginTop: '-32px',
-        maxWidth: '325px',
-        padding: '32px 28px',
-        textAlign: 'left'
-    },
-    icon: {
-        marginBottom: '24px'
-    },
-    title: {
-        fontSize: '24px',
-        fontWeight: 500,
-        letterSpacing: '-0.02em',
-        lineHeight: '32px',
-        margin: '0 0 12px 0',
-        color: 'var(--next-error-title)'
-    },
-    message: {
-        fontSize: '14px',
-        fontWeight: 400,
-        lineHeight: '21px',
-        margin: '0 0 20px 0',
-        color: 'var(--next-error-message)'
-    },
-    form: {
-        margin: 0
-    },
-    buttonGroup: {
-        display: 'flex',
-        gap: '8px',
-        alignItems: 'center'
-    },
-    button: {
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: '32px',
-        padding: '0 12px',
-        fontSize: '14px',
-        fontWeight: 500,
-        lineHeight: '20px',
-        borderRadius: '6px',
-        cursor: 'pointer',
-        color: 'var(--next-error-btn-text)',
-        background: 'var(--next-error-btn-bg)',
-        border: 'var(--next-error-btn-border)'
-    },
-    buttonSecondary: {
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: '32px',
-        padding: '0 12px',
-        fontSize: '14px',
-        fontWeight: 500,
-        lineHeight: '20px',
-        borderRadius: '6px',
-        cursor: 'pointer',
-        color: 'var(--next-error-btn-secondary-text)',
-        background: 'var(--next-error-btn-secondary-bg)',
-        border: 'var(--next-error-btn-secondary-border)'
-    },
-    digestFooter: {
-        position: 'fixed',
-        bottom: '32px',
-        left: '0',
-        right: '0',
-        textAlign: 'center',
-        fontFamily: 'ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace',
-        fontSize: '12px',
-        lineHeight: '18px',
-        fontWeight: 400,
-        margin: '0',
-        color: 'var(--next-error-digest)'
-    }
-};
-const errorThemeCss = `
-:root {
-  --next-error-bg: #fff;
-  --next-error-text: #171717;
-  --next-error-title: #171717;
-  --next-error-message: #171717;
-  --next-error-digest: #666666;
-  --next-error-btn-text: #fff;
-  --next-error-btn-bg: #171717;
-  --next-error-btn-border: none;
-  --next-error-btn-secondary-text: #171717;
-  --next-error-btn-secondary-bg: transparent;
-  --next-error-btn-secondary-border: 1px solid rgba(0,0,0,0.08);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --next-error-bg: #0a0a0a;
-    --next-error-text: #ededed;
-    --next-error-title: #ededed;
-    --next-error-message: #ededed;
-    --next-error-digest: #a0a0a0;
-    --next-error-btn-text: #0a0a0a;
-    --next-error-btn-bg: #ededed;
-    --next-error-btn-border: none;
-    --next-error-btn-secondary-text: #ededed;
-    --next-error-btn-secondary-bg: transparent;
-    --next-error-btn-secondary-border: 1px solid rgba(255,255,255,0.14);
-  }
-}
-body { margin: 0; color: var(--next-error-text); background: var(--next-error-bg); }
-`.replace(/\n\s*/g, '');
-function WarningIcon() {
-    return /*#__PURE__*/ (0, _jsxruntime.jsx)("svg", {
-        width: "32",
-        height: "32",
-        viewBox: "-0.2 -1.5 32 32",
-        fill: "none",
-        style: errorStyles.icon,
-        children: /*#__PURE__*/ (0, _jsxruntime.jsx)("path", {
-            d: "M16.9328 0C18.0839 0.000116771 19.1334 0.658832 19.634 1.69531L31.4299 26.1309C32.0708 27.4588 31.1036 28.9999 29.6291 29H2.00215C0.527541 29 -0.439628 27.4588 0.201371 26.1309L11.9973 1.69531C12.4979 0.658823 13.5474 7.75066e-05 14.6984 0H16.9328ZM3.59493 26H28.0363L16.9328 3H14.6984L3.59493 26ZM15.8156 19C16.9202 19.0001 17.8156 19.8955 17.8156 21C17.8156 22.1045 16.9202 22.9999 15.8156 23C14.7111 23 13.8156 22.1046 13.8156 21C13.8156 19.8954 14.7111 19 15.8156 19ZM17.3156 16.5H14.3156V8.5H17.3156V16.5Z",
-            fill: "var(--next-error-title)"
-        })
-    });
-}
-if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
-    Object.defineProperty(exports.default, '__esModule', {
-        value: true
-    });
-    Object.assign(exports.default, exports);
-    module.exports = exports.default;
-}
-}),68027,((__turbopack_context__, module, exports) => {
-
-
-Object.defineProperty(exports, "__esModule", {
-    value: true
-});
-Object.defineProperty(exports, // supplied custom global error signatures.
-"default", {
-    enumerable: true,
-    get: function() {
-        return _default;
-    }
-});
-const _interop_require_default = __turbopack_context__.r(55682);
-const _jsxruntime = __turbopack_context__.r(43476);
-const _react = /*#__PURE__*/ _interop_require_default._(__turbopack_context__.r(71645));
-const _handleisrerror = __turbopack_context__.r(12354);
-const _errorstyles = __turbopack_context__.r(18576);
-function DefaultGlobalError({ error }) {
-    const digest = error?.digest;
-    const isServerError = !!digest;
-    const message = isServerError ? 'A server error occurred. Reload to try again.' : 'Reload to try again, or go back.';
-    (0, _handleisrerror.handleISRError)({
-        error
-    });
-    return /*#__PURE__*/ (0, _jsxruntime.jsxs)("html", {
-        id: "__next_error__",
-        children: [
-            /*#__PURE__*/ (0, _jsxruntime.jsx)("head", {
-                children: /*#__PURE__*/ (0, _jsxruntime.jsx)("style", {
-                    dangerouslySetInnerHTML: {
-                        __html: _errorstyles.errorThemeCss
-                    }
-                })
-            }),
-            /*#__PURE__*/ (0, _jsxruntime.jsxs)("body", {
-                children: [
-                    /*#__PURE__*/ (0, _jsxruntime.jsx)("div", {
-                        style: _errorstyles.errorStyles.container,
-                        children: /*#__PURE__*/ (0, _jsxruntime.jsxs)("div", {
-                            style: _errorstyles.errorStyles.card,
-                            children: [
-                                /*#__PURE__*/ (0, _jsxruntime.jsx)(_errorstyles.WarningIcon, {}),
-                                /*#__PURE__*/ (0, _jsxruntime.jsx)("h1", {
-                                    style: _errorstyles.errorStyles.title,
-                                    children: "This page couldn’t load"
-                                }),
-                                /*#__PURE__*/ (0, _jsxruntime.jsx)("p", {
-                                    style: _errorstyles.errorStyles.message,
-                                    children: message
-                                }),
-                                /*#__PURE__*/ (0, _jsxruntime.jsxs)("div", {
-                                    style: _errorstyles.errorStyles.buttonGroup,
-                                    children: [
-                                        /*#__PURE__*/ (0, _jsxruntime.jsx)("form", {
-                                            style: _errorstyles.errorStyles.form,
-                                            children: /*#__PURE__*/ (0, _jsxruntime.jsx)("button", {
-                                                type: "submit",
-                                                style: _errorstyles.errorStyles.button,
-                                                children: "Reload"
-                                            })
-                                        }),
-                                        !isServerError && /*#__PURE__*/ (0, _jsxruntime.jsx)("button", {
-                                            type: "button",
-                                            style: _errorstyles.errorStyles.buttonSecondary,
-                                            onClick: ()=>{
-                                                if (window.history.length > 1) {
-                                                    window.history.back();
-                                                } else {
-                                                    window.location.href = '/';
-                                                }
-                                            },
-                                            children: "Back"
-                                        })
-                                    ]
-                                })
-                            ]
-                        })
-                    }),
-                    digest && /*#__PURE__*/ (0, _jsxruntime.jsxs)("p", {
-                        style: _errorstyles.errorStyles.digestFooter,
-                        children: [
-                            "ERROR ",
-                            digest
-                        ]
-                    })
-                ]
-            })
-        ]
-    });
-}
-const _default = DefaultGlobalError;
-if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
-    Object.defineProperty(exports.default, '__esModule', {
-        value: true
-    });
-    Object.assign(exports.default, exports);
-    module.exports = exports.default;
-}
 }),72383,((__turbopack_context__, module, exports) => {
 
 
@@ -418,6 +153,47 @@ if ((typeof exports.default === 'function' || typeof exports.default === 'object
     Object.assign(exports.default, exports);
     module.exports = exports.default;
 }
+}),79854,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "forbidden", {
+    enumerable: true,
+    get: function() {
+        return forbidden;
+    }
+});
+const _httpaccessfallback = __turbopack_context__.r(54394);
+// TODO: Add `forbidden` docs
+/**
+ * @experimental
+ * This function allows you to render the [forbidden.js file](https://nextjs.org/docs/app/api-reference/file-conventions/forbidden)
+ * within a route segment as well as inject a tag.
+ *
+ * `forbidden()` can be used in
+ * [Server Components](https://nextjs.org/docs/app/building-your-application/rendering/server-components),
+ * [Route Handlers](https://nextjs.org/docs/app/building-your-application/routing/route-handlers), and
+ * [Server Actions](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations).
+ *
+ * Read more: [Next.js Docs: `forbidden`](https://nextjs.org/docs/app/api-reference/functions/forbidden)
+ */ const DIGEST = `${_httpaccessfallback.HTTP_ERROR_FALLBACK_ERROR_CODE};403`;
+function forbidden() {
+    if ("TURBOPACK compile-time truthy", 1) {
+        throw new Error(`\`forbidden()\` is experimental and only allowed to be enabled when \`experimental.authInterrupts\` is enabled.`);
+    }
+    const error = new Error(DIGEST);
+    error.digest = DIGEST;
+    throw error;
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
 }),12354,((__turbopack_context__, module, exports) => {
 
 
@@ -464,6 +240,103 @@ if ((typeof exports.default === 'function' || typeof exports.default === 'object
     Object.assign(exports.default, exports);
     module.exports = exports.default;
 }
+}),54394,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    HTTPAccessErrorStatus: null,
+    HTTP_ERROR_FALLBACK_ERROR_CODE: null,
+    getAccessFallbackErrorTypeByStatus: null,
+    getAccessFallbackHTTPStatus: null,
+    isHTTPAccessFallbackError: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    HTTPAccessErrorStatus: function() {
+        return HTTPAccessErrorStatus;
+    },
+    HTTP_ERROR_FALLBACK_ERROR_CODE: function() {
+        return HTTP_ERROR_FALLBACK_ERROR_CODE;
+    },
+    getAccessFallbackErrorTypeByStatus: function() {
+        return getAccessFallbackErrorTypeByStatus;
+    },
+    getAccessFallbackHTTPStatus: function() {
+        return getAccessFallbackHTTPStatus;
+    },
+    isHTTPAccessFallbackError: function() {
+        return isHTTPAccessFallbackError;
+    }
+});
+const HTTPAccessErrorStatus = {
+    NOT_FOUND: 404,
+    FORBIDDEN: 403,
+    UNAUTHORIZED: 401
+};
+const ALLOWED_CODES = new Set(Object.values(HTTPAccessErrorStatus));
+const HTTP_ERROR_FALLBACK_ERROR_CODE = 'NEXT_HTTP_ERROR_FALLBACK';
+function isHTTPAccessFallbackError(error) {
+    if (typeof error !== 'object' || error === null || !('digest' in error) || typeof error.digest !== 'string') {
+        return false;
+    }
+    const [prefix, httpStatus] = error.digest.split(';');
+    return prefix === HTTP_ERROR_FALLBACK_ERROR_CODE && ALLOWED_CODES.has(Number(httpStatus));
+}
+function getAccessFallbackHTTPStatus(error) {
+    const httpStatus = error.digest.split(';')[1];
+    return Number(httpStatus);
+}
+function getAccessFallbackErrorTypeByStatus(status) {
+    switch(status){
+        case 401:
+            return 'unauthorized';
+        case 403:
+            return 'forbidden';
+        case 404:
+            return 'not-found';
+        default:
+            return;
+    }
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),65713,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "isNextRouterError", {
+    enumerable: true,
+    get: function() {
+        return isNextRouterError;
+    }
+});
+const _httpaccessfallback = __turbopack_context__.r(54394);
+const _redirecterror = __turbopack_context__.r(68391);
+function isNextRouterError(error) {
+    return (0, _redirecterror.isRedirectError)(error) || (0, _httpaccessfallback.isHTTPAccessFallbackError)(error);
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
 }),78377,((__turbopack_context__, module, exports) => {
 
 
@@ -502,6 +375,42 @@ function useNavFailureHandler() {
     if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
     ;
 }
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),14502,((__turbopack_context__, module, exports) => {
+
+
+// Browser variant of `./navigation-dynamic-rendering`. The dynamic-rendering
+// hooks only run on the server; callers use optional calls, so these are
+// `undefined` in the browser.
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    useDynamicRouteParams: null,
+    useDynamicSearchParams: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    useDynamicRouteParams: function() {
+        return useDynamicRouteParams;
+    },
+    useDynamicSearchParams: function() {
+        return useDynamicSearchParams;
+    }
+});
+const useDynamicRouteParams = undefined;
+const useDynamicSearchParams = undefined;
 if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
     Object.defineProperty(exports.default, '__esModule', {
         value: true
@@ -570,6 +479,370 @@ function useUntrackedPathname() {
     // the environment will be consistent for the render.
     // eslint-disable-next-line react-hooks/rules-of-hooks
     return (0, _react.useContext)(_hooksclientcontextsharedruntime.PathnameContext);
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),76562,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    ReadonlyURLSearchParams: null,
+    RedirectType: null,
+    ServerInsertedHTMLContext: null,
+    forbidden: null,
+    notFound: null,
+    permanentRedirect: null,
+    redirect: null,
+    unauthorized: null,
+    unstable_isUnrecognizedActionError: null,
+    unstable_rethrow: null,
+    useParams: null,
+    usePathname: null,
+    useRouter: null,
+    useSearchParams: null,
+    useSelectedLayoutSegment: null,
+    useSelectedLayoutSegments: null,
+    useServerInsertedHTML: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    // We need the same class that was used to instantiate the context value
+    // Otherwise instanceof checks will fail in usercode
+    ReadonlyURLSearchParams: function() {
+        return _hooksclientcontextsharedruntime.ReadonlyURLSearchParams;
+    },
+    RedirectType: function() {
+        return _navigationreactserver.RedirectType;
+    },
+    ServerInsertedHTMLContext: function() {
+        return _serverinsertedhtmlsharedruntime.ServerInsertedHTMLContext;
+    },
+    forbidden: function() {
+        return _navigationreactserver.forbidden;
+    },
+    notFound: function() {
+        return _navigationreactserver.notFound;
+    },
+    permanentRedirect: function() {
+        return _navigationreactserver.permanentRedirect;
+    },
+    redirect: function() {
+        return _navigationreactserver.redirect;
+    },
+    unauthorized: function() {
+        return _navigationreactserver.unauthorized;
+    },
+    unstable_isUnrecognizedActionError: function() {
+        return _unrecognizedactionerror.unstable_isUnrecognizedActionError;
+    },
+    unstable_rethrow: function() {
+        return _navigationreactserver.unstable_rethrow;
+    },
+    useParams: function() {
+        return useParams;
+    },
+    usePathname: function() {
+        return usePathname;
+    },
+    useRouter: function() {
+        return useRouter;
+    },
+    useSearchParams: function() {
+        return useSearchParams;
+    },
+    useSelectedLayoutSegment: function() {
+        return useSelectedLayoutSegment;
+    },
+    useSelectedLayoutSegments: function() {
+        return useSelectedLayoutSegments;
+    },
+    useServerInsertedHTML: function() {
+        return _serverinsertedhtmlsharedruntime.useServerInsertedHTML;
+    }
+});
+const _interop_require_wildcard = __turbopack_context__.r(90809);
+const _react = /*#__PURE__*/ _interop_require_wildcard._(__turbopack_context__.r(71645));
+const _approutercontextsharedruntime = __turbopack_context__.r(8372);
+const _hooksclientcontextsharedruntime = __turbopack_context__.r(61994);
+const _segment = __turbopack_context__.r(13258);
+const _navigationdynamicrendering = __turbopack_context__.r(14502);
+const _serverinsertedhtmlsharedruntime = __turbopack_context__.r(13957);
+const _unrecognizedactionerror = __turbopack_context__.r(92838);
+const _navigationreactserver = __turbopack_context__.r(92805);
+const { instrumentParamsForClientValidation, instrumentSearchParamsForClientValidation, expectCompleteParamsInClientValidation } = ("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : {};
+function useSearchParams() {
+    _navigationdynamicrendering.useDynamicSearchParams?.('useSearchParams()');
+    const searchParams = (0, _react.useContext)(_hooksclientcontextsharedruntime.SearchParamsContext);
+    // In the case where this is `null`, the compat types added in
+    // `next-env.d.ts` will add a new overload that changes the return type to
+    // include `null`.
+    const readonlySearchParams = (0, _react.useMemo)(()=>{
+        if (!searchParams) {
+            // When the router is not ready in pages, we won't have the search params
+            // available.
+            return null;
+        }
+        return new _hooksclientcontextsharedruntime.ReadonlyURLSearchParams(searchParams);
+    }, [
+        searchParams
+    ]);
+    // During build-time instant validation, wrap with an proxy
+    // so that accessing undeclared search params throws an error.
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    // Instrument with Suspense DevTools (dev-only)
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    return readonlySearchParams;
+}
+function usePathname() {
+    _navigationdynamicrendering.useDynamicRouteParams?.('usePathname()');
+    // In the case where this is `null`, the compat types added in `next-env.d.ts`
+    // will add a new overload that changes the return type to include `null`.
+    const pathname = (0, _react.useContext)(_hooksclientcontextsharedruntime.PathnameContext);
+    // During build-time instant validation, error if fallback params exist
+    // because usePathname() can't return a sensible value without all params.
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    // Instrument with Suspense DevTools (dev-only)
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    return pathname;
+}
+function useRouter() {
+    const router = (0, _react.useContext)(_approutercontextsharedruntime.AppRouterContext);
+    if (router === null) {
+        throw new Error('invariant expected app router to be mounted');
+    }
+    // Read the bfcacheId of the closest CacheNode and merge it into the
+    // returned router instance. This is contextual: callers in a shared
+    // layout get the layout's id; callers in a leaf segment get the leaf's.
+    // The id is stored on the CacheNode as a number and materialized as a
+    // string here. The format mirrors React's `useId()` (e.g. `_r_0_`) with
+    // a `b` prefix, so the id can be safely concatenated with other keys
+    // without collision.
+    const layout = (0, _react.useContext)(_approutercontextsharedruntime.LayoutRouterContext);
+    const bfcacheIdNumber = layout?.parentRenderTree.data.bfcacheId ?? 0;
+    return (0, _react.useMemo)(()=>({
+            back: router.back,
+            forward: router.forward,
+            refresh: router.refresh,
+            hmrRefresh: router.hmrRefresh,
+            push: router.push,
+            replace: router.replace,
+            prefetch: router.prefetch,
+            experimental_gesturePush: router.experimental_gesturePush,
+            experimental_prepare: router.experimental_prepare,
+            bfcacheId: '_b_' + bfcacheIdNumber + '_'
+        }), [
+        router,
+        bfcacheIdNumber
+    ]);
+}
+function useParams() {
+    _navigationdynamicrendering.useDynamicRouteParams?.('useParams()');
+    const params = (0, _react.useContext)(_hooksclientcontextsharedruntime.PathParamsContext);
+    // During build-time instant validation, wrap with a proxy
+    // so that accessing undeclared params throws an error.
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    // Instrument with Suspense DevTools (dev-only)
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    return params;
+}
+function useSelectedLayoutSegments(parallelRouteKey = 'children') {
+    _navigationdynamicrendering.useDynamicRouteParams?.('useSelectedLayoutSegments()');
+    const context = (0, _react.useContext)(_approutercontextsharedruntime.LayoutRouterContext);
+    // @ts-expect-error This only happens in `pages`. Type is overwritten in navigation.d.ts
+    if (!context) return null;
+    // During build-time instant validation, error if fallback params exist
+    // because useSelectedLayoutSegments() can't return a sensible value without all params.
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    // Instrument with Suspense DevTools (dev-only)
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    return (0, _segment.getSelectedLayoutSegmentPath)(context.parentTree, parallelRouteKey);
+}
+function useSelectedLayoutSegment(parallelRouteKey = 'children') {
+    _navigationdynamicrendering.useDynamicRouteParams?.('useSelectedLayoutSegment()');
+    const navigationPromises = (0, _react.useContext)(_hooksclientcontextsharedruntime.NavigationPromisesContext);
+    const selectedLayoutSegments = useSelectedLayoutSegments(parallelRouteKey);
+    // During build-time instant validation, error if fallback params exist
+    // because useSelectedLayoutSegment() can't return a sensible value without all params.
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    // Instrument with Suspense DevTools (dev-only)
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    return (0, _segment.computeSelectedLayoutSegment)(selectedLayoutSegments, parallelRouteKey);
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),92805,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    ReadonlyURLSearchParams: null,
+    RedirectType: null,
+    forbidden: null,
+    notFound: null,
+    permanentRedirect: null,
+    redirect: null,
+    unauthorized: null,
+    unstable_isUnrecognizedActionError: null,
+    unstable_rethrow: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    ReadonlyURLSearchParams: function() {
+        return _readonlyurlsearchparams.ReadonlyURLSearchParams;
+    },
+    RedirectType: function() {
+        return RedirectType;
+    },
+    forbidden: function() {
+        return _forbidden.forbidden;
+    },
+    notFound: function() {
+        return _notfound.notFound;
+    },
+    permanentRedirect: function() {
+        return _redirect.permanentRedirect;
+    },
+    redirect: function() {
+        return _redirect.redirect;
+    },
+    unauthorized: function() {
+        return _unauthorized.unauthorized;
+    },
+    unstable_isUnrecognizedActionError: function() {
+        return unstable_isUnrecognizedActionError;
+    },
+    unstable_rethrow: function() {
+        return _unstablerethrow.unstable_rethrow;
+    }
+});
+const _readonlyurlsearchparams = __turbopack_context__.r(3680);
+const _redirect = __turbopack_context__.r(24063);
+const _notfound = __turbopack_context__.r(22783);
+const _forbidden = __turbopack_context__.r(79854);
+const _unauthorized = __turbopack_context__.r(22683);
+const _unstablerethrow = __turbopack_context__.r(15507);
+function unstable_isUnrecognizedActionError() {
+    throw new Error('`unstable_isUnrecognizedActionError` can only be used on the client.');
+}
+const RedirectType = {
+    push: 'push',
+    replace: 'replace'
+};
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),22783,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "notFound", {
+    enumerable: true,
+    get: function() {
+        return notFound;
+    }
+});
+const _httpaccessfallback = __turbopack_context__.r(54394);
+/**
+ * This function allows you to render the [not-found.js file](https://nextjs.org/docs/app/api-reference/file-conventions/not-found)
+ * within a route segment as well as inject a tag.
+ *
+ * `notFound()` can be used in
+ * [Server Components](https://nextjs.org/docs/app/building-your-application/rendering/server-components),
+ * [Route Handlers](https://nextjs.org/docs/app/building-your-application/routing/route-handlers), and
+ * [Server Actions](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations).
+ *
+ * - In a Server Component, this will insert a `<meta name="robots" content="noindex" />` meta tag and set the status code to 404.
+ * - In a Route Handler or Server Action, it will serve a 404 to the caller.
+ *
+ * Read more: [Next.js Docs: `notFound`](https://nextjs.org/docs/app/api-reference/functions/not-found)
+ */ const DIGEST = `${_httpaccessfallback.HTTP_ERROR_FALLBACK_ERROR_CODE};404`;
+function notFound() {
+    const error = new Error(DIGEST);
+    error.digest = DIGEST;
+    throw error;
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),3680,((__turbopack_context__, module, exports) => {
+
+
+/**
+ * ReadonlyURLSearchParams implementation shared between client and server.
+ * This file is intentionally not marked as 'use client' or 'use server'
+ * so it can be imported by both environments.
+ */ /** @internal */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "ReadonlyURLSearchParams", {
+    enumerable: true,
+    get: function() {
+        return ReadonlyURLSearchParams;
+    }
+});
+class ReadonlyURLSearchParamsError extends Error {
+    constructor(){
+        super('Method unavailable on `ReadonlyURLSearchParams`. Read more: https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams');
+    }
+}
+class ReadonlyURLSearchParams extends URLSearchParams {
+    /** @deprecated Method unavailable on `ReadonlyURLSearchParams`. Read more: https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams */ append() {
+        throw new ReadonlyURLSearchParamsError();
+    }
+    /** @deprecated Method unavailable on `ReadonlyURLSearchParams`. Read more: https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams */ delete() {
+        throw new ReadonlyURLSearchParamsError();
+    }
+    /** @deprecated Method unavailable on `ReadonlyURLSearchParams`. Read more: https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams */ set() {
+        throw new ReadonlyURLSearchParamsError();
+    }
+    /** @deprecated Method unavailable on `ReadonlyURLSearchParams`. Read more: https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams */ sort() {
+        throw new ReadonlyURLSearchParamsError();
+    }
 }
 if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
     Object.defineProperty(exports.default, '__esModule', {
@@ -803,6 +1076,48 @@ if ((typeof exports.default === 'function' || typeof exports.default === 'object
     Object.assign(exports.default, exports);
     module.exports = exports.default;
 }
+}),22683,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "unauthorized", {
+    enumerable: true,
+    get: function() {
+        return unauthorized;
+    }
+});
+const _httpaccessfallback = __turbopack_context__.r(54394);
+// TODO: Add `unauthorized` docs
+/**
+ * @experimental
+ * This function allows you to render the [unauthorized.js file](https://nextjs.org/docs/app/api-reference/file-conventions/unauthorized)
+ * within a route segment as well as inject a tag.
+ *
+ * `unauthorized()` can be used in
+ * [Server Components](https://nextjs.org/docs/app/building-your-application/rendering/server-components),
+ * [Route Handlers](https://nextjs.org/docs/app/building-your-application/routing/route-handlers), and
+ * [Server Actions](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations).
+ *
+ *
+ * Read more: [Next.js Docs: `unauthorized`](https://nextjs.org/docs/app/api-reference/functions/unauthorized)
+ */ const DIGEST = `${_httpaccessfallback.HTTP_ERROR_FALLBACK_ERROR_CODE};401`;
+function unauthorized() {
+    if ("TURBOPACK compile-time truthy", 1) {
+        throw new Error(`\`unauthorized()\` is experimental and only allowed to be used when \`experimental.authInterrupts\` is enabled.`);
+    }
+    const error = new Error(DIGEST);
+    error.digest = DIGEST;
+    throw error;
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
 }),1244,((__turbopack_context__, module, exports) => {
 
 
@@ -820,6 +1135,35 @@ Object.defineProperty(exports, "unresolvedThenable", {
 const unresolvedThenable = {
     then: ()=>{}
 };
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),15507,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "unstable_rethrow", {
+    enumerable: true,
+    get: function() {
+        return unstable_rethrow;
+    }
+});
+const _bailouttocsr = __turbopack_context__.r(32061);
+const _isnextroutererror = __turbopack_context__.r(65713);
+function unstable_rethrow(error) {
+    if ((0, _isnextroutererror.isNextRouterError)(error) || (0, _bailouttocsr.isBailoutToCSRError)(error)) {
+        throw error;
+    }
+    if (error instanceof Error && 'cause' in error) {
+        unstable_rethrow(error.cause);
+    }
+}
 if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
     Object.defineProperty(exports.default, '__esModule', {
         value: true
@@ -1348,6 +1692,132 @@ const METADATA_BOUNDARY_NAME = '__next_metadata_boundary__';
 const VIEWPORT_BOUNDARY_NAME = '__next_viewport_boundary__';
 const OUTLET_BOUNDARY_NAME = '__next_outlet_boundary__';
 const ROOT_LAYOUT_BOUNDARY_NAME = '__next_root_layout_boundary__';
+}),61994,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    NavigationPromisesContext: null,
+    PathParamsContext: null,
+    PathnameContext: null,
+    ReadonlyURLSearchParams: null,
+    SearchParamsContext: null,
+    createDevToolsInstrumentedPromise: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    NavigationPromisesContext: function() {
+        return NavigationPromisesContext;
+    },
+    PathParamsContext: function() {
+        return PathParamsContext;
+    },
+    PathnameContext: function() {
+        return PathnameContext;
+    },
+    ReadonlyURLSearchParams: function() {
+        return _readonlyurlsearchparams.ReadonlyURLSearchParams;
+    },
+    SearchParamsContext: function() {
+        return SearchParamsContext;
+    },
+    createDevToolsInstrumentedPromise: function() {
+        return createDevToolsInstrumentedPromise;
+    }
+});
+const _react = __turbopack_context__.r(71645);
+const _readonlyurlsearchparams = __turbopack_context__.r(3680);
+const SearchParamsContext = (0, _react.createContext)(null);
+const PathnameContext = (0, _react.createContext)(null);
+const PathParamsContext = (0, _react.createContext)(null);
+const NavigationPromisesContext = (0, _react.createContext)(null);
+function createDevToolsInstrumentedPromise(displayName, value) {
+    const promise = Promise.resolve(value);
+    promise.status = 'fulfilled';
+    promise.value = value;
+    promise.displayName = `${displayName} (SSR)`;
+    return promise;
+}
+if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+;
+}),32061,((__turbopack_context__, module, exports) => {
+
+
+// This has to be a shared module which is shared between client component error boundary and dynamic component
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    BailoutToCSRError: null,
+    isBailoutToCSRError: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    BailoutToCSRError: function() {
+        return BailoutToCSRError;
+    },
+    isBailoutToCSRError: function() {
+        return isBailoutToCSRError;
+    }
+});
+const BAILOUT_TO_CSR = 'BAILOUT_TO_CLIENT_SIDE_RENDERING';
+class BailoutToCSRError extends Error {
+    constructor(reason){
+        super(`Bail out to client-side rendering: ${reason}`), this.reason = reason, this.digest = BAILOUT_TO_CSR;
+    }
+}
+function isBailoutToCSRError(err) {
+    if (typeof err !== 'object' || err === null || !('digest' in err)) {
+        return false;
+    }
+    return err.digest === BAILOUT_TO_CSR;
+}
+}),13957,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    ServerInsertedHTMLContext: null,
+    useServerInsertedHTML: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    ServerInsertedHTMLContext: function() {
+        return ServerInsertedHTMLContext;
+    },
+    useServerInsertedHTML: function() {
+        return useServerInsertedHTML;
+    }
+});
+const _interop_require_wildcard = __turbopack_context__.r(90809);
+const _react = /*#__PURE__*/ _interop_require_wildcard._(__turbopack_context__.r(71645));
+const ServerInsertedHTMLContext = /*#__PURE__*/ _react.default.createContext(null);
+function useServerInsertedHTML(callback) {
+    const addInsertedServerHTMLCallback = (0, _react.useContext)(ServerInsertedHTMLContext);
+    // Should have no effects on client where there's no flush effects provider
+    if (addInsertedServerHTMLCallback) {
+        addInsertedServerHTMLCallback(callback);
+    }
+}
 })]})(),35451,((__turbopack_context__, module, exports) => {
 
 (function() {

@@ -5,6 +5,7 @@
 ;
 var __TURBOPACK__imported__module__43476__ = __turbopack_context__.i(43476);
 var __TURBOPACK__imported__module__71645__ = __turbopack_context__.i(71645);
+var __TURBOPACK__imported__module__73761__ = __turbopack_context__.i(73761);
 // MERGED MODULE: [project]/src/components/proyectos/Sprite.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__1 = __TURBOPACK__imported__module__43476__;
@@ -649,6 +650,77 @@ function S01() {
 // MERGED MODULE: [project]/src/components/proyectos/S02.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__3 = __TURBOPACK__imported__module__43476__;
+// MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/chevron-left.js [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__91591__ = __turbopack_context__.i(91591);
+;
+const ChevronLeft = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__["f"])("ChevronLeft", {
+    "16": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "d": "M9.354 4.646a.5.5 0 0 0-.707 0l-3 3a.5.5 0 0 0 0 .707l3 3a.5.5 0 0 0 .707-.707L6.707 8l2.647-2.647a.5.5 0 0 0 0-.707"
+            }
+        ]
+    ],
+    "20": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "d": "M10.646 5.646a.5.5 0 0 1 .707.707L7.708 10l3.647 3.646a.5.5 0 0 1-.708.707l-4-4a.5.5 0 0 1 0-.707z"
+            }
+        ]
+    ],
+    "24": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "d": "M13.854 7.354a.5.5 0 0 0-.707-.707l-5 5a.5.5 0 0 0 0 .707l5 5a.5.5 0 0 0 .707-.707L9.207 12z"
+            }
+        ]
+    ]
+});
+;
+const __TURBOPACK__default__export__ = ChevronLeft;
+// MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/more.js [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__91591__1 = __TURBOPACK__imported__module__91591__;
+;
+const More = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__1["f"])("More", {
+    "16": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "d": "M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"
+            }
+        ]
+    ],
+    "20": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "d": "M6 10a1 1 0 1 1-2 0 1 1 0 0 1 2 0m5 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m5 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"
+            }
+        ]
+    ],
+    "24": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "d": "M7.5 12A1.25 1.25 0 1 1 5 12a1.25 1.25 0 0 1 2.5 0m5.75 0a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0M19 12a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0"
+            }
+        ]
+    ]
+});
+;
+const __TURBOPACK__default__export__1 = More;
+;
 ;
 function S02() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("section", {
@@ -659,11 +731,8 @@ function S02() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
@@ -683,11 +752,8 @@ function S02() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -1248,6 +1314,7 @@ function S02() {
 ;
 var __TURBOPACK__imported__module__43476__4 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S03() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("section", {
         className: "screen",
@@ -1257,11 +1324,8 @@ function S03() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("div", {
@@ -1275,11 +1339,8 @@ function S03() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -1748,6 +1809,7 @@ function S03() {
 ;
 var __TURBOPACK__imported__module__43476__5 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S04() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("section", {
         className: "screen",
@@ -1757,11 +1819,8 @@ function S04() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("div", {
@@ -1775,11 +1834,8 @@ function S04() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -2273,6 +2329,7 @@ function S04() {
 ;
 var __TURBOPACK__imported__module__43476__6 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S05() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("section", {
         className: "screen",
@@ -2282,11 +2339,8 @@ function S05() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("div", {
@@ -2300,11 +2354,8 @@ function S05() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -2660,6 +2711,7 @@ function S05() {
 ;
 var __TURBOPACK__imported__module__43476__7 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S06() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("section", {
         className: "screen",
@@ -2669,11 +2721,8 @@ function S06() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("div", {
@@ -3446,6 +3495,7 @@ function S07() {
 ;
 var __TURBOPACK__imported__module__43476__9 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S10() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsxs"])("section", {
         className: "screen",
@@ -3455,11 +3505,8 @@ function S10() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsxs"])("div", {
@@ -3479,11 +3526,8 @@ function S10() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -3828,6 +3872,7 @@ function S10() {
 ;
 var __TURBOPACK__imported__module__43476__10 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S11() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("section", {
         className: "screen",
@@ -3837,11 +3882,8 @@ function S11() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("div", {
@@ -3861,11 +3903,8 @@ function S11() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -4098,6 +4137,7 @@ function S11() {
 ;
 var __TURBOPACK__imported__module__43476__11 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S12() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsxs"])("section", {
         className: "screen",
@@ -4107,11 +4147,8 @@ function S12() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsxs"])("div", {
@@ -4131,11 +4168,8 @@ function S12() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -4422,6 +4456,7 @@ function S12() {
 ;
 var __TURBOPACK__imported__module__43476__12 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S13() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsxs"])("section", {
         className: "screen",
@@ -4431,11 +4466,8 @@ function S13() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsxs"])("div", {
@@ -4455,11 +4487,8 @@ function S13() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -4684,6 +4713,7 @@ function S13() {
 ;
 var __TURBOPACK__imported__module__43476__13 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S14() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__13["jsxs"])("section", {
         className: "screen",
@@ -4693,11 +4723,8 @@ function S14() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__13["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__13["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__13["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__13["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__13["jsx"])("div", {
@@ -4912,6 +4939,7 @@ function S14() {
 ;
 var __TURBOPACK__imported__module__43476__14 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S15() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsxs"])("section", {
         className: "screen",
@@ -4921,11 +4949,8 @@ function S15() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsx"])("div", {
@@ -5074,6 +5099,7 @@ function S15() {
 ;
 var __TURBOPACK__imported__module__43476__15 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S16() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsxs"])("section", {
         className: "screen",
@@ -5083,11 +5109,8 @@ function S16() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsxs"])("div", {
@@ -5107,11 +5130,8 @@ function S16() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -5438,6 +5458,7 @@ function S16() {
 ;
 var __TURBOPACK__imported__module__43476__16 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S18() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsxs"])("section", {
         className: "screen",
@@ -5447,11 +5468,8 @@ function S18() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsxs"])("div", {
@@ -5471,11 +5489,8 @@ function S18() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -5778,6 +5793,7 @@ function S18() {
 ;
 var __TURBOPACK__imported__module__43476__17 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S19() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsxs"])("section", {
         className: "screen",
@@ -5787,11 +5803,8 @@ function S19() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsxs"])("div", {
@@ -5811,11 +5824,8 @@ function S19() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -6065,6 +6075,7 @@ function S19() {
 ;
 var __TURBOPACK__imported__module__43476__18 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S20() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsxs"])("section", {
         className: "screen",
@@ -6074,11 +6085,8 @@ function S20() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsxs"])("div", {
@@ -6098,11 +6106,8 @@ function S20() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -6428,6 +6433,7 @@ function S20() {
 ;
 var __TURBOPACK__imported__module__43476__19 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S21() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsxs"])("section", {
         className: "screen",
@@ -6437,11 +6443,8 @@ function S21() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsxs"])("div", {
@@ -6461,11 +6464,8 @@ function S21() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -6740,6 +6740,7 @@ function S21() {
 ;
 var __TURBOPACK__imported__module__43476__20 = __TURBOPACK__imported__module__43476__;
 ;
+;
 function S22() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsxs"])("section", {
         className: "screen",
@@ -6749,11 +6750,8 @@ function S22() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])("use", {
-                                href: "#i-caret-left"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])(ChevronLeft, {
+                            size: 20
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsxs"])("div", {
@@ -6773,11 +6771,8 @@ function S22() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])("svg", {
-                            className: "i",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])("use", {
-                                href: "#i-dots-three"
-                            })
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])(More, {
+                            size: 20
                         })
                     })
                 ]
@@ -7079,7 +7074,1698 @@ function S22() {
         ]
     });
 }
+// MERGED MODULE: [project]/src/components/proyectos/S09.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__43476__21 = __TURBOPACK__imported__module__43476__;
+;
+;
+function S09() {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("section", {
+        className: "screen",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("header", {
+                className: "topbar",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("button", {
+                        className: "iconbtn plain",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])(ChevronLeft, {
+                            size: 20
+                        })
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("h2", {
+                                className: "ptitle",
+                                children: "Identidad Coyuyo"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("div", {
+                                className: "pmeta",
+                                children: "Coyuyo Café · 4 personas"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                        className: "spacer"
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("button", {
+                        className: "iconbtn plain",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])(More, {
+                            size: 20
+                        })
+                    })
+                ]
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("main", {
+                className: "main",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                        className: "hero",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                className: "hero-top",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("span", {
+                                        className: "chip-glass",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("svg", {
+                                                className: "i",
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("use", {
+                                                    href: "#i-shield-check"
+                                                })
+                                            }),
+                                            "En escrow"
+                                        ]
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        className: "spacer"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("button", {
+                                        className: "iconbtn",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("svg", {
+                                            className: "i sm",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("use", {
+                                                href: "#i-info"
+                                            })
+                                        })
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                className: "hero-mid",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("div", {
+                                        className: "hero-label",
+                                        children: "Total del proyecto"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                        className: "hero-amount",
+                                        children: [
+                                            "$1.200,00",
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                                className: "cur",
+                                                children: "USDC"
+                                            })
+                                        ]
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                className: "stack",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        className: "av av-a",
+                                        children: "F"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        className: "av av-b",
+                                        children: "S"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        className: "av av-c",
+                                        children: "N"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        className: "av av-d",
+                                        children: "J"
+                                    })
+                                ]
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                        className: "card",
+                        style: {
+                            marginTop: '6px'
+                        },
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                className: "card-head",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        className: "label",
+                                        children: "Tu parte"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("a", {
+                                        className: "link",
+                                        href: "#",
+                                        children: "Ver reparto"
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                style: {
+                                    display: 'flex',
+                                    alignItems: 'baseline',
+                                    gap: '8px',
+                                    marginTop: '6px'
+                                },
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        style: {
+                                            fontSize: '27px',
+                                            fontWeight: 650,
+                                            letterSpacing: '-.035em'
+                                        },
+                                        children: "$300,00"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        className: "chip soft",
+                                        children: "25% del proyecto"
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                className: "stackbar",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("i", {
+                                        style: {
+                                            width: '40%',
+                                            background: '#634ec1'
+                                        }
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("i", {
+                                        style: {
+                                            width: '25%',
+                                            background: '#7a63d6'
+                                        }
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("i", {
+                                        style: {
+                                            width: '20%',
+                                            background: '#9179e0'
+                                        }
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("i", {
+                                        style: {
+                                            width: '15%',
+                                            background: '#a992ea'
+                                        }
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                className: "legend",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("span", {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("b", {
+                                                style: {
+                                                    background: '#634ec1'
+                                                }
+                                            }),
+                                            "Facu 40%"
+                                        ]
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("span", {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("b", {
+                                                style: {
+                                                    background: '#7a63d6'
+                                                }
+                                            }),
+                                            "Vos 25%"
+                                        ]
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("span", {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("b", {
+                                                style: {
+                                                    background: '#9179e0'
+                                                }
+                                            }),
+                                            "Nico 20%"
+                                        ]
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("span", {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("b", {
+                                                style: {
+                                                    background: '#a992ea'
+                                                }
+                                            }),
+                                            "Juli 15%"
+                                        ]
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                className: "row",
+                                style: {
+                                    borderTop: '1px solid var(--line)',
+                                    padding: '12px 0 2px',
+                                    marginTop: '10px'
+                                },
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        className: "t2",
+                                        style: {
+                                            color: 'var(--muted)',
+                                            fontSize: '12.5px'
+                                        },
+                                        children: "Cobrado del proyecto"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        style: {
+                                            flex: 1
+                                        }
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        style: {
+                                            fontSize: '13px',
+                                            fontWeight: 650
+                                        },
+                                        children: "40%"
+                                    })
+                                ]
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                        className: "card tight",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                className: "card-head",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        className: "label",
+                                        children: "Último movimiento"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("a", {
+                                        className: "link",
+                                        href: "#",
+                                        children: "Ver todo"
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                className: "mv",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        className: "av av-b",
+                                        children: "S"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                        className: "txt",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("div", {
+                                                className: "t1",
+                                                children: "Cobraste “Logo y símbolo”"
+                                            }),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("div", {
+                                                className: "t2",
+                                                children: "hoy 12:40 · claim en el contrato"
+                                            })
+                                        ]
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        className: "amt",
+                                        children: "$120,00"
+                                    })
+                                ]
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                        className: "actions",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("button", {
+                                className: "round",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("svg", {
+                                    className: "i",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("use", {
+                                        href: "#i-pencil-simple"
+                                    })
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("button", {
+                                className: "round",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("svg", {
+                                    className: "i",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("use", {
+                                        href: "#i-sliders-horizontal"
+                                    })
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("button", {
+                                className: "pillbtn",
+                                children: "Compartir"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("button", {
+                                className: "pillbtn dark",
+                                children: [
+                                    "Cobrar",
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("svg", {
+                                        className: "i",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("use", {
+                                            href: "#i-download-simple"
+                                        })
+                                    })
+                                ]
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                        className: "card tight",
+                        style: {
+                            marginTop: '2px'
+                        },
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                className: "card-head",
+                                style: {
+                                    paddingBottom: '4px'
+                                },
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                        className: "label",
+                                        children: "Entregas"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("a", {
+                                        className: "link",
+                                        href: "#",
+                                        children: "Ver todas"
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                className: "list",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                        className: "row",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                                className: "txt",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("div", {
+                                                        className: "t1",
+                                                        children: "Logo y símbolo"
+                                                    }),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("div", {
+                                                        className: "t2",
+                                                        children: "Pagada · cobraste $120,00"
+                                                    })
+                                                ]
+                                            }),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                                className: "chip ok",
+                                                children: "Cobrada"
+                                            })
+                                        ]
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                        className: "row",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("div", {
+                                                className: "txt",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("div", {
+                                                        className: "t1",
+                                                        children: "Manual de marca"
+                                                    }),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("div", {
+                                                        className: "t2",
+                                                        children: "En escrow · esperando entrega"
+                                                    })
+                                                ]
+                                            }),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                                className: "chip soft",
+                                                children: "En curso"
+                                            })
+                                        ]
+                                    })
+                                ]
+                            })
+                        ]
+                    })
+                ]
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("nav", {
+                className: "tabbar",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("use", {
+                                    href: "#i-house"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                children: "Inicio"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("use", {
+                                    href: "#i-paper-plane-tilt"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                children: "Enviar"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("use", {
+                                    href: "#i-download-simple"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                children: "Recibir"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("button", {
+                        className: "tab on",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("use", {
+                                    href: "#i-users-three"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                children: "Proyectos"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("use", {
+                                    href: "#i-robot"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
+                                children: "Agente"
+                            })
+                        ]
+                    })
+                ]
+            })
+        ]
+    });
+}
+// MERGED MODULE: [project]/src/components/proyectos/S23.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__43476__22 = __TURBOPACK__imported__module__43476__;
+;
+;
+function S23() {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("section", {
+        className: "screen",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("header", {
+                className: "topbar",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("button", {
+                        className: "iconbtn plain",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])(ChevronLeft, {
+                            size: 20
+                        })
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("div", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("h2", {
+                                className: "ptitle",
+                                children: "Fotografía de producto"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("div", {
+                                className: "pmeta",
+                                children: "Identidad Coyuyo · nueva entrega"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                        className: "spacer"
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("button", {
+                        className: "iconbtn plain",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])(More, {
+                            size: 20
+                        })
+                    })
+                ]
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("main", {
+                className: "main",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("div", {
+                        className: "hero soft",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("div", {
+                                className: "hero-top",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("span", {
+                                        className: "chip-glass",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("svg", {
+                                                className: "i",
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("use", {
+                                                    href: "#i-clock"
+                                                })
+                                            }),
+                                            "Sin pagar"
+                                        ]
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                                        className: "spacer"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("button", {
+                                        className: "iconbtn",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("svg", {
+                                            className: "i sm",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("use", {
+                                                href: "#i-info"
+                                            })
+                                        })
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("div", {
+                                className: "hero-mid",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("div", {
+                                        className: "hero-label",
+                                        children: "Tu parte"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("div", {
+                                        className: "hero-amount",
+                                        children: "$150,00"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("div", {
+                                        className: "hero-sub",
+                                        children: "25% de la entrega"
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("div", {
+                                className: "stack",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                                        className: "av av-a",
+                                        children: "F"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                                        className: "av av-b",
+                                        children: "S"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                                        className: "av av-c",
+                                        children: "N"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                                        className: "av av-d",
+                                        children: "J"
+                                    })
+                                ]
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("div", {
+                        className: "card",
+                        style: {
+                            marginTop: '6px'
+                        },
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("div", {
+                                className: "mv",
+                                style: {
+                                    paddingTop: 0
+                                },
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                                        className: "av av-a",
+                                        children: "F"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("div", {
+                                        className: "txt",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("div", {
+                                                className: "t1",
+                                                children: "Facu sumó esta entrega"
+                                            }),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("div", {
+                                                className: "t2",
+                                                children: "hoy 18:20 · esperando que el cliente pague"
+                                            })
+                                        ]
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("div", {
+                                className: "footnote",
+                                style: {
+                                    margin: '12px 0 0'
+                                },
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("svg", {
+                                        className: "i",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("use", {
+                                            href: "#i-info"
+                                        })
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                                        children: "Cuando el cliente paga, la plata entra al contrato y ahí sí podés marcar la entrega. Antes de eso no hay nada que liberar."
+                                    })
+                                ]
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("button", {
+                        className: "pillbtn",
+                        style: {
+                            height: '54px',
+                            marginTop: '14px',
+                            background: '#ececef',
+                            color: '#a2a3ab',
+                            cursor: 'not-allowed'
+                        },
+                        disabled: true,
+                        children: "Marcar entregada"
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("div", {
+                        className: "footnote",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("use", {
+                                    href: "#i-lock-simple"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                                children: "El botón se destraba solo cuando el pago aparece en el contrato. No hace falta que Facu te avise."
+                            })
+                        ]
+                    })
+                ]
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("nav", {
+                className: "tabbar",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("use", {
+                                    href: "#i-house"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                                children: "Inicio"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("use", {
+                                    href: "#i-paper-plane-tilt"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                                children: "Enviar"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("use", {
+                                    href: "#i-download-simple"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                                children: "Recibir"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("button", {
+                        className: "tab on",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("use", {
+                                    href: "#i-users-three"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                                children: "Proyectos"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("use", {
+                                    href: "#i-robot"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
+                                children: "Agente"
+                            })
+                        ]
+                    })
+                ]
+            })
+        ]
+    });
+}
+// MERGED MODULE: [project]/src/components/proyectos/S24.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__43476__23 = __TURBOPACK__imported__module__43476__;
+;
+;
+function S24() {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("section", {
+        className: "screen",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("header", {
+                className: "topbar",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("button", {
+                        className: "iconbtn plain",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])(ChevronLeft, {
+                            size: 20
+                        })
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("div", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("h2", {
+                                className: "ptitle",
+                                children: "Identidad Coyuyo"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("div", {
+                                className: "pmeta",
+                                children: "Coyuyo Café · $1.200,00"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("span", {
+                        className: "spacer"
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("button", {
+                        className: "iconbtn plain",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])(More, {
+                            size: 20
+                        })
+                    })
+                ]
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("main", {
+                className: "main",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("div", {
+                        className: "hero",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("div", {
+                                className: "hero-top",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("span", {
+                                        className: "chip-glass",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("svg", {
+                                                className: "i",
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("use", {
+                                                    href: "#i-seal-check"
+                                                })
+                                            }),
+                                            "Aprobado"
+                                        ]
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("span", {
+                                        className: "spacer"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("button", {
+                                        className: "iconbtn",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("svg", {
+                                            className: "i sm",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("use", {
+                                                href: "#i-info"
+                                            })
+                                        })
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("div", {
+                                className: "hero-mid",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("div", {
+                                        className: "hero-label",
+                                        children: "Listo para cobrar"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("div", {
+                                        className: "hero-amount",
+                                        children: "$120,00"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("div", {
+                                        className: "hero-sub",
+                                        children: "Manual de marca"
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("div", {
+                                className: "stack",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("span", {
+                                        className: "av av-a",
+                                        children: "F"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("span", {
+                                        className: "av av-b",
+                                        children: "S"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("span", {
+                                        className: "av av-c",
+                                        children: "N"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("span", {
+                                        className: "av av-d",
+                                        children: "J"
+                                    })
+                                ]
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("button", {
+                        className: "pillbtn accent",
+                        style: {
+                            height: '56px',
+                            marginTop: '48px'
+                        },
+                        children: [
+                            "Cobrar $120,00",
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("use", {
+                                    href: "#i-download-simple"
+                                })
+                            })
+                        ]
+                    })
+                ]
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("div", {
+                className: "backdrop",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("div", {
+                    className: "sheet",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("div", {
+                            className: "grab"
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("div", {
+                            style: {
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '10px',
+                                marginBottom: '2px'
+                            },
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("span", {
+                                    className: "circ",
+                                    style: {
+                                        background: '#fdeceb',
+                                        color: '#b3261e',
+                                        width: '34px',
+                                        height: '34px',
+                                        borderRadius: '50%',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center'
+                                    },
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("svg", {
+                                        className: "i sm",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("use", {
+                                            href: "#i-warning-circle"
+                                        })
+                                    })
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("h2", {
+                                    style: {
+                                        margin: 0
+                                    },
+                                    children: "No pudimos cobrar"
+                                })
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("p", {
+                            className: "sub",
+                            style: {
+                                marginTop: '8px'
+                            },
+                            children: "El contrato contestó que esta parte ya está cobrada. Puede que la plata haya entrado y esta pantalla quedó vieja."
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("div", {
+                            className: "why",
+                            style: {
+                                background: '#f6f6f8',
+                                borderRadius: '16px',
+                                padding: '11px 13px',
+                                fontSize: '12.5px',
+                                lineHeight: 1.5
+                            },
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("b", {
+                                    style: {
+                                        fontWeight: 650
+                                    },
+                                    children: "Ya cobraste esta parte"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("br", {}),
+                                "error 8 · AlreadyClaimed · no se movió nada más"
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("div", {
+                            className: "actions",
+                            style: {
+                                marginTop: '14px'
+                            },
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("button", {
+                                    className: "pillbtn ghost-btn",
+                                    style: {
+                                        flex: '0 0 auto',
+                                        padding: '0 22px'
+                                    },
+                                    children: "Actualizar"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("button", {
+                                    className: "pillbtn dark",
+                                    children: "Reintentar"
+                                })
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsxs"])("div", {
+                            className: "footnote",
+                            style: {
+                                margin: '12px 0 0'
+                            },
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("svg", {
+                                    className: "i",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("use", {
+                                        href: "#i-info"
+                                    })
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("span", {
+                                    children: "Si vuelve a fallar, mandale el código 8 a soporte: con eso se ve en el explorador qué pasó."
+                                })
+                            ]
+                        })
+                    ]
+                })
+            })
+        ]
+    });
+}
+// MERGED MODULE: [project]/src/components/proyectos/S25.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__43476__24 = __TURBOPACK__imported__module__43476__;
+;
+;
+function S25() {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("section", {
+        className: "screen",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("header", {
+                className: "topbar",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("button", {
+                        className: "iconbtn plain",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])(ChevronLeft, {
+                            size: 20
+                        })
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("h2", {
+                                className: "ptitle",
+                                children: "Identidad Coyuyo"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                className: "pmeta",
+                                children: "Coyuyo Café · $1.200,00"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                        className: "spacer"
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("button", {
+                        className: "iconbtn plain",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])(More, {
+                            size: 20
+                        })
+                    })
+                ]
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("main", {
+                className: "main",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                        className: "card",
+                        style: {
+                            marginTop: 0,
+                            border: '1px solid #f0d9b5',
+                            background: '#fffaf1'
+                        },
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                                style: {
+                                    display: 'flex',
+                                    gap: '11px',
+                                    alignItems: 'flex-start'
+                                },
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                                        className: "circ",
+                                        style: {
+                                            background: '#f8ecd6',
+                                            color: '#9a6206',
+                                            width: '32px',
+                                            height: '32px',
+                                            borderRadius: '50%',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            flex: 'none'
+                                        },
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("svg", {
+                                            className: "i sm",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("use", {
+                                                href: "#i-warning-circle"
+                                            })
+                                        })
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                                        style: {
+                                            flex: 1
+                                        },
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                                style: {
+                                                    fontSize: '14px',
+                                                    fontWeight: 650,
+                                                    lineHeight: 1.3
+                                                },
+                                                children: "No pudimos leer el proyecto"
+                                            }),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                                className: "t2",
+                                                style: {
+                                                    marginTop: '3px'
+                                                },
+                                                children: "Estás viendo lo último que leímos, hace 4 minutos. Los estados pueden haber cambiado."
+                                            })
+                                        ]
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("button", {
+                                className: "pillbtn",
+                                style: {
+                                    height: '40px',
+                                    marginTop: '10px',
+                                    fontSize: '13.5px',
+                                    background: '#fff',
+                                    border: '1px solid rgba(16,17,20,.16)',
+                                    flex: '0 0 auto',
+                                    padding: '0 18px'
+                                },
+                                children: "Reintentar"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                        className: "hero soft",
+                        style: {
+                            marginTop: '6px',
+                            opacity: '.55'
+                        },
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                                className: "hero-top",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("span", {
+                                        className: "chip-glass",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("svg", {
+                                                className: "i",
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("use", {
+                                                    href: "#i-hourglass"
+                                                })
+                                            }),
+                                            "Trabajando"
+                                        ]
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                                        className: "spacer"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("button", {
+                                        className: "iconbtn",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("svg", {
+                                            className: "i sm",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("use", {
+                                                href: "#i-info"
+                                            })
+                                        })
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                                className: "hero-mid",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                        className: "hero-label",
+                                        children: "Tu parte"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                        className: "hero-amount",
+                                        children: "$300,00"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                        className: "hero-sub",
+                                        children: "25% del proyecto"
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                                className: "stack",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                                        className: "av av-a",
+                                        children: "F"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                                        className: "av av-b",
+                                        children: "S"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                                        className: "av av-c",
+                                        children: "N"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                                        className: "av av-d",
+                                        children: "J"
+                                    })
+                                ]
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                        className: "card tight",
+                        style: {
+                            opacity: '.55'
+                        },
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                className: "card-head",
+                                style: {
+                                    paddingBottom: '4px'
+                                },
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                                    className: "label",
+                                    children: "Tus entregas"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                                className: "list",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                        className: "row",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                                            className: "txt",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                                    className: "t1",
+                                                    children: "Logo y símbolo"
+                                                }),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                                    className: "t2",
+                                                    children: "Cobrada"
+                                                })
+                                            ]
+                                        })
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                        className: "row",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                                            className: "txt",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                                    className: "t1",
+                                                    children: "Manual de marca"
+                                                }),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                                    className: "t2",
+                                                    children: "Te toca entregarlo"
+                                                })
+                                            ]
+                                        })
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                        className: "row",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                                            className: "txt",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                                    className: "t1",
+                                                    children: "Landing"
+                                                }),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("div", {
+                                                    className: "t2",
+                                                    children: "Sin empezar"
+                                                })
+                                            ]
+                                        })
+                                    })
+                                ]
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("div", {
+                        className: "footnote",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("use", {
+                                    href: "#i-info"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                                children: "Preferimos mostrarte un dato viejo y marcado antes que un número inventado. Los botones de plata quedan apagados hasta que la lectura vuelva."
+                            })
+                        ]
+                    })
+                ]
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("nav", {
+                className: "tabbar",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("use", {
+                                    href: "#i-house"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                                children: "Inicio"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("use", {
+                                    href: "#i-paper-plane-tilt"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                                children: "Enviar"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("use", {
+                                    href: "#i-download-simple"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                                children: "Recibir"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("button", {
+                        className: "tab on",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("use", {
+                                    href: "#i-users-three"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                                children: "Proyectos"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("use", {
+                                    href: "#i-robot"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__24["jsx"])("span", {
+                                children: "Agente"
+                            })
+                        ]
+                    })
+                ]
+            })
+        ]
+    });
+}
+// MERGED MODULE: [project]/src/components/proyectos/S26.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__43476__25 = __TURBOPACK__imported__module__43476__;
+;
+;
+function S26() {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("section", {
+        className: "screen",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("header", {
+                className: "topbar",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("button", {
+                        className: "iconbtn plain",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])(ChevronLeft, {
+                            size: 20
+                        })
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("div", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("h2", {
+                                className: "ptitle",
+                                children: "Identidad Coyuyo"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                                className: "pmeta",
+                                children: "Coyuyo Café · 4 personas"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("span", {
+                        className: "spacer"
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("button", {
+                        className: "iconbtn plain",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])(More, {
+                            size: 20
+                        })
+                    })
+                ]
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("main", {
+                className: "main",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("div", {
+                        className: "hero soft",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("div", {
+                                className: "hero-top",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("span", {
+                                        className: "chip-glass",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("svg", {
+                                                className: "i",
+                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("use", {
+                                                    href: "#i-x"
+                                                })
+                                            }),
+                                            "Cancelado"
+                                        ]
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("span", {
+                                        className: "spacer"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("button", {
+                                        className: "iconbtn",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("svg", {
+                                            className: "i sm",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("use", {
+                                                href: "#i-info"
+                                            })
+                                        })
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("div", {
+                                className: "hero-mid",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                                        className: "hero-label",
+                                        children: "La plata volvió al cliente"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                                        className: "hero-amount",
+                                        children: "$1.200,00"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                                        className: "hero-sub",
+                                        children: "antes de que nadie cobrara"
+                                    })
+                                ]
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("div", {
+                                className: "stack",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("span", {
+                                        className: "av av-a",
+                                        children: "F"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("span", {
+                                        className: "av av-b",
+                                        children: "S"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("span", {
+                                        className: "av av-c",
+                                        children: "N"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("span", {
+                                        className: "av av-d",
+                                        children: "J"
+                                    })
+                                ]
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                        className: "card",
+                        style: {
+                            marginTop: '6px'
+                        },
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("ol", {
+                            className: "tl",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("li", {
+                                    className: "done",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("b", {}),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("div", {
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                                                    className: "t1",
+                                                    children: "El cliente pagó el proyecto"
+                                                }),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                                                    className: "t2",
+                                                    children: "10 dic"
+                                                })
+                                            ]
+                                        })
+                                    ]
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("li", {
+                                    className: "done",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("b", {}),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("div", {
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                                                    className: "t1",
+                                                    children: "Facu canceló las 3 entregas"
+                                                }),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                                                    className: "t2",
+                                                    children: "hoy 18:40 · nadie había cobrado"
+                                                })
+                                            ]
+                                        })
+                                    ]
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("li", {
+                                    className: "now",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("b", {}),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("div", {
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                                                    className: "t1",
+                                                    children: "El contrato le devolvió la plata"
+                                                }),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                                                    className: "t2",
+                                                    children: "$1.200,00 al cliente, mismo día"
+                                                })
+                                            ]
+                                        })
+                                    ]
+                                })
+                            ]
+                        })
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                        className: "card tight",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("div", {
+                            className: "mv",
+                            style: {
+                                paddingTop: 0
+                            },
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("span", {
+                                    className: "av av-a",
+                                    children: "F"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("div", {
+                                    className: "txt",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                                            className: "t1",
+                                            children: "Si ya habías entregado algo"
+                                        }),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("div", {
+                                            className: "t2",
+                                            children: "Hablá con Facu: el contrato no deja cobrar después del reembolso."
+                                        })
+                                    ]
+                                })
+                            ]
+                        })
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("div", {
+                        className: "footnote",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("use", {
+                                    href: "#i-lock-simple"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("span", {
+                                children: "Una entrega solo se puede cancelar mientras nadie cobró. Si alguien ya cobró su parte, el reembolso no está disponible."
+                            })
+                        ]
+                    })
+                ]
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("nav", {
+                className: "tabbar",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("use", {
+                                    href: "#i-house"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("span", {
+                                children: "Inicio"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("use", {
+                                    href: "#i-paper-plane-tilt"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("span", {
+                                children: "Enviar"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("use", {
+                                    href: "#i-download-simple"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("span", {
+                                children: "Recibir"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("button", {
+                        className: "tab on",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("use", {
+                                    href: "#i-users-three"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("span", {
+                                children: "Proyectos"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsxs"])("button", {
+                        className: "tab",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("svg", {
+                                className: "i",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("use", {
+                                    href: "#i-robot"
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__25["jsx"])("span", {
+                                children: "Agente"
+                            })
+                        ]
+                    })
+                ]
+            })
+        ]
+    });
+}
 "use client";
+;
+;
+;
+;
+;
+;
 ;
 ;
 ;
@@ -7121,29 +8807,51 @@ const BACK = {
     cobrado: "proyecto",
     nuevaEntrega: "proyecto",
     cerrar: "proyecto",
-    invitacion: "lista"
+    invitacion: "lista",
+    colabProyecto: "lista",
+    sinPagar: "lista",
+    errorCobrar: "proyecto",
+    sinConexion: "proyecto",
+    cancelado: "lista"
+};
+const POR_PARAM = {
+    lista: "lista",
+    proyecto: "proyecto",
+    reparto: "reparto",
+    "reparto-colaborador": "repartoColab",
+    "pedir-cambio": "pedirCambio",
+    pedidos: "pedidos",
+    crear: "crear",
+    "proyecto-colaborador": "colabProyecto",
+    colab: "colab",
+    marcar: "marcar",
+    revision: "revision",
+    aprobado: "aprobado",
+    "admin-revision": "adminRevision",
+    rechazar: "rechazar",
+    "admin-proyecto": "adminProyecto",
+    rechazado: "rechazado",
+    cobrado: "cobrado",
+    "nueva-entrega": "nuevaEntrega",
+    cerrar: "cerrar",
+    invitacion: "invitacion",
+    "sin-pagar": "sinPagar",
+    "error-cobrar": "errorCobrar",
+    "sin-conexion": "sinConexion",
+    cancelado: "cancelado"
 };
 function Proyectos() {
     const [screen, setScreen] = (0, __TURBOPACK__imported__module__71645__["useState"])("lista");
+    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
+        const p = new URLSearchParams(window.location.search).get("pantalla");
+        if (p && POR_PARAM[p]) setScreen(POR_PARAM[p]);
+    }, []);
     const go = (next)=>setScreen(next);
     function handleClick(event) {
         const el = event.target;
         const clickable = el.closest("a,button");
         const label = clickable?.textContent?.trim() ?? "";
         if (clickable?.tagName === "A") event.preventDefault();
-        if (el.closest(".tabbar")) {
-            const base = ("TURBOPACK compile-time value", "/trato/app") ?? "";
-            const dest = {
-                Inicio: `${base}/`,
-                Enviar: `${base}/?tab=enviar`,
-                Recibir: `${base}/?tab=recibir`,
-                Proyectos: `${base}/proyectos/`,
-                Agente: `${base}/?tab=agente`
-            };
-            const to = dest[label];
-            if (to && !to.endsWith("/proyectos/")) window.location.href = to;
-            return;
-        }
         if (el.closest(".iconbtn.plain")) {
             const back = BACK[screen];
             if (back) go(back);
@@ -7196,35 +8904,64 @@ function Proyectos() {
         if (screen === "adminProyecto" && /revisar/i.test(label)) return go("adminRevision");
         if (screen === "nuevaEntrega" && /crear entrega/i.test(label)) return go("proyecto");
         if (screen === "cerrar" && /cerrar el proyecto/i.test(label)) return go("proyecto");
+        if (screen === "colabProyecto") {
+            if (/ver reparto/i.test(label)) return go("repartoColab");
+            if (/^cobrar$/i.test(label)) return go("cobrado");
+            return;
+        }
+        if (screen === "sinPagar" && /marcar entregada/i.test(label)) return go("marcar");
+        if (screen === "errorCobrar") {
+            if (/reintentar/i.test(label)) return go("cobrado");
+            if (/actualizar/i.test(label)) return go("proyecto");
+            return;
+        }
+        if (screen === "sinConexion" && /reintentar/i.test(label)) return go("proyecto");
     }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
-        className: "proy",
-        onClick: handleClick,
+        className: "app",
         children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Sprite, {}),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
-                className: "proy-stage",
-                children: [
-                    screen === "lista" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S01, {}),
-                    screen === "proyecto" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S02, {}),
-                    screen === "reparto" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S03, {}),
-                    screen === "repartoColab" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S04, {}),
-                    screen === "pedirCambio" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S05, {}),
-                    screen === "pedidos" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S06, {}),
-                    screen === "crear" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S07, {}),
-                    screen === "colab" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S10, {}),
-                    screen === "marcar" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S11, {}),
-                    screen === "revision" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S12, {}),
-                    screen === "aprobado" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S13, {}),
-                    screen === "adminRevision" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S14, {}),
-                    screen === "rechazar" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S15, {}),
-                    screen === "adminProyecto" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S16, {}),
-                    screen === "rechazado" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S18, {}),
-                    screen === "cobrado" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S19, {}),
-                    screen === "nuevaEntrega" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S20, {}),
-                    screen === "cerrar" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S21, {}),
-                    screen === "invitacion" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S22, {})
-                ]
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__73761__["d"], {}),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("main", {
+                className: "main",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                    className: "proy" + (screen === "lista" ? " sin-topbar" : ""),
+                    onClick: handleClick,
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Sprite, {}),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                            className: "proy-stage",
+                            children: [
+                                screen === "lista" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S01, {}),
+                                screen === "proyecto" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S02, {}),
+                                screen === "reparto" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S03, {}),
+                                screen === "repartoColab" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S04, {}),
+                                screen === "pedirCambio" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S05, {}),
+                                screen === "pedidos" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S06, {}),
+                                screen === "crear" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S07, {}),
+                                screen === "colab" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S10, {}),
+                                screen === "marcar" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S11, {}),
+                                screen === "revision" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S12, {}),
+                                screen === "aprobado" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S13, {}),
+                                screen === "adminRevision" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S14, {}),
+                                screen === "rechazar" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S15, {}),
+                                screen === "adminProyecto" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S16, {}),
+                                screen === "rechazado" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S18, {}),
+                                screen === "cobrado" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S19, {}),
+                                screen === "nuevaEntrega" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S20, {}),
+                                screen === "cerrar" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S21, {}),
+                                screen === "invitacion" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S22, {}),
+                                screen === "colabProyecto" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S09, {}),
+                                screen === "sinPagar" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S23, {}),
+                                screen === "errorCobrar" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S24, {}),
+                                screen === "sinConexion" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S25, {}),
+                                screen === "cancelado" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S26, {})
+                            ]
+                        })
+                    ]
+                })
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__73761__["e"], {
+                active: "proyectos"
             })
         ]
     });
