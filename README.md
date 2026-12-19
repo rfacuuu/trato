@@ -56,7 +56,7 @@ Para Ship It Argentina (BAF × Stellar):
 - El video de 90 segundos con el cobro completo.
 - Queda afuera: mainnet y auditoría. Todo corre en testnet con un token de prueba.
 
-Hoy la demo lee la cadena y conecta la wallet (Freighter, xBull, Albedo) para mostrar dirección y saldo, pero todavía no firma: prepara y copia la llamada exacta.
+Hoy la app de la entrega lee la cadena y conecta la wallet (Freighter, xBull, Albedo) para mostrar dirección y saldo, pero todavía no firma: prepara y copia la llamada exacta. La pantalla de la Bóveda sí firma su `claim`.
 
 ## Probalo
 
