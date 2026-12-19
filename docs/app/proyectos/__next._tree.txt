@@ -1,5 +1,5 @@
 :HL["/trato/app/_next/static/chunks/2x2pxwlpjdp8a.css","style"]
-:HL["/trato/app/_next/static/chunks/1as-h3s9997gy.css","style"]
+:HL["/trato/app/_next/static/chunks/2msn02lvkr55_.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"proyectos","h":96,"c":"$Q2"}]]
-0:{"b":"Q9-cC00ns6otvhj_Au4R4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"_bQ1GT3twtDrUMmLCpFd9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

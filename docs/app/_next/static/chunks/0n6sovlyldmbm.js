@@ -291,6 +291,90 @@ function S01() {
     const { proyectos } = (0, __TURBOPACK__imported__module__52700__["v"])();
     const abiertos = proyectos.filter((proyecto)=>proyecto.estado !== "cerrado");
     const cerrados = proyectos.filter((proyecto)=>proyecto.estado === "cerrado");
+    // Cada proyecto cae en un solo bloque, según el rol del usuario: colaborador que debe una
+    // entrega, o admin que maneja los pagos. Nunca en los dos.
+    const entregar = abiertos.filter((proyecto)=>(0, __TURBOPACK__imported__module__52700__["z"])(proyecto));
+    const administro = abiertos.filter((proyecto)=>!(0, __TURBOPACK__imported__module__52700__["z"])(proyecto));
+    function tarjeta(proyecto) {
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+            className: "pcard",
+            role: "button",
+            tabIndex: 0,
+            "data-go": (0, __TURBOPACK__imported__module__52700__["z"])(proyecto) ? "colab" : "adminProyecto",
+            "aria-label": "Abrir " + proyecto.nombre,
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+                    className: "head",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+                            className: "txt",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
+                                    className: "nm",
+                                    children: proyecto.nombre
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
+                                    className: "who",
+                                    children: proyecto.cliente
+                                })
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
+                            className: proyecto.estado === "en-curso" ? "chip ok" : "chip",
+                            children: proyecto.estado === "en-curso" ? "En curso" : "En escrow"
+                        })
+                    ]
+                }),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+                    className: "fig",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
+                            className: "big",
+                            children: (0, __TURBOPACK__imported__module__52700__["_"])(proyecto.cobrado)
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
+                            className: "of",
+                            children: [
+                                "cobrado de ",
+                                (0, __TURBOPACK__imported__module__52700__["_"])(proyecto.total)
+                            ]
+                        })
+                    ]
+                }),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
+                    className: "bar",
+                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("i", {
+                        style: {
+                            width: `${Math.round(proyecto.cobrado / proyecto.total * 100)}%`
+                        }
+                    })
+                }),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+                    className: "foot",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])(Avatares, {
+                            proyecto: proyecto
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
+                            className: "spacer"
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
+                            children: [
+                                proyecto.personas.length,
+                                " personas"
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("svg", {
+                            className: "i sm",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("use", {
+                                href: "#i-caret-right"
+                            })
+                        })
+                    ]
+                })
+            ]
+        }, proyecto.id);
+    }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("section", {
         className: "screen",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("main", {
@@ -312,84 +396,36 @@ function S01() {
                         children: "Todavía no tenés proyectos"
                     })
                 }) : null,
-                abiertos.map((proyecto)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
-                        className: "pcard",
-                        role: "button",
-                        tabIndex: 0,
-                        "data-go": "adminProyecto",
-                        "aria-label": "Abrir " + proyecto.nombre,
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
-                                className: "head",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
-                                        className: "txt",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
-                                                className: "nm",
-                                                children: proyecto.nombre
-                                            }),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
-                                                className: "who",
-                                                children: proyecto.cliente
-                                            })
-                                        ]
-                                    }),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
-                                        className: proyecto.estado === "en-curso" ? "chip ok" : "chip",
-                                        children: proyecto.estado === "en-curso" ? "En curso" : "En escrow"
-                                    })
-                                ]
-                            }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
-                                className: "fig",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
-                                        className: "big",
-                                        children: (0, __TURBOPACK__imported__module__52700__["_"])(proyecto.cobrado)
-                                    }),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
-                                        className: "of",
-                                        children: [
-                                            "cobrado de ",
-                                            (0, __TURBOPACK__imported__module__52700__["_"])(proyecto.total)
-                                        ]
-                                    })
-                                ]
-                            }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
-                                className: "bar",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("i", {
-                                    style: {
-                                        width: `${Math.round(proyecto.cobrado / proyecto.total * 100)}%`
-                                    }
-                                })
-                            }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
-                                className: "foot",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])(Avatares, {
-                                        proyecto: proyecto
-                                    }),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
-                                        className: "spacer"
-                                    }),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
-                                        children: [
-                                            proyecto.personas.length,
-                                            " personas"
-                                        ]
-                                    }),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("svg", {
-                                        className: "i sm",
-                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("use", {
-                                            href: "#i-caret-right"
-                                        })
-                                    })
-                                ]
+                entregar.length > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])(__TURBOPACK__imported__module__43476__2["Fragment"], {
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
+                            className: "card-head",
+                            style: {
+                                padding: '2px 0 0'
+                            },
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
+                                className: "label en-gradiente",
+                                children: "Tengo que entregar"
                             })
-                        ]
-                    }, proyecto.id)),
+                        }),
+                        entregar.map(tarjeta)
+                    ]
+                }) : null,
+                administro.length > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])(__TURBOPACK__imported__module__43476__2["Fragment"], {
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
+                            className: "card-head",
+                            style: {
+                                padding: '10px 0 0'
+                            },
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
+                                className: "label" + (entregar.length === 0 ? " en-gradiente" : ""),
+                                children: "Administro los pagos"
+                            })
+                        }),
+                        administro.map(tarjeta)
+                    ]
+                }) : null,
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
                     className: "pcard",
                     style: {
@@ -471,7 +507,7 @@ function S01() {
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
                             className: "card-head",
                             style: {
-                                padding: '14px 6px 0'
+                                padding: '10px 0 0'
                             },
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
                                 className: "label",

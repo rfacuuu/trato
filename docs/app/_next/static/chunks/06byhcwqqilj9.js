@@ -2102,6 +2102,30 @@ var __TURBOPACK__imported__module__71645__4 = __TURBOPACK__imported__module__716
 "use client";
 ;
 const KEY = "trato.demo.v3";
+/* Un proyecto donde el usuario es colaborador: la lista de Proyectos se parte en "Tengo que
+   entregar" (colaborador que debe una entrega) y "Administro los pagos" (admin del trato), y sin
+   un caso así la primera sección no tendría nada que mostrar. */ const COLABORA = {
+    id: "menu-ilustrado",
+    nombre: "Menú ilustrado",
+    cliente: "Coyuyo Café · 2 personas",
+    total: 300,
+    cobrado: 0,
+    estado: "en-curso",
+    personas: [
+        {
+            nombre: "Sofía",
+            inicial: "S",
+            rol: "Admin",
+            pct: 60
+        },
+        {
+            nombre: "Facu",
+            inicial: "F",
+            rol: "Colaborador",
+            pct: 40
+        }
+    ]
+};
 const SEMILLA = {
     proyectos: [
         {
@@ -2166,6 +2190,7 @@ const SEMILLA = {
                 }
             ]
         },
+        COLABORA,
         {
             id: "cardones",
             nombre: "Marca Cardones",
@@ -2213,6 +2238,22 @@ const SEMILLA = {
         link: "https://drive.google.com/drive/folders/manual-de-marca"
     }
 };
+function soyColaborador(proyecto) {
+    const yo = proyecto.personas.find((persona)=>persona.nombre === "Facu");
+    return !!yo && /colaborador/i.test(yo.rol);
+}
+/* Los estados viejos en localStorage no traen el proyecto de colaborador: se agrega una vez y
+   lo que el usuario ya tenía queda como está. */ function migrar(estado) {
+    if (estado.proyectos.some((proyecto)=>proyecto.id === COLABORA.id)) return estado;
+    if (estado.proyectos.some(soyColaborador)) return estado;
+    return {
+        ...estado,
+        proyectos: [
+            ...estado.proyectos,
+            JSON.parse(JSON.stringify(COLABORA))
+        ]
+    };
+}
 let state = null;
 const subs = new Set();
 function clone(value) {
@@ -2226,10 +2267,10 @@ function read() {
         if (!raw) return clone(SEMILLA);
         const parsed = JSON.parse(raw);
         if (!parsed || !Array.isArray(parsed.proyectos)) return clone(SEMILLA);
-        return {
+        return migrar({
             ...clone(SEMILLA),
             ...parsed
-        };
+        });
     } catch  {
         return clone(SEMILLA);
     }
@@ -2339,7 +2380,10 @@ __turbopack_context__.s([
     useDemo,
     "y",
     0,
-    demo
+    demo,
+    "z",
+    0,
+    soyColaborador
 ], 52700);
 // MERGED MODULE: [project]/src/components/split-bar.tsx [app-client] (ecmascript)
 ;

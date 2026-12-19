@@ -33,6 +33,22 @@ export type State = {
 
 const KEY = "trato.demo.v3";
 
+/* Un proyecto donde el usuario es colaborador: la lista de Proyectos se parte en "Tengo que
+   entregar" (colaborador que debe una entrega) y "Administro los pagos" (admin del trato), y sin
+   un caso así la primera sección no tendría nada que mostrar. */
+const COLABORA: Proyecto = {
+  id: "menu-ilustrado",
+  nombre: "Menú ilustrado",
+  cliente: "Coyuyo Café · 2 personas",
+  total: 300,
+  cobrado: 0,
+  estado: "en-curso",
+  personas: [
+    { nombre: "Sofía", inicial: "S", rol: "Admin", pct: 60 },
+    { nombre: "Facu", inicial: "F", rol: "Colaborador", pct: 40 },
+  ],
+};
+
 const SEMILLA: State = {
   proyectos: [
     {
@@ -62,6 +78,7 @@ const SEMILLA: State = {
         { nombre: "Tomás", inicial: "T", rol: "Colaborador", pct: 20 },
       ],
     },
+    COLABORA,
     {
       id: "cardones",
       nombre: "Marca Cardones",
@@ -88,6 +105,19 @@ const SEMILLA: State = {
   },
 };
 
+export function soyColaborador(proyecto: Proyecto): boolean {
+  const yo = proyecto.personas.find((persona) => persona.nombre === "Facu");
+  return !!yo && /colaborador/i.test(yo.rol);
+}
+
+/* Los estados viejos en localStorage no traen el proyecto de colaborador: se agrega una vez y
+   lo que el usuario ya tenía queda como está. */
+function migrar(estado: State): State {
+  if (estado.proyectos.some((proyecto) => proyecto.id === COLABORA.id)) return estado;
+  if (estado.proyectos.some(soyColaborador)) return estado;
+  return { ...estado, proyectos: [...estado.proyectos, JSON.parse(JSON.stringify(COLABORA)) as Proyecto] };
+}
+
 let state: State | null = null;
 const subs = new Set<() => void>();
 
@@ -102,7 +132,7 @@ function read(): State {
     if (!raw) return clone(SEMILLA);
     const parsed = JSON.parse(raw) as State;
     if (!parsed || !Array.isArray(parsed.proyectos)) return clone(SEMILLA);
-    return { ...clone(SEMILLA), ...parsed };
+    return migrar({ ...clone(SEMILLA), ...parsed });
   } catch {
     return clone(SEMILLA);
   }

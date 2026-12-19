@@ -138,6 +138,10 @@
   font-weight: 600;
 }
 
+.proy .label.en-gradiente {
+  color: #fffc;
+}
+
 .proy .mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12px;
