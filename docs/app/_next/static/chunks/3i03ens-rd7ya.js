@@ -300,7 +300,7 @@ function Historial() {
             "Identidad Coyuyo",
             "Landing SaltaDev"
         ]);
-        (0, __TURBOPACK__imported__module__15284__["m"])(20, Array.from(new Set(nombres))).then(setFilas).catch(()=>setFilas([]));
+        (0, __TURBOPACK__imported__module__15284__["m"])(10, Array.from(new Set(nombres))).then(setFilas).catch(()=>setFilas([]));
     }, []);
     const visibles = (filas ?? []).slice(0, 3);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])(__TURBOPACK__imported__module__43476__3["Fragment"], {

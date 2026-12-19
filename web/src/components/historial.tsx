@@ -27,7 +27,7 @@ export default function Historial() {
 
   useEffect(() => {
     const nombres = proyectos.map((proyecto) => proyecto.nombre).concat(["Identidad Coyuyo", "Landing SaltaDev"]);
-    readActividad(20, Array.from(new Set(nombres)))
+    readActividad(10, Array.from(new Set(nombres)))
       .then(setFilas)
       .catch(() => setFilas([]));
   }, []);
