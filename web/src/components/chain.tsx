@@ -36,7 +36,7 @@ export default function ChainStrip() {
 
   if (!delivery) return null;
 
-  const monto = delivery.price_usdc.replace(".", ",");
+  const monto = "$" + delivery.price_usdc.replace(".", ",");
   const estado = ESTADO[delivery.status] ?? delivery.status;
 
   return (
@@ -51,12 +51,12 @@ export default function ChainStrip() {
         <span className="chain-id">Entrega #{delivery.id}</span>
         <span className="chain-amount">
           <UsdcMark size={15} />
-          {monto} {moneda}
+          {monto}
         </span>
         <span className={delivery.status === "Closed" ? "chain-state ok" : "chain-state"}>{estado}</span>
         <ExternalLink size={14} />
       </span>
-      <span className="chain-note">Del contrato de prueba en Stellar testnet · se abre en el explorer</span>
+      <span className="chain-note">Del contrato de prueba en Stellar testnet, en {moneda} · se abre en el explorer</span>
     </a>
   );
 }

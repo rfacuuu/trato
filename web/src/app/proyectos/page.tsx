@@ -99,7 +99,6 @@ export default function Proyectos() {
       if (/estados/i.test(label)) return setMenu(true);
       return;
     }
-    if (screen === "reparto" && /guardar/i.test(label)) return go("adminProyecto");
     if (screen === "repartoColab" && /pedir/i.test(label)) return go("pedirCambio");
     if (screen === "pedirCambio") {
       if (/enviar pedido/i.test(label)) return go("pedidos");
@@ -137,7 +136,7 @@ export default function Proyectos() {
     if (screen === "aprobado" && /cobrar/i.test(label)) return go("cobrado");
     if (screen === "cobrado" && /marcar entregada/i.test(label)) return go("marcar");
     if (screen === "nuevaEntrega" && /crear entrega/i.test(label)) return go("adminProyecto");
-    if (screen === "cerrar" && /cerrar el proyecto/i.test(label)) return go("lista");
+    if (screen === "cerrar" && /^sí, cerrar/i.test(label)) return go("lista");
     if (screen === "sinPagar" && /marcar entregada/i.test(label)) return go("marcar");
     if (screen === "errorCobrar") {
       if (/reintentar/i.test(label)) return go("cobrado");

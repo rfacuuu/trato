@@ -1,4 +1,24 @@
+import { plata, useDemo, type Proyecto } from "@/lib/demo-store";
+
+const AV = ["av-a", "av-b", "av-c", "av-d", "av-e"];
+
+function Avatares({ proyecto }: { proyecto: Proyecto }) {
+  return (
+    <span className="mini">
+      {proyecto.personas.map((persona, index) => (
+        <span className={"av " + AV[index % AV.length]} key={persona.nombre}>
+          {persona.inicial}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export default function S01() {
+  const { proyectos } = useDemo();
+  const abiertos = proyectos.filter((proyecto) => proyecto.estado !== "cerrado");
+  const cerrados = proyectos.filter((proyecto) => proyecto.estado === "cerrado");
+
   return (
 <section className="screen" >
 
@@ -6,51 +26,37 @@ export default function S01() {
     <h1 className="screen-title">Proyectos</h1>
     <p className="screen-sub">Cada trabajo con su equipo, su plata y su reparto.</p>
 
-    <div className="pcard">
-      <div className="head">
-        <div className="txt">
-          <div className="nm">Identidad Coyuyo</div>
-          <div className="who">Coyuyo Café · 4 personas</div>
-        </div>
-        <span className="chip ok">En curso</span>
+    {abiertos.length === 0 ? (
+      <div className="pcard" style={{alignItems:"center",padding:"26px 18px",textAlign:"center"}}>
+        <div className="nm">Todavía no tenés proyectos</div>
+        <div className="who" style={{marginTop:"2px"}}>Armá el primero con el equipo y el reparto.</div>
       </div>
-      <div className="fig">
-        <span className="big">$480,00</span>
-        <span className="of">cobrado de $1.200,00</span>
-      </div>
-      <div className="bar"><i style={{width:'40%'}}></i></div>
-      <div className="foot">
-        <span className="mini">
-          <span className="av av-a">F</span><span className="av av-b">S</span><span className="av av-c">N</span><span className="av av-d">J</span>
-        </span>
-        <span className="spacer"></span>
-        <span>3 entregas</span>
-        <svg className="i sm"><use href="#i-caret-right"/></svg>
-      </div>
-    </div>
+    ) : null}
 
-    <div className="pcard">
-      <div className="head">
-        <div className="txt">
-          <div className="nm">Landing SaltaDev</div>
-          <div className="who">SaltaDev · 3 personas</div>
+    {abiertos.map((proyecto) => (
+      <div className="pcard" key={proyecto.id}>
+        <div className="head">
+          <div className="txt">
+            <div className="nm">{proyecto.nombre}</div>
+            <div className="who">{proyecto.cliente}</div>
+          </div>
+          <span className={proyecto.estado === "en-curso" ? "chip ok" : "chip"}>
+            {proyecto.estado === "en-curso" ? "En curso" : "En escrow"}
+          </span>
         </div>
-        <span className="chip">En escrow</span>
+        <div className="fig">
+          <span className="big">{plata(proyecto.cobrado)}</span>
+          <span className="of">cobrado de {plata(proyecto.total)}</span>
+        </div>
+        <div className="bar"><i style={{ width: `${Math.round((proyecto.cobrado / proyecto.total) * 100)}%` }}></i></div>
+        <div className="foot">
+          <Avatares proyecto={proyecto} />
+          <span className="spacer"></span>
+          <span>{proyecto.personas.length} personas</span>
+          <svg className="i sm"><use href="#i-caret-right"/></svg>
+        </div>
       </div>
-      <div className="fig">
-        <span className="big">$0,00</span>
-        <span className="of">cobrado de $450,00</span>
-      </div>
-      <div className="bar"><i style={{width:'0%'}}></i></div>
-      <div className="foot">
-        <span className="mini">
-          <span className="av av-a">F</span><span className="av av-e">M</span><span className="av av-c">T</span>
-        </span>
-        <span className="spacer"></span>
-        <span>1 entrega</span>
-        <svg className="i sm"><use href="#i-caret-right"/></svg>
-      </div>
-    </div>
+    ))}
 
     <div className="pcard" style={{gap:0}}>
       <div className="head">
@@ -72,18 +78,24 @@ export default function S01() {
       </div>
     </div>
 
-    <div className="card-head" style={{padding:'14px 6px 0'}}>
-      <span className="label">Cerrados</span>
-    </div>
-    <div className="pcard" style={{gap:0,boxShadow:'0 1px 2px rgba(16,17,20,.04)'}}>
-      <div className="head">
-        <div className="txt">
-          <div className="nm">Marca Cardones</div>
-          <div className="who">Cardones · cerrado el 4 dic</div>
+    {cerrados.length > 0 ? (
+      <>
+        <div className="card-head" style={{padding:'14px 6px 0'}}>
+          <span className="label">Cerrados</span>
         </div>
-        <span className="chip">$800,00</span>
-      </div>
-    </div>
+        {cerrados.map((proyecto) => (
+          <div className="pcard" key={proyecto.id} style={{gap:0,boxShadow:'0 1px 2px rgba(16,17,20,.04)'}}>
+            <div className="head">
+              <div className="txt">
+                <div className="nm">{proyecto.nombre}</div>
+                <div className="who">{proyecto.cliente}</div>
+              </div>
+              <span className="chip">{plata(proyecto.total)}</span>
+            </div>
+          </div>
+        ))}
+      </>
+    ) : null}
 
     <div className="pcard" style={{boxShadow:'none',background:'transparent',border:'1.5px dashed #d3d3da',alignItems:'center',padding:'18px'}}>
       <div style={{display:'flex',alignItems:'center',gap:'9px',color:'var(--muted)',fontSize:'14px',fontWeight:600}}>

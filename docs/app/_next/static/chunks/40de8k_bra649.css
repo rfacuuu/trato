@@ -1794,3 +1794,29 @@
   overflow: visible;
 }
 
+.proy .pillbtn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.proy .pillbtn.dark:disabled {
+  color: #fff;
+  background: #b9bac2;
+}
+
+.proy .note-input {
+  color: var(--ink);
+  background: #f6f6f8;
+  border: 0;
+  border-radius: 16px;
+  outline: 0;
+  padding: 11px 13px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.proy .motivo {
+  cursor: pointer;
+}
+

@@ -1,6 +1,11 @@
 import { ChevronLeft } from "@wonder-design/icons-react";
+import { useState } from "react";
+
+import { useDemo } from "@/lib/demo-store";
 
 export default function S12() {
+  const { evidencia } = useDemo();
+  const [ver, setVer] = useState(false);
   return (
 <section className="screen" >
   <header className="topbar">
@@ -52,7 +57,7 @@ export default function S12() {
     <div className="card tight">
       <div className="card-head" style={{paddingBottom:'6px'}}>
         <span className="label">Lo que entregaste</span>
-        <a className="link" href="#">Ver</a>
+        <a className="link" href="#" onClick={(event) => { event.preventDefault(); setVer(true); }}>Ver</a>
       </div>
       <div className="why" style={{background:'#f6f6f8',borderRadius:'16px',padding:'11px 13px',fontSize:'13.5px',lineHeight:1.45}}>“Manual de 24 páginas y los assets en el Drive del proyecto.”</div>
     </div>
@@ -63,6 +68,25 @@ export default function S12() {
       <span>Si no responde en 5 días te avisamos. A los 10 días podés pedir que revise otro admin del proyecto. La plata no se libera sola.</span>
     </div>
   </main>
+
+  {ver ? (
+    <div className="backdrop" onClick={() => setVer(false)}>
+      <div className="sheet" onClick={(event) => event.stopPropagation()}>
+        <div className="grab"></div>
+        <h2>Lo que entregó Sofía</h2>
+        <p className="sub">Manual de marca · hace 3 h</p>
+        <div className="why" style={{background:'#f6f6f8',borderRadius:'16px',padding:'11px 13px',fontSize:'13.5px',lineHeight:1.45}}>
+          “Manual de 24 páginas y los assets en el Drive del proyecto.”
+        </div>
+        <a className="link" href={evidencia?.link ?? "#"} target="_blank" rel="noopener" style={{padding:'10px 0'}}>
+          {evidencia?.link ?? "Sin link"}
+        </a>
+        <div className="actions">
+          <button className="pillbtn" onClick={() => setVer(false)}>Cerrar</button>
+        </div>
+      </div>
+    </div>
+  ) : null}
 </section>
 
   );

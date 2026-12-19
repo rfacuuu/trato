@@ -1,6 +1,12 @@
 import { ChevronLeft } from "@wonder-design/icons-react";
 
+import { useDemo } from "@/lib/demo-store";
+
 export default function S18() {
+  const { rechazo } = useDemo();
+  const motivo = rechazo?.motivo ?? "Falta una parte";
+  const detalle =
+    rechazo?.detalle ?? "Faltan las páginas de aplicaciones y el pack de stickers que estaban en el trato.";
   return (
 <section className="screen" >
   <header className="topbar">
@@ -35,9 +41,9 @@ export default function S18() {
     <div className="card" style={{marginTop:'6px'}}>
       <div className="card-head" style={{paddingBottom:'6px'}}>
         <span className="label">Por qué</span>
-        <span className="chip bad">Falta una parte</span>
+        <span className="chip bad">{motivo}</span>
       </div>
-      <div className="why" style={{background:'#f6f6f8',borderRadius:'16px',padding:'11px 13px',fontSize:'13.5px',lineHeight:1.45}}>“Faltan las páginas de aplicaciones y el pack de stickers que estaban en el trato.”</div>
+      <div className="why" style={{background:'#f6f6f8',borderRadius:'16px',padding:'11px 13px',fontSize:'13.5px',lineHeight:1.45}}>“{detalle}”</div>
     </div>
 
     <div className="card tight">

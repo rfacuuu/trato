@@ -360,3 +360,9 @@
 .proy .screen {
   width: 100%; min-height: 0; background: transparent; padding: 0 0 8px; overflow: visible;
 }
+
+/* Los botones que esperan validación se ven apagados y no responden. */
+.proy .pillbtn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.proy .pillbtn.dark:disabled { background: #b9bac2; color: #fff; }
+.proy .note-input { background: #f6f6f8; border: 0; border-radius: 16px; padding: 11px 13px; font-size: 13.5px; line-height: 1.45; color: var(--ink); outline: 0; }
+.proy .motivo { cursor: pointer; }

@@ -1,6 +1,10 @@
 import { ChevronLeft } from "@wonder-design/icons-react";
+import { useState } from "react";
+
+import { demo } from "@/lib/demo-store";
 
 export default function S21() {
+  const [confirmando, setConfirmando] = useState(false);
   return (
 <section className="screen" >
   <header className="topbar">
@@ -43,13 +47,28 @@ export default function S21() {
       </div>
     </div>
 
-    <button className="pillbtn dark" style={{height:'54px',marginTop:'14px'}}>Cerrar el proyecto</button>
+    <button className="pillbtn dark" style={{height:'54px',marginTop:'14px'}} onClick={() => setConfirmando(true)}>Cerrar el proyecto</button>
 
     <div className="footnote">
       <svg className="i"><use href="#i-lock-simple"/></svg>
       <span>Cierra las 3 entregas en el contrato de una vez. Después no se puede agregar plata ni cambiar el reparto.</span>
     </div>
   </main>
+
+  {confirmando ? (
+    <div className="backdrop" onClick={() => setConfirmando(false)}>
+      <div className="sheet" onClick={(event) => event.stopPropagation()}>
+        <div className="grab"></div>
+        <h2>¿Cerrar el proyecto?</h2>
+        <p className="sub">Cierra las 3 entregas de Identidad Coyuyo en el contrato, de una vez.</p>
+        <p className="sub" style={{margin:'0 0 4px'}}>No se puede deshacer: después no se agrega plata, no se suma gente y el reparto no se cambia.</p>
+        <div className="actions">
+          <button className="pillbtn ghost-btn" style={{flex:'0 0 auto',padding:'0 22px'}} onClick={() => setConfirmando(false)}>Cancelar</button>
+          <button className="pillbtn dark" onClick={() => { demo.cerrarProyecto(); setConfirmando(false); }}>Sí, cerrar el proyecto</button>
+        </div>
+      </div>
+    </div>
+  ) : null}
 </section>
 
   );
