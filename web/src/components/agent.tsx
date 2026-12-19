@@ -1,0 +1,171 @@
+"use client";
+
+/** Agent mode: the chat where OpenUI draws each answer as it streams. */
+
+import { Renderer } from "@openuidev/react-lang";
+import { ArrowUp } from "@wonder-design/icons-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+import { library } from "@/lib/library";
+import { SCREENS } from "@/lib/demo";
+import { drawScreen } from "@/lib/screen";
+
+type Turn = { id: string; role: "user" | "assistant"; content: string; error?: string };
+
+export default function AgentView({
+  pending,
+  onConsumed,
+}: {
+  pending: string | null;
+  onConsumed: () => void;
+}) {
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [streamingId, setStreamingId] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
+  const turnsRef = useRef<Turn[]>([]);
+  const areaRef = useRef<HTMLTextAreaElement | null>(null);
+  const endRef = useRef<HTMLDivElement | null>(null);
+
+  const commit = useCallback((next: Turn[]) => {
+    turnsRef.current = next;
+    setTurns(next);
+  }, []);
+
+  const patch = useCallback(
+    (id: string, update: (turn: Turn) => Turn) => {
+      commit(turnsRef.current.map((turn) => (turn.id === id ? update(turn) : turn)));
+    },
+    [commit],
+  );
+
+  const flash = useCallback((message: string) => {
+    setToast(message);
+    window.setTimeout(() => setToast(null), 1800);
+  }, []);
+
+  const send = useCallback(
+    async (raw: string) => {
+      const text = raw.trim();
+      if (!text || busy) return;
+
+      const userTurn: Turn = { id: crypto.randomUUID(), role: "user", content: text };
+      const agentTurn: Turn = { id: crypto.randomUUID(), role: "assistant", content: "" };
+      commit([...turnsRef.current, userTurn, agentTurn]);
+      setInput("");
+      setBusy(true);
+      setStreamingId(agentTurn.id);
+
+      const error = await drawScreen(text, (soFar) => patch(agentTurn.id, (turn) => ({ ...turn, content: soFar })));
+      if (error) patch(agentTurn.id, (turn) => ({ ...turn, error }));
+
+      setBusy(false);
+      setStreamingId(null);
+    },
+    [busy, commit, patch],
+  );
+
+  const onAction = useCallback(
+    (event: unknown) => {
+      const action = event as { type?: string; humanFriendlyMessage?: string; params?: Record<string, unknown> };
+      if (action.type === "Copy" && action.params?.text) {
+        void navigator.clipboard.writeText(String(action.params.text));
+        flash("Copiado");
+        return;
+      }
+      if (action.type === "open_url" && action.params?.url) {
+        window.open(String(action.params.url), "_blank", "noopener");
+        return;
+      }
+      const follow = action.humanFriendlyMessage ?? (action.params?.message as string | undefined);
+      if (action.type === "continue_conversation" && follow) void send(follow);
+    },
+    [flash, send],
+  );
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ block: "end" });
+  }, [turns]);
+
+  const sendRef = useRef(send);
+  sendRef.current = send;
+  useEffect(() => {
+    if (!pending) return;
+    void sendRef.current(pending);
+    onConsumed();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pending]);
+
+  useEffect(() => {
+    const area = areaRef.current;
+    if (!area) return;
+    area.style.height = "auto";
+    area.style.height = `${Math.min(area.scrollHeight, 120)}px`;
+  }, [input]);
+
+  return (
+    <div className="agent">
+      {turns.length === 0 ? (
+        <div className="starters">
+          {SCREENS.map((screen) => (
+            <button key={screen.id} className="starter" onClick={() => void send(screen.prompt)}>
+              {screen.prompt}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="transcript">
+          {turns.map((turn) =>
+            turn.role === "user" ? (
+              <div className="turn-user" key={turn.id}>
+                <div className="bubble">{turn.content}</div>
+              </div>
+            ) : (
+              <div className="turn-agent" key={turn.id}>
+                <div className="who">
+                  <span className={streamingId === turn.id ? "dot pulse" : "dot"} />
+                  {streamingId === turn.id ? "generando" : "trato"}
+                </div>
+                {turn.error ? (
+                  <div className="t-error">
+                    {turn.error}
+                    <span className="mono">pantalla de ejemplo; revisá la key del modelo</span>
+                  </div>
+                ) : null}
+                <Renderer
+                  response={turn.content}
+                  library={library}
+                  isStreaming={streamingId === turn.id}
+                  onAction={onAction}
+                />
+              </div>
+            ),
+          )}
+          <div ref={endRef} className="end-spacer" />
+        </div>
+      )}
+
+      <div className="composer">
+        <textarea
+          ref={areaRef}
+          rows={1}
+          value={input}
+          placeholder="Le hice el branding a Café La Casona por 800 USDC, 60/40 con la ilustradora…"
+          onChange={(event) => setInput(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.shiftKey) {
+              event.preventDefault();
+              void send(input);
+            }
+          }}
+        />
+        <button className="send" disabled={busy || !input.trim()} onClick={() => void send(input)} aria-label="Enviar">
+          <ArrowUp size={20} />
+        </button>
+      </div>
+
+      {toast ? <div className="toast">{toast}</div> : null}
+    </div>
+  );
+}

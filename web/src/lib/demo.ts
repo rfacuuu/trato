@@ -61,10 +61,10 @@ export function match(question: string): Screen {
 
 export function fallbackScreen(question: string): string {
   return [
-    `root = Sheet("Todavía no tengo esa pantalla", [note, steps], "Demo sin modelo conectado", "demo")`,
-    `note = Note("Esta página viene con las pantallas que el modelo ya escribió para los tres ejemplos de abajo. Para cualquier otra pregunta hace falta conectar el modelo.", "warn")`,
-    `steps = Steps("Qué podés hacer", ["Tocar uno de los tres ejemplos de arriba, que son pantallas generadas de verdad", "Conectar tu key de OpenUI Gateway con el botón Modelo, arriba a la derecha", "Leer el README del repo para regenerar estas pantallas con npm run screens"])`,
-    `asked = Note("Preguntaste: ${question.replace(/["\\]/g, "").slice(0, 120)}", "info")`,
+    `root = Sheet("Sin modelo conectado", [note, steps, asked], "Demo", "demo")`,
+    `note = Note("Esta pantalla no está entre las de ejemplo: para generarla hace falta el modelo.", "warn")`,
+    `steps = Steps("Conectalo", ["Tocá un ejemplo de arriba, que ya están generados", "O pegá tu key en la cuenta, arriba a la derecha"])`,
+    `asked = Note("Preguntaste: ${question.replace(/["\\]/g, "").slice(0, 90)}", "info")`,
   ].join("\n");
 }
 
