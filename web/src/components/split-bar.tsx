@@ -4,21 +4,42 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const VIOLETA = [0x63, 0x4e, 0xc1];
-const ROSA = [0xc1, 0x40, 0x7f];
+/** Los cuatro tonos de la rampa: un solo violeta, del más oscuro al más claro. */
+const TONOS = ["#634ec5", "#7b63db", "#9279de", "#ab93eb"].map((hex) => [
+  parseInt(hex.slice(1, 3), 16),
+  parseInt(hex.slice(3, 5), 16),
+  parseInt(hex.slice(5, 7), 16),
+]);
 
-/** Rampa de violeta a rosa: con dos personas hay violeta y rosa, con cuatro, cuatro pasos parejos. */
+/** El violeta oscuro para el texto sobre los bloques claros. */
+export const VIOLETA_OSCURO = "#241653";
+
+function aHex(canales: number[]): string {
+  return `#${canales.map((valor) => Math.round(valor).toString(16).padStart(2, "0")).join("")}`;
+}
+
+/**
+ * Rampa de un solo violeta: con dos personas, el primero y el último tono; con cuatro, los cuatro.
+ * Con cualquier otra cantidad se interpola parejo por el camino que une los cuatro.
+ */
 export function rampa(cantidad: number): string[] {
-  if (cantidad <= 1) return ["#634ec1"];
+  if (cantidad <= 1) return [aHex(TONOS[0])];
   return Array.from({ length: cantidad }, (_, indice) => {
-    const paso = indice / (cantidad - 1);
-    const canales = VIOLETA.map((valor, canal) =>
-      Math.round(valor + (ROSA[canal] - valor) * paso)
-        .toString(16)
-        .padStart(2, "0"),
-    );
-    return `#${canales.join("")}`;
+    const x = (indice / (cantidad - 1)) * (TONOS.length - 1);
+    const desde = Math.min(TONOS.length - 2, Math.floor(x));
+    const paso = x - desde;
+    const a = TONOS[desde];
+    const b = TONOS[desde + 1];
+    return aHex(a.map((valor, canal) => valor + (b[canal] - valor) * paso));
   });
+}
+
+/** Blanco sobre los tonos oscuros, violeta oscuro sobre los claros: que se lea en los cuatro. */
+export function textoSobre(color: string): string {
+  const [r, g, b] = [1, 3, 5].map((at) => parseInt(color.slice(at, at + 2), 16) / 255);
+  const lineal = (valor: number) => (valor <= 0.03928 ? valor / 12.92 : ((valor + 0.055) / 1.055) ** 2.4);
+  const luz = 0.2126 * lineal(r) + 0.7152 * lineal(g) + 0.0722 * lineal(b);
+  return luz > 0.21 ? VIOLETA_OSCURO : "#fff";
 }
 
 export type Bloque = { nombre: string; pct: number; fijo?: boolean };
@@ -91,6 +112,8 @@ export default function SplitBar({
     <div className={`split${fina ? " fina" : ""}${arrastre ? " arrastrando" : ""}`} ref={barra}>
       {posiciones.map(({ parte, indice, pct, desde }) => {
         const anchoPx = (pct / 100) * ancho;
+        const tono = colores[indice % colores.length];
+        const texto = textoSobre(tono);
         return (
           <div
             key={indice}
@@ -98,14 +121,19 @@ export default function SplitBar({
             style={{
               left: `${desde}%`,
               width: fina ? `calc(${pct}% - 3px)` : `${pct}%`,
-              background: colores[indice % colores.length],
+              background: tono,
+              color: texto,
               minWidth: pct > 0 ? 4 : 0,
             }}
           >
             {!fina && anchoPx > 64 ? (
               <span className="split-nombre">{parte.nombre || `Persona ${indice + 1}`}</span>
             ) : null}
-            {!fina && anchoPx > 26 ? <span className="split-pct">{Math.round(parte.pct)}%</span> : null}
+            {!fina && anchoPx > 26 ? (
+              <span className="split-pct" style={texto === "#fff" ? undefined : { opacity: 1 }}>
+                {Math.round(parte.pct)}%
+              </span>
+            ) : null}
           </div>
         );
       })}

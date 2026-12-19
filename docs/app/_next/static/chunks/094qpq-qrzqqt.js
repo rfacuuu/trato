@@ -2348,27 +2348,44 @@ var __TURBOPACK__imported__module__71645__5 = __TURBOPACK__imported__module__716
 "use client";
 ;
 ;
-const VIOLETA = [
-    0x63,
-    0x4e,
-    0xc1
-];
-const ROSA = [
-    0xc1,
-    0x40,
-    0x7f
-];
+/** Los cuatro tonos de la rampa: un solo violeta, del más oscuro al más claro. */ const TONOS = [
+    "#634ec5",
+    "#7b63db",
+    "#9279de",
+    "#ab93eb"
+].map((hex)=>[
+        parseInt(hex.slice(1, 3), 16),
+        parseInt(hex.slice(3, 5), 16),
+        parseInt(hex.slice(5, 7), 16)
+    ]);
+const VIOLETA_OSCURO = "#241653";
+function aHex(canales) {
+    return `#${canales.map((valor)=>Math.round(valor).toString(16).padStart(2, "0")).join("")}`;
+}
 function rampa(cantidad) {
     if (cantidad <= 1) return [
-        "#634ec1"
+        aHex(TONOS[0])
     ];
     return Array.from({
         length: cantidad
     }, (_, indice)=>{
-        const paso = indice / (cantidad - 1);
-        const canales = VIOLETA.map((valor, canal)=>Math.round(valor + (ROSA[canal] - valor) * paso).toString(16).padStart(2, "0"));
-        return `#${canales.join("")}`;
+        const x = indice / (cantidad - 1) * (TONOS.length - 1);
+        const desde = Math.min(TONOS.length - 2, Math.floor(x));
+        const paso = x - desde;
+        const a = TONOS[desde];
+        const b = TONOS[desde + 1];
+        return aHex(a.map((valor, canal)=>valor + (b[canal] - valor) * paso));
     });
+}
+function textoSobre(color) {
+    const [r, g, b] = [
+        1,
+        3,
+        5
+    ].map((at)=>parseInt(color.slice(at, at + 2), 16) / 255);
+    const lineal = (valor)=>valor <= 0.03928 ? valor / 12.92 : ((valor + 0.055) / 1.055) ** 2.4;
+    const luz = 0.2126 * lineal(r) + 0.7152 * lineal(g) + 0.0722 * lineal(b);
+    return luz > 0.21 ? VIOLETA_OSCURO : "#fff";
 }
 function SplitBar({ partes, onRepartir, fina = false }) {
     const barra = (0, __TURBOPACK__imported__module__71645__5["useRef"])(null);
@@ -2436,12 +2453,15 @@ function SplitBar({ partes, onRepartir, fina = false }) {
         children: [
             posiciones.map(({ parte, indice, pct, desde })=>{
                 const anchoPx = pct / 100 * ancho;
+                const tono = colores[indice % colores.length];
+                const texto = textoSobre(tono);
                 return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
                     className: "split-bloque",
                     style: {
                         left: `${desde}%`,
                         width: fina ? `calc(${pct}% - 3px)` : `${pct}%`,
-                        background: colores[indice % colores.length],
+                        background: tono,
+                        color: texto,
                         minWidth: pct > 0 ? 4 : 0
                     },
                     children: [
@@ -2451,6 +2471,9 @@ function SplitBar({ partes, onRepartir, fina = false }) {
                         }) : null,
                         !fina && anchoPx > 26 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
                             className: "split-pct",
+                            style: texto === "#fff" ? undefined : {
+                                opacity: 1
+                            },
                             children: [
                                 Math.round(parte.pct),
                                 "%"
@@ -2503,6 +2526,9 @@ function SplitBar({ partes, onRepartir, fina = false }) {
     });
 }
 __turbopack_context__.s([
+    "B",
+    0,
+    textoSobre,
     "U",
     0,
     SplitBar,

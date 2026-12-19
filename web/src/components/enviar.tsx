@@ -15,7 +15,7 @@ import {
   type Invitacion,
 } from "@/lib/invites";
 
-import SplitBar, { rampa } from "@/components/split-bar";
+import SplitBar, { rampa, textoSobre } from "@/components/split-bar";
 import { SheetView, useDrawer } from "@/components/sheet-view";
 import { UsdcMark } from "@/components/marks";
 import { hasProxy, storedKey } from "@/lib/demo";
@@ -100,6 +100,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
   }, [idsPendientes]);
 
   const total = parts.reduce((sum, part) => sum + (Number(part.pct) || 0), 0);
+  const tonos = rampa(parts.length);
   const aprobadas = parts.filter((part) => part.inv?.estado === "aprobada").length;
   const faltan = parts.length - aprobadas;
   const ready =
@@ -263,7 +264,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
         <div className="rep-legend">
           {parts.map((part, index) => (
             <span key={index}>
-              <b style={{ background: rampa(parts.length)[index % rampa(parts.length).length] }} />
+              <b style={{ background: tonos[index % tonos.length] }} />
               {part.nombre.trim() || `Persona ${index + 1}`} {Number(part.pct) || 0}%
             </span>
           ))}
@@ -273,7 +274,10 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
           {parts.map((part, index) => (
             <div className={`rep-persona${index === 0 ? " me" : ""}`} key={index}>
               <div className="rep-ph">
-                <span className="rep-av" style={{ background: rampa(parts.length)[index % rampa(parts.length).length] }}>
+                <span
+                  className="rep-av"
+                  style={{ background: tonos[index % tonos.length], color: textoSobre(tonos[index % tonos.length]) }}
+                >
                   {(part.nombre.trim()[0] ?? "?").toUpperCase()}
                 </span>
                 <div className="rep-datos">

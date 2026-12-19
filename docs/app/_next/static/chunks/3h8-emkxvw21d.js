@@ -13956,6 +13956,7 @@ function Enviar({ onFollow }) {
         idsPendientes
     ]);
     const total = parts.reduce((sum, part)=>sum + (Number(part.pct) || 0), 0);
+    const tonos = (0, __TURBOPACK__imported__module__14820__["j"])(parts.length);
     const aprobadas = parts.filter((part)=>part.inv?.estado === "aprobada").length;
     const faltan = parts.length - aprobadas;
     const ready = work.trim().length > 0 && Number(price) > 0 && parts.length > 0 && total === 100 && faltan === 0 && !drawer.streaming;
@@ -14200,7 +14201,7 @@ function Enviar({ onFollow }) {
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("b", {
                                         style: {
-                                            background: (0, __TURBOPACK__imported__module__14820__["j"])(parts.length)[index % (0, __TURBOPACK__imported__module__14820__["j"])(parts.length).length]
+                                            background: tonos[index % tonos.length]
                                         }
                                     }),
                                     part.nombre.trim() || `Persona ${index + 1}`,
@@ -14221,7 +14222,8 @@ function Enviar({ onFollow }) {
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
                                                 className: "rep-av",
                                                 style: {
-                                                    background: (0, __TURBOPACK__imported__module__14820__["j"])(parts.length)[index % (0, __TURBOPACK__imported__module__14820__["j"])(parts.length).length]
+                                                    background: tonos[index % tonos.length],
+                                                    color: (0, __TURBOPACK__imported__module__14820__["B"])(tonos[index % tonos.length])
                                                 },
                                                 children: (part.nombre.trim()[0] ?? "?").toUpperCase()
                                             }),
