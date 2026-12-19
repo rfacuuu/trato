@@ -1702,10 +1702,10 @@ function Account1({ onClose }) {
         const base = ("TURBOPACK compile-time value", "/trato/app") ?? "";
         window.location.href = `${base}/`;
     }
-    const saldoTexto = estado === "error" ? "sin datos" : monto === null ? "—" : `${monto.toLocaleString("es-AR", {
+    const saldoTexto = estado === "error" ? "sin datos" : monto === null ? "—" : monto.toLocaleString("es-AR", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
-    })} ${simbolo}`;
+    });
     if (!montado) return null;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__74080__["createPortal"])(/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
         className: "sheet-backdrop",

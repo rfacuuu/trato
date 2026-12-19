@@ -18,7 +18,7 @@ function corta(direccion: string) {
 
 export default function Saldo({ hero = false }: { hero?: boolean }) {
   const cuenta = useCuenta();
-  const { monto, simbolo, estado } = useSaldo(cuenta?.direccion);
+  const { monto, estado } = useSaldo(cuenta?.direccion);
   const animado = useCountUp(monto ?? 0);
 
   const valor =
@@ -30,7 +30,6 @@ export default function Saldo({ hero = false }: { hero?: boolean }) {
         <span className="saldo-label">Saldo en la cuenta</span>
         <span className="saldo-total">
           {valor}
-          {estado === "listo" && simbolo ? <span className="saldo-moneda">{simbolo}</span> : null}
         </span>
       </div>
       <div className="saldo-legend">

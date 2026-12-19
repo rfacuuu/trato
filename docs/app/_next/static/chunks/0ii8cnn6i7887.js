@@ -11892,7 +11892,7 @@ function corta(direccion) {
 }
 function Saldo({ hero = false }) {
     const cuenta = (0, __TURBOPACK__imported__module__1502__1["z"])();
-    const { monto, simbolo, estado } = (0, __TURBOPACK__imported__module__81266__["f"])(cuenta?.direccion);
+    const { monto, estado } = (0, __TURBOPACK__imported__module__81266__["f"])(cuenta?.direccion);
     const animado = useCountUp(monto ?? 0);
     const valor = estado === "error" ? "sin datos" : monto === null ? "—" : fmt(animado);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("section", {
@@ -11905,15 +11905,9 @@ function Saldo({ hero = false }) {
                         className: "saldo-label",
                         children: "Saldo en la cuenta"
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
                         className: "saldo-total",
-                        children: [
-                            valor,
-                            estado === "listo" && simbolo ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
-                                className: "saldo-moneda",
-                                children: simbolo
-                            }) : null
-                        ]
+                        children: valor
                     })
                 ]
             }),
