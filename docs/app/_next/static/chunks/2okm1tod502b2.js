@@ -11699,6 +11699,50 @@ var __TURBOPACK__imported__module__15284__ = __turbopack_context__.i(15284);
 ;
 ;
 ;
+const AV = [
+    "av-a",
+    "av-b",
+    "av-c",
+    "av-d",
+    "av-e"
+];
+/** Inicial para el círculo: "Vos" para la cuenta propia, el nombre de las cuentas conocidas y,
+ *  para el resto, la primera letra de la cola de la dirección. En el contrato no hay nombres. */ function inicial(direccion, propia) {
+    if (propia && direccion === propia) return "V";
+    const cuenta = __TURBOPACK__imported__module__1502__["H"].find((c)=>c.direccion === direccion);
+    if (cuenta) return cuenta.nombre.trim().charAt(0).toUpperCase();
+    const cola = direccion.slice(-5).replace(/[^A-Z0-9]/gi, "");
+    return (cola.charAt(0) || "?").toUpperCase();
+}
+function personas(d, propia) {
+    const todas = [
+        d.owner,
+        ...d.splits.map((s)=>s.collaborator)
+    ].filter(Boolean);
+    return Array.from(new Set(todas));
+}
+function Avatares({ entrega, propia }) {
+    const gente = personas(entrega, propia);
+    const visibles = gente.slice(0, 4);
+    const resto = gente.length - visibles.length;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
+        className: "mini-av",
+        children: [
+            visibles.map((direccion, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                    className: "av " + AV[i % AV.length],
+                    title: direccion,
+                    children: inicial(direccion, propia)
+                }, direccion)),
+            resto > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
+                className: "av mas",
+                children: [
+                    "+",
+                    resto
+                ]
+            }) : null
+        ]
+    });
+}
 function ProyectosStrip() {
     const account = (0, __TURBOPACK__imported__module__1502__["z"])();
     const [state, setState] = (0, __TURBOPACK__imported__module__71645__1["useState"])(null);
@@ -11734,6 +11778,10 @@ function ProyectosStrip() {
                         className: "label",
                         children: "Tus proyectos"
                     }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                        className: "nota",
+                        children: "Montos en TST"
+                    }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__22016__["default"], {
                         className: "link",
                         href: "/proyectos",
@@ -11750,18 +11798,15 @@ function ProyectosStrip() {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
                                 className: "mini-top",
                                 children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
-                                        className: "chip",
-                                        children: [
-                                            "#",
-                                            d.id
-                                        ]
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(Avatares, {
+                                        entrega: d,
+                                        propia: account?.direccion
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
-                                        className: `chip${d.claimed_bps === 10000 ? " ok" : ""}`,
+                                        className: `chip${d.claimed_pct > 0 ? " ok" : ""}`,
                                         children: [
                                             d.claimed_pct,
-                                            "% cobrado"
+                                            "%"
                                         ]
                                     })
                                 ]
@@ -11774,8 +11819,6 @@ function ProyectosStrip() {
                                 className: "mini-amt",
                                 children: [
                                     d.paid_out_usdc,
-                                    " ",
-                                    __TURBOPACK__imported__module__15284__["n"],
                                     " ",
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
                                         children: [

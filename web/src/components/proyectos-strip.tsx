@@ -2,8 +2,41 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useCuenta } from "@/lib/accounts";
-import { readDelivery, readOwnerDeliveries, TOKEN_SYMBOL, type DeliveryView } from "@/lib/trato";
+import { CUENTAS, useCuenta } from "@/lib/accounts";
+import { readDelivery, readOwnerDeliveries, type DeliveryView } from "@/lib/trato";
+
+const AV = ["av-a", "av-b", "av-c", "av-d", "av-e"];
+
+/** Inicial para el círculo: "Vos" para la cuenta propia, el nombre de las cuentas conocidas y,
+ *  para el resto, la primera letra de la cola de la dirección. En el contrato no hay nombres. */
+function inicial(direccion: string, propia?: string): string {
+  if (propia && direccion === propia) return "V";
+  const cuenta = CUENTAS.find((c) => c.direccion === direccion);
+  if (cuenta) return cuenta.nombre.trim().charAt(0).toUpperCase();
+  const cola = direccion.slice(-5).replace(/[^A-Z0-9]/gi, "");
+  return (cola.charAt(0) || "?").toUpperCase();
+}
+
+function personas(d: DeliveryView, propia?: string): string[] {
+  const todas = [d.owner, ...d.splits.map((s) => s.collaborator)].filter(Boolean);
+  return Array.from(new Set(todas));
+}
+
+function Avatares({ entrega, propia }: { entrega: DeliveryView; propia?: string }) {
+  const gente = personas(entrega, propia);
+  const visibles = gente.slice(0, 4);
+  const resto = gente.length - visibles.length;
+  return (
+    <span className="mini-av">
+      {visibles.map((direccion, i) => (
+        <span className={"av " + AV[i % AV.length]} key={direccion} title={direccion}>
+          {inicial(direccion, propia)}
+        </span>
+      ))}
+      {resto > 0 ? <span className="av mas">+{resto}</span> : null}
+    </span>
+  );
+}
 
 export default function ProyectosStrip() {
   const account = useCuenta();
@@ -19,11 +52,14 @@ export default function ProyectosStrip() {
   }, [account]);
   const current = account?.direccion === state?.address ? state : null;
   return <div className="pstrip">
-    <div className="card-head"><span className="label">Tus proyectos</span><Link className="link" href="/proyectos">Ver todos</Link></div>
+    <div className="card-head"><span className="label">Tus proyectos</span><span className="nota">Montos en TST</span><Link className="link" href="/proyectos">Ver todos</Link></div>
     {current?.rows.length ? <div className="strip">{current.rows.map((d) => <Link className="mini-card" key={d.id} href={`/proyectos/?entrega=${d.id}`}>
-      <div className="mini-top"><span className="chip">#{d.id}</span><span className={`chip${d.claimed_bps === 10000 ? " ok" : ""}`}>{d.claimed_pct}% cobrado</span></div>
+      <div className="mini-top">
+        <Avatares entrega={d} propia={account?.direccion} />
+        <span className={`chip${d.claimed_pct > 0 ? " ok" : ""}`}>{d.claimed_pct}%</span>
+      </div>
       <div className="mini-nm">{d.metadata_text || `Entrega #${d.id}`}</div>
-      <div className="mini-amt">{d.paid_out_usdc} {TOKEN_SYMBOL} <span>de {d.price_usdc}</span></div>
+      <div className="mini-amt">{d.paid_out_usdc} <span>de {d.price_usdc}</span></div>
       <div className="bar"><i style={{ width: `${d.claimed_pct}%` }} /></div>
     </Link>)}</div> : <p className="screen-sub">{current?.unavailable ? "No pude consultar tus entregas en testnet." : current ? "Todavía no creaste entregas." : account ? "Leyendo tus entregas en Stellar testnet…" : "Entrá para consultar tus entregas."}</p>}
   </div>;
