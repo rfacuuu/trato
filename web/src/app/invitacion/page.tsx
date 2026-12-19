@@ -30,6 +30,10 @@ export default function Invitacion() {
 
   async function enviar() {
     if (!inv || guardando) return;
+    if (direccion.trim().length < 10) {
+      setError("Pegá tu dirección de Stellar completa: empieza con G y tiene 56 caracteres.");
+      return;
+    }
     setError(null);
     setGuardando(true);
     try {
@@ -84,7 +88,7 @@ export default function Invitacion() {
                   />
                 </label>
                 {error ? <p className="login-error">{error}</p> : null}
-                <button className="primary-btn" disabled={guardando || direccion.trim().length < 10} onClick={() => void enviar()}>
+                <button className="primary-btn" disabled={guardando} onClick={() => void enviar()}>
                   {guardando ? "Guardando…" : inv.estado === "cargada" ? "Corregir mi dirección" : "Enviar mi dirección"}
                 </button>
                 <p className="invite-pie">

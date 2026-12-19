@@ -30,6 +30,10 @@ function Invitacion() {
     }, []);
     async function enviar() {
         if (!inv || guardando) return;
+        if (direccion.trim().length < 10) {
+            setError("Pegá tu dirección de Stellar completa: empieza con G y tiene 56 caracteres.");
+            return;
+        }
         setError(null);
         setGuardando(true);
         try {
@@ -132,7 +136,7 @@ function Invitacion() {
                                 }) : null,
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
                                     className: "primary-btn",
-                                    disabled: guardando || direccion.trim().length < 10,
+                                    disabled: guardando,
                                     onClick: ()=>void enviar(),
                                     children: guardando ? "Guardando…" : inv.estado === "cargada" ? "Corregir mi dirección" : "Enviar mi dirección"
                                 }),
@@ -363,6 +367,9 @@ __turbopack_context__.s([
     "B",
     0,
     crearInvitacion,
+    "Y",
+    0,
+    estadosInvitaciones,
     "_",
     0,
     leerInvitacion,

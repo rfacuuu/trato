@@ -13877,6 +13877,43 @@ function Enviar({ onFollow }) {
     ]);
     const [aviso, setAviso] = (0, __TURBOPACK__imported__module__71645__6["useState"])(null);
     const drawer = useDrawer();
+    const idsPendientes = parts.map((part)=>part.inv).filter((inv)=>!!inv && inv.estado !== "aprobada").map((inv)=>inv.id).join(",");
+    // La persona invitada carga su dirección desde su propio link: acá hay que enterarse sola.
+    (0, __TURBOPACK__imported__module__71645__6["useEffect"])(()=>{
+        if (!idsPendientes) return;
+        let vivo = true;
+        async function refrescar() {
+            const nuevas = await (0, __TURBOPACK__imported__module__71081__["Y"])(idsPendientes.split(","));
+            if (!vivo || !nuevas.length) return;
+            setParts((current)=>current.map((part)=>{
+                    if (!part.inv) return part;
+                    const cambio = nuevas.find((nueva)=>nueva.id === part.inv?.id);
+                    if (!cambio) return part;
+                    return {
+                        ...part,
+                        inv: {
+                            ...part.inv,
+                            ...cambio
+                        }
+                    };
+                }));
+        }
+        void refrescar();
+        const timer = window.setInterval(()=>void refrescar(), 8000);
+        const alVolver = ()=>{
+            if (document.visibilityState === "visible") void refrescar();
+        };
+        document.addEventListener("visibilitychange", alVolver);
+        window.addEventListener("focus", alVolver);
+        return ()=>{
+            vivo = false;
+            window.clearInterval(timer);
+            document.removeEventListener("visibilitychange", alVolver);
+            window.removeEventListener("focus", alVolver);
+        };
+    }, [
+        idsPendientes
+    ]);
     const total = parts.reduce((sum, part)=>sum + (Number(part.pct) || 0), 0);
     const aprobadas = parts.filter((part)=>part.inv?.estado === "aprobada").length;
     const faltan = parts.length - aprobadas;

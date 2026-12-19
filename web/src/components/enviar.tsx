@@ -3,9 +3,9 @@
 /** Enviar: the admin side. Price, who gets paid and how much, and the deal the model draws. */
 
 import { ArrowUp, Close, Copy, Plus } from "@wonder-design/icons-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-import { aprobarInvitacion, crearInvitacion, linkWhatsapp, type Invitacion } from "@/lib/invites";
+import { aprobarInvitacion, crearInvitacion, estadosInvitaciones, linkWhatsapp, type Invitacion } from "@/lib/invites";
 
 import { SheetView, useDrawer } from "@/components/sheet-view";
 import { UsdcMark } from "@/components/marks";
@@ -23,6 +23,43 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
   ]);
   const [aviso, setAviso] = useState<string | null>(null);
   const drawer = useDrawer();
+
+  const idsPendientes = parts
+    .map((part) => part.inv)
+    .filter((inv): inv is Invitacion => !!inv && inv.estado !== "aprobada")
+    .map((inv) => inv.id)
+    .join(",");
+
+  // La persona invitada carga su dirección desde su propio link: acá hay que enterarse sola.
+  useEffect(() => {
+    if (!idsPendientes) return;
+    let vivo = true;
+    async function refrescar() {
+      const nuevas = await estadosInvitaciones(idsPendientes.split(","));
+      if (!vivo || !nuevas.length) return;
+      setParts((current) =>
+        current.map((part) => {
+          if (!part.inv) return part;
+          const cambio = nuevas.find((nueva) => nueva.id === part.inv?.id);
+          if (!cambio) return part;
+          return { ...part, inv: { ...part.inv, ...cambio } };
+        }),
+      );
+    }
+    void refrescar();
+    const timer = window.setInterval(() => void refrescar(), 8000);
+    const alVolver = () => {
+      if (document.visibilityState === "visible") void refrescar();
+    };
+    document.addEventListener("visibilitychange", alVolver);
+    window.addEventListener("focus", alVolver);
+    return () => {
+      vivo = false;
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", alVolver);
+      window.removeEventListener("focus", alVolver);
+    };
+  }, [idsPendientes]);
 
   const total = parts.reduce((sum, part) => sum + (Number(part.pct) || 0), 0);
   const aprobadas = parts.filter((part) => part.inv?.estado === "aprobada").length;
