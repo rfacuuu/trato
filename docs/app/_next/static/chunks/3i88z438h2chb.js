@@ -13696,14 +13696,28 @@ var __TURBOPACK__imported__module__71645__7 = __TURBOPACK__imported__module__716
 "use client";
 ;
 ;
-const COLORES = [
-    "#634ec1",
-    "#2f7f6f",
-    "#b4673c",
-    "#3f6bb5",
-    "#7a4ba8",
-    "#8a6a1f"
+const VIOLETA = [
+    0x63,
+    0x4e,
+    0xc1
 ];
+const ROSA = [
+    0xc1,
+    0x40,
+    0x7f
+];
+/** Rampa de violeta a rosa: con dos personas hay violeta y rosa, con cuatro, cuatro pasos parejos. */ function rampa(cantidad) {
+    if (cantidad <= 1) return [
+        "#634ec1"
+    ];
+    return Array.from({
+        length: cantidad
+    }, (_, indice)=>{
+        const paso = indice / (cantidad - 1);
+        const canales = VIOLETA.map((valor, canal)=>Math.round(valor + (ROSA[canal] - valor) * paso).toString(16).padStart(2, "0"));
+        return `#${canales.join("")}`;
+    });
+}
 function SplitBar({ partes, onRepartir }) {
     const barra = (0, __TURBOPACK__imported__module__71645__7["useRef"])(null);
     const [ancho, setAncho] = (0, __TURBOPACK__imported__module__71645__7["useState"])(0);
@@ -13743,6 +13757,7 @@ function SplitBar({ partes, onRepartir }) {
         ancho,
         onRepartir
     ]);
+    const colores = rampa(partes.length);
     const suma = partes.reduce((total, parte)=>total + (Number.isFinite(parte.pct) ? parte.pct : 0), 0);
     const escala = suma > 100 ? 100 / suma : 1;
     const falta = Math.max(0, 100 - suma);
@@ -13774,7 +13789,7 @@ function SplitBar({ partes, onRepartir }) {
                     style: {
                         left: `${desde}%`,
                         width: `${pct}%`,
-                        background: COLORES[indice % COLORES.length],
+                        background: colores[indice % colores.length],
                         minWidth: pct > 0 ? 4 : 0
                     },
                     children: [
