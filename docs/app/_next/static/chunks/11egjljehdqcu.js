@@ -586,41 +586,6 @@ function S01() {
 ;
 var __TURBOPACK__imported__module__43476__3 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__83653__ = __turbopack_context__.i(83653);
-// MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/more.js [app-client] (ecmascript)
-;
-var __TURBOPACK__imported__module__91591__ = __turbopack_context__.i(91591);
-;
-const More = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__["f"])("More", {
-    "16": [
-        [
-            "path",
-            {
-                "fill": "currentColor",
-                "d": "M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"
-            }
-        ]
-    ],
-    "20": [
-        [
-            "path",
-            {
-                "fill": "currentColor",
-                "d": "M6 10a1 1 0 1 1-2 0 1 1 0 0 1 2 0m5 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m5 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"
-            }
-        ]
-    ],
-    "24": [
-        [
-            "path",
-            {
-                "fill": "currentColor",
-                "d": "M7.5 12A1.25 1.25 0 1 1 5 12a1.25 1.25 0 0 1 2.5 0m5.75 0a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0M19 12a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0"
-            }
-        ]
-    ]
-});
-;
-const __TURBOPACK__default__export__ = More;
 ;
 ;
 function S03() {
@@ -644,12 +609,6 @@ function S03() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -1065,12 +1024,6 @@ function S04() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -1511,12 +1464,6 @@ function S05() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -2535,12 +2482,6 @@ function S10() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -2845,12 +2786,6 @@ function S11() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -3111,12 +3046,6 @@ function S12() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -3356,12 +3285,6 @@ function S13() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -3852,12 +3775,6 @@ function S16() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -4178,12 +4095,6 @@ function S18() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -4439,12 +4350,6 @@ function S19() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -4647,12 +4552,6 @@ function S20() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -4931,12 +4830,6 @@ function S21() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -5164,12 +5057,6 @@ function S22() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -5428,12 +5315,6 @@ function S23() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -5626,12 +5507,6 @@ function S24() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -5874,12 +5749,6 @@ function S25() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),
@@ -6159,12 +6028,6 @@ function S26() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("span", {
                         className: "spacer"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("button", {
-                        className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])(More, {
-                            size: 20
-                        })
                     })
                 ]
             }),

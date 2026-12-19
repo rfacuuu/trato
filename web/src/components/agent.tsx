@@ -134,9 +134,9 @@ export default function AgentView({
                   <div className="agent-status">
                     <LatticeLoader
                       status={phase === "error" ? "error" : phase === "done" ? "done" : "working"}
-                      label="Thinking"
-                      doneLabel="Done in"
-                      errorLabel="Failed after"
+                      label="Pensando"
+                      doneLabel="Listo en"
+                      errorLabel="Falló a los"
                       pattern="orbit"
                       grid={3}
                       shape="square"

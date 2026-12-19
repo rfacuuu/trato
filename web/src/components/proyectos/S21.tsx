@@ -1,4 +1,4 @@
-import { ChevronLeft, More } from "@wonder-design/icons-react";
+import { ChevronLeft } from "@wonder-design/icons-react";
 
 export default function S21() {
   return (
@@ -10,7 +10,6 @@ export default function S21() {
       <div className="pmeta">Coyuyo Café · 4 personas</div>
     </div>
     <span className="spacer"></span>
-    <button className="iconbtn plain"><More size={20} /></button>
   </header>
 
   <main className="main">
