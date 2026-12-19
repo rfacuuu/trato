@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { GithubMark, StellarMark, UsdcMark } from "@/components/marks";
-import { CUENTAS, claveDeDueno, elegirCuenta, guardarClaveDeDueno, salir as salirCuenta, useCuenta } from "@/lib/accounts";
+import { cambiarJurado, estadoJurado, salir as salirCuenta, useCuenta, useSesion } from "@/lib/accounts";
 import { useSaldo } from "@/lib/use-saldo";
 import { hasProxy, MODEL, saveKey, storedKey } from "@/lib/demo";
 import { CONTRACT_ID, EXPLORER_CONTRACT, readToken } from "@/lib/trato";
@@ -20,10 +20,20 @@ const REPO = "https://github.com/rfacuuu/trato";
 export default function Account({ onClose }: { onClose: () => void }) {
   const proxy = hasProxy();
   const cuenta = useCuenta();
+  const sesionActual = useSesion();
+  const [jurado, setJurado] = useState<boolean | null>(null);
+  const [cambiando, setCambiando] = useState(false);
+  useEffect(() => {
+    if (sesionActual?.cuenta !== "mia") return;
+    let vivo = true;
+    void estadoJurado(sesionActual.token).then((valor) => {
+      if (vivo) setJurado(valor);
+    });
+    return () => {
+      vivo = false;
+    };
+  }, [sesionActual?.cuenta, sesionActual?.token]);
   const { monto, simbolo, estado } = useSaldo(cuenta?.direccion);
-  const [clave, setClave] = useState("");
-  const [tieneClave, setTieneClave] = useState(false);
-  useEffect(() => setTieneClave(Boolean(claveDeDueno())), [cuenta?.id]);
   const [draft, setDraft] = useState("");
   const [saved, setSaved] = useState(false);
   const [open, setOpen] = useState(false);
@@ -130,44 +140,31 @@ export default function Account({ onClose }: { onClose: () => void }) {
           </span>
         </div>
 
-        {cuenta?.id === "mia" ? (
-          <div className="clave-dueno">
-            <span className="sheet-k">Clave de Mi cuenta</span>
-            <div className="keyline">
-              <input
-                type="password"
-                value={clave}
-                placeholder={tieneClave ? "guardada en este navegador" : "pegala acá una vez"}
-                onChange={(event) => setClave(event.target.value)}
-              />
-              <button
-                className="link-btn"
-                onClick={() => {
-                  guardarClaveDeDueno(clave);
-                  setTieneClave(Boolean(clave.trim()));
-                  setClave("");
-                }}
-              >
-                Guardar
-              </button>
-            </div>
-          </div>
-        ) : null}
-
-        <div className="cuenta-cambiar">
-          {CUENTAS.map((opcion) => (
+        {sesionActual?.cuenta === "mia" ? (
+          <div className="jurado-toggle">
+            <span className="jurado-txt">
+              <span className="sheet-k">Acceso de jurados</span>
+              <span className="jurado-sub">
+                {jurado === null ? "…" : jurado ? "Abierto · pueden entrar con su credencial" : "Cerrado · no pueden entrar"}
+              </span>
+            </span>
             <button
-              key={opcion.id}
-              className={opcion.id === cuenta?.id ? "cuenta-op on" : "cuenta-op"}
-              onClick={() => {
-                elegirCuenta(opcion.id);
-                onClose();
+              className={jurado ? "switch on" : "switch"}
+              disabled={cambiando || jurado === null}
+              aria-pressed={Boolean(jurado)}
+              aria-label="Abrir o cerrar el acceso de jurados"
+              onClick={async () => {
+                if (!sesionActual || jurado === null) return;
+                setCambiando(true);
+                const nuevo = await cambiarJurado(sesionActual.token, !jurado);
+                setCambiando(false);
+                if (nuevo !== null) setJurado(nuevo);
               }}
             >
-              {opcion.nombre}
+              <i />
             </button>
-          ))}
-        </div>
+          </div>
+        ) : null}
 
         <button className="profile-out" onClick={salir}>
           Salir

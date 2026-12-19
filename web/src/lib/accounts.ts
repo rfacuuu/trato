@@ -1,8 +1,9 @@
 "use client";
 
 /**
- * Las dos cuentas de la demo, con su dirección pública de Stellar testnet. No hay wallet ni
- * login externo: se elige una y la app lee esa cuenta de la cadena. Las llaves no viven acá.
+ * La sesión de la app: se entra con usuario y clave contra el worker, y la sesión dice con qué
+ * cuenta se firma. Nada de esto decide permisos acá: el worker valida las credenciales y firma
+ * solo si el token de la sesión corresponde a la cuenta pedida.
  */
 
 import { useEffect, useState } from "react";
@@ -14,6 +15,12 @@ export type Cuenta = {
   nombre: string;
   detalle: string;
   direccion: string;
+};
+
+export type Sesion = {
+  token: string;
+  cuenta: CuentaId;
+  nombre: string;
 };
 
 export const CUENTAS: Cuenta[] = [
@@ -31,34 +38,24 @@ export const CUENTAS: Cuenta[] = [
   },
 ];
 
-const CLAVE = "trato.cuenta";
-const CLAVE_DUENO = "trato.claveDueno";
+const CLAVE = "trato.sesion";
 const EVENTO = "trato-cuenta";
 
-/**
- * La clave de "Mi cuenta": la pide el worker para firmar con la cuenta de Facu y se guarda solo en
- * este navegador. No viaja en el bundle ni se puede leer desde otro lado; si se borra el
- * almacenamiento del navegador, se vuelve a escribir.
- */
-export function claveDeDueno(): string {
-  if (typeof window === "undefined") return "";
-  return window.localStorage.getItem(CLAVE_DUENO) ?? "";
-}
-
-export function guardarClaveDeDueno(clave: string): void {
-  if (clave.trim()) window.localStorage.setItem(CLAVE_DUENO, clave.trim());
-  else window.localStorage.removeItem(CLAVE_DUENO);
-  window.dispatchEvent(new Event(EVENTO));
-}
-
-export function cuentaActual(): Cuenta | null {
+export function sesion(): Sesion | null {
   if (typeof window === "undefined") return null;
-  const id = window.localStorage.getItem(CLAVE);
-  return CUENTAS.find((cuenta) => cuenta.id === id) ?? null;
+  try {
+    const crudo = window.localStorage.getItem(CLAVE);
+    if (!crudo) return null;
+    const datos = JSON.parse(crudo) as Sesion;
+    if (!datos?.token || !CUENTAS.some((cuenta) => cuenta.id === datos.cuenta)) return null;
+    return datos;
+  } catch {
+    return null;
+  }
 }
 
-export function elegirCuenta(id: CuentaId): void {
-  window.localStorage.setItem(CLAVE, id);
+export function guardarSesion(nueva: Sesion): void {
+  window.localStorage.setItem(CLAVE, JSON.stringify(nueva));
   window.dispatchEvent(new Event(EVENTO));
 }
 
@@ -67,13 +64,54 @@ export function salir(): void {
   window.dispatchEvent(new Event(EVENTO));
 }
 
-export function useCuenta(): Cuenta | null {
-  const [cuenta, setCuenta] = useState<Cuenta | null>(null);
+export function cuentaActual(): Cuenta | null {
+  const actual = sesion();
+  return actual ? CUENTAS.find((cuenta) => cuenta.id === actual.cuenta) ?? null : null;
+}
+
+export function useSesion(): Sesion | null {
+  const [actual, setActual] = useState<Sesion | null>(null);
   useEffect(() => {
-    setCuenta(cuentaActual());
-    const cambia = () => setCuenta(cuentaActual());
+    setActual(sesion());
+    const cambia = () => setActual(sesion());
     window.addEventListener(EVENTO, cambia);
     return () => window.removeEventListener(EVENTO, cambia);
   }, []);
-  return cuenta;
+  return actual;
+}
+
+export function useCuenta(): Cuenta | null {
+  const actual = useSesion();
+  return actual ? CUENTAS.find((cuenta) => cuenta.id === actual.cuenta) ?? null : null;
+}
+
+/** Lee si la credencial de jurado está abierta (solo la cuenta dueña puede verlo y cambiarlo). */
+export async function estadoJurado(token: string): Promise<boolean | null> {
+  const proxy = process.env.NEXT_PUBLIC_GATEWAY_PROXY ?? "";
+  try {
+    const r = await fetch(`${proxy.replace(/\/+$/, "")}/admin/jurado`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!r.ok) return null;
+    const cuerpo = (await r.json()) as { activo?: boolean };
+    return Boolean(cuerpo.activo);
+  } catch {
+    return null;
+  }
+}
+
+export async function cambiarJurado(token: string, activo: boolean): Promise<boolean | null> {
+  const proxy = process.env.NEXT_PUBLIC_GATEWAY_PROXY ?? "";
+  try {
+    const r = await fetch(`${proxy.replace(/\/+$/, "")}/admin/jurado`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ activo }),
+    });
+    if (!r.ok) return null;
+    const cuerpo = (await r.json()) as { activo?: boolean };
+    return Boolean(cuerpo.activo);
+  } catch {
+    return null;
+  }
 }

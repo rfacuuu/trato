@@ -17,19 +17,19 @@ import AgentView from "@/components/agent";
 import Enviar from "@/components/enviar";
 import Recibir from "@/components/recibir";
 import { StellarMark, UsdcMark } from "@/components/marks";
-import { cuentaActual, type Cuenta } from "@/lib/accounts";
+import { cuentaActual, sesion, type Sesion } from "@/lib/accounts";
 
 
 export default function Shell() {
   const [tab, setTab] = useState<AppTab>("inicio");
   // La cuenta se elige una vez y queda en el navegador; sin cuenta, la app no arranca.
-  const [cuenta, setCuenta] = useState<Cuenta | null>(null);
+  const [cuenta, setCuenta] = useState<Sesion | null>(null);
   // La puerta se dibuja recién cuando React ya está enganchado: si sale en el HTML estático,
   // el botón se ve pero el toque no hace nada hasta que hidrata (en el celular eso se siente
   // como que el login no responde).
   const [montado, setMontado] = useState(false);
   useEffect(() => {
-    setCuenta(cuentaActual());
+    setCuenta(sesion());
     setMontado(true);
   }, []);
 

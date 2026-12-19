@@ -59,12 +59,16 @@ const MAX_XDR_BYTES = 16 * 1024;
 const MAX_SIGNED_PER_DAY = 25;
 
 /**
- * La cuenta demo es de jurados y firma para cualquiera: es una cuenta de testnet descartable.
- * "Mi cuenta" es la de Facu y NO alcanza con pedirla: sin la clave de dueño no se firma, así que
- * un visitante del sitio público no puede crear entregas a su nombre. La clave vive como secreto
- * del worker (TRATO_MI_CLAVE) y la app la manda en el header X-Trato-Owner; nunca está en el bundle.
+ * Entrar a la app: dos pares usuario/contraseña, uno por cuenta, que viven como secretos del
+ * worker. Con las credenciales correctas se emite un token de sesión firmado (HMAC) que dice qué
+ * cuenta es; /sign solo firma si el token es válido y la cuenta pedida es la del token. Nada de
+ * esto pasa por el navegador: acá se valida todo y las contraseñas nunca salen del servidor.
  */
-const CUENTA_CON_CLAVE = "mia";
+const CREDENCIALES = {
+  mia: { user: "TRATO_USER_MIA", pass: "TRATO_PASS_MIA", nombre: "Mi cuenta" },
+  demo: { user: "TRATO_USER_DEMO", pass: "TRATO_PASS_DEMO", nombre: "Cuenta demo" },
+};
+const SESION_DIAS = 7;
 
 /** Comparación de tiempo constante: no filtra cuántos caracteres coinciden. */
 function mismoSecreto(a, b) {
@@ -76,6 +80,151 @@ function mismoSecreto(a, b) {
     dif |= (x.charCodeAt(i) || 0) ^ (y.charCodeAt(i) || 0);
   }
   return dif === 0;
+}
+
+function base64Url(bytes) {
+  let bin = "";
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function deBase64Url(texto) {
+  const normal = texto.replace(/-/g, "+").replace(/_/g, "/");
+  const bin = atob(normal + "=".repeat((4 - (normal.length % 4)) % 4));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+async function llaveDeSesion(env) {
+  const secreto = env.TRATO_SESSION_KEY;
+  if (!secreto) return null;
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(secreto), { name: "HMAC", hash: "SHA-256" }, false, [
+    "sign",
+    "verify",
+  ]);
+}
+
+async function firmarSesion(cuenta, env) {
+  const llave = await llaveDeSesion(env);
+  if (!llave) return null;
+  const cuerpo = JSON.stringify({ c: cuenta, exp: Math.floor(Date.now() / 1000) + SESION_DIAS * 86400 });
+  const datos = base64Url(new TextEncoder().encode(cuerpo));
+  const firma = new Uint8Array(await crypto.subtle.sign("HMAC", llave, new TextEncoder().encode(datos)));
+  return `${datos}.${base64Url(firma)}`;
+}
+
+/** Devuelve la cuenta del token si es válido y no venció; si no, null. */
+async function cuentaDeLaSesion(request, env) {
+  const encabezado = request.headers.get("Authorization") ?? "";
+  const token = encabezado.startsWith("Bearer ") ? encabezado.slice(7).trim() : "";
+  if (!token || !token.includes(".")) return null;
+  const [datos, firma] = token.split(".");
+  const llave = await llaveDeSesion(env);
+  if (!llave) return null;
+  let valida = false;
+  try {
+    valida = await crypto.subtle.verify("HMAC", llave, deBase64Url(firma), new TextEncoder().encode(datos));
+  } catch {
+    return null;
+  }
+  if (!valida) return null;
+  try {
+    const cuerpo = JSON.parse(new TextDecoder().decode(deBase64Url(datos)));
+    if (!CREDENCIALES[cuerpo.c]) return null;
+    if (Number(cuerpo.exp) * 1000 < Date.now()) return null;
+    return cuerpo.c;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * La credencial de jurado existe desde el primer día pero arranca cerrada: la abre Facu desde el
+ * panel cuando entrega el submit. El estado vive en KV (binding DEMO) y lo cambia solo la cuenta
+ * dueña, con su sesión. Si está cerrada, el login de jurado responde credenciales inválidas.
+ */
+const DEMO_KEY = "demo_activo";
+
+async function juradoActivo(env) {
+  if (!env.DEMO) return false;
+  try {
+    return (await env.DEMO.get(DEMO_KEY)) === "1";
+  } catch {
+    return false;
+  }
+}
+
+async function estadoJurado(request, env, origin, allowed) {
+  const sesion = await cuentaDeLaSesion(request, env);
+  if (!sesion) return fail(401, "hace falta entrar", origin, allowed);
+  if (sesion !== "mia") return fail(403, "solo la cuenta dueña cambia esto", origin, allowed);
+  return new Response(JSON.stringify({ activo: await juradoActivo(env) }), {
+    status: 200,
+    headers: { ...cors(origin, allowed), "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+}
+
+async function cambiarJurado(request, env, origin, allowed) {
+  const sesion = await cuentaDeLaSesion(request, env);
+  if (!sesion) return fail(401, "hace falta entrar", origin, allowed);
+  if (sesion !== "mia") return fail(403, "solo la cuenta dueña cambia esto", origin, allowed);
+  if (!env.DEMO) return fail(503, "falta el almacenamiento del estado", origin, allowed);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "body is not JSON", origin, allowed);
+  }
+  const activo = body.activo === true;
+  await env.DEMO.put(DEMO_KEY, activo ? "1" : "0");
+  return new Response(JSON.stringify({ activo }), {
+    status: 200,
+    headers: { ...cors(origin, allowed), "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+}
+
+async function entrar(request, env, origin, allowed) {
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  if (limited(ip)) return fail(429, "too many attempts, wait a minute", origin, allowed);
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "body is not JSON", origin, allowed);
+  }
+  const usuario = String(body.usuario ?? "").trim();
+  const clave = String(body.clave ?? "");
+  if (!usuario || !clave) return fail(400, "usuario y clave son obligatorios", origin, allowed);
+
+  // La de jurado solo entra si Facu la abrió desde el panel.
+  if (!(await juradoActivo(env))) {
+    const uDemo = env[CREDENCIALES.demo.user];
+    const pDemo = env[CREDENCIALES.demo.pass];
+    if (uDemo && pDemo && mismoSecreto(usuario, uDemo) && mismoSecreto(clave, pDemo)) {
+      return fail(401, "usuario o clave incorrectos", origin, allowed);
+    }
+  }
+
+  let cuenta = null;
+  for (const [id, cred] of Object.entries(CREDENCIALES)) {
+    const u = env[cred.user];
+    const p = env[cred.pass];
+    if (!u || !p) continue;
+    // Se comparan los dos siempre, para no filtrar cuál de los dos falló.
+    const okUser = mismoSecreto(usuario, u);
+    const okPass = mismoSecreto(clave, p);
+    if (okUser && okPass) cuenta = id;
+  }
+  if (!cuenta) return fail(401, "usuario o clave incorrectos", origin, allowed);
+
+  const token = await firmarSesion(cuenta, env);
+  if (!token) return fail(503, "la sesión no está configurada", origin, allowed);
+  return new Response(JSON.stringify({ token, cuenta, nombre: CREDENCIALES[cuenta].nombre }), {
+    status: 200,
+    headers: { ...cors(origin, allowed), "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
 }
 
 /** La cuenta de la sesión elige el secreto: no hay forma de pedir otra llave. */
@@ -284,13 +433,10 @@ async function firmarTransaccion(request, env, origin, allowed) {
   const cuenta = String(payload.cuenta ?? "");
   if (!CUENTAS[cuenta]) return fail(400, "unknown account", origin, allowed);
 
-  // Autorización del lado del servidor: la cuenta de Facu solo firma con su clave de dueño.
-  if (cuenta === CUENTA_CON_CLAVE) {
-    const clave = env.TRATO_MI_CLAVE;
-    if (!clave) return fail(503, "owner signing is not configured", origin, allowed);
-    const enviada = request.headers.get("X-Trato-Owner") ?? "";
-    if (!mismoSecreto(enviada, clave)) return fail(401, "owner key missing or wrong", origin, allowed);
-  }
+  // Autorización: sin sesión válida no se firma, y la cuenta pedida tiene que ser la de la sesión.
+  const sesion = await cuentaDeLaSesion(request, env);
+  if (!sesion) return fail(401, "hace falta entrar con usuario y clave", origin, allowed);
+  if (sesion !== cuenta) return fail(403, "esa cuenta no es la de la sesión", origin, allowed);
 
   const secreto = env[CUENTAS[cuenta]];
   if (!secreto) return fail(500, `${CUENTAS[cuenta]} is not set`, origin, allowed);
@@ -357,7 +503,7 @@ function list(value, fallback) {
 function cors(origin, allowed) {
   const headers = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, X-Trato-Owner",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
@@ -397,7 +543,14 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors(origin, allowed) });
     }
-    if (request.method !== "POST") return fail(405, "only POST", origin, allowed);
+    const rutaAdmin = new URL(request.url).pathname === "/admin/jurado";
+    if (request.method !== "POST" && !(rutaAdmin && request.method === "GET")) {
+      return fail(405, "only POST", origin, allowed);
+    }
+    if (ruta === "/login") return entrar(request, env, origin, allowed);
+    if (ruta === "/admin/jurado") {
+      return request.method === "GET" ? estadoJurado(request, env, origin, allowed) : cambiarJurado(request, env, origin, allowed);
+    }
     if (ruta === "/sign") return firmarTransaccion(request, env, origin, allowed);
     if (!provider) return fail(404, "unknown route", origin, allowed);
 
