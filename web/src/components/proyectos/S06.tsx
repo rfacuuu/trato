@@ -1,8 +1,10 @@
+import { ChevronLeft } from "@wonder-design/icons-react";
+
 export default function S06() {
   return (
 <section className="screen" >
   <header className="topbar">
-    <button className="iconbtn plain"><svg className="i"><use href="#i-caret-left"/></svg></button>
+    <button className="iconbtn plain"><ChevronLeft size={20} /></button>
     <div><h2 className="ptitle">Pedidos</h2></div>
     <span className="spacer"></span>
     <span className="chip warn">1 pendiente</span>

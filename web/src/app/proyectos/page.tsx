@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Tabbar, Topbar } from "@/components/chrome";
 import "./proyectos.css";
 import Sprite from "@/components/proyectos/Sprite";
 import S01 from "@/components/proyectos/S01";
@@ -61,20 +62,6 @@ export default function Proyectos() {
     const clickable = el.closest("a,button");
     const label = clickable?.textContent?.trim() ?? "";
     if (clickable?.tagName === "A") event.preventDefault();
-
-    if (el.closest(".tabbar")) {
-      const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-      const dest: Record<string, string> = {
-        Inicio: `${base}/`,
-        Enviar: `${base}/?tab=enviar`,
-        Recibir: `${base}/?tab=recibir`,
-        Proyectos: `${base}/proyectos/`,
-        Agente: `${base}/?tab=agente`,
-      };
-      const to = dest[label];
-      if (to && !to.endsWith("/proyectos/")) window.location.href = to;
-      return;
-    }
 
     if (el.closest(".iconbtn.plain")) {
       const back = BACK[screen];
@@ -144,9 +131,12 @@ export default function Proyectos() {
   }
 
   return (
-    <div className="proy" onClick={handleClick}>
-      <Sprite />
-      <div className="proy-stage">
+    <div className="app">
+      <Topbar />
+      <main className="main">
+        <div className={"proy" + (screen === "lista" ? " sin-topbar" : "")} onClick={handleClick}>
+          <Sprite />
+          <div className="proy-stage">
         {screen === "lista" && <S01 />}
         {screen === "proyecto" && <S02 />}
         {screen === "reparto" && <S03 />}
@@ -171,7 +161,10 @@ export default function Proyectos() {
         {screen === "errorCobrar" && <S24 />}
         {screen === "sinConexion" && <S25 />}
         {screen === "cancelado" && <S26 />}
-      </div>
+          </div>
+        </div>
+      </main>
+      <Tabbar active="proyectos" />
     </div>
   );
 }

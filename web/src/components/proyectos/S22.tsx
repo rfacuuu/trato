@@ -1,14 +1,16 @@
+import { ChevronLeft, More } from "@wonder-design/icons-react";
+
 export default function S22() {
   return (
 <section className="screen" >
   <header className="topbar">
-    <button className="iconbtn plain"><svg className="i"><use href="#i-caret-left"/></svg></button>
+    <button className="iconbtn plain"><ChevronLeft size={20} /></button>
     <div>
       <h2 className="ptitle">Identidad Coyuyo</h2>
       <div className="pmeta">Coyuyo Café · 4 personas</div>
     </div>
     <span className="spacer"></span>
-    <button className="iconbtn plain"><svg className="i"><use href="#i-dots-three"/></svg></button>
+    <button className="iconbtn plain"><More size={20} /></button>
   </header>
 
   <main className="main">

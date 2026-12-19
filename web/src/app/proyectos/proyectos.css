@@ -352,3 +352,11 @@
    the tabbar is absolute to the screen, so neutralise the inherited width/transform. */
 .proy .tabbar { width: auto; transform: none; }
 .proy-stage { display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; background: #f5f5f7; }
+
+/* En la app el chrome es el de la app: el mockup aporta solo el contenido. */
+.proy .tabbar { display: none; }
+.proy.sin-topbar .topbar { display: none; }
+.proy-stage { display: block; min-height: 0; background: transparent; }
+.proy .screen {
+  width: 100%; min-height: 0; background: transparent; padding: 0 0 8px; overflow: visible;
+}
