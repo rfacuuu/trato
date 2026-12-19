@@ -490,7 +490,8 @@ function LatticeLoader({ status = "working", label = "Thinking", doneLabel = "Do
     const seconds = (status === "working" ? elapsed : frozen.current ?? elapsed).toFixed(1);
     const cells = order(pattern, grid);
     const radius = shape === "circle" ? "50%" : Math.max(1, Math.round(cellSize / 4));
-    const text = status === "done" ? `${doneLabel} ${seconds}s` : status === "error" ? `${errorLabel} ${seconds}s` : label;
+    const suffix = showTimer ? ` ${seconds}s` : "";
+    const text = status === "done" ? doneLabel + suffix : status === "error" ? errorLabel + suffix : label + suffix;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
         role: "status",
         "aria-live": "polite",

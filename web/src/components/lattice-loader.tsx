@@ -125,8 +125,9 @@ export default function LatticeLoader({
   const cells = order(pattern, grid);
   const radius = shape === "circle" ? "50%" : Math.max(1, Math.round(cellSize / 4));
 
+  const suffix = showTimer ? ` ${seconds}s` : "";
   const text =
-    status === "done" ? `${doneLabel} ${seconds}s` : status === "error" ? `${errorLabel} ${seconds}s` : label;
+    status === "done" ? doneLabel + suffix : status === "error" ? errorLabel + suffix : label + suffix;
 
   return (
     <div
