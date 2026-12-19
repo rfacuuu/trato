@@ -56,7 +56,7 @@ Las dos instancias se desplegaron desde una cuenta de testnet nueva fondeada con
 
 | Qué | Valor |
 | --- | --- |
-| Contrato Trato | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |
+| Contrato Trato | `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` |
 | Token USDC de la demo (SAC) | `CABWITPA3NBVCW3W4DRM3FS2F5FC44RX6VOHDVSYIOUYD6PSBDHSODPO` |
 | Activo detrás | `USDC:GBQA64BSBG6BJPKKZ7LLDS6264ZGNRZQ2R2AFBTILPV5TQ5JQ5S7AOCQ` |
 | Deploy | `6f7a359c1785ec962824054afab75ff29c9f8053fdfc864dc1145763c2d99432` |
@@ -92,7 +92,7 @@ Cuentas de testnet usadas (solo las públicas; las claves secretas quedaron en e
 ### Full Orbit (DoraHacks) — cierra el 29/12 20:00 UTC (17:00 ART)
 
 1. Entrá a https://dorahacks.io/hackathon/stellar-hacks-full-orbit con tu cuenta (ya estás registrado).
-2. Botón de envío de BUIDL. Completá: nombre **Trato**, descripción corta, repo público `https://github.com/rfacuuu/trato`, link de la demo `https://rfacuuu.github.io/trato/`, contract ID `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` y la tx de ejemplo `f9eee30e44db0c6cc096abcee5264d91cf0912b8393907ba3a60126b7c63e56a`.
+2. Botón de envío de BUIDL. Completá: nombre **Trato**, descripción corta, repo público `https://github.com/rfacuuu/trato`, link de la demo `https://rfacuuu.github.io/trato/`, contract ID `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` y la tx de ejemplo `f9eee30e44db0c6cc096abcee5264d91cf0912b8393907ba3a60126b7c63e56a`.
 3. Guardá como borrador, revisá y enviá. DoraHacks pide el link de GitHub del proyecto: el repo tiene que seguir público.
 
 ### Build Your Bridge (Stellar Passport + Rise In)

@@ -57,7 +57,7 @@ Environment variables (all optional except the secret):
 | Variable | Default |
 | --- | --- |
 | `TRATO_OWNER_SECRET` | read from `.state/owner.env` |
-| `TRATO_CONTRACT_ID` | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |
+| `TRATO_CONTRACT_ID` | `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` (el contrato activo del demo; el despliegue anterior, en USDC, quedó como histórico en el README del repo) |
 | `TRATO_RPC_URL` | `https://soroban-testnet.stellar.org` |
 | `TRATO_STATE_DIR` | `openclaw/.state` |
 

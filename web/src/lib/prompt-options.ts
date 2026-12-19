@@ -8,10 +8,10 @@ s2 = Share("Illustrator", "40%", "320.00 USDC")
 terms = Facts("Terms", [t1, t2])
 t1 = Row("Due", "2026-12-20", "Delivery date in the brief")
 t2 = Row("Brief", "Logo, palette and three posts for social")
-call = Call("create_delivery", "CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV", ["price: 8000000000", "splits: 6000 / 4000", "metadata_hash: 6a1646a8ba008057e107afd84fa2d1d6fb1c97d3dda60ae3cab3dac34cd5af98"])
+call = Call("create_delivery", "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E", ["price: 8000000000", "splits: 6000 / 4000", "metadata_hash: 6a1646a8ba008057e107afd84fa2d1d6fb1c97d3dda60ae3cab3dac34cd5af98"])
 acts = Actions([b1, b2])
 b1 = Button("Ajustar el reparto", @ToAssistant("Quiero cambiar el reparto"), "secondary")
-b2 = Button("Abrir el contrato", @OpenUrl("https://stellar.expert/explorer/testnet/contract/CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV"), "ghost")`;
+b2 = Button("Abrir el contrato", @OpenUrl("https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E"), "ghost")`;
 
 const liveExample = `root = Sheet("Entrega #1", [money, split, facts, note], "Leída en vivo del contrato de Trato en testnet", "Closed")
 money = Money("En custodia", "150.00 USDC", "cobrado entero, 2 personas")

@@ -22,7 +22,7 @@ f3 = Row("Pagó", "GD2W5EX5RI573NY3WJBDMEMZU7K3VHIYZVR3UE3WOOIQTDADUPHSKGCB")
 f4 = Row("Metadata hash", "6a1646a8ba008057e107afd84fa2d1d6fb1c97d3dda60ae3cab3dac34cd5af98")
 note = Note("El cliente pagó y las dos personas cobraron su parte. No queda nada en el contrato.", "ok")
 acts = Actions([b1, b2])
-b1 = Button("Ver el contrato", @OpenUrl("https://stellar.expert/explorer/testnet/contract/CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV"), "secondary")
+b1 = Button("Ver el contrato", @OpenUrl("https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E"), "secondary")
 b2 = Button("Ajustar el reparto", @ToAssistant("Quiero cambiar el reparto"), "ghost")`;
 
 const draft = `root = Sheet("Identidad visual · Café La Casona", [money, split, terms, call, acts], "Trato en borrador, todavía no está en cadena", "draft")
@@ -33,7 +33,7 @@ s2 = Share("Ilustradora", "40%", "320.00 USDC")
 terms = Facts("Términos", [t1, t2])
 t1 = Row("Entrega", "2026-12-20", "Fecha del brief")
 t2 = Row("Brief", "Logo, paleta y tres piezas para redes")
-call = Call("create_delivery", "CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV", ["price: 8000000000", "splits: 6000 / 4000", "metadata_hash: 6a1646a8ba008057e107afd84fa2d1d6fb1c97d3dda60ae3cab3dac34cd5af98"])
+call = Call("create_delivery", "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E", ["price: 8000000000", "splits: 6000 / 4000", "metadata_hash: 6a1646a8ba008057e107afd84fa2d1d6fb1c97d3dda60ae3cab3dac34cd5af98"])
 acts = Actions([b1, b2])
 b1 = Button("Crear el trato", @ToAssistant("Creá el trato en testnet"), "primary")
 b2 = Button("Cambiar el reparto", @ToAssistant("Quiero cambiar el reparto"), "secondary")`;

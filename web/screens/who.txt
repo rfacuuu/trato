@@ -10,5 +10,5 @@ f3 = Row("Pagó", "GD2W5EX5RI573NY3WJBDMEMZU7K3VHIYZVR3UE3WOOIQTDADUPHSKGCB", "2
 f4 = Row("Cerrada", "2026-12-16 20:50:44 UTC", "10000 de 10000 bps cobrados")
 note = Note("Las 2 cuentas del reparto ya cobraron su parte y no queda saldo en el contrato.", "ok")
 acts = Actions([b1, b2])
-b1 = Button("Copiar contrato", @Copy("CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV"), "secondary")
-b2 = Button("Abrir el contrato", @OpenUrl("https://stellar.expert/explorer/testnet/contract/CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV"), "ghost")
+b1 = Button("Copiar contrato", @Copy("CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E"), "secondary")
+b2 = Button("Abrir el contrato", @OpenUrl("https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E"), "ghost")

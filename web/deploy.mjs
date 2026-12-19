@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 const srv = new S.rpc.Server("https://soroban-testnet.stellar.org");
 const horizon = new S.Horizon.Server("https://horizon-testnet.stellar.org");
 const pass = S.Networks.TESTNET;
-const CID = "CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV";
+const CID = "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E";
 const log = (...a) => console.log(...a);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 

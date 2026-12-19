@@ -12,8 +12,10 @@ export const ROOT = path.resolve(HERE, '..');
 export const STATE_DIR = process.env.TRATO_STATE_DIR || path.join(ROOT, '.state');
 export const STATE_FILE = path.join(STATE_DIR, 'state.json');
 
+// El contrato activo del demo (TST). El despliegue anterior, en USDC, quedó como histórico:
+// crear entregas ahí no aparece en la app. Se puede pisar con TRATO_CONTRACT_ID.
 export const CONTRACT_ID =
-  process.env.TRATO_CONTRACT_ID || 'CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV';
+  process.env.TRATO_CONTRACT_ID || 'CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E';
 export const RPC_URL = process.env.TRATO_RPC_URL || 'https://soroban-testnet.stellar.org';
 export const NETWORK = 'testnet';
 export const NETWORK_PASSPHRASE = Networks.TESTNET;
