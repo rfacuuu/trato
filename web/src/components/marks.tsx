@@ -8,6 +8,11 @@ export function asset(path: string) {
   return `${base}${path}`;
 }
 
+/** El símbolo de Trato, el vector salido del sketch (violeta de la app adentro). */
+export function TratoMark({ size = 20 }: { size?: number }) {
+  return <img className="mark trato-mark" src={asset("/brand/trato-simbolo.svg")} width={size} height={size} alt="" />;
+}
+
 export function StellarMark({ size = 20 }: { size?: number }) {
   return <img className="mark" src={asset("/brand/stellar.svg")} width={size} height={size} alt="Stellar" />;
 }

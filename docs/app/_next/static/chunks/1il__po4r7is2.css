@@ -58,9 +58,24 @@ body {
 }
 
 .brand {
-  letter-spacing: -.03em;
+  align-items: center;
+  gap: 2px;
+  display: inline-flex;
+}
+
+.brand .trato-mark {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  transform: translateY(.3px);
+}
+
+.brand-word {
+  letter-spacing: -.025em;
+  color: var(--ink);
   font-size: 22px;
   font-weight: 700;
+  line-height: 1;
 }
 
 .topbar .spacer {

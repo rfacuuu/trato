@@ -672,7 +672,6 @@ function stringifyError(error) {
 78291, 
 83653, 
 70793, 
-43974, 
 80246, 
 15284, 
 52700, 
@@ -1117,53 +1116,7 @@ __turbopack_context__.s([
     ExternalLink
 ], 70793);
 var __TURBOPACK__imported__module__71645__2 = __TURBOPACK__imported__module__71645__;
-// MERGED MODULE: [project]/src/components/marks.tsx [app-client] (ecmascript)
-;
-var __TURBOPACK__imported__module__43476__2 = __TURBOPACK__imported__module__43476__;
-"use client";
-;
-/** Logo marks. Official files, unmodified: Stellar and USDC come from their own brand kits. */ const base = ("TURBOPACK compile-time value", "/trato/app") ?? "";
-function asset(path) {
-    return `${base}${path}`;
-}
-function StellarMark({ size = 20 }) {
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("img", {
-        className: "mark",
-        src: asset("/brand/stellar.svg"),
-        width: size,
-        height: size,
-        alt: "Stellar"
-    });
-}
-function UsdcMark({ size = 20 }) {
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("img", {
-        className: "mark",
-        src: asset("/brand/usdc.svg"),
-        width: size,
-        height: size,
-        alt: "USDC"
-    });
-}
-function GithubMark({ size = 20 }) {
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("img", {
-        className: "mark",
-        src: asset("/brand/github.svg"),
-        width: size,
-        height: size,
-        alt: "GitHub"
-    });
-}
-__turbopack_context__.s([
-    "H",
-    0,
-    UsdcMark,
-    "_",
-    0,
-    StellarMark,
-    "q",
-    0,
-    GithubMark
-], 43974);
+var __TURBOPACK__imported__module__43974__ = __turbopack_context__.i(43974);
 // MERGED MODULE: [project]/src/lib/demo.ts [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__47167__ = /*#__PURE__*/ __turbopack_context__.i(47167);
@@ -1663,7 +1616,7 @@ function Account1({ onClose }) {
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
                             className: "sheet-v row-mark",
                             children: [
-                                moneda === "USDC" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(UsdcMark, {
+                                moneda === "USDC" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__43974__["H"], {
                                     size: 16
                                 }) : null,
                                 moneda
@@ -1706,7 +1659,7 @@ function Account1({ onClose }) {
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
                                     className: "sheet-v row-mark",
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(StellarMark, {
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__43974__["_"], {
                                             size: 16
                                         }),
                                         "Stellar testnet"
@@ -1745,7 +1698,7 @@ function Account1({ onClose }) {
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
                                     className: "sheet-v row-mark",
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(StellarMark, {
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__43974__["_"], {
                                             size: 16
                                         }),
                                         "Stellar Smart Contracts"
@@ -1766,7 +1719,7 @@ function Account1({ onClose }) {
                                     target: "_blank",
                                     rel: "noopener",
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(GithubMark, {
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__43974__["q"], {
                                             size: 16
                                         }),
                                         "rfacuuu/trato"
@@ -1825,7 +1778,9 @@ function Account1({ onClose }) {
         })
     });
 }
+var __TURBOPACK__imported__module__43974__1 = __TURBOPACK__imported__module__43974__;
 "use client";
+;
 ;
 ;
 ;
@@ -1888,9 +1843,17 @@ function Topbar({ hero = false }) {
             }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
                 className: "topbar",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
                         className: "brand",
-                        children: "Trato"
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__1["f"], {
+                                size: 17
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                className: "brand-word",
+                                children: "Trato"
+                            })
+                        ]
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
                         className: "avatar",

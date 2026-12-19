@@ -49,9 +49,24 @@ body {
   padding: 16px 6px 6px;
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+/* Lockup: símbolo a la izquierda, "Trato" en Figtree 700 con tracking -2,5%, alineado ópticamente. */
+.brand .trato-mark {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  /* El lockup aprobado: el símbolo mide 1,08 del alto de mayúscula y baja 0,08 por debajo de la base. */
+  transform: translateY(0.3px);
+}
+.brand-word {
   font-size: 22px;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1;
 }
 .topbar .spacer { flex: 1; margin-left: auto; }
 

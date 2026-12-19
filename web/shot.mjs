@@ -1,0 +1,11 @@
+import puppeteer from "puppeteer-core";
+const url = process.argv[2];
+const out = process.argv[3];
+const w = Number(process.argv[4] || 1440), h = Number(process.argv[5] || 900);
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox", "--force-device-scale-factor=2"] });
+const p = await b.newPage();
+await p.setViewport({ width: w, height: h, deviceScaleFactor: 2 });
+await p.goto(url, { waitUntil: "networkidle0" });
+await new Promise((r) => setTimeout(r, 1200));
+await p.screenshot({ path: out });
+await b.close();
