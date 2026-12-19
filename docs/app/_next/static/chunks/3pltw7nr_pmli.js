@@ -1418,10 +1418,27 @@ function corta(direccion) {
     return direccion.slice(0, 5) + "…" + direccion.slice(-4);
 }
 async function readActividad(limite = 12) {
-    const server = new __TURBOPACK__imported__module__13172__["rpc"].Server(RPC_URL);
-    const latest = await server.getLatestLedger();
-    const res = await server.getEvents({
-        startLedger: Math.max(1, latest.sequence - 20000),
+    const rpc = async (method, params)=>{
+        const r = await fetch(RPC_URL, {
+            method: "POST",
+            headers: {
+                "content-type": "application/json"
+            },
+            body: JSON.stringify({
+                jsonrpc: "2.0",
+                id: 1,
+                method,
+                params
+            })
+        });
+        const json = await r.json();
+        if (json.error) throw new Error(json.error.message ?? "rpc error");
+        return json.result;
+    };
+    const latest = await rpc("getLatestLedger", undefined);
+    const desde = Math.max(1, Number(latest.sequence) - 5000);
+    const res = await rpc("getEvents", {
+        startLedger: desde,
         filters: [
             {
                 type: "contract",
@@ -1433,20 +1450,20 @@ async function readActividad(limite = 12) {
         limit: 60
     });
     const filas = [];
-    for (const evento of res.events){
-        const nombre = String(__TURBOPACK__imported__module__13172__["scValToNative"](evento.topic[0]) ?? "");
-        const tipo = TIPOS[nombre];
+    for (const evento of res.events ?? []){
+        const decodifica = (xdr)=>__TURBOPACK__imported__module__13172__["scValToNative"](__TURBOPACK__imported__module__13172__["xdr"].ScVal.fromXDR(xdr, "base64"));
+        const temas = (evento.topic ?? []).map(decodifica);
+        const tipo = TIPOS[String(temas[0] ?? "")];
         if (!tipo) continue;
-        const entrega = Number(__TURBOPACK__imported__module__13172__["scValToNative"](evento.topic[1] ?? evento.topic[0]) ?? 0);
-        const datos = __TURBOPACK__imported__module__13172__["scValToNative"](evento.value) ?? {};
+        const datos = decodifica(evento.value) ?? {};
         const bruto = datos.price ?? datos.amount ?? 0;
         const quien = String(datos.owner ?? datos.payer ?? datos.collaborator ?? "");
         filas.push({
             tipo,
-            entrega,
+            entrega: Number(temas[1] ?? 0),
             monto: usdc(bruto),
             quien: corta(quien),
-            hash: evento.txHash,
+            hash: String(evento.txHash ?? ""),
             cuando: Number(evento.ledgerClosedAt ? Date.parse(evento.ledgerClosedAt) / 1000 : 0)
         });
     }

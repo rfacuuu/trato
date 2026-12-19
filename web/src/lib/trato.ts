@@ -119,28 +119,40 @@ function corta(direccion: string): string {
 
 /** Lo que pasó de verdad en el contrato, leído de los eventos de la cadena. */
 export async function readActividad(limite = 12): Promise<Actividad[]> {
-  const server = new StellarSdk.rpc.Server(RPC_URL);
-  const latest = await server.getLatestLedger();
-  const res = await server.getEvents({
-    startLedger: Math.max(1, latest.sequence - 20000),
+  const rpc = async (method: string, params: unknown) => {
+    const r = await fetch(RPC_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+    });
+    const json = (await r.json()) as { result?: any; error?: { message?: string } };
+    if (json.error) throw new Error(json.error.message ?? "rpc error");
+    return json.result;
+  };
+
+  const latest = await rpc("getLatestLedger", undefined);
+  const desde = Math.max(1, Number(latest.sequence) - 5000);
+  const res = await rpc("getEvents", {
+    startLedger: desde,
     filters: [{ type: "contract", contractIds: [CONTRACT_ID] }],
     limit: 60,
   });
+
   const filas: Actividad[] = [];
-  for (const evento of res.events) {
-    const nombre = String(StellarSdk.scValToNative(evento.topic[0]) ?? "");
-    const tipo = TIPOS[nombre];
+  for (const evento of res.events ?? []) {
+    const decodifica = (xdr: string) => StellarSdk.scValToNative(StellarSdk.xdr.ScVal.fromXDR(xdr, "base64"));
+    const temas = (evento.topic ?? []).map(decodifica);
+    const tipo = TIPOS[String(temas[0] ?? "")];
     if (!tipo) continue;
-    const entrega = Number(StellarSdk.scValToNative(evento.topic[1] ?? evento.topic[0]) ?? 0);
-    const datos = (StellarSdk.scValToNative(evento.value) ?? {}) as Record<string, unknown>;
-    const bruto = datos.price ?? datos.amount ?? 0;
+    const datos = (decodifica(evento.value) ?? {}) as Record<string, unknown>;
+    const bruto = (datos.price ?? datos.amount ?? 0) as bigint;
     const quien = String(datos.owner ?? datos.payer ?? datos.collaborator ?? "");
     filas.push({
       tipo,
-      entrega,
-      monto: usdc(bruto as bigint),
+      entrega: Number(temas[1] ?? 0),
+      monto: usdc(bruto),
       quien: corta(quien),
-      hash: evento.txHash,
+      hash: String(evento.txHash ?? ""),
       cuando: Number(evento.ledgerClosedAt ? Date.parse(evento.ledgerClosedAt) / 1000 : 0),
     });
   }
