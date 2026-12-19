@@ -11,7 +11,7 @@ function asset(path) {
 function TratoLockup({ height = 19 }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
         className: "mark trato-lockup",
-        src: asset("/brand/trato-lockup-claro.svg"),
+        src: asset("/brand/trato-lockup.svg"),
         height: height,
         alt: "Trato"
     });

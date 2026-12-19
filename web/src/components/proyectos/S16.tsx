@@ -23,7 +23,7 @@ export default function S16() {
         <div className="hero-label">Total del proyecto</div>
         <div className="hero-amount">$1.200,00<span className="cur">USDC</span></div>
       </div>
-      <div className="stack">
+      <div className="stack stack-hero">
         <span className="av av-a">F</span>
         <span className="av av-b">S</span>
         <span className="av av-c">N</span>
@@ -31,7 +31,7 @@ export default function S16() {
       </div>
     </div>
 
-    <div className="card" style={{marginTop:'6px'}}>
+    <div className="card" style={{marginTop:'12px'}}>
       <div className="card-head" style={{paddingBottom:'2px'}}>
         <span className="label">Equipo</span>
         <span style={{display:'flex',gap:'14px'}}>

@@ -255,6 +255,10 @@
   position: relative;
 }
 
+.proy .stack-hero {
+  margin: 20px 0 10px;
+}
+
 .proy .stack .av {
   color: #fff;
   letter-spacing: .01em;

@@ -35,20 +35,25 @@ export function Topbar({ hero = false }: { hero?: boolean }) {
     <>
       {hero ? (
         <header className="topbar hero-top">
-          <button className="avatar hero-av" onClick={() => setAccount(true)} aria-label="Cuenta">
-            FR
-          </button>
-          <div className="hero-greet">
-            <span className="hero-hi">{saludo}</span>
-            <span className="hero-name">Facundo</span>
-          </div>
-        </header>
-      ) : (
-        <header className="topbar">
           <span className="brand">
             <TratoLockup height={19} />
           </span>
-          <button className="avatar" onClick={() => setAccount(true)} aria-label="Cuenta">
+          <div className="hero-row">
+            <button className="avatar hero-av" onClick={() => setAccount(true)} aria-label="Cuenta">
+              FR
+            </button>
+            <div className="hero-greet">
+              <span className="hero-hi">{saludo}</span>
+              <span className="hero-name">Facundo</span>
+            </div>
+          </div>
+        </header>
+      ) : (
+        <header className="topbar grad-top">
+          <span className="brand">
+            <TratoLockup height={19} />
+          </span>
+          <button className="avatar grad-av" onClick={() => setAccount(true)} aria-label="Cuenta">
             <Account size={20} />
           </button>
         </header>
@@ -57,6 +62,7 @@ export function Topbar({ hero = false }: { hero?: boolean }) {
     </>
   );
 }
+
 
 export function Tabbar({
   active,

@@ -1817,28 +1817,39 @@ function Topbar({ hero = false }) {
             hero ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
                 className: "topbar hero-top",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
-                        className: "avatar hero-av",
-                        onClick: ()=>setAccount(true),
-                        "aria-label": "Cuenta",
-                        children: "FR"
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                        className: "brand",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__1["N"], {
+                            height: 19
+                        })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
-                        className: "hero-greet",
+                        className: "hero-row",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                className: "hero-hi",
-                                children: saludo
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                                className: "avatar hero-av",
+                                onClick: ()=>setAccount(true),
+                                "aria-label": "Cuenta",
+                                children: "FR"
                             }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                className: "hero-name",
-                                children: "Facundo"
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                                className: "hero-greet",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                        className: "hero-hi",
+                                        children: saludo
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                        className: "hero-name",
+                                        children: "Facundo"
+                                    })
+                                ]
                             })
                         ]
                     })
                 ]
             }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
-                className: "topbar",
+                className: "topbar grad-top",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                         className: "brand",
@@ -1847,7 +1858,7 @@ function Topbar({ hero = false }) {
                         })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
-                        className: "avatar",
+                        className: "avatar grad-av",
                         onClick: ()=>setAccount(true),
                         "aria-label": "Cuenta",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Account, {

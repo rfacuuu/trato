@@ -3746,7 +3746,7 @@ function S16() {
                                 ]
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsxs"])("div", {
-                                className: "stack",
+                                className: "stack stack-hero",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsx"])("span", {
                                         className: "av av-a",
@@ -3771,7 +3771,7 @@ function S16() {
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsxs"])("div", {
                         className: "card",
                         style: {
-                            marginTop: '6px'
+                            marginTop: '12px'
                         },
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsxs"])("div", {

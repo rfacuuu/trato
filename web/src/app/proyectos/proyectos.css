@@ -65,6 +65,8 @@
 .proy .hero-amount { font-size: 46px; line-height: 1.05; font-weight: 650; letter-spacing: -0.04em; margin-top: 8px; font-variant-numeric: tabular-nums; }
 .proy .hero-amount .cur { font-size: 14px; font-weight: 600; letter-spacing: 0.02em; margin-left: 6px; color: rgba(255,255,255,.75); }
 .proy .stack { display: flex; justify-content: center; margin: 20px 0 -18px; position: relative; z-index: 2; }
+/* Los avatares del equipo quedan adentro de la tarjeta violeta, con aire antes de la de Equipo. */
+.proy .stack-hero { margin: 20px 0 10px; }
 .proy .stack .av {
   width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
   font-size: 14px; font-weight: 700; color: #fff; border: 3px solid rgba(255,255,255,.92);
