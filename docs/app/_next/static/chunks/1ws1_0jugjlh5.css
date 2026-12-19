@@ -1939,3 +1939,55 @@ a.tab.on {
   }
 }
 
+.a-pasos {
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.a-paso {
+  color: var(--muted);
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  display: flex;
+}
+
+.a-paso .a-dot {
+  background: var(--accent-soft);
+  border-radius: 999px;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 5px;
+}
+
+.a-paso.ok {
+  color: var(--ink);
+}
+
+.a-paso.ok .a-dot {
+  background: var(--accent);
+}
+
+.a-paso.fail {
+  color: var(--err);
+}
+
+.a-paso.fail .a-dot {
+  background: var(--err);
+}
+
+.a-paso .a-detail {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.turn-user .bubble {
+  overflow-wrap: anywhere;
+}
+
