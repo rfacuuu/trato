@@ -1736,7 +1736,7 @@ a.tab.on {
 }
 
 .invite-page {
-  padding: calc(var(--arriba) + 10px) var(--lado) 40px;
+  padding: calc(var(--arriba) + 4px) var(--lado) 40px;
   min-height: 100vh;
 }
 

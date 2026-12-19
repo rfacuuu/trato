@@ -852,7 +852,7 @@ a.tab.on { color: var(--accent); }
 .rep-campo span { font-size: 12.5px; color: var(--muted); }
 
 /* ---------- página de la invitación ---------- */
-.invite-page { padding: calc(var(--arriba) + 10px) var(--lado) 40px; min-height: 100vh; }
+.invite-page { padding: calc(var(--arriba) + 4px) var(--lado) 40px; min-height: 100vh; }
 .invite-panel { gap: 14px; }
 .invite-card { display: flex; flex-direction: column; gap: 2px; background: var(--card); border-radius: 22px; padding: 18px; box-shadow: 0 1px 2px rgba(16,17,20,.04), 0 14px 40px rgba(16,17,20,.06); }
 .invite-k { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
