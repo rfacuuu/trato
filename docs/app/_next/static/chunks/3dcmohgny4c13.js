@@ -1116,6 +1116,7 @@ __turbopack_context__.s([
     ExternalLink
 ], 70793);
 var __TURBOPACK__imported__module__71645__2 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__74080__ = __turbopack_context__.i(74080);
 var __TURBOPACK__imported__module__43974__ = __turbopack_context__.i(43974);
 // MERGED MODULE: [project]/src/lib/demo.ts [app-client] (ecmascript)
 ;
@@ -1530,6 +1531,7 @@ __turbopack_context__.s([
 ;
 ;
 ;
+;
 const REPO = "https://github.com/rfacuuu/trato";
 function Account1({ onClose }) {
     const proxy = hasProxy();
@@ -1537,6 +1539,27 @@ function Account1({ onClose }) {
     const [saved, setSaved] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
     const [open, setOpen] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
     const [moneda, setMoneda] = (0, __TURBOPACK__imported__module__71645__2["useState"])("USDC");
+    const [montado, setMontado] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
+    // El panel se monta en el body: si queda adentro del header, cualquier z-index o
+    // transform de arriba lo agarra de rehén y el fondo no oscurece la barra de abajo.
+    (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>setMontado(true), []);
+    // Con el panel abierto, el fondo no scrollea: la pantalla de atrás queda quieta.
+    (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
+        if (!montado) return;
+        const previo = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        function esc(event) {
+            if (event.key === "Escape") onClose();
+        }
+        window.addEventListener("keydown", esc);
+        return ()=>{
+            document.body.style.overflow = previo;
+            window.removeEventListener("keydown", esc);
+        };
+    }, [
+        montado,
+        onClose
+    ]);
     (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
         setSaved(Boolean(storedKey()));
         let alive = true;
@@ -1553,15 +1576,21 @@ function Account1({ onClose }) {
         const base = ("TURBOPACK compile-time value", "/trato/app") ?? "";
         window.location.href = `${base}/`;
     }
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
+    if (!montado) return null;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__74080__["createPortal"])(/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
         className: "sheet-backdrop",
         onClick: onClose,
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
             className: "sheet",
+            role: "dialog",
+            "aria-modal": "true",
+            "aria-label": "Tu cuenta",
             onClick: (event)=>event.stopPropagation(),
             children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
-                    className: "sheet-grab"
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
+                    className: "sheet-grab",
+                    onClick: onClose,
+                    "aria-label": "Cerrar"
                 }),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
                     className: "profile-head",
@@ -1773,7 +1802,7 @@ function Account1({ onClose }) {
                 }) : null
             ]
         })
-    });
+    }), document.body);
 }
 var __TURBOPACK__imported__module__43974__1 = __TURBOPACK__imported__module__43974__;
 "use client";
@@ -1817,33 +1846,35 @@ function Topbar({ hero = false }) {
             hero ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
                 className: "topbar hero-top",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                        className: "brand",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__1["N"], {
-                            height: 19
-                        })
-                    }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
-                        className: "hero-row",
+                        className: "hero-bar",
                         children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                className: "brand",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__1["N"], {
+                                    height: 19
+                                })
+                            }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
-                                className: "avatar hero-av",
+                                className: "avatar",
                                 onClick: ()=>setAccount(true),
                                 "aria-label": "Cuenta",
-                                children: "FR"
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Account, {
+                                    size: 20
+                                })
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                        className: "hero-greet",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                className: "hero-hi",
+                                children: saludo
                             }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
-                                className: "hero-greet",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                        className: "hero-hi",
-                                        children: saludo
-                                    }),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                        className: "hero-name",
-                                        children: "Facundo"
-                                    })
-                                ]
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                className: "hero-name",
+                                children: "Facundo"
                             })
                         ]
                     })

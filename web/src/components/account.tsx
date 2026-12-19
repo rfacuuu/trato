@@ -7,6 +7,7 @@
 
 import { Card, ChevronLeft, Copy, ExternalLink } from "@wonder-design/icons-react";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { GithubMark, StellarMark, UsdcMark } from "@/components/marks";
 import { hasProxy, MODEL, saveKey, storedKey } from "@/lib/demo";
@@ -20,6 +21,26 @@ export default function Account({ onClose }: { onClose: () => void }) {
   const [saved, setSaved] = useState(false);
   const [open, setOpen] = useState(false);
   const [moneda, setMoneda] = useState("USDC");
+  const [montado, setMontado] = useState(false);
+
+  // El panel se monta en el body: si queda adentro del header, cualquier z-index o
+  // transform de arriba lo agarra de rehén y el fondo no oscurece la barra de abajo.
+  useEffect(() => setMontado(true), []);
+
+  // Con el panel abierto, el fondo no scrollea: la pantalla de atrás queda quieta.
+  useEffect(() => {
+    if (!montado) return;
+    const previo = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    function esc(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", esc);
+    return () => {
+      document.body.style.overflow = previo;
+      window.removeEventListener("keydown", esc);
+    };
+  }, [montado, onClose]);
 
   useEffect(() => {
     setSaved(Boolean(storedKey()));
@@ -42,10 +63,18 @@ export default function Account({ onClose }: { onClose: () => void }) {
     window.location.href = `${base}/`;
   }
 
-  return (
+  if (!montado) return null;
+
+  return createPortal(
     <div className="sheet-backdrop" onClick={onClose}>
-      <div className="sheet" onClick={(event) => event.stopPropagation()}>
-        <div className="sheet-grab" />
+      <div
+        className="sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Tu cuenta"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <button className="sheet-grab" onClick={onClose} aria-label="Cerrar" />
 
         <div className="profile-head">
           <span className="profile-av">FR</span>
@@ -153,6 +182,7 @@ export default function Account({ onClose }: { onClose: () => void }) {
           </div>
         ) : null}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
