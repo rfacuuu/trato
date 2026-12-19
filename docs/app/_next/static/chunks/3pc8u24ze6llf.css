@@ -552,6 +552,39 @@
   box-shadow: 0 1px 2px #1011140a, 0 14px 40px #1011140f;
 }
 
+.proy .pcard[role="button"] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform .16s, box-shadow .16s, background-color .16s;
+}
+
+.proy .pcard[role="button"]:active {
+  background: #f7f5ff;
+  transform: scale(.985);
+}
+
+.proy .pcard[role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .proy .pcard[role="button"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px #1011140d, 0 18px 44px #1011141a;
+  }
+}
+
+.proy .pcard .head .go {
+  color: var(--muted);
+  flex: none;
+}
+
+.proy .pcard[role="button"]:hover .head .go {
+  color: var(--accent);
+}
+
 .proy .pcard .head {
   align-items: center;
   gap: 10px;

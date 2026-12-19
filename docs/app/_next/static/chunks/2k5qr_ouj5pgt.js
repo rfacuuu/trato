@@ -314,6 +314,10 @@ function S01() {
                 }) : null,
                 abiertos.map((proyecto)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
                         className: "pcard",
+                        role: "button",
+                        tabIndex: 0,
+                        "data-go": "adminProyecto",
+                        "aria-label": "Abrir " + proyecto.nombre,
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
                                 className: "head",
@@ -391,6 +395,10 @@ function S01() {
                     style: {
                         gap: 0
                     },
+                    role: "button",
+                    tabIndex: 0,
+                    "data-go": "adminRevision",
+                    "aria-label": "Revisar las 2 entregas esperando tu OK",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
                         className: "head",
                         children: [
@@ -410,6 +418,12 @@ function S01() {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
                                 className: "chip warn",
                                 children: "Revisar"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("svg", {
+                                className: "i sm go",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("use", {
+                                    href: "#i-caret-right"
+                                })
                             })
                         ]
                     })
@@ -419,6 +433,10 @@ function S01() {
                     style: {
                         gap: 0
                     },
+                    role: "button",
+                    tabIndex: 0,
+                    "data-go": "pedidos",
+                    "aria-label": "Resolver el pedido de reparto",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
                         className: "head",
                         children: [
@@ -438,6 +456,12 @@ function S01() {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
                                 className: "chip warn",
                                 children: "Resolver"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("svg", {
+                                className: "i sm go",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("use", {
+                                    href: "#i-caret-right"
+                                })
                             })
                         ]
                     })
@@ -460,6 +484,10 @@ function S01() {
                                     gap: 0,
                                     boxShadow: '0 1px 2px rgba(16,17,20,.04)'
                                 },
+                                role: "button",
+                                tabIndex: 0,
+                                "data-go": "adminProyecto",
+                                "aria-label": "Abrir " + proyecto.nombre,
                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
                                     className: "head",
                                     children: [
@@ -479,6 +507,12 @@ function S01() {
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
                                             className: "chip",
                                             children: (0, __TURBOPACK__imported__module__52700__["_"])(proyecto.total)
+                                        }),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("svg", {
+                                            className: "i sm go",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("use", {
+                                                href: "#i-caret-right"
+                                            })
                                         })
                                     ]
                                 })
@@ -487,6 +521,10 @@ function S01() {
                 }) : null,
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
                     className: "pcard",
+                    role: "button",
+                    tabIndex: 0,
+                    "data-go": "crear",
+                    "aria-label": "Crear un proyecto nuevo",
                     style: {
                         boxShadow: 'none',
                         background: 'transparent',
@@ -6272,13 +6310,8 @@ function Proyectos() {
             return;
         }
         if (screen === "lista") {
-            const card = el.closest(".pcard");
-            if (card) {
-                const texto = card.textContent || "";
-                if (/nuevo proyecto/i.test(texto)) return go("crear");
-                if (/esperando tu ok/i.test(texto)) return go("adminRevision");
-                return go(card.querySelector(".chip.warn") ? "pedidos" : "adminProyecto");
-            }
+            const destino = el.closest("[data-go]")?.dataset.go;
+            if (destino) return go(destino);
             return;
         }
         if (screen === "adminProyecto") {
@@ -6336,6 +6369,16 @@ function Proyectos() {
         }
         if (screen === "sinConexion" && /reintentar/i.test(label)) return go("adminProyecto");
     }
+    // Las tarjetas de la lista se abren también con Enter y espacio: son botones de verdad, no divs.
+    function handleKey(event) {
+        if (event.key !== "Enter" && event.key !== " " && event.key !== "Spacebar") return;
+        const el = event.target;
+        if (el.closest("button, a, input, textarea")) return;
+        const destino = el.closest("[data-go]")?.dataset.go;
+        if (!destino) return;
+        event.preventDefault();
+        go(destino);
+    }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
         className: "app",
         children: [
@@ -6345,6 +6388,7 @@ function Proyectos() {
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
                     className: "proy" + (screen === "lista" ? " sin-topbar" : ""),
                     onClick: handleClick,
+                    onKeyDown: handleKey,
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Sprite, {}),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {

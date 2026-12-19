@@ -84,13 +84,8 @@ export default function Proyectos() {
     }
 
     if (screen === "lista") {
-      const card = el.closest(".pcard");
-      if (card) {
-        const texto = card.textContent || "";
-        if (/nuevo proyecto/i.test(texto)) return go("crear");
-        if (/esperando tu ok/i.test(texto)) return go("adminRevision");
-        return go(card.querySelector(".chip.warn") ? "pedidos" : "adminProyecto");
-      }
+      const destino = el.closest<HTMLElement>("[data-go]")?.dataset.go as Screen | undefined;
+      if (destino) return go(destino);
       return;
     }
     if (screen === "adminProyecto") {
@@ -149,11 +144,22 @@ export default function Proyectos() {
     if (screen === "sinConexion" && /reintentar/i.test(label)) return go("adminProyecto");
   }
 
+  // Las tarjetas de la lista se abren también con Enter y espacio: son botones de verdad, no divs.
+  function handleKey(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "Enter" && event.key !== " " && event.key !== "Spacebar") return;
+    const el = event.target as HTMLElement;
+    if (el.closest("button, a, input, textarea")) return;
+    const destino = el.closest<HTMLElement>("[data-go]")?.dataset.go as Screen | undefined;
+    if (!destino) return;
+    event.preventDefault();
+    go(destino);
+  }
+
   return (
     <div className="app">
       <Topbar />
       <main className="main">
-        <div className={"proy" + (screen === "lista" ? " sin-topbar" : "")} onClick={handleClick}>
+        <div className={"proy" + (screen === "lista" ? " sin-topbar" : "")} onClick={handleClick} onKeyDown={handleKey}>
           <Sprite />
           <div className="proy-stage">
         {screen === "lista" && <S01 />}
