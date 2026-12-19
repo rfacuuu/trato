@@ -255,11 +255,13 @@ body {
 .chain svg {
   color: var(--muted);
   opacity: .7;
+  flex: none;
 }
 
 .chain-row {
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   display: flex;
 }
 
@@ -271,25 +273,31 @@ body {
 
 .chain-id {
   color: var(--ink);
+  white-space: nowrap;
+  flex: none;
   font-weight: 600;
 }
 
 .chain-amount {
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex: none;
   align-items: center;
   gap: 6px;
   display: inline-flex;
 }
 
 .chain-state {
-  letter-spacing: .09em;
+  letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--muted);
+  white-space: nowrap;
   background: #eaeaee;
   border-radius: 999px;
+  flex: none;
   margin-left: auto;
-  padding: 4px 10px;
-  font-size: 10.5px;
+  padding: 4px 9px;
+  font-size: 10px;
   font-weight: 600;
 }
 

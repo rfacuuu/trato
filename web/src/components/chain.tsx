@@ -13,7 +13,7 @@ import { UsdcMark } from "@/components/marks";
 import { EXPLORER_CONTRACT, readDelivery, readToken, type DeliveryView } from "@/lib/trato";
 
 const ESTADO: Record<string, string> = {
-  Created: "Esperando el pago",
+  Created: "Esperando pago",
   Paid: "Pagada",
   Closed: "Cerrada",
   Refunded: "Devuelta",
@@ -36,7 +36,8 @@ export default function ChainStrip() {
 
   if (!delivery) return null;
 
-  const monto = "$" + delivery.price_usdc.replace(".", ",");
+  // price_usdc ya viene con el formato de acá (1.200,00): no hay que retocarlo.
+  const monto = "$" + delivery.price_usdc;
   const estado = ESTADO[delivery.status] ?? delivery.status;
 
   return (

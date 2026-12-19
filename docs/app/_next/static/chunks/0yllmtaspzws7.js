@@ -14445,7 +14445,7 @@ var __TURBOPACK__imported__module__15284__6 = __TURBOPACK__imported__module__152
 ;
 ;
 const ESTADO = {
-    Created: "Esperando el pago",
+    Created: "Esperando pago",
     Paid: "Pagada",
     Closed: "Cerrada",
     Refunded: "Devuelta"
@@ -14461,7 +14461,8 @@ function ChainStrip() {
         /* si la cadena no responde queda la del despliegue */ });
     }, []);
     if (!delivery) return null;
-    const monto = "$" + delivery.price_usdc.replace(".", ",");
+    // price_usdc ya viene con el formato de acá (1.200,00): no hay que retocarlo.
+    const monto = "$" + delivery.price_usdc;
     const estado = ESTADO[delivery.status] ?? delivery.status;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("a", {
         className: "chain",
