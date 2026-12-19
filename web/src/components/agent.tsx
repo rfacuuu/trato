@@ -197,7 +197,7 @@ export default function AgentView({
                   <div className="agent-status">
                     <LatticeLoader
                       status={phase === "error" ? "error" : phase === "done" ? "done" : "working"}
-                      label="Pensando"
+                      label={turn.pasos?.length ? turn.pasos[turn.pasos.length - 1].label : "Pensando"}
                       doneLabel="Listo en"
                       errorLabel="Falló a los"
                       pattern="orbit"
@@ -223,7 +223,7 @@ export default function AgentView({
                     trato
                   </div>
                 )}
-                {turn.pasos?.length ? (
+                {turn.pasos?.length && (turn.id !== statusTurn || phase === "idle") ? (
                   <ul className="a-pasos">
                     {turn.pasos.map((paso, indice) => (
                       <li className={`a-paso ${paso.state}`} key={`${paso.label}-${indice}`}>

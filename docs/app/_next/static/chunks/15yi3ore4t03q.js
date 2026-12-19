@@ -13503,7 +13503,7 @@ function AgentView({ pending, onConsumed }) {
                                     className: "agent-status",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])(LatticeLoader, {
                                         status: phase === "error" ? "error" : phase === "done" ? "done" : "working",
-                                        label: "Pensando",
+                                        label: turn.pasos?.length ? turn.pasos[turn.pasos.length - 1].label : "Pensando",
                                         doneLabel: "Listo en",
                                         errorLabel: "Falló a los",
                                         pattern: "orbit",
@@ -13531,7 +13531,7 @@ function AgentView({ pending, onConsumed }) {
                                         "trato"
                                     ]
                                 }),
-                                turn.pasos?.length ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("ul", {
+                                turn.pasos?.length && (turn.id !== statusTurn || phase === "idle") ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("ul", {
                                     className: "a-pasos",
                                     children: turn.pasos.map((paso, indice)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("li", {
                                             className: `a-paso ${paso.state}`,
