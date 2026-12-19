@@ -11649,17 +11649,17 @@ module.exports = axios;
 // MERGED MODULE: [project]/src/components/shell.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__ = __turbopack_context__.i(43476);
-// MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/check.js [app-client] (ecmascript)
+// MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/chevron-right.js [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__91591__ = __turbopack_context__.i(91591);
 ;
-const Check = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__["f"])("Check", {
+const ChevronRight = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__["f"])("ChevronRight", {
     "16": [
         [
             "path",
             {
                 "fill": "currentColor",
-                "d": "M12.08 3.23a.5.5 0 1 1 .841.54l-5.7 8.9a.5.5 0 0 1-.803.053l-3.3-3.9a.5.5 0 0 1 .764-.646l2.861 3.383z"
+                "d": "M6.646 4.646a.5.5 0 0 1 .707 0l3 3a.5.5 0 0 1 0 .707l-3 3a.5.5 0 0 1-.707-.707L9.293 8 6.646 5.353a.5.5 0 0 1 0-.707"
             }
         ]
     ],
@@ -11668,7 +11668,7 @@ const Check = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__["f"])("
             "path",
             {
                 "fill": "currentColor",
-                "d": "M15.078 4.231a.5.5 0 0 1 .844.538l-7 11a.5.5 0 0 1-.796.063l-4-4.5a.5.5 0 0 1 .748-.664l3.56 4.004z"
+                "d": "M9.354 5.646a.5.5 0 1 0-.707.707L12.293 10l-3.646 3.646a.5.5 0 0 0 .707.707l4-4a.5.5 0 0 0 0-.707z"
             }
         ]
     ],
@@ -11677,13 +11677,13 @@ const Check = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__["f"])("
             "path",
             {
                 "fill": "currentColor",
-                "d": "M19.082 4.226a.5.5 0 0 1 .836.548l-9.5 14.5a.5.5 0 0 1-.8.05l-5.5-6.5a.5.5 0 0 1 .764-.647l5.066 5.988z"
+                "d": "M10.146 7.354a.5.5 0 0 1 .707-.707l5 5a.5.5 0 0 1 0 .707l-5 5a.5.5 0 0 1-.707-.707L14.793 12z"
             }
         ]
     ]
 });
 ;
-const __TURBOPACK__default__export__ = Check;
+const __TURBOPACK__default__export__ = ChevronRight;
 var __TURBOPACK__imported__module__71645__ = __turbopack_context__.i(71645);
 var __TURBOPACK__imported__module__73761__ = __turbopack_context__.i(73761);
 // MERGED MODULE: [project]/src/components/proyectos-strip.tsx [app-client] (ecmascript)
@@ -14595,10 +14595,8 @@ function Recibir({ onFollow }) {
         ]
     });
 }
-var __TURBOPACK__imported__module__43974__4 = __TURBOPACK__imported__module__43974__;
 var __TURBOPACK__imported__module__1502__3 = __TURBOPACK__imported__module__1502__;
 "use client";
-;
 ;
 ;
 ;
@@ -14651,77 +14649,58 @@ function Shell() {
                             })
                         ]
                     }) : null,
-                    tab === "inicio" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ProyectosStrip, {}) : null,
                     tab === "inicio" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
-                        className: "blocks",
+                        className: "acciones",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("button", {
-                                className: "block",
+                                className: "accion",
                                 onClick: ()=>setTab("enviar"),
                                 children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                        className: "block-title",
-                                        children: "Enviar"
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
+                                        className: "accion-txt",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                                className: "accion-titulo",
+                                                children: "Enviar"
+                                            }),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                                className: "accion-sub",
+                                                children: "Crear el trato y repartir el pago"
+                                            })
+                                        ]
                                     }),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                        className: "art",
-                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
-                                            className: "art-row",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                                    className: "coin",
-                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__4["H"], {
-                                                        size: 26
-                                                    })
-                                                }),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
-                                                    className: "bar",
-                                                    children: [
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("i", {
-                                                            className: "a"
-                                                        }),
-                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("i", {
-                                                            className: "b"
-                                                        })
-                                                    ]
-                                                })
-                                            ]
-                                        })
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ChevronRight, {
+                                        size: 18,
+                                        className: "accion-go"
                                     })
                                 ]
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("button", {
-                                className: "block",
+                                className: "accion",
                                 onClick: ()=>setTab("recibir"),
                                 children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                        className: "block-title",
-                                        children: "Recibir"
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
+                                        className: "accion-txt",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                                className: "accion-titulo",
+                                                children: "Recibir"
+                                            }),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                                className: "accion-sub",
+                                                children: "Cobrar tu parte"
+                                            })
+                                        ]
                                     }),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                        className: "art",
-                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
-                                            className: "art-row",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                                    className: "coin",
-                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__4["_"], {
-                                                        size: 24
-                                                    })
-                                                }),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                                    className: "tick",
-                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Check, {
-                                                        size: 18
-                                                    })
-                                                })
-                                            ]
-                                        })
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ChevronRight, {
+                                        size: 18,
+                                        className: "accion-go"
                                     })
                                 ]
                             })
                         ]
                     }) : null,
+                    tab === "inicio" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ProyectosStrip, {}) : null,
                     tab === "inicio" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Historial, {}) : null,
                     tab === "enviar" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Enviar, {
                         onFollow: follow

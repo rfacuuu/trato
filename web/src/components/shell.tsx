@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * The fixed UI: header, two blocks (Enviar and Recibir) and the bottom navbar.
+ * The fixed UI: header, the two actions (Enviar and Recibir) and the bottom navbar.
  * Enviar and Recibir are fixed screens; inside them OpenUI draws the deal. Agent mode is the chat.
  */
 
-import { Check } from "@wonder-design/icons-react";
+import { ChevronRight } from "@wonder-design/icons-react";
 import { useCallback, useEffect, useState } from "react";
 
 import { Tabbar, Topbar, type AppTab } from "@/components/chrome";
@@ -16,7 +16,6 @@ import Historial from "@/components/historial";
 import AgentView from "@/components/agent";
 import Enviar from "@/components/enviar";
 import Recibir from "@/components/recibir";
-import { StellarMark, UsdcMark } from "@/components/marks";
 import { cuentaActual, sesion, type Sesion } from "@/lib/accounts";
 
 
@@ -57,39 +56,25 @@ export default function Shell() {
             <Saldo hero />
           </section>
         ) : null}
-        {tab === "inicio" ? <ProyectosStrip /> : null}
         {tab === "inicio" ? (
-          <div className="blocks">
-            <button className="block" onClick={() => setTab("enviar")}>
-              <span className="block-title">Enviar</span>
-              <span className="art">
-                <span className="art-row">
-                  <span className="coin">
-                    <UsdcMark size={26} />
-                  </span>
-                  <span className="bar">
-                    <i className="a" />
-                    <i className="b" />
-                  </span>
-                </span>
+          <div className="acciones">
+            <button className="accion" onClick={() => setTab("enviar")}>
+              <span className="accion-txt">
+                <span className="accion-titulo">Enviar</span>
+                <span className="accion-sub">Crear el trato y repartir el pago</span>
               </span>
+              <ChevronRight size={18} className="accion-go" />
             </button>
-
-            <button className="block" onClick={() => setTab("recibir")}>
-              <span className="block-title">Recibir</span>
-              <span className="art">
-                <span className="art-row">
-                  <span className="coin">
-                    <StellarMark size={24} />
-                  </span>
-                  <span className="tick">
-                    <Check size={18} />
-                  </span>
-                </span>
+            <button className="accion" onClick={() => setTab("recibir")}>
+              <span className="accion-txt">
+                <span className="accion-titulo">Recibir</span>
+                <span className="accion-sub">Cobrar tu parte</span>
               </span>
+              <ChevronRight size={18} className="accion-go" />
             </button>
           </div>
         ) : null}
+        {tab === "inicio" ? <ProyectosStrip /> : null}
         {tab === "inicio" ? <Historial /> : null}
 
         {tab === "enviar" ? <Enviar onFollow={follow} /> : null}

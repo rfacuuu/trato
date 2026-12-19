@@ -183,16 +183,14 @@ body {
   display: flex;
 }
 
-.blocks {
+.acciones {
   flex-direction: column;
   flex: none;
-  gap: 12px;
-  height: 560px;
-  margin-top: 34px;
+  gap: 10px;
   display: flex;
 }
 
-.block {
+.accion {
   text-align: left;
   width: 100%;
   font: inherit;
@@ -200,86 +198,42 @@ body {
   background: var(--card);
   cursor: pointer;
   border: 0;
-  border-radius: 26px;
-  flex-direction: column;
-  flex: 1;
-  padding: 18px 16px 16px;
+  border-radius: 20px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px 14px;
   transition: transform .16s;
   display: flex;
-  box-shadow: 0 1px 2px #1011140a, 0 16px 40px #1011140f;
+  box-shadow: 0 1px 2px #1011140a, 0 10px 26px #1011140d;
 }
 
-.block:active {
+.accion:active {
   transform: scale(.99);
 }
 
-.block-title {
-  letter-spacing: -.02em;
-  padding: 0 0 12px;
-  font-size: 19px;
-  font-weight: 650;
-  display: block;
-}
-
-.art {
-  background: radial-gradient(120% 90% at 50% 0, #fff 0%, #f5f1ff 42%, #e6dffa 100%);
-  border-radius: 20px;
+.accion-txt {
+  flex-direction: column;
   flex: 1;
-  place-items: center;
-  min-height: 150px;
-  display: grid;
-}
-
-.art-row {
-  align-items: center;
-  gap: 14px;
+  gap: 2px;
+  min-width: 0;
   display: flex;
 }
 
-.coin {
-  background: var(--card);
-  border-radius: 50%;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  display: grid;
-  box-shadow: 0 1px 2px #1011140d, 0 8px 22px #634ec129;
+.accion-titulo {
+  letter-spacing: -.02em;
+  font-size: 16.5px;
+  font-weight: 650;
 }
 
-.bar {
-  border-radius: 999px;
-  gap: 3px;
-  width: 168px;
-  height: 16px;
-  display: flex;
-  overflow: hidden;
+.accion-sub {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.35;
 }
 
-.bar i {
-  height: 100%;
-  display: block;
-}
-
-.bar .a {
-  background: var(--accent);
-  border-radius: 999px 0 0 999px;
-  width: 60%;
-}
-
-.bar .b {
-  background: #b9a8f0;
-  border-radius: 0 999px 999px 0;
-  width: 40%;
-}
-
-.tick {
-  background: var(--accent);
-  color: #fff;
-  border-radius: 50%;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  display: grid;
+.accion-go {
+  color: #b9bac2;
+  flex: none;
 }
 
 .panel {
@@ -714,7 +668,7 @@ a.tab.on {
 .pstrip .card-head {
   align-items: center;
   gap: 8px;
-  padding: 14px 0 0;
+  padding: 26px 0 0;
   display: flex;
 }
 
