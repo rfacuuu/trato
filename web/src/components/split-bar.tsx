@@ -1,0 +1,124 @@
+"use client";
+
+/** La barra del reparto: el ancho de cada bloque es su porcentaje, y las líneas se arrastran. */
+
+import { useEffect, useRef, useState } from "react";
+
+const COLORES = ["#634ec1", "#2f7f6f", "#b4673c", "#3f6bb5", "#7a4ba8", "#8a6a1f"];
+
+export type Bloque = { nombre: string; pct: number; fijo?: boolean };
+
+export default function SplitBar({
+  partes,
+  onRepartir,
+}: {
+  partes: Bloque[];
+  onRepartir: (indice: number, a: number, b: number) => void;
+}) {
+  const barra = useRef<HTMLDivElement>(null);
+  const [ancho, setAncho] = useState(0);
+  const [arrastre, setArrastre] = useState<{ indice: number; x: number; a: number; b: number } | null>(null);
+
+  useEffect(() => {
+    const el = barra.current;
+    if (!el) return;
+    const medir = () => setAncho(el.getBoundingClientRect().width || 0);
+    medir();
+    const observador = new ResizeObserver(medir);
+    observador.observe(el);
+    return () => observador.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!arrastre) return;
+    const { indice, x, a, b } = arrastre;
+    const tope = a + b;
+    function mover(evento: PointerEvent) {
+      if (!ancho) return;
+      const delta = ((evento.clientX - x) / ancho) * 100;
+      const nuevoA = Math.min(tope - 1, Math.max(1, Math.round(a + delta)));
+      onRepartir(indice, nuevoA, tope - nuevoA);
+    }
+    function soltar() {
+      setArrastre(null);
+    }
+    window.addEventListener("pointermove", mover);
+    window.addEventListener("pointerup", soltar);
+    window.addEventListener("pointercancel", soltar);
+    return () => {
+      window.removeEventListener("pointermove", mover);
+      window.removeEventListener("pointerup", soltar);
+      window.removeEventListener("pointercancel", soltar);
+    };
+  }, [arrastre, ancho, onRepartir]);
+
+  const suma = partes.reduce((total, parte) => total + (Number.isFinite(parte.pct) ? parte.pct : 0), 0);
+  const escala = suma > 100 ? 100 / suma : 1;
+  const falta = Math.max(0, 100 - suma);
+
+  const bloques = partes.map((parte, indice) => {
+    const pct = Math.max(0, parte.pct) * escala;
+    return { parte, indice, pct };
+  });
+
+  let corrido = 0;
+  const posiciones = bloques.map((bloque) => {
+    const desde = corrido;
+    corrido += bloque.pct;
+    return { ...bloque, desde };
+  });
+
+  return (
+    <div className={`split${arrastre ? " arrastrando" : ""}`} ref={barra}>
+      {posiciones.map(({ parte, indice, pct, desde }) => {
+        const anchoPx = (pct / 100) * ancho;
+        return (
+          <div
+            key={indice}
+            className="split-bloque"
+            style={{
+              left: `${desde}%`,
+              width: `${pct}%`,
+              background: COLORES[indice % COLORES.length],
+              minWidth: pct > 0 ? 4 : 0,
+            }}
+          >
+            {anchoPx > 64 ? (
+              <span className="split-nombre">{parte.nombre || `Persona ${indice + 1}`}</span>
+            ) : null}
+            {anchoPx > 26 ? <span className="split-pct">{Math.round(parte.pct)}%</span> : null}
+          </div>
+        );
+      })}
+
+      {falta > 0 ? (
+        <div className="split-falta" style={{ left: `${corrido}%`, width: `${falta}%` }}>
+          {ancho * (falta / 100) > 46 ? <span>Falta {Math.round(falta)}%</span> : null}
+        </div>
+      ) : null}
+
+      {posiciones.map(({ parte, indice, pct, desde }) => {
+        const siguiente = partes[indice + 1];
+        if (!siguiente || parte.fijo || siguiente.fijo) return null;
+        const frontera = desde + pct;
+        const tope = parte.pct + siguiente.pct;
+        return (
+          <button
+            key={`asa-${indice}`}
+            className="split-asa"
+            style={{ left: `${frontera}%` }}
+            aria-label={`Repartir entre ${parte.nombre || `persona ${indice + 1}`} y ${siguiente.nombre || `persona ${indice + 2}`}`}
+            aria-valuemin={1}
+            aria-valuemax={Math.max(1, tope - 1)}
+            aria-valuenow={Math.round(parte.pct)}
+            role="separator"
+            onPointerDown={(evento) => {
+              evento.preventDefault();
+              setArrastre({ indice, x: evento.clientX, a: parte.pct, b: siguiente.pct });
+            }}
+          />
+        );
+      })}
+    </div>
+  );
+}

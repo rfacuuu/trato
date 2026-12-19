@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 
 import { aprobarInvitacion, crearInvitacion, estadosInvitaciones, linkWhatsapp, type Invitacion } from "@/lib/invites";
 
+import SplitBar from "@/components/split-bar";
 import { SheetView, useDrawer } from "@/components/sheet-view";
 import { UsdcMark } from "@/components/marks";
 import { hasProxy, storedKey } from "@/lib/demo";
@@ -103,6 +104,16 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
     setParts((current) => current.map((part, at) => (at === index ? { ...part, ...patch } : part)));
   }
 
+  function repartir(index: number, a: number, b: number) {
+    setParts((current) =>
+      current.map((part, at) => {
+        if (at === index) return { ...part, pct: String(a) };
+        if (at === index + 1) return { ...part, pct: String(b) };
+        return part;
+      }),
+    );
+  }
+
   async function invitar(index: number) {
     const part = parts[index];
     if (!part.nombre.trim()) {
@@ -176,6 +187,20 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
 
       <div className="field">
         <span>Reparto</span>
+        <SplitBar
+          partes={parts.map((part) => ({
+            nombre: part.nombre.trim(),
+            pct: Number(part.pct) || 0,
+            fijo: !!part.inv,
+          }))}
+          onRepartir={repartir}
+        />
+        <div className="split-pie">
+          <span>{parts.some((part) => part.inv) ? "El reparto con link enviado queda fijo" : "Arrastrá las líneas para repartir"}</span>
+          <span className={total === 100 ? "total ok" : "total"}>
+            {total === 100 ? "100%" : total > 100 ? `Sobra ${total - 100}%` : `Falta ${100 - total}%`}
+          </span>
+        </div>
         {parts.map((part, index) => (
           <div className="part-row" key={index}>
             <div className="part">
@@ -189,6 +214,8 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
                 className="pct"
                 inputMode="numeric"
                 value={part.pct}
+                disabled={!!part.inv}
+                title={part.inv ? "Ya mandaste el link con este porcentaje" : undefined}
                 onChange={(event) => update(index, { pct: event.target.value.replace(/[^0-9]/g, "").slice(0, 3) })}
               />
               <span className="pct-sign">%</span>
@@ -246,11 +273,23 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
           </div>
         ))}
         <div className="parts-foot">
-          <button className="link-btn" onClick={() => setParts((current) => [...current, { nombre: "", pct: "" }])}>
+          <button
+            className="link-btn"
+            onClick={() =>
+              setParts((current) => {
+                const siguiente = [...current, { nombre: "", pct: "" }];
+                if (current.some((part) => part.inv)) return siguiente;
+                const base = Math.floor(100 / siguiente.length);
+                return siguiente.map((part, at) => ({
+                  ...part,
+                  pct: String(at === siguiente.length - 1 ? 100 - base * (siguiente.length - 1) : base),
+                }));
+              })
+            }
+          >
             <Plus size={16} />
             Sumar
           </button>
-          <span className={total === 100 ? "total ok" : "total"}>{total}%</span>
         </div>
       </div>
 
