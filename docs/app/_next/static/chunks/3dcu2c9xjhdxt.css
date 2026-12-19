@@ -1629,3 +1629,75 @@ a.tab.on {
   line-height: 1.45;
 }
 
+@keyframes hist-entra {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur();
+    transform: none;
+  }
+}
+
+.hist-row.entra {
+  animation: .5s cubic-bezier(.22, .61, .36, 1) both hist-entra;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.pstrip .mini-card.beam {
+  position: relative;
+}
+
+.pstrip .mini-card.beam:after {
+  content: "";
+  border-radius: inherit;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+  background: linear-gradient(115deg, #0000 18%, #634ec1d9 42%, #cbbcf7 52%, #0000 78%) 0 0 / 300% 300%;
+  padding: 1.5px;
+  animation: 3.8s ease-in-out infinite beam-recorre;
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  -webkit-mask-position: 0 0, 0 0;
+  mask-position: 0 0, 0 0;
+  -webkit-mask-size: auto, auto;
+  mask-size: auto, auto;
+  -webkit-mask-repeat: repeat, repeat;
+  mask-repeat: repeat, repeat;
+  -webkit-mask-clip: content-box, border-box;
+  mask-clip: content-box, border-box;
+  -webkit-mask-origin: content-box, border-box;
+  mask-origin: content-box, border-box;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  -webkit-mask-source-type: auto, auto;
+  mask-mode: match-source, match-source;
+}
+
+@keyframes beam-recorre {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 200% 200%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hist-row.entra {
+    animation: none;
+  }
+
+  .pstrip .mini-card.beam:after {
+    background: linear-gradient(115deg, #634ec18c, #cbbcf78c);
+    animation: none;
+  }
+}
+

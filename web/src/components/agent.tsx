@@ -8,7 +8,7 @@ import { ArrowUp } from "@wonder-design/icons-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { library } from "@/lib/library";
-import { SCREENS } from "@/lib/demo";
+import { useDemo } from "@/lib/demo-store";
 import { drawScreen } from "@/lib/screen";
 
 type Turn = { id: string; role: "user" | "assistant"; content: string; error?: string };
@@ -20,6 +20,7 @@ export default function AgentView({
   pending: string | null;
   onConsumed: () => void;
 }) {
+  const { proyectos } = useDemo();
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -111,13 +112,31 @@ export default function AgentView({
     area.style.height = `${Math.min(area.scrollHeight, 120)}px`;
   }, [input]);
 
+  // Las sugerencias salen de lo que el usuario tiene, no de un proyecto de la demo: si tiene
+  // proyectos, lo nombran; si todavía no tiene ninguno, sirven para arrancar de cero.
+  const abiertos = proyectos.filter((proyecto) => proyecto.estado !== "cerrado");
+  const primero = abiertos[0] ?? proyectos[0];
+  const starters = primero
+    ? [
+        `¿Cómo va ${primero.nombre}?`,
+        `¿Quién cobró en ${primero.nombre}?`,
+        `El cliente de ${primero.nombre} sumó trabajo: ¿cómo queda el reparto?`,
+        "¿Qué tengo para cobrar?",
+      ]
+    : [
+        "Le hice la identidad visual a un café por 800 USDC, 60/40 con una ilustradora",
+        "Somos tres en el proyecto: ¿cómo reparto?",
+        "¿Qué pasa si el cliente no paga?",
+        "¿Qué necesito para crear un trato?",
+      ];
+
   return (
     <div className="agent">
       {turns.length === 0 ? (
         <div className="starters">
-          {SCREENS.map((screen) => (
-            <button key={screen.id} className="starter" onClick={() => void send(screen.prompt)}>
-              {screen.prompt}
+          {starters.map((texto) => (
+            <button key={texto} className="starter" onClick={() => void send(texto)}>
+              {texto}
             </button>
           ))}
         </div>
@@ -183,7 +202,7 @@ export default function AgentView({
           ref={areaRef}
           rows={1}
           value={input}
-          placeholder="Le hice el branding a Café La Casona por 800 USDC, 60/40 con la ilustradora…"
+          placeholder="Contá el trato con tus palabras: qué hiciste, para quién y cuánto cobrás…"
           onChange={(event) => setInput(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === "Enter" && !event.shiftKey) {

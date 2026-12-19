@@ -48,7 +48,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
 
       <label className="field">
         <span>Trabajo</span>
-        <input value={work} onChange={(event) => setWork(event.target.value)} placeholder="Identidad visual · Café La Casona" />
+        <input value={work} onChange={(event) => setWork(event.target.value)} placeholder="Qué trabajo es y para quién" />
       </label>
 
       <label className="field">
@@ -58,7 +58,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
             inputMode="decimal"
             value={price}
             onChange={(event) => setPrice(event.target.value.replace(/[^0-9.]/g, ""))}
-            placeholder="800"
+            placeholder="0,00"
           />
           <span className="unit">
             <UsdcMark size={16} />

@@ -17,7 +17,7 @@ export default function ProyectosStrip() {
         </Link>
       </div>
       <div className="strip">
-        <Link className="mini-card" href="/proyectos">
+        <Link className="mini-card beam" href="/proyectos">
           <div className="mini-top">
             <span className="mini-av">
               <span className="av av-a">F</span>

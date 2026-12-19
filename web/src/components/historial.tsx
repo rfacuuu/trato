@@ -67,14 +67,14 @@ export default function Historial() {
           </div>
         ) : (
           <div className="hist-card">
-            {visibles.map((fila) => (
+            {visibles.map((fila, i) => (
               <a
-                className="hist-row"
+                className="hist-row entra"
                 key={fila.hash}
                 href={EXPLORER_TX + fila.hash}
                 target="_blank"
                 rel="noopener"
-                style={{ textDecoration: "none", color: "inherit" }}
+                style={{ textDecoration: "none", color: "inherit", ["--i" as string]: i }}
               >
                 <div className="hist-main">
                   <span className="hist-nm">
@@ -101,14 +101,14 @@ export default function Historial() {
               <span className="hist-sub">{(filas ?? []).length} movimientos en cadena</span>
             </div>
             <div className="hist-card">
-              {(filas ?? []).map((fila) => (
+              {(filas ?? []).map((fila, i) => (
                 <a
-                  className="hist-row"
+                  className="hist-row entra"
                   key={fila.hash}
                   href={EXPLORER_TX + fila.hash}
                   target="_blank"
                   rel="noopener"
-                  style={{ textDecoration: "none", color: "inherit" }}
+                  style={{ textDecoration: "none", color: "inherit", ["--i" as string]: i }}
                 >
                   <div className="hist-main">
                     <span className="hist-nm">

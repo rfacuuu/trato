@@ -840,3 +840,42 @@ a.tab.on { color: var(--accent); }
 /* Enviar y Recibir abren con el mismo encabezado que Proyectos: título grande, una línea y la UI. */
 .panel h1.screen-title { font-size: 28px; line-height: 1.15; letter-spacing: -0.035em; font-weight: 700; margin: 6px 0 0; }
 .panel p.screen-sub { color: var(--muted); font-size: 14px; line-height: 1.45; margin: 6px 0 4px; max-width: 330px; }
+
+/* Entrada de las filas del historial (BlurFade de Magic UI, hecho con CSS propio): aparecen
+   una atrás de otra, con blur y un poco de subida, en vez de las tres de golpe. */
+@keyframes hist-entra {
+  from { opacity: 0; filter: blur(6px); transform: translateY(6px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+.hist-row.entra {
+  animation: hist-entra .5s cubic-bezier(.22, .61, .36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* Borde que recorre la tarjeta con plata cobrable (BorderBeam, sin librería). La tarjeta en 0%
+   queda quieta: el movimiento marca dónde hay algo para cobrar. */
+.pstrip .mini-card.beam { position: relative; }
+.pstrip .mini-card.beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(115deg, transparent 18%, rgba(99, 78, 193, .85) 42%, #cbbcf7 52%, transparent 78%);
+  background-size: 300% 300%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: beam-recorre 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes beam-recorre {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 200%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hist-row.entra { animation: none; }
+  .pstrip .mini-card.beam::after { animation: none; background: linear-gradient(115deg, rgba(99,78,193,.55), rgba(203,188,247,.55)); }
+}

@@ -14,6 +14,8 @@ const PROYECTOS = [
   { nombre: "Identidad Coyuyo", total: 1200, parte: 0.4, cobrado: 480 },
 ];
 
+import { useCountUp } from "@/lib/use-count-up";
+
 const fmt = (n: number) =>
   "$" + n.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -22,12 +24,16 @@ export default function Saldo({ hero = false }: { hero?: boolean }) {
   const cobrable = PROYECTOS.reduce((acc, p) => acc + p.cobrado * p.parte, 0);
   const enCamino = parte - cobrable;
   const pct = parte > 0 ? Math.round((cobrable / parte) * 100) : 0;
+  // El número cuenta hasta el saldo en vez de aparecer de golpe. Los tres salen del mismo easing.
+  const parteAnim = useCountUp(parte);
+  const cobrableAnim = useCountUp(cobrable);
+  const enCaminoAnim = useCountUp(enCamino);
 
   return (
     <section className={hero ? "saldo hero-saldo" : "saldo"}>
       <div className="saldo-top">
         <span className="saldo-label">A cobrar</span>
-        <span className="saldo-total">{fmt(parte)}</span>
+        <span className="saldo-total">{fmt(parteAnim)}</span>
       </div>
       <div className="saldo-bar">
         <i className="on" style={{ width: `${pct}%` }} />
@@ -35,11 +41,11 @@ export default function Saldo({ hero = false }: { hero?: boolean }) {
       <div className="saldo-legend">
         <span>
           <i className="dot on" />
-          Cobrable <b>{fmt(cobrable)}</b>
+          Cobrable <b>{fmt(cobrableAnim)}</b>
         </span>
         <span>
           <i className="dot off" />
-          En camino <b>{fmt(enCamino)}</b>
+          En camino <b>{fmt(enCaminoAnim)}</b>
         </span>
       </div>
     </section>

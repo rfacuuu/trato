@@ -27,7 +27,9 @@ export default function Recibir({ onFollow }: { onFollow: (question: string) => 
       void drawer.show(claimProgram(delivery, wallet));
       return;
     }
-    void drawer.run(`Mi wallet es ${wallet.trim()}. ¿Qué parte me toca de la entrega 1 y ya la cobré?`);
+    void drawer.run(
+      `Mi wallet es ${wallet.trim()}. ¿Qué parte me toca de la entrega #${delivery?.id ?? 1} y ya la cobré?`,
+    );
   }
 
   return (
