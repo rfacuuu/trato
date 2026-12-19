@@ -2,22 +2,11 @@
 3:"/trato/app/_next/static/chunks/3vuk327qd64es.js"
 4:I[39756,["$3"],"default"]
 5:I[37457,["$3"],"default"]
-7:"/trato/app/_next/static/chunks/3-t7b42c_blk1.js"
-8:"/trato/app/_next/static/chunks/1-m8im1pzdcw8.js"
-9:"/trato/app/_next/static/chunks/0n5u1al9r-ah0.js"
-a:"/trato/app/_next/static/chunks/0ogzkwb-10hx4.js"
-b:I[33204,["$3","$7","$8","$9","$a"],"default"]
-c:I[97367,["$3"],"OutletBoundary"]
-d:"$Sreact.suspense"
-f:"ViewportBoundary"
-10:I[97367,["$3"],"$f"]
-12:"MetadataBoundary"
-13:I[97367,["$3"],"$12"]
-15:I[68027,["$3"],"default",1]
+a:I[68027,["$3"],"default",1]
 :HL["/trato/app/_next/static/chunks/0--5yluw_t0sa.css","style"]
-2:T47e,
+2:T73d,
 (function () {
-  var BUILD = "1797649378";
+  var BUILD = "1797649737";
   var VURL = "/trato/app/version.json";
   try {
     var here = new URL(location.href);
@@ -26,17 +15,27 @@ f:"ViewportBoundary"
       history.replaceState(null, "", here.pathname + here.search + here.hash);
     }
   } catch (e) {}
+  // No recargamos si el usuario está escribiendo o tiene una hoja abierta: esperamos al próximo chequeo.
+  function ocupado() {
+    var el = document.activeElement;
+    if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return true;
+    return !!document.querySelector(".sheet, .sheet-backdrop, .backdrop");
+  }
   function check() {
     fetch(VURL + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || !d.build || d.build === BUILD) return;
+        if (ocupado()) return;
         var last = 0;
         try { last = Number(sessionStorage.getItem("trato-reload")) || 0; } catch (e) {}
-        if (Date.now() - last < 8000) return;
+        if (Date.now() - last < 5000) return;
         try { sessionStorage.setItem("trato-reload", String(Date.now())); } catch (e) {}
+        // El parámetro t hace que Pages no pueda servir el HTML cacheado: sin él, el reload
+        // devolvía el mismo HTML viejo y la pestaña quedaba en el build anterior.
         var next = new URL(location.href);
         next.searchParams.set("v", d.build);
+        next.searchParams.set("t", String(Date.now()));
         location.replace(next.toString());
       })
       .catch(function () {});
@@ -45,10 +44,26 @@ f:"ViewportBoundary"
   setInterval(check, 60000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
   window.addEventListener("focus", check);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) check(); });
 })();
-6:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$Lb",null,{}],[["$","script","script-0",{"src":"/trato/app/_next/static/chunks/3-t7b42c_blk1.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/trato/app/_next/static/chunks/1-m8im1pzdcw8.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/trato/app/_next/static/chunks/0n5u1al9r-ah0.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/trato/app/_next/static/chunks/0ogzkwb-10hx4.js","async":true,"nonce":"$undefined"}]],["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":false,"v":null}}]]
-0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/trato/app/_next/static/chunks/0--5yluw_t0sa.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/trato/app/_next/static/chunks/3vuk327qd64es.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-build":"1797649378","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"\n@font-face {\n  font-family: \"Figtree\";\n  src: url(\"/trato/app/fonts/Figtree.woff2\") format(\"woff2\");\n  font-weight: 400 700;\n  font-style: normal;\n  font-display: swap;\n}\n"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[null,["$","$L10",null,{"children":"$L11"}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":"$L14"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$15",[["$","link","0",{"rel":"stylesheet","href":"/trato/app/_next/static/chunks/0--5yluw_t0sa.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"tw9y89lLgrunDgX817kcG"}
-11:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-16:I[27201,["$3"],"IconMark"]
-e:null
-14:[["$","title","0",{"children":"Trato — deals that draw their own screen"}],["$","meta","1",{"name":"description","content":"Describe the deal in words. OpenUI turns it into the screen: price, split, terms and the exact Stellar call that puts it on chain."}],["$","link","2",{"rel":"icon","href":"/trato/app/icon.svg?icon.204nasi4tl-_z.svg","sizes":"any","type":"image/svg+xml"}],["$","$L16","3",{}]]
+7:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L8","p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/trato/app/_next/static/chunks/0--5yluw_t0sa.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/trato/app/_next/static/chunks/3vuk327qd64es.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-build":"1797649737","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"\n@font-face {\n  font-family: \"Figtree\";\n  src: url(\"/trato/app/fonts/Figtree.woff2\") format(\"woff2\");\n  font-weight: 400 700;\n  font-style: normal;\n  font-display: swap;\n}\n"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":"$L6"}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$L9","p":false,"v":null}},"m":"$undefined","G":["$a",["$Lb"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"IIq8sxTl0xZihcx0pGiAe"}
+c:"/trato/app/_next/static/chunks/3-t7b42c_blk1.js"
+d:"/trato/app/_next/static/chunks/1-m8im1pzdcw8.js"
+e:"/trato/app/_next/static/chunks/0n5u1al9r-ah0.js"
+f:"/trato/app/_next/static/chunks/0ogzkwb-10hx4.js"
+10:I[33204,["$3","$c","$d","$e","$f"],"default"]
+11:I[97367,["$3"],"OutletBoundary"]
+12:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$3"],"$14"]
+17:"MetadataBoundary"
+18:I[97367,["$3"],"$17"]
+6:["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]
+8:["$","$1","c",{"children":[["$","$L10",null,{}],[["$","script","script-0",{"src":"/trato/app/_next/static/chunks/3-t7b42c_blk1.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/trato/app/_next/static/chunks/1-m8im1pzdcw8.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/trato/app/_next/static/chunks/0n5u1al9r-ah0.js","async":true,"nonce":"$undefined"}],["$","script","script-3",{"src":"/trato/app/_next/static/chunks/0ogzkwb-10hx4.js","async":true,"nonce":"$undefined"}]],["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}]
+9:["$","$1","h",{"children":[null,["$","$L15",null,{"children":"$L16"}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":"$L19"}]}],null]}],null]}]
+b:["$","link","0",{"rel":"stylesheet","href":"/trato/app/_next/static/chunks/0--5yluw_t0sa.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+16:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1a:I[27201,["$3"],"IconMark"]
+13:null
+19:[["$","title","0",{"children":"Trato — deals that draw their own screen"}],["$","meta","1",{"name":"description","content":"Describe the deal in words. OpenUI turns it into the screen: price, split, terms and the exact Stellar call that puts it on chain."}],["$","link","2",{"rel":"icon","href":"/trato/app/icon.svg?icon.204nasi4tl-_z.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1a","3",{}]]

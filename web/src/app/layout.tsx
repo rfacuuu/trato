@@ -33,17 +33,27 @@ const versionCheck = `
       history.replaceState(null, "", here.pathname + here.search + here.hash);
     }
   } catch (e) {}
+  // No recargamos si el usuario está escribiendo o tiene una hoja abierta: esperamos al próximo chequeo.
+  function ocupado() {
+    var el = document.activeElement;
+    if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return true;
+    return !!document.querySelector(".sheet, .sheet-backdrop, .backdrop");
+  }
   function check() {
     fetch(VURL + "?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || !d.build || d.build === BUILD) return;
+        if (ocupado()) return;
         var last = 0;
         try { last = Number(sessionStorage.getItem("trato-reload")) || 0; } catch (e) {}
-        if (Date.now() - last < 8000) return;
+        if (Date.now() - last < 5000) return;
         try { sessionStorage.setItem("trato-reload", String(Date.now())); } catch (e) {}
+        // El parámetro t hace que Pages no pueda servir el HTML cacheado: sin él, el reload
+        // devolvía el mismo HTML viejo y la pestaña quedaba en el build anterior.
         var next = new URL(location.href);
         next.searchParams.set("v", d.build);
+        next.searchParams.set("t", String(Date.now()));
         location.replace(next.toString());
       })
       .catch(function () {});
@@ -52,6 +62,7 @@ const versionCheck = `
   setInterval(check, 60000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
   window.addEventListener("focus", check);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) check(); });
 })();
 `.replace("__BUILD__", buildId).replace("__BASE__", base);
 
