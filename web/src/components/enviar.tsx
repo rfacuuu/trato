@@ -43,6 +43,9 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
 
   return (
     <div className="panel">
+      <h1 className="screen-title">Enviar</h1>
+      <p className="screen-sub">Armás el trato con el precio y el reparto. El cliente paga al contrato y la plata sale cuando aprobás la entrega.</p>
+
       <label className="field">
         <span>Trabajo</span>
         <input value={work} onChange={(event) => setWork(event.target.value)} placeholder="Identidad visual · Café La Casona" />

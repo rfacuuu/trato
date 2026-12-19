@@ -1135,6 +1135,14 @@ function Enviar({ onFollow }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
         className: "panel",
         children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("h1", {
+                className: "screen-title",
+                children: "Enviar"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("p", {
+                className: "screen-sub",
+                children: "Armás el trato con el precio y el reparto. El cliente paga al contrato y la plata sale cuando aprobás la entrega."
+            }),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("label", {
                 className: "field",
                 children: [
@@ -1384,6 +1392,14 @@ function Recibir({ onFollow }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("div", {
         className: "panel",
         children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("h1", {
+                className: "screen-title",
+                children: "Recibir"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("p", {
+                className: "screen-sub",
+                children: "Ponés tu dirección y el contrato te dice qué parte de la entrega es tuya y si ya la cobraste."
+            }),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])(ChainStrip, {}),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("label", {
                 className: "field",

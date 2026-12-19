@@ -32,6 +32,9 @@ export default function Recibir({ onFollow }: { onFollow: (question: string) => 
 
   return (
     <div className="panel">
+      <h1 className="screen-title">Recibir</h1>
+      <p className="screen-sub">Ponés tu dirección y el contrato te dice qué parte de la entrega es tuya y si ya la cobraste.</p>
+
       <ChainStrip />
 
       <label className="field">

@@ -1598,3 +1598,19 @@ a.tab.on {
   padding: 6px 6px 8px;
 }
 
+.panel h1.screen-title {
+  letter-spacing: -.035em;
+  margin: 6px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.panel p.screen-sub {
+  color: var(--muted);
+  max-width: 330px;
+  margin: 6px 0 4px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
