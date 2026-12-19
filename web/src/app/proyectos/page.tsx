@@ -73,6 +73,8 @@ export default function Proyectos() {
     const el = event.target as HTMLElement;
     const clickable = el.closest("a,button");
     const label = clickable?.textContent?.trim() ?? "";
+    // sin acentos: "Sí," y "Si," tienen que caer en la misma regla
+    const plano = label.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     if (clickable?.tagName === "A") event.preventDefault();
 
     if (el.closest(".iconbtn.plain")) {
@@ -137,7 +139,7 @@ export default function Proyectos() {
     if (screen === "aprobado" && /cobrar/i.test(label)) return go("cobrado");
     if (screen === "cobrado" && /marcar entregada/i.test(label)) return go("marcar");
     if (screen === "nuevaEntrega" && /crear entrega/i.test(label)) return go("adminProyecto");
-    if (screen === "cerrar" && /^sí, cerrar/i.test(label)) return go("lista");
+    if (screen === "cerrar" && /^si, cerrar/i.test(plano)) return go("lista");
     if (screen === "sinPagar" && /marcar entregada/i.test(label)) return go("marcar");
     if (screen === "errorCobrar") {
       if (/reintentar/i.test(label)) return go("cobrado");
