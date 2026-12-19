@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import { Fragment, useCallback, useEffect, useState } from "react";
 
 import AccountSheet from "@/components/account";
+import ProyectosStrip from "@/components/proyectos-strip";
 import ChainStrip from "@/components/chain";
 import AgentView from "@/components/agent";
 import Enviar from "@/components/enviar";
@@ -87,6 +88,7 @@ export default function Shell() {
             </button>
           </div>
         ) : null}
+        {tab === "inicio" ? <ProyectosStrip /> : null}
         {tab === "inicio" ? <ChainStrip /> : null}
 
         {tab === "enviar" ? <Enviar onFollow={follow} /> : null}

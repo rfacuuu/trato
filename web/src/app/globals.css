@@ -418,6 +418,40 @@ body {
 a.tab { text-decoration: none; color: var(--muted); }
 a.tab.on { color: var(--accent); }
 
+
+/* ---------- tira "Tus proyectos" del Inicio (port del mockup 08) ---------- */
+
+.pstrip .card-head { display: flex; align-items: center; gap: 8px; padding: 14px 6px 0; }
+.pstrip .card-head .label { flex: 1; }
+.pstrip .label { font-size: 10.5px; letter-spacing: 0.11em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.pstrip .link { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+.pstrip .strip { display: flex; gap: 10px; margin: 8px -10px 0; padding: 0 10px 4px; overflow-x: auto; scrollbar-width: none; }
+.pstrip .strip::-webkit-scrollbar { display: none; }
+.pstrip .mini-card {
+  flex: 0 0 200px; background: var(--card); border-radius: 22px; padding: 13px 14px 12px;
+  box-shadow: 0 1px 2px rgba(16, 17, 20, 0.04), 0 12px 30px rgba(16, 17, 20, 0.06);
+  display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: inherit;
+}
+.pstrip .mini-top { display: flex; align-items: center; }
+.pstrip .mini-av { display: flex; flex: 1; }
+.pstrip .mini-av .av { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; margin-left: -7px; display: grid; place-items: center; font-size: 9.5px; font-weight: 700; color: #fff; }
+.pstrip .mini-av .av:first-child { margin-left: 0; }
+.pstrip .av-a { background: #634ec1; }
+.pstrip .av-b { background: #7a63d6; }
+.pstrip .av-c { background: #9179e0; }
+.pstrip .av-d { background: #a992ea; }
+.pstrip .av-e { background: #c0aef1; color: #3a2d6b; }
+.pstrip .mini-nm { font-size: 14.5px; font-weight: 650; letter-spacing: -0.02em; }
+.pstrip .mini-amt { font-size: 18px; font-weight: 650; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.pstrip .mini-amt span { color: var(--muted); font-size: 11.5px; font-weight: 500; letter-spacing: 0; }
+.pstrip .mini-card .bar { height: 5px; width: 100%; display: block; border-radius: 999px; background: var(--track); overflow: hidden; }
+.pstrip .mini-card .bar i { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.pstrip .chip {
+  border-radius: 999px; padding: 4px 9px; font-size: 10px; font-weight: 600; letter-spacing: 0.07em;
+  text-transform: uppercase; background: #eaeaee; color: var(--muted); white-space: nowrap;
+}
+.pstrip .chip.ok { background: var(--accent-soft); color: var(--accent); }
+
 /* ---------- account sheet ---------- */
 
 .sheet-backdrop {
