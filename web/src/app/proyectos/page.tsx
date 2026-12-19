@@ -83,9 +83,11 @@ export default function Proyectos() {
 
     if (screen === "lista") {
       if (/nuevo proyecto/i.test(label)) return go("crear");
-      if (/esperando tu ok/i.test(label)) return go("adminRevision");
       const card = el.closest(".pcard");
-      if (card) return go(card.querySelector(".chip.warn") ? "pedidos" : "adminProyecto");
+      if (card) {
+        if (/esperando tu ok/i.test(card.textContent || "")) return go("adminRevision");
+        return go(card.querySelector(".chip.warn") ? "pedidos" : "adminProyecto");
+      }
       return;
     }
     if (screen === "adminProyecto") {
