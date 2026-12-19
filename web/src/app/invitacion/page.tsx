@@ -72,7 +72,7 @@ export default function Invitacion() {
 
             {aprobada ? (
               <div className="invite-ok">
-                <b>Listo.</b> Tu dirección quedó aprobada: {inv.direccion?.slice(0, 6)}…{inv.direccion?.slice(-6)}
+                <b>✓ Listo.</b> Tu dirección quedó aprobada: {inv.direccion?.slice(0, 6)}…{inv.direccion?.slice(-6)}
               </div>
             ) : (
               <>

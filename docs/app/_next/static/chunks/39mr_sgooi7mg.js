@@ -14327,7 +14327,7 @@ function Enviar({ onFollow }) {
                                     }) : part.inv.estado === "aprobada" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("span", {
                                         className: "chip-estado ok",
                                         children: [
-                                            "Aprobada · ",
+                                            "✓ Aprobada · ",
                                             part.inv.direccion?.slice(0, 5),
                                             "…",
                                             part.inv.direccion?.slice(-4)

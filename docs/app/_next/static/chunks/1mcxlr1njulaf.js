@@ -105,7 +105,7 @@ function Invitacion() {
                             className: "invite-ok",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("b", {
-                                    children: "Listo."
+                                    children: "✓ Listo."
                                 }),
                                 " Tu dirección quedó aprobada: ",
                                 inv.direccion?.slice(0, 6),

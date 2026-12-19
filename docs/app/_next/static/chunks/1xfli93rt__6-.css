@@ -1448,8 +1448,8 @@ a.tab.on {
 }
 
 .chip-estado.ok {
-  color: #12703a;
-  background: #e6f7ec;
+  color: #5a3aa8;
+  background: #f2e8fb;
 }
 
 .chip-estado.listo {
@@ -1509,8 +1509,8 @@ a.tab.on {
 }
 
 .invite-ok {
-  color: #12703a;
-  background: #e6f7ec;
+  color: #8f2a63;
+  background: #fbeaf4;
   border-radius: 16px;
   padding: 14px;
   font-size: 14px;

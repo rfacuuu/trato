@@ -236,7 +236,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
                   {part.creando ? "Creando el link…" : "Invitar"}
                 </button>
               ) : part.inv.estado === "aprobada" ? (
-                <span className="chip-estado ok">Aprobada · {part.inv.direccion?.slice(0, 5)}…{part.inv.direccion?.slice(-4)}</span>
+                <span className="chip-estado ok">✓ Aprobada · {part.inv.direccion?.slice(0, 5)}…{part.inv.direccion?.slice(-4)}</span>
               ) : part.inv.estado === "cargada" ? (
                 <>
                   <span className="chip-estado listo">Cargó su dirección</span>

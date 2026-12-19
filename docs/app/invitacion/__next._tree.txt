@@ -1,4 +1,4 @@
-:HL["/trato/app/_next/static/chunks/1wsmd3bz8rv3d.css","style"]
+:HL["/trato/app/_next/static/chunks/1xfli93rt__6-.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"invitacion","h":96,"c":"$Q2"}]]
-0:{"b":"K-ddbfgMic6SK3wH8apmr","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"bQvk9i1zQ8R2vyeiRYNdB","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
