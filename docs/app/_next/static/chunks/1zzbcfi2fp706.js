@@ -12434,71 +12434,52 @@ var __TURBOPACK__imported__module__15284__2 = __TURBOPACK__imported__module__152
 // MERGED MODULE: [project]/src/lib/agent/account.ts [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__13172__1 = __TURBOPACK__imported__module__13172__;
+var __TURBOPACK__imported__module__1502__2 = __TURBOPACK__imported__module__1502__;
 "use client";
 ;
-const STORAGE = "trato.account.secret";
-const HORIZON = "https://horizon-testnet.stellar.org";
-function pareceSecreto(secret) {
-    return /^S[A-Z2-7]{55}$/.test(secret);
+;
+const PROXY = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+function cuentaDeLaSesion() {
+    return (0, __TURBOPACK__imported__module__1502__2["s"])();
 }
-function cuentaGuardada() {
+function mensajeDeError(status, detalle) {
+    if (status === 429 && /daily/i.test(detalle ?? "")) {
+        return "Se llegó al tope de entregas firmadas por hoy. La entrega no se creó; probá mañana.";
+    }
+    if (status === 429) return "Hubo muchos intentos seguidos. Esperá un minuto y volvé a probar.";
+    if (status === 403) return "La cuenta de la sesión no es la que firma. Volvé a entrar y probá de nuevo.";
+    if (status === 400) return `El servidor no aceptó la transacción${detalle ? `: ${detalle}` : ""}.`;
+    if (status === 500) return "El servidor que firma no tiene la llave de esa cuenta.";
+    return `No pude firmar la transacción (${status}).`;
+}
+async function firmarEnElWorker(xdr, cuenta) {
     if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
     ;
-    const secret = window.localStorage.getItem(STORAGE) ?? "";
-    if (!pareceSecreto(secret)) return null;
+    let respuesta;
     try {
-        return {
-            secret,
-            publicKey: __TURBOPACK__imported__module__13172__1["Keypair"].fromSecret(secret).publicKey()
-        };
+        respuesta = await fetch(`${PROXY.replace(/\/+$/, "")}/sign`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                xdr,
+                cuenta
+            })
+        });
     } catch  {
-        return null;
+        throw new Error("No pude hablar con el servidor que firma. La entrega no se creó.");
     }
+    const cuerpo = await respuesta.json().catch(()=>({}));
+    if (!respuesta.ok || !cuerpo.signature) {
+        throw new Error(mensajeDeError(respuesta.status, cuerpo.error?.message));
+    }
+    return cuerpo.signature;
 }
-function cuenta() {
-    const guardada = cuentaGuardada();
-    if (guardada) return guardada;
-    const par = __TURBOPACK__imported__module__13172__1["Keypair"].random();
-    if ("TURBOPACK compile-time truthy", 1) window.localStorage.setItem(STORAGE, par.secret());
-    return {
-        secret: par.secret(),
-        publicKey: par.publicKey()
-    };
-}
-async function existeEnRed(publicKey) {
-    try {
-        await new __TURBOPACK__imported__module__13172__1["Horizon"].Server(HORIZON).loadAccount(publicKey);
-        return true;
-    } catch  {
-        return false;
-    }
-}
-async function prepararCuenta(publicKey) {
-    if (await existeEnRed(publicKey)) return {
-        lista: true
-    };
-    try {
-        const respuesta = await fetch(`https://friendbot.stellar.org?addr=${encodeURIComponent(publicKey)}`);
-        if (!respuesta.ok) return {
-            lista: false,
-            nota: `el friendbot respondió ${respuesta.status}`
-        };
-    } catch (error) {
-        return {
-            lista: false,
-            nota: error instanceof Error ? error.message : String(error)
-        };
-    }
-    for(let intento = 0; intento < 8; intento += 1){
-        await new Promise((resolve)=>setTimeout(resolve, 1200));
-        if (await existeEnRed(publicKey)) return {
-            lista: true
-        };
-    }
-    return {
-        lista: false,
-        nota: "la cuenta se financió pero la red todavía no la ve"
-    };
+function sobreFirmado(xdr, firma, direccion) {
+    const transaccion = __TURBOPACK__imported__module__13172__1["TransactionBuilder"].fromXDR(xdr, __TURBOPACK__imported__module__13172__1["Networks"].TESTNET);
+    transaccion.addSignature(direccion, firma);
+    return transaccion.toXDR();
 }
 "use client";
 ;
@@ -12661,22 +12642,18 @@ async function crearEntrega(borrador) {
     if (borrador.faltan.length) {
         throw new Error(`Todavía falta la cuenta para cobrar de: ${borrador.faltan.join(", ")}.`);
     }
-    const propia = cuenta();
-    const preparada = await prepararCuenta(propia.publicKey);
-    if (!preparada.lista) {
-        throw new Error(`No pude preparar la cuenta que firma (${preparada.nota ?? "sin detalle"}). Probá de nuevo en un momento.`);
-    }
-    const firmante = __TURBOPACK__imported__module__13172__["Keypair"].fromSecret(propia.secret);
+    const sesion = cuentaDeLaSesion();
+    if (!sesion) throw new Error("Entrá a Trato con una cuenta para poder firmar la entrega.");
     let enviada;
     try {
         const cliente = await __TURBOPACK__imported__module__73904__["Client"].from({
             contractId: __TURBOPACK__imported__module__15284__2["z"],
             networkPassphrase: __TURBOPACK__imported__module__13172__["Networks"].TESTNET,
             rpcUrl: RPC_URL,
-            publicKey: firmante.publicKey()
+            publicKey: sesion.direccion
         });
         const transaccion = await cliente.create_delivery({
-            owner: firmante.publicKey(),
+            owner: sesion.direccion,
             price: BigInt(borrador.precio_stroops),
             splits: borrador.partes.map((parte)=>({
                     collaborator: parte.cuenta,
@@ -12687,13 +12664,13 @@ async function crearEntrega(borrador) {
         if (transaccion.simulation && transaccion.simulation.error) {
             throw new Error(`La simulación del contrato falló: ${JSON.stringify(transaccion.simulation.error).slice(0, 240)}`);
         }
+        // La llave no está en el navegador: el XDR preparado va al worker y vuelve firmado.
         enviada = await transaccion.signAndSend({
             signTransaction: async (xdr)=>{
-                const armada = __TURBOPACK__imported__module__13172__["TransactionBuilder"].fromXDR(xdr, __TURBOPACK__imported__module__13172__["Networks"].TESTNET);
-                armada.sign(firmante);
+                const firma = await firmarEnElWorker(xdr, sesion.id);
                 return {
-                    signedTxXdr: armada.toXDR(),
-                    signerAddress: firmante.publicKey()
+                    signedTxXdr: sobreFirmado(xdr, firma, sesion.direccion),
+                    signerAddress: sesion.direccion
                 };
             }
         });
@@ -12774,11 +12751,16 @@ async function ejecutarHerramienta(nombre, args, estado) {
         switch(nombre){
             case "mi_cuenta":
                 {
-                    const propia = cuenta();
+                    const sesion = cuentaDeLaSesion();
+                    if (!sesion) return {
+                        ok: false,
+                        error: "Todavía no entró ninguna cuenta."
+                    };
                     return {
                         ok: true,
                         datos: {
-                            cuenta: propia.publicKey,
+                            cuenta: sesion.direccion,
+                            nombre: sesion.nombre,
                             red: "Stellar testnet",
                             contrato: __TURBOPACK__imported__module__15284__2["z"]
                         }
@@ -12993,7 +12975,7 @@ Una herramienta por respuesta. Después de cada herramienta te llega su resultad
 ;
 ;
 ;
-const PROXY = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+const PROXY1 = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
 const MAX_PASOS = 7;
 /** Las cuentas del borrador, para que la entrega se lea con nombres y no con direcciones. */ function nombresPorCuenta(borrador) {
     const mapa = {};
@@ -13003,12 +12985,12 @@ const MAX_PASOS = 7;
     return mapa;
 }
 function hayModelo() {
-    return Boolean(PROXY);
+    return Boolean(PROXY1);
 }
 async function pensar(mensajes, reintento = true) {
     if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
     ;
-    const respuesta = await fetch(`${PROXY.replace(/\/+$/, "")}/nexus/chat/completions`, {
+    const respuesta = await fetch(`${PROXY1.replace(/\/+$/, "")}/nexus/chat/completions`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -14164,7 +14146,7 @@ function Recibir({ onFollow }) {
     });
 }
 var __TURBOPACK__imported__module__43974__4 = __TURBOPACK__imported__module__43974__;
-var __TURBOPACK__imported__module__1502__2 = __TURBOPACK__imported__module__1502__;
+var __TURBOPACK__imported__module__1502__3 = __TURBOPACK__imported__module__1502__;
 "use client";
 ;
 ;
@@ -14183,7 +14165,7 @@ function Shell() {
     const [tab, setTab] = (0, __TURBOPACK__imported__module__71645__["useState"])("inicio");
     // La cuenta se elige una vez y queda en el navegador; sin cuenta, la app no arranca.
     const [cuenta, setCuenta] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
-    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>setCuenta((0, __TURBOPACK__imported__module__1502__2["s"])()), []);
+    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>setCuenta((0, __TURBOPACK__imported__module__1502__3["s"])()), []);
     const [pending, setPending] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
     // /?tab=enviar comes from the Proyectos screens' own navbar.
     (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
