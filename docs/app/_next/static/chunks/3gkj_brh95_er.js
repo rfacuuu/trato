@@ -672,8 +672,10 @@ function stringifyError(error) {
 78291, 
 83653, 
 70793, 
-80246, 
+1502, 
 15284, 
+81266, 
+80246, 
 52700, 
 ((__turbopack_context__) => {
 
@@ -963,46 +965,6 @@ var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__716
 // MERGED MODULE: [project]/src/components/account.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__1 = __TURBOPACK__imported__module__43476__;
-// MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/card.js [app-client] (ecmascript)
-;
-;
-const Card = /* @__PURE__ */ createWonderIcon("Card", {
-    "16": [
-        [
-            "path",
-            {
-                "fill": "currentColor",
-                "fillRule": "evenodd",
-                "d": "M13 7.5H3v2.1c0 .428 0 .72.019.945.017.219.05.33.09.409a1 1 0 0 0 .437.438c.078.04.19.071.41.09.224.018.516.018.944.018h6.2c.428 0 .72 0 .945-.019.219-.018.331-.05.41-.09a1 1 0 0 0 .436-.437c.04-.078.072-.19.09-.41C13 10.32 13 10.029 13 9.6zm-6.5 2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zM13 6.4c0-.428 0-.72-.019-.945-.018-.219-.05-.331-.09-.41a1 1 0 0 0-.437-.436c-.078-.04-.19-.073-.41-.09a13 13 0 0 0-.944-.02H4.9c-.428 0-.72.001-.945.02-.219.017-.331.05-.41.09a1 1 0 0 0-.436.437c-.04.078-.073.19-.09.409C3 5.68 3 5.972 3 6.4v.1h10zm1 3.2c0 .412 0 .75-.023 1.026-.022.28-.071.54-.195.782a2 2 0 0 1-.874.874c-.242.124-.501.173-.782.196-.275.023-.615.022-1.026.022H4.9c-.411 0-.75 0-1.026-.022-.281-.023-.54-.072-.782-.196a2 2 0 0 1-.874-.874c-.124-.243-.173-.501-.196-.782C2 10.35 2 10.012 2 9.6V6.4c0-.412 0-.75.022-1.026.023-.281.072-.54.196-.782a2 2 0 0 1 .874-.874c.242-.124.501-.173.782-.196C4.149 3.5 4.489 3.5 4.9 3.5h6.2c.411 0 .75 0 1.026.022.281.023.54.072.782.196a2 2 0 0 1 .874.874c.124.242.173.5.195.782C14 5.649 14 5.988 14 6.4z",
-                "clipRule": "evenodd"
-            }
-        ]
-    ],
-    "20": [
-        [
-            "path",
-            {
-                "fill": "currentColor",
-                "fillRule": "evenodd",
-                "d": "M16 9.5H4v1.8c0 .568 0 .965.025 1.273.025.302.071.476.138.607.144.283.374.513.656.657.132.067.306.113.608.137C5.735 14 6.132 14 6.7 14h6.6c.568 0 .965 0 1.273-.026.302-.024.476-.07.608-.137a1.5 1.5 0 0 0 .655-.657c.067-.131.114-.305.139-.607.025-.308.025-.705.025-1.273zM6.7 6c-.568 0-.965 0-1.273.025-.302.025-.476.07-.608.138a1.5 1.5 0 0 0-.655.656c-.067.132-.114.305-.139.608-.022.27-.024.61-.024 1.073h11.998c0-.464-.002-.803-.024-1.073-.025-.303-.071-.476-.138-.608a1.5 1.5 0 0 0-.656-.656c-.132-.067-.306-.113-.608-.138C14.265 6 13.868 6 13.3 6zM17 11.3c0 .551 0 .995-.03 1.354-.03.364-.092.684-.242.98a2.5 2.5 0 0 1-1.093 1.093c-.296.151-.616.214-.98.243-.36.03-.803.03-1.355.03H6.7c-.552 0-.996 0-1.354-.03-.365-.03-.685-.092-.98-.243a2.5 2.5 0 0 1-1.094-1.093c-.15-.296-.213-.616-.243-.98C3 12.296 3 11.851 3 11.3V8.7c0-.552 0-.996.03-1.355.03-.364.092-.684.242-.98a2.5 2.5 0 0 1 1.093-1.093c.296-.15.616-.213.98-.243.36-.03.803-.03 1.355-.03h6.6c.552 0 .996 0 1.354.03.365.03.685.092.98.243a2.5 2.5 0 0 1 1.093 1.093c.151.296.214.616.244.98C17 7.704 17 8.148 17 8.7zm-8 .2a.5.5 0 0 1 0 1H6a.5.5 0 1 1 0-1z",
-                "clipRule": "evenodd"
-            }
-        ]
-    ],
-    "24": [
-        [
-            "path",
-            {
-                "fill": "currentColor",
-                "fillRule": "evenodd",
-                "d": "M20 10.5H4v4.3c0 .568 0 .965.025 1.273.025.302.071.476.138.608.144.282.374.512.656.656.132.067.306.113.608.138.308.025.705.025 1.273.025h10.6c.568 0 .965 0 1.273-.025.302-.025.476-.071.608-.138.282-.144.512-.374.656-.656.067-.132.113-.306.138-.608.025-.308.025-.705.025-1.273zm-9.5 4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1 0-1zM20 9.2c0-.568 0-.965-.025-1.273-.025-.302-.071-.476-.138-.608a1.5 1.5 0 0 0-.656-.656c-.132-.067-.306-.113-.608-.138-.308-.025-.705-.025-1.273-.025H6.7c-.568 0-.965 0-1.273.025-.302.025-.476.071-.608.138a1.5 1.5 0 0 0-.656.656c-.067.132-.113.306-.138.608C4 8.235 4 8.632 4 9.2v.3h16zm1 5.6c0 .552 0 .996-.03 1.354-.03.365-.092.685-.242.98a2.5 2.5 0 0 1-1.093 1.093c-.296.151-.616.214-.98.244-.36.029-.803.029-1.355.029H6.7c-.552 0-.996 0-1.354-.03-.365-.03-.685-.092-.98-.242a2.5 2.5 0 0 1-1.094-1.093c-.15-.296-.213-.616-.243-.98C3 15.794 3 15.351 3 14.8V9.2c0-.552 0-.996.03-1.354.03-.365.092-.685.242-.98.24-.471.623-.854 1.093-1.094.296-.15.616-.213.98-.243.36-.029.803-.029 1.355-.029h10.6c.552 0 .996 0 1.354.03.365.03.685.092.98.242a2.5 2.5 0 0 1 1.093 1.093c.151.296.214.616.244.98.029.36.029.803.029 1.355z",
-                "clipRule": "evenodd"
-            }
-        ]
-    ]
-});
-;
-const __TURBOPACK__default__export__6 = Card;
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/chevron-left.js [app-client] (ecmascript)
 ;
 ;
@@ -1036,7 +998,7 @@ const ChevronLeft = /* @__PURE__ */ createWonderIcon("ChevronLeft", {
     ]
 });
 ;
-const __TURBOPACK__default__export__7 = ChevronLeft;
+const __TURBOPACK__default__export__6 = ChevronLeft;
 __turbopack_context__.s([
     "f",
     0,
@@ -1075,7 +1037,7 @@ const Copy = /* @__PURE__ */ createWonderIcon("Copy", {
     ]
 });
 ;
-const __TURBOPACK__default__export__8 = Copy;
+const __TURBOPACK__default__export__7 = Copy;
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/external-link.js [app-client] (ecmascript)
 ;
 ;
@@ -1109,7 +1071,7 @@ const ExternalLink = /* @__PURE__ */ createWonderIcon("ExternalLink", {
     ]
 });
 ;
-const __TURBOPACK__default__export__9 = ExternalLink;
+const __TURBOPACK__default__export__8 = ExternalLink;
 __turbopack_context__.s([
     "f",
     0,
@@ -1118,193 +1080,78 @@ __turbopack_context__.s([
 var __TURBOPACK__imported__module__71645__2 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__74080__ = __turbopack_context__.i(74080);
 var __TURBOPACK__imported__module__43974__ = __turbopack_context__.i(43974);
-// MERGED MODULE: [project]/src/lib/demo.ts [app-client] (ecmascript)
+// MERGED MODULE: [project]/src/lib/accounts.ts [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__47167__ = /*#__PURE__*/ __turbopack_context__.i(47167);
-/**
- * The app draws its screens with OpenUI Gateway.
- *
- * There are three ways it gets a model, in this order:
- *  1. A proxy (NEXT_PUBLIC_GATEWAY_PROXY, a Cloudflare Worker in front of Gateway): the key lives in the
- *     Worker and never reaches the browser, so anyone who opens the page gets a live screen.
- *  2. A key the visitor pastes with the "modelo" button: it stays in this browser's localStorage and is
- *     sent straight to Gateway, which allows browser calls.
- *  3. With neither, the screens the model already wrote (src/lib/screens.json), so the page still works.
- */ var __TURBOPACK__imported__module__25121__ = __turbopack_context__.i(25121);
+var __TURBOPACK__imported__module__71645__3 = __TURBOPACK__imported__module__71645__;
 "use client";
 ;
-const SCREENS = __TURBOPACK__imported__module__25121__["default"];
-const KEY_STORAGE = "trato.openui.key";
-const GATEWAY = __TURBOPACK__imported__module__47167__["default"].env.NEXT_PUBLIC_GATEWAY ?? "https://api.thesys.dev/v1";
-const PROXY = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
-const MODEL = __TURBOPACK__imported__module__47167__["default"].env.NEXT_PUBLIC_MODEL ?? "google/gemini-3.6-flash-free";
-function hasProxy() {
-    return Boolean(PROXY);
-}
-function storedKey() {
+const CUENTAS = [
+    {
+        id: "demo",
+        nombre: "Cuenta demo",
+        detalle: "Para jurados · ya fondeada en testnet",
+        direccion: "GCOOYPF6UOJVGCKTPJCGMUGZ7RZEMXI2ZKG7ZUB4NRQFQDWAAXZEH572"
+    },
+    {
+        id: "mia",
+        nombre: "Mi cuenta",
+        detalle: "La que uso para probar los tratos",
+        direccion: "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI"
+    }
+];
+const CLAVE = "trato.cuenta";
+const EVENTO = "trato-cuenta";
+function cuentaActual() {
     if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
     ;
-    return window.localStorage.getItem(KEY_STORAGE) ?? "";
+    const id = window.localStorage.getItem(CLAVE);
+    return CUENTAS.find((cuenta)=>cuenta.id === id) ?? null;
 }
-function saveKey(key) {
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    if (key.trim()) window.localStorage.setItem(KEY_STORAGE, key.trim());
-    else window.localStorage.removeItem(KEY_STORAGE);
+function elegirCuenta(id) {
+    window.localStorage.setItem(CLAVE, id);
+    window.dispatchEvent(new Event(EVENTO));
 }
-function normalize(text) {
-    return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function salir() {
+    window.localStorage.removeItem(CLAVE);
+    window.dispatchEvent(new Event(EVENTO));
 }
-function match(question) {
-    const text = normalize(question);
-    let best = SCREENS[0];
-    let bestScore = 0;
-    for (const screen of SCREENS){
-        const score = screen.words.reduce((total, word)=>text.includes(normalize(word)) ? total + 1 : total, 0);
-        if (score > bestScore) {
-            best = screen;
-            bestScore = score;
-        }
-    }
-    return best;
-}
-function fallbackScreen(question) {
-    return [
-        `root = Sheet("Sin modelo conectado", [note, steps, asked], "Demo", "demo")`,
-        `note = Note("Esta pantalla no está entre las de ejemplo: para generarla hace falta el modelo.", "warn")`,
-        `steps = Steps("Conectalo", ["Tocá un ejemplo de arriba, que ya están generados", "O pegá tu key en la cuenta, arriba a la derecha"])`,
-        `asked = Note("Preguntaste: ${question.replace(/["\\]/g, "").slice(0, 90)}", "info")`
-    ].join("\n");
-}
-function endpoint() {
-    return ("TURBOPACK compile-time truthy", 1) ? `${PROXY.replace(/\/+$/, "")}/chat/completions` : "TURBOPACK unreachable";
-}
-function headers() {
-    const base = {
-        "Content-Type": "application/json"
-    };
-    // Behind the proxy the key stays on the server: the browser never sees it.
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    return base;
-}
-function body(question, system, stream) {
-    return JSON.stringify({
-        model: MODEL,
-        temperature: 0.4,
-        stream,
-        messages: [
-            {
-                role: "system",
-                content: system
-            },
-            {
-                role: "user",
-                content: question
-            }
-        ]
-    });
-}
-function readDelta(payload) {
-    try {
-        const json = JSON.parse(payload);
-        return json.choices?.[0]?.delta?.content ?? json.choices?.[0]?.message?.content ?? "";
-    } catch  {
-        return "";
-    }
-}
-async function generateLive(question, system, onDelta) {
-    if (!PROXY && !storedKey()) //TURBOPACK unreachable
-    ;
-    const response = await fetch(endpoint(), {
-        method: "POST",
-        headers: headers(),
-        body: body(question, system, true)
-    });
-    if (!response.ok) {
-        const detail = await response.text();
-        throw new Error(`${response.status}: ${detail.slice(0, 200)}`);
-    }
-    const type = response.headers.get("content-type") ?? "";
-    if (!response.body || !type.includes("text/event-stream")) {
-        const data = await response.json();
-        const full = data.choices?.[0]?.message?.content ?? "";
-        if (full) onDelta?.(full);
-        return full;
-    }
-    const reader = response.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = "";
-    let acc = "";
-    for(;;){
-        const { done, value } = await reader.read();
-        if (done) break;
-        buffer += decoder.decode(value, {
-            stream: true
-        });
-        let newline = buffer.indexOf("\n");
-        while(newline >= 0){
-            const line = buffer.slice(0, newline).trim();
-            buffer = buffer.slice(newline + 1);
-            if (line.startsWith("data:")) {
-                const payload = line.slice(5).trim();
-                if (payload && payload !== "[DONE]") {
-                    const delta = readDelta(payload);
-                    if (delta) {
-                        acc += delta;
-                        onDelta?.(acc);
-                    }
-                }
-            }
-            newline = buffer.indexOf("\n");
-        }
-    }
-    return acc;
-}
-async function play(text, onChunk) {
-    let index = 0;
-    let acc = "";
-    while(index < text.length){
-        const step = 16 + Math.floor(Math.random() * 26);
-        acc += text.slice(index, index + step);
-        index += step;
-        onChunk(acc);
-        await new Promise((resolve)=>setTimeout(resolve, 12));
-    }
+function useCuenta() {
+    const [cuenta, setCuenta] = (0, __TURBOPACK__imported__module__71645__3["useState"])(null);
+    (0, __TURBOPACK__imported__module__71645__3["useEffect"])(()=>{
+        setCuenta(cuentaActual());
+        const cambia = ()=>setCuenta(cuentaActual());
+        window.addEventListener(EVENTO, cambia);
+        return ()=>window.removeEventListener(EVENTO, cambia);
+    }, []);
+    return cuenta;
 }
 __turbopack_context__.s([
-    "G",
+    "H",
     0,
-    fallbackScreen,
-    "K",
+    CUENTAS,
+    "a",
     0,
-    generateLive,
-    "d",
+    elegirCuenta,
+    "c",
     0,
-    hasProxy,
-    "j",
+    salir,
+    "s",
     0,
-    saveKey,
-    "l",
+    cuentaActual,
+    "z",
     0,
-    match,
-    "m",
-    0,
-    MODEL,
-    "t",
-    0,
-    play,
-    "x",
-    0,
-    storedKey
-], 80246);
+    useCuenta
+], 1502);
+// MERGED MODULE: [project]/src/lib/use-saldo.ts [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__71645__4 = __TURBOPACK__imported__module__71645__;
 // MERGED MODULE: [project]/src/lib/trato.ts [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__47167__1 = __TURBOPACK__imported__module__47167__;
+var __TURBOPACK__imported__module__47167__ = /*#__PURE__*/ __turbopack_context__.i(47167);
 var __TURBOPACK__imported__module__13172__ = __turbopack_context__.i(13172);
 ;
-const CONTRACT_ID = __TURBOPACK__imported__module__47167__1["default"].env.TRATO_CONTRACT_ID ?? "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E";
-const RPC_URL = __TURBOPACK__imported__module__47167__1["default"].env.STELLAR_RPC_URL ?? "https://soroban-testnet.stellar.org";
+const CONTRACT_ID = __TURBOPACK__imported__module__47167__["default"].env.TRATO_CONTRACT_ID ?? "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E";
+const RPC_URL = __TURBOPACK__imported__module__47167__["default"].env.STELLAR_RPC_URL ?? "https://soroban-testnet.stellar.org";
 // Any existing account works as the simulation source: nothing is signed.
 const READ_SOURCE = "GA5FZOIFXWIQJXAZBVHPJGQEZNXEQWIW6DB632RLAMPTBFV3Q6PWOLO3";
 const EXPLORER_CONTRACT = `https://stellar.expert/explorer/testnet/contract/${CONTRACT_ID}`;
@@ -1377,6 +1224,25 @@ async function readToken() {
         address,
         symbol,
         decimals
+    };
+}
+async function readBalance(address) {
+    const token = await readToken();
+    const server = new __TURBOPACK__imported__module__13172__["rpc"].Server(RPC_URL);
+    const account = new __TURBOPACK__imported__module__13172__["Account"](READ_SOURCE, "0");
+    const tx = new __TURBOPACK__imported__module__13172__["TransactionBuilder"](account, {
+        fee: "1000000",
+        networkPassphrase: __TURBOPACK__imported__module__13172__["Networks"].TESTNET
+    }).addOperation(new __TURBOPACK__imported__module__13172__["Contract"](token.address).call("balance", new __TURBOPACK__imported__module__13172__["Address"](address).toScVal())).setTimeout(30).build();
+    const sim = await server.simulateTransaction(tx);
+    if ("error" in sim && sim.error) throw new Error(String(sim.error));
+    const retval = sim.result?.retval;
+    if (!retval) throw new Error("el token no devolvió saldo");
+    const bruto = BigInt(String(__TURBOPACK__imported__module__13172__["scValToNative"](retval)));
+    return {
+        monto: Number(bruto) / 10 ** token.decimals,
+        simbolo: token.symbol,
+        bruto: bruto.toString()
     };
 }
 const TIPOS = {
@@ -1514,6 +1380,9 @@ __turbopack_context__.s([
     "L",
     0,
     readDelivery,
+    "O",
+    0,
+    readBalance,
     "_",
     0,
     EXPLORER_CONTRACT,
@@ -1527,6 +1396,244 @@ __turbopack_context__.s([
 "use client";
 ;
 ;
+function useSaldo(direccion) {
+    const [saldo, setSaldo] = (0, __TURBOPACK__imported__module__71645__4["useState"])({
+        monto: null,
+        simbolo: "",
+        estado: "cargando"
+    });
+    (0, __TURBOPACK__imported__module__71645__4["useEffect"])(()=>{
+        if (!direccion) return;
+        let vivo = true;
+        setSaldo((previo)=>({
+                ...previo,
+                estado: "cargando"
+            }));
+        readBalance(direccion).then((info)=>{
+            if (vivo) setSaldo({
+                monto: info.monto,
+                simbolo: info.simbolo,
+                estado: "listo"
+            });
+        }).catch(()=>{
+            if (vivo) setSaldo({
+                monto: null,
+                simbolo: "",
+                estado: "error"
+            });
+        });
+        return ()=>{
+            vivo = false;
+        };
+    }, [
+        direccion
+    ]);
+    return saldo;
+}
+__turbopack_context__.s([
+    "f",
+    0,
+    useSaldo
+], 81266);
+// MERGED MODULE: [project]/src/lib/demo.ts [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__47167__1 = __TURBOPACK__imported__module__47167__;
+/**
+ * The app draws its screens with OpenUI Gateway.
+ *
+ * There are three ways it gets a model, in this order:
+ *  1. A proxy (NEXT_PUBLIC_GATEWAY_PROXY, a Cloudflare Worker in front of Gateway): the key lives in the
+ *     Worker and never reaches the browser, so anyone who opens the page gets a live screen.
+ *  2. A key the visitor pastes with the "modelo" button: it stays in this browser's localStorage and is
+ *     sent straight to Gateway, which allows browser calls.
+ *  3. With neither, the screens the model already wrote (src/lib/screens.json), so the page still works.
+ */ var __TURBOPACK__imported__module__25121__ = __turbopack_context__.i(25121);
+"use client";
+;
+const SCREENS = __TURBOPACK__imported__module__25121__["default"];
+const KEY_STORAGE = "trato.openui.key";
+const GATEWAY = __TURBOPACK__imported__module__47167__1["default"].env.NEXT_PUBLIC_GATEWAY ?? "https://api.thesys.dev/v1";
+const PROXY = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+const MODEL = __TURBOPACK__imported__module__47167__1["default"].env.NEXT_PUBLIC_MODEL ?? "google/gemini-3.6-flash-free";
+function hasProxy() {
+    return Boolean(PROXY);
+}
+function storedKey() {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    return window.localStorage.getItem(KEY_STORAGE) ?? "";
+}
+function saveKey(key) {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    if (key.trim()) window.localStorage.setItem(KEY_STORAGE, key.trim());
+    else window.localStorage.removeItem(KEY_STORAGE);
+}
+function normalize(text) {
+    return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+function match(question) {
+    const text = normalize(question);
+    let best = SCREENS[0];
+    let bestScore = 0;
+    for (const screen of SCREENS){
+        const score = screen.words.reduce((total, word)=>text.includes(normalize(word)) ? total + 1 : total, 0);
+        if (score > bestScore) {
+            best = screen;
+            bestScore = score;
+        }
+    }
+    return best;
+}
+function fallbackScreen(question) {
+    return [
+        `root = Sheet("Sin modelo conectado", [note, steps, asked], "Demo", "demo")`,
+        `note = Note("Esta pantalla no está entre las de ejemplo: para generarla hace falta el modelo.", "warn")`,
+        `steps = Steps("Conectalo", ["Tocá un ejemplo de arriba, que ya están generados", "O pegá tu key en la cuenta, arriba a la derecha"])`,
+        `asked = Note("Preguntaste: ${question.replace(/["\\]/g, "").slice(0, 90)}", "info")`
+    ].join("\n");
+}
+function endpoint() {
+    return ("TURBOPACK compile-time truthy", 1) ? `${PROXY.replace(/\/+$/, "")}/chat/completions` : "TURBOPACK unreachable";
+}
+function headers() {
+    const base = {
+        "Content-Type": "application/json"
+    };
+    // Behind the proxy the key stays on the server: the browser never sees it.
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    return base;
+}
+function body(question, system, stream) {
+    return JSON.stringify({
+        model: MODEL,
+        temperature: 0.4,
+        stream,
+        messages: [
+            {
+                role: "system",
+                content: system
+            },
+            {
+                role: "user",
+                content: question
+            }
+        ]
+    });
+}
+function readDelta(payload) {
+    try {
+        const json = JSON.parse(payload);
+        return json.choices?.[0]?.delta?.content ?? json.choices?.[0]?.message?.content ?? "";
+    } catch  {
+        return "";
+    }
+}
+async function generateLive(question, system, onDelta) {
+    if (!PROXY && !storedKey()) //TURBOPACK unreachable
+    ;
+    // Un corte de red en el primer intento no debería costar la pantalla: se reintenta una vez.
+    // (Si el worker rechaza el origen, el navegador también lo reporta como error de red.)
+    async function pedir() {
+        try {
+            return await fetch(endpoint(), {
+                method: "POST",
+                headers: headers(),
+                body: body(question, system, true)
+            });
+        } catch (error) {
+            await new Promise((listo)=>setTimeout(listo, 700));
+            return fetch(endpoint(), {
+                method: "POST",
+                headers: headers(),
+                body: body(question, system, true)
+            });
+        }
+    }
+    const response = await pedir();
+    if (!response.ok) {
+        const detail = await response.text();
+        throw new Error(`${response.status}: ${detail.slice(0, 200)}`);
+    }
+    const type = response.headers.get("content-type") ?? "";
+    if (!response.body || !type.includes("text/event-stream")) {
+        const data = await response.json();
+        const full = data.choices?.[0]?.message?.content ?? "";
+        if (full) onDelta?.(full);
+        return full;
+    }
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    let acc = "";
+    for(;;){
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, {
+            stream: true
+        });
+        let newline = buffer.indexOf("\n");
+        while(newline >= 0){
+            const line = buffer.slice(0, newline).trim();
+            buffer = buffer.slice(newline + 1);
+            if (line.startsWith("data:")) {
+                const payload = line.slice(5).trim();
+                if (payload && payload !== "[DONE]") {
+                    const delta = readDelta(payload);
+                    if (delta) {
+                        acc += delta;
+                        onDelta?.(acc);
+                    }
+                }
+            }
+            newline = buffer.indexOf("\n");
+        }
+    }
+    return acc;
+}
+async function play(text, onChunk) {
+    let index = 0;
+    let acc = "";
+    while(index < text.length){
+        const step = 16 + Math.floor(Math.random() * 26);
+        acc += text.slice(index, index + step);
+        index += step;
+        onChunk(acc);
+        await new Promise((resolve)=>setTimeout(resolve, 12));
+    }
+}
+__turbopack_context__.s([
+    "G",
+    0,
+    fallbackScreen,
+    "K",
+    0,
+    generateLive,
+    "d",
+    0,
+    hasProxy,
+    "j",
+    0,
+    saveKey,
+    "l",
+    0,
+    match,
+    "m",
+    0,
+    MODEL,
+    "t",
+    0,
+    play,
+    "x",
+    0,
+    storedKey
+], 80246);
+"use client";
+;
+;
+;
+;
 ;
 ;
 ;
@@ -1535,6 +1642,8 @@ __turbopack_context__.s([
 const REPO = "https://github.com/rfacuuu/trato";
 function Account1({ onClose }) {
     const proxy = hasProxy();
+    const cuenta = useCuenta();
+    const { monto, simbolo, estado } = useSaldo(cuenta?.direccion);
     const [draft, setDraft] = (0, __TURBOPACK__imported__module__71645__2["useState"])("");
     const [saved, setSaved] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
     const [open, setOpen] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
@@ -1571,11 +1680,16 @@ function Account1({ onClose }) {
             alive = false;
         };
     }, []);
-    function salir() {
+    function salir1() {
         saveKey("");
+        salir();
         const base = ("TURBOPACK compile-time value", "/trato/app") ?? "";
         window.location.href = `${base}/`;
     }
+    const saldoTexto = estado === "error" ? "sin datos" : monto === null ? "—" : `${monto.toLocaleString("es-AR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    })} ${simbolo}`;
     if (!montado) return null;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__74080__["createPortal"])(/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
         className: "sheet-backdrop",
@@ -1619,15 +1733,15 @@ function Account1({ onClose }) {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
                             className: "sheet-k",
-                            children: "Wallet"
+                            children: "Cuenta"
                         }),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
                             className: "sheet-v row-mark",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(Card, {
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__43974__["_"], {
                                     size: 16
                                 }),
-                                "no conectada"
+                                cuenta ? cuenta.nombre : "sin cuenta"
                             ]
                         })
                     ]
@@ -1637,22 +1751,67 @@ function Account1({ onClose }) {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
                             className: "sheet-k",
-                            children: "Moneda"
+                            children: "Dirección"
                         }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
-                            className: "sheet-v row-mark",
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("button", {
+                            className: "sheet-v mono copy-row",
+                            onClick: ()=>void navigator.clipboard.writeText(cuenta?.direccion ?? ""),
                             children: [
-                                moneda === "USDC" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__43974__["H"], {
-                                    size: 16
-                                }) : null,
-                                moneda
+                                cuenta ? `${cuenta.direccion.slice(0, 6)}…${cuenta.direccion.slice(-6)}` : "—",
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(Copy, {
+                                    size: 14
+                                })
                             ]
                         })
                     ]
                 }),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                    className: "sheet-row",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                            className: "sheet-k",
+                            children: "Saldo"
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
+                            className: "sheet-v row-mark",
+                            children: [
+                                simbolo === "USDC" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__43974__["H"], {
+                                    size: 16
+                                }) : null,
+                                saldoTexto
+                            ]
+                        })
+                    ]
+                }),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                    className: "sheet-row",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                            className: "sheet-k",
+                            children: "Red"
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
+                            className: "sheet-v row-mark",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__43974__["_"], {
+                                    size: 16
+                                }),
+                                "Stellar testnet"
+                            ]
+                        })
+                    ]
+                }),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
+                    className: "cuenta-cambiar",
+                    children: CUENTAS.map((opcion)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
+                            className: opcion.id === cuenta?.id ? "cuenta-op on" : "cuenta-op",
+                            onClick: ()=>elegirCuenta(opcion.id),
+                            children: opcion.nombre
+                        }, opcion.id))
+                }),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
                     className: "profile-out",
-                    onClick: salir,
+                    onClick: salir1,
                     children: "Salir"
                 }),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("button", {
@@ -1954,7 +2113,7 @@ __turbopack_context__.s([
 ], 73761);
 // MERGED MODULE: [project]/src/lib/demo-store.ts [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__71645__3 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__5 = __TURBOPACK__imported__module__71645__;
 "use client";
 ;
 const KEY = "trato.demo.v3";
@@ -2105,7 +2264,7 @@ function commit(next) {
     subs.forEach((notify)=>notify());
 }
 function useDemo() {
-    return (0, __TURBOPACK__imported__module__71645__3["useSyncExternalStore"])((notify)=>{
+    return (0, __TURBOPACK__imported__module__71645__5["useSyncExternalStore"])((notify)=>{
         subs.add(notify);
         return ()=>subs.delete(notify);
     }, current, ()=>SEMILLA);
