@@ -7,6 +7,7 @@
  *
  *   POST /chat/completions        ->  https://api.thesys.dev/v1/chat/completions        (OpenUI Gateway)
  *   POST /nexus/chat/completions  ->  https://api.fireworks.ai/inference/v1/chat/completions  (Fireworks Nexus)
+ *   POST /sign                    ->  firma una transacción de Trato con la cuenta de la sesión
  *
  * What it enforces: an Origin allowlist, a JSON body cap, a model allowlist, a max_tokens cap and a
  * small per-IP rate limit. Streaming responses are passed through untouched, so the app still
@@ -37,6 +38,281 @@ const MAX_CONTENT_CHARS = 24000;
 const MAX_TOKENS_CAP = 2000;
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 20;
+
+// ---------- POST /sign: la cuenta firma del lado del servidor ----------
+//
+// La app es estática y la llave no puede vivir en el navegador. Entonces la app arma y prepara la
+// transacción (simulación incluida) y manda el XDR sin firmar; este endpoint lo revisa, lo firma con
+// la cuenta de la sesión y devuelve la firma. La app la pega al sobre y la manda a Soroban.
+//
+// Qué se revisa antes de firmar, porque firmar es lo único que no se puede deshacer:
+//   - que sea una transacción común (envelope tipo 2) y que venga sin firmar;
+//   - que tenga una sola operación, y que sea invocar el contrato de Trato con create_delivery;
+//   - que el dueño de la transacción sea la cuenta que se pidió firmar (se comprueba verificando la
+//     firma contra la clave pública que trae la propia transacción).
+// La red no se puede confundir: la firma se calcula sobre el network id de testnet, así que una
+// transacción de mainnet no valida en ningún lado.
+
+const TRATO_CONTRACT = "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E";
+const STELLAR_TESTNET = "Test SDF Network ; September 2015";
+const MAX_XDR_BYTES = 16 * 1024;
+const MAX_SIGNED_PER_DAY = 25;
+
+/** La cuenta de la sesión elige el secreto: no hay forma de pedir otra llave. */
+const CUENTAS = {
+  demo: "STELLAR_SECRET_DEMO",
+  mia: "STELLAR_SECRET_MIA",
+};
+
+/** Tope diario por isolate: el sitio es público y esa cuenta paga la comisión de cada entrega. */
+let firmadas = { dia: "", cuantas: 0 };
+
+const BASE32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+
+function base32(texto) {
+  let bits = 0;
+  let valor = 0;
+  const salida = [];
+  for (const letra of String(texto).replace(/=+$/, "")) {
+    const indice = BASE32.indexOf(letra.toUpperCase());
+    if (indice < 0) throw new Error("dirección de Stellar inválida");
+    valor = (valor << 5) | indice;
+    bits += 5;
+    if (bits >= 8) {
+      salida.push((valor >>> (bits - 8)) & 0xff);
+      bits -= 8;
+    }
+  }
+  return new Uint8Array(salida);
+}
+
+function crc16(bytes) {
+  let crc = 0;
+  for (const byte of bytes) {
+    crc ^= byte << 8;
+    for (let bit = 0; bit < 8; bit += 1) {
+      crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
+    }
+  }
+  return crc;
+}
+
+/** "C..." o "G..." -> los 32 bytes que van adentro de la transacción. */
+function claveDeDireccion(direccion) {
+  const crudo = base32(direccion);
+  if (crudo.length !== 35) throw new Error("dirección de Stellar inválida");
+  const cuerpo = crudo.slice(0, 33);
+  const control = crudo[33] | (crudo[34] << 8);
+  if (crc16(cuerpo) !== control) throw new Error("dirección de Stellar inválida");
+  return cuerpo.slice(1);
+}
+
+function bytesDeBase64(texto) {
+  const binario = atob(String(texto));
+  const bytes = new Uint8Array(binario.length);
+  for (let i = 0; i < binario.length; i += 1) bytes[i] = binario.charCodeAt(i);
+  return bytes;
+}
+
+function base64DeBytes(bytes) {
+  let binario = "";
+  for (const byte of bytes) binario += String.fromCharCode(byte);
+  return btoa(binario);
+}
+
+function hexDeBytes(bytes) {
+  return Array.from(bytes)
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function iguales(a, b) {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) return false;
+  return true;
+}
+
+/** Lector XDR mínimo: lo justo para llegar a la operación sin interpretar los argumentos. */
+function lectorXdr(bytes) {
+  let posicion = 0;
+  const u32 = () => {
+    if (posicion + 4 > bytes.length) throw new Error("transacción incompleta");
+    const valor = (bytes[posicion] << 24) | (bytes[posicion + 1] << 16) | (bytes[posicion + 2] << 8) | bytes[posicion + 3];
+    posicion += 4;
+    return valor >>> 0;
+  };
+  const saltar = (cuantos) => {
+    if (posicion + cuantos > bytes.length) throw new Error("transacción incompleta");
+    posicion += cuantos;
+  };
+  const opaco = (cuantos) => {
+    if (posicion + cuantos > bytes.length) throw new Error("transacción incompleta");
+    const trozo = bytes.slice(posicion, posicion + cuantos);
+    posicion += cuantos;
+    return trozo;
+  };
+  const cadena = () => {
+    const largo = u32();
+    const trozo = opaco(largo);
+    saltar((4 - (largo % 4)) % 4);
+    return trozo;
+  };
+  const cuenta = () => {
+    const tipo = u32();
+    if (tipo === 0) return opaco(32);
+    if (tipo === 256) {
+      const clave = opaco(32);
+      saltar(8);
+      return clave;
+    }
+    throw new Error("la cuenta de origen no es una cuenta simple");
+  };
+  return { u32, saltar, opaco, cadena, cuenta };
+}
+
+/** Devuelve el dueño, el contrato invocado y el nombre de la función de la única operación. */
+function leerTransaccion(bytes) {
+  const l = lectorXdr(bytes);
+  if (l.u32() !== 2) throw new Error("no es una transacción común");
+  const origen = l.cuenta();
+  l.u32(); // comisión
+  l.saltar(8); // secuencia
+  const condiciones = l.u32();
+  if (condiciones === 1) l.saltar(16);
+  else if (condiciones === 2) l.saltar(8);
+  else if (condiciones === 3) l.saltar(8);
+  else if (condiciones === 4) l.saltar(8);
+  else if (condiciones === 5) l.saltar(4);
+  else if (condiciones === 6) {
+    if (l.u32()) l.saltar(16);
+    if (l.u32()) l.saltar(8);
+    if (l.u32()) l.saltar(8);
+    l.saltar(8);
+    l.saltar(4);
+    const extras = l.u32();
+    for (let i = 0; i < extras; i += 1) {
+      const tipo = l.u32();
+      l.saltar(32);
+      if (tipo === 3) l.cadena();
+    }
+  } else if (condiciones !== 0) throw new Error("condiciones de la transacción inválidas");
+
+  const memo = l.u32();
+  if (memo === 1) l.cadena();
+  else if (memo === 2) l.saltar(8);
+  else if (memo === 3 || memo === 4) l.saltar(32);
+  else if (memo !== 0) throw new Error("memo inválido");
+
+  const operaciones = l.u32();
+  if (operaciones !== 1) throw new Error("la transacción tiene que tener una sola operación");
+  if (l.u32()) l.cuenta(); // el origen de la operación, si lo trae
+  if (l.u32() !== 24) throw new Error("la operación no invoca un contrato");
+  if (l.u32() !== 0) throw new Error("la operación no invoca un contrato existente");
+  // SCAddress es una unión: 1 es contrato y atrás viene el id de 32 bytes.
+  if (l.u32() !== 1) throw new Error("la operación no invoca un contrato existente");
+  const contrato = l.opaco(32);
+  const funcion = new TextDecoder().decode(l.cadena());
+  return { origen, contrato, funcion };
+}
+
+/** El hash que se firma: network id + tipo de sobre + la transacción, sin la lista de firmas. */
+async function hashDeFirma(bytes) {
+  if (bytes.length < 12) throw new Error("transacción incompleta");
+  const cola = bytes.slice(bytes.length - 4);
+  if (cola[0] || cola[1] || cola[2] || cola[3]) throw new Error("la transacción ya viene firmada");
+  const cuerpo = bytes.slice(4, bytes.length - 4);
+  const red = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(STELLAR_TESTNET)));
+  const datos = new Uint8Array(red.length + 4 + cuerpo.length);
+  datos.set(red, 0);
+  datos.set([0, 0, 0, 2], red.length);
+  datos.set(cuerpo, red.length + 4);
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", datos));
+}
+
+/** Ed25519 en WebCrypto pide la llave privada en PKCS#8: 16 bytes de encabezado y la semilla. */
+async function firmarConSecreto(hash, secreto) {
+  const crudo = base32(secreto);
+  if (crudo.length !== 35) throw new Error("la llave de esa cuenta no es válida");
+  const semilla = crudo.slice(1, 33);
+  const pkcs8 = new Uint8Array([
+    0x30, 0x2e, 0x02, 0x01, 0x00, 0x30, 0x05, 0x06, 0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20, ...semilla,
+  ]);
+  const llave = await crypto.subtle.importKey("pkcs8", pkcs8, { name: "Ed25519" }, false, ["sign"]);
+  return new Uint8Array(await crypto.subtle.sign({ name: "Ed25519" }, llave, hash));
+}
+
+/** La firma tiene que corresponder a la cuenta que trae la transacción: si no, no sirve. */
+async function firmaEsDeLaCuenta(hash, firma, clavePublica) {
+  const llave = await crypto.subtle.importKey("raw", clavePublica, { name: "Ed25519" }, false, ["verify"]);
+  return crypto.subtle.verify({ name: "Ed25519" }, llave, firma, hash);
+}
+
+async function firmarTransaccion(request, env, origin, allowed) {
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  if (limited(ip)) return fail(429, "too many requests, wait a minute", origin, allowed);
+
+  const raw = await request.text();
+  if (raw.length > MAX_XDR_BYTES) return fail(413, "body too large", origin, allowed);
+
+  let payload;
+  try {
+    payload = JSON.parse(raw);
+  } catch {
+    return fail(400, "body is not JSON", origin, allowed);
+  }
+
+  const cuenta = String(payload.cuenta ?? "");
+  if (!CUENTAS[cuenta]) return fail(400, "unknown account", origin, allowed);
+  const secreto = env[CUENTAS[cuenta]];
+  if (!secreto) return fail(500, `${CUENTAS[cuenta]} is not set`, origin, allowed);
+  if (typeof payload.xdr !== "string" || !payload.xdr) return fail(400, "missing xdr", origin, allowed);
+
+  let bytes;
+  try {
+    bytes = bytesDeBase64(payload.xdr);
+  } catch {
+    return fail(400, "xdr is not base64", origin, allowed);
+  }
+
+  let transaccion;
+  try {
+    transaccion = leerTransaccion(bytes);
+  } catch (error) {
+    return fail(400, error.message, origin, allowed);
+  }
+
+  if (!iguales(transaccion.contrato, claveDeDireccion(TRATO_CONTRACT))) {
+    return fail(400, "that transaction does not call the Trato contract", origin, allowed);
+  }
+  if (transaccion.funcion !== "create_delivery") {
+    return fail(400, "that transaction does not create a delivery", origin, allowed);
+  }
+
+  const hoy = new Date().toISOString().slice(0, 10);
+  if (firmadas.dia !== hoy) firmadas = { dia: hoy, cuantas: 0 };
+  if (firmadas.cuantas >= MAX_SIGNED_PER_DAY) {
+    return fail(429, "the daily limit of signed deliveries was reached", origin, allowed);
+  }
+
+  let hash;
+  let firma;
+  try {
+    hash = await hashDeFirma(bytes);
+    firma = await firmarConSecreto(hash, secreto);
+  } catch (error) {
+    return fail(400, error.message, origin, allowed);
+  }
+
+  if (!(await firmaEsDeLaCuenta(hash, firma, transaccion.origen))) {
+    return fail(403, "that account does not sign for this session", origin, allowed);
+  }
+
+  firmadas.cuantas += 1;
+  return new Response(JSON.stringify({ signature: base64DeBytes(firma), hash: hexDeBytes(hash) }), {
+    status: 200,
+    headers: { ...cors(origin, allowed), "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+}
 
 /** Per-isolate counters: a best-effort limit, not a global quota. */
 const hits = new Map();
@@ -86,12 +362,14 @@ export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") ?? "";
     const allowed = list(env.ALLOWED_ORIGINS, ["https://rfacuuu.github.io"]);
-    const provider = PROVIDERS[new URL(request.url).pathname];
+    const ruta = new URL(request.url).pathname;
+    const provider = PROVIDERS[ruta];
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors(origin, allowed) });
     }
     if (request.method !== "POST") return fail(405, "only POST", origin, allowed);
+    if (ruta === "/sign") return firmarTransaccion(request, env, origin, allowed);
     if (!provider) return fail(404, "unknown route", origin, allowed);
 
     const key = env[provider.secret];

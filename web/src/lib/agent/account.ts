@@ -1,65 +1,58 @@
 "use client";
 
 /**
- * La cuenta de Trato: una cuenta de Stellar testnet que vive en este navegador.
+ * La cuenta con la que se firma es la de la sesión, y la firma la hace el worker.
  *
- * El sitio es estático, así que no hay servidor que firme. La entrega la firma la cuenta de la
- * persona, que se crea la primera vez que el agente la necesita y se financia con el friendbot de
- * testnet. Acá solo se firma en testnet: mainnet no está en juego.
+ * El sitio es estático: si la llave estuviera acá, cualquiera la leería en el bundle. Así que la app
+ * arma la transacción, la deja preparada y manda el XDR sin firmar al worker, que revisa que sea una
+ * creación de entrega del contrato de Trato y la firma con la cuenta que la persona eligió al entrar.
+ * La app nunca ve una llave.
  */
 
 import * as StellarSdk from "@stellar/stellar-sdk";
 
-const STORAGE = "trato.account.secret";
-const HORIZON = "https://horizon-testnet.stellar.org";
+import { cuentaActual, type Cuenta } from "@/lib/accounts";
 
-export type Cuenta = { publicKey: string; secret: string };
+const PROXY = process.env.NEXT_PUBLIC_GATEWAY_PROXY ?? "";
 
-function pareceSecreto(secret: string): boolean {
-  return /^S[A-Z2-7]{55}$/.test(secret);
+export function cuentaDeLaSesion(): Cuenta | null {
+  return cuentaActual();
 }
 
-export function cuentaGuardada(): Cuenta | null {
-  if (typeof window === "undefined") return null;
-  const secret = window.localStorage.getItem(STORAGE) ?? "";
-  if (!pareceSecreto(secret)) return null;
+function mensajeDeError(status: number, detalle?: string): string {
+  if (status === 429 && /daily/i.test(detalle ?? "")) {
+    return "Se llegó al tope de entregas firmadas por hoy. La entrega no se creó; probá mañana.";
+  }
+  if (status === 429) return "Hubo muchos intentos seguidos. Esperá un minuto y volvé a probar.";
+  if (status === 403) return "La cuenta de la sesión no es la que firma. Volvé a entrar y probá de nuevo.";
+  if (status === 400) return `El servidor no aceptó la transacción${detalle ? `: ${detalle}` : ""}.`;
+  if (status === 500) return "El servidor que firma no tiene la llave de esa cuenta.";
+  return `No pude firmar la transacción (${status}).`;
+}
+
+/** Manda el XDR preparado y recibe la firma de la cuenta de la sesión. */
+export async function firmarEnElWorker(xdr: string, cuenta: string): Promise<string> {
+  if (!PROXY) throw new Error("Falta el servidor que firma: la app no tiene configurado el worker.");
+  let respuesta: Response;
   try {
-    return { secret, publicKey: StellarSdk.Keypair.fromSecret(secret).publicKey() };
+    respuesta = await fetch(`${PROXY.replace(/\/+$/, "")}/sign`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ xdr, cuenta }),
+    });
   } catch {
-    return null;
+    throw new Error("No pude hablar con el servidor que firma. La entrega no se creó.");
   }
+  const cuerpo = (await respuesta.json().catch(() => ({}))) as { signature?: string; error?: { message?: string } };
+  if (!respuesta.ok || !cuerpo.signature) {
+    throw new Error(mensajeDeError(respuesta.status, cuerpo.error?.message));
+  }
+  return cuerpo.signature;
 }
 
-/** La cuenta de esta persona. Si todavía no tiene, se crea acá y queda guardada en el navegador. */
-export function cuenta(): Cuenta {
-  const guardada = cuentaGuardada();
-  if (guardada) return guardada;
-  const par = StellarSdk.Keypair.random();
-  if (typeof window !== "undefined") window.localStorage.setItem(STORAGE, par.secret());
-  return { secret: par.secret(), publicKey: par.publicKey() };
-}
-
-export async function existeEnRed(publicKey: string): Promise<boolean> {
-  try {
-    await new StellarSdk.Horizon.Server(HORIZON).loadAccount(publicKey);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-/** Deja la cuenta lista para firmar: si todavía no existe en testnet, la financia el friendbot. */
-export async function prepararCuenta(publicKey: string): Promise<{ lista: boolean; nota?: string }> {
-  if (await existeEnRed(publicKey)) return { lista: true };
-  try {
-    const respuesta = await fetch(`https://friendbot.stellar.org?addr=${encodeURIComponent(publicKey)}`);
-    if (!respuesta.ok) return { lista: false, nota: `el friendbot respondió ${respuesta.status}` };
-  } catch (error) {
-    return { lista: false, nota: error instanceof Error ? error.message : String(error) };
-  }
-  for (let intento = 0; intento < 8; intento += 1) {
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-    if (await existeEnRed(publicKey)) return { lista: true };
-  }
-  return { lista: false, nota: "la cuenta se financió pero la red todavía no la ve" };
+/** Pega la firma al sobre y devuelve el XDR listo para mandar a la red. */
+export function sobreFirmado(xdr: string, firma: string, direccion: string): string {
+  const transaccion = StellarSdk.TransactionBuilder.fromXDR(xdr, StellarSdk.Networks.TESTNET);
+  transaccion.addSignature(direccion, firma);
+  return transaccion.toXDR();
 }

@@ -12,7 +12,7 @@ import * as StellarSdk from "@stellar/stellar-sdk";
 import { Client } from "@stellar/stellar-sdk/contract";
 
 import { CONTRACT_ID, readActividad, readDelivery, readToken, type DeliveryView } from "@/lib/trato";
-import { cuenta, prepararCuenta } from "@/lib/agent/account";
+import { cuentaDeLaSesion, firmarEnElWorker, sobreFirmado } from "@/lib/agent/account";
 
 const RPC_URL = "https://soroban-testnet.stellar.org";
 const DECIMALES = 10_000_000n;
@@ -248,23 +248,18 @@ export async function crearEntrega(borrador: Borrador): Promise<EntregaCreada> {
   if (borrador.faltan.length) {
     throw new Error(`Todavía falta la cuenta para cobrar de: ${borrador.faltan.join(", ")}.`);
   }
-  const propia = cuenta();
-  const preparada = await prepararCuenta(propia.publicKey);
-  if (!preparada.lista) {
-    throw new Error(`No pude preparar la cuenta que firma (${preparada.nota ?? "sin detalle"}). Probá de nuevo en un momento.`);
-  }
-
-  const firmante = StellarSdk.Keypair.fromSecret(propia.secret);
+  const sesion = cuentaDeLaSesion();
+  if (!sesion) throw new Error("Entrá a Trato con una cuenta para poder firmar la entrega.");
   let enviada;
   try {
     const cliente = (await Client.from({
       contractId: CONTRACT_ID,
       networkPassphrase: StellarSdk.Networks.TESTNET,
       rpcUrl: RPC_URL,
-      publicKey: firmante.publicKey(),
+      publicKey: sesion.direccion,
     })) as unknown as ClienteTrato;
     const transaccion = await cliente.create_delivery({
-      owner: firmante.publicKey(),
+      owner: sesion.direccion,
       price: BigInt(borrador.precio_stroops),
       splits: borrador.partes.map((parte) => ({ collaborator: parte.cuenta as string, bps: parte.bps })),
       metadata_hash: bytesDelTitulo(borrador.titulo),
@@ -272,11 +267,11 @@ export async function crearEntrega(borrador: Borrador): Promise<EntregaCreada> {
     if (transaccion.simulation && transaccion.simulation.error) {
       throw new Error(`La simulación del contrato falló: ${JSON.stringify(transaccion.simulation.error).slice(0, 240)}`);
     }
+    // La llave no está en el navegador: el XDR preparado va al worker y vuelve firmado.
     enviada = await transaccion.signAndSend({
       signTransaction: async (xdr: string) => {
-        const armada = StellarSdk.TransactionBuilder.fromXDR(xdr, StellarSdk.Networks.TESTNET);
-        armada.sign(firmante);
-        return { signedTxXdr: armada.toXDR(), signerAddress: firmante.publicKey() };
+        const firma = await firmarEnElWorker(xdr, sesion.id);
+        return { signedTxXdr: sobreFirmado(xdr, firma, sesion.direccion), signerAddress: sesion.direccion };
       },
     });
   } catch (error) {
@@ -364,8 +359,12 @@ export async function ejecutarHerramienta(
   try {
     switch (nombre) {
       case "mi_cuenta": {
-        const propia = cuenta();
-        return { ok: true, datos: { cuenta: propia.publicKey, red: "Stellar testnet", contrato: CONTRACT_ID } };
+        const sesion = cuentaDeLaSesion();
+        if (!sesion) return { ok: false, error: "Todavía no entró ninguna cuenta." };
+        return {
+          ok: true,
+          datos: { cuenta: sesion.direccion, nombre: sesion.nombre, red: "Stellar testnet", contrato: CONTRACT_ID },
+        };
       }
       case "leer_contrato":
         return { ok: true, datos: await leerContrato() };
