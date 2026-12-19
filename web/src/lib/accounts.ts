@@ -32,7 +32,24 @@ export const CUENTAS: Cuenta[] = [
 ];
 
 const CLAVE = "trato.cuenta";
+const CLAVE_DUENO = "trato.claveDueno";
 const EVENTO = "trato-cuenta";
+
+/**
+ * La clave de "Mi cuenta": la pide el worker para firmar con la cuenta de Facu y se guarda solo en
+ * este navegador. No viaja en el bundle ni se puede leer desde otro lado; si se borra el
+ * almacenamiento del navegador, se vuelve a escribir.
+ */
+export function claveDeDueno(): string {
+  if (typeof window === "undefined") return "";
+  return window.localStorage.getItem(CLAVE_DUENO) ?? "";
+}
+
+export function guardarClaveDeDueno(clave: string): void {
+  if (clave.trim()) window.localStorage.setItem(CLAVE_DUENO, clave.trim());
+  else window.localStorage.removeItem(CLAVE_DUENO);
+  window.dispatchEvent(new Event(EVENTO));
+}
 
 export function cuentaActual(): Cuenta | null {
   if (typeof window === "undefined") return null;

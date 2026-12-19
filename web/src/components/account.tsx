@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { GithubMark, StellarMark, UsdcMark } from "@/components/marks";
-import { CUENTAS, elegirCuenta, salir as salirCuenta, useCuenta } from "@/lib/accounts";
+import { CUENTAS, claveDeDueno, elegirCuenta, guardarClaveDeDueno, salir as salirCuenta, useCuenta } from "@/lib/accounts";
 import { useSaldo } from "@/lib/use-saldo";
 import { hasProxy, MODEL, saveKey, storedKey } from "@/lib/demo";
 import { CONTRACT_ID, EXPLORER_CONTRACT, readToken } from "@/lib/trato";
@@ -21,6 +21,9 @@ export default function Account({ onClose }: { onClose: () => void }) {
   const proxy = hasProxy();
   const cuenta = useCuenta();
   const { monto, simbolo, estado } = useSaldo(cuenta?.direccion);
+  const [clave, setClave] = useState("");
+  const [tieneClave, setTieneClave] = useState(false);
+  useEffect(() => setTieneClave(Boolean(claveDeDueno())), [cuenta?.id]);
   const [draft, setDraft] = useState("");
   const [saved, setSaved] = useState(false);
   const [open, setOpen] = useState(false);
@@ -126,6 +129,30 @@ export default function Account({ onClose }: { onClose: () => void }) {
             Stellar testnet
           </span>
         </div>
+
+        {cuenta?.id === "mia" ? (
+          <div className="clave-dueno">
+            <span className="sheet-k">Clave de Mi cuenta</span>
+            <div className="keyline">
+              <input
+                type="password"
+                value={clave}
+                placeholder={tieneClave ? "guardada en este navegador" : "pegala acá una vez"}
+                onChange={(event) => setClave(event.target.value)}
+              />
+              <button
+                className="link-btn"
+                onClick={() => {
+                  guardarClaveDeDueno(clave);
+                  setTieneClave(Boolean(clave.trim()));
+                  setClave("");
+                }}
+              >
+                Guardar
+              </button>
+            </div>
+          </div>
+        ) : null}
 
         <div className="cuenta-cambiar">
           {CUENTAS.map((opcion) => (

@@ -58,6 +58,26 @@ const STELLAR_TESTNET = "Test SDF Network ; September 2015";
 const MAX_XDR_BYTES = 16 * 1024;
 const MAX_SIGNED_PER_DAY = 25;
 
+/**
+ * La cuenta demo es de jurados y firma para cualquiera: es una cuenta de testnet descartable.
+ * "Mi cuenta" es la de Facu y NO alcanza con pedirla: sin la clave de dueño no se firma, así que
+ * un visitante del sitio público no puede crear entregas a su nombre. La clave vive como secreto
+ * del worker (TRATO_MI_CLAVE) y la app la manda en el header X-Trato-Owner; nunca está en el bundle.
+ */
+const CUENTA_CON_CLAVE = "mia";
+
+/** Comparación de tiempo constante: no filtra cuántos caracteres coinciden. */
+function mismoSecreto(a, b) {
+  const x = String(a ?? "");
+  const y = String(b ?? "");
+  let dif = x.length === y.length ? 0 : 1;
+  const n = Math.max(x.length, y.length);
+  for (let i = 0; i < n; i += 1) {
+    dif |= (x.charCodeAt(i) || 0) ^ (y.charCodeAt(i) || 0);
+  }
+  return dif === 0;
+}
+
 /** La cuenta de la sesión elige el secreto: no hay forma de pedir otra llave. */
 const CUENTAS = {
   demo: "STELLAR_SECRET_DEMO",
@@ -263,6 +283,15 @@ async function firmarTransaccion(request, env, origin, allowed) {
 
   const cuenta = String(payload.cuenta ?? "");
   if (!CUENTAS[cuenta]) return fail(400, "unknown account", origin, allowed);
+
+  // Autorización del lado del servidor: la cuenta de Facu solo firma con su clave de dueño.
+  if (cuenta === CUENTA_CON_CLAVE) {
+    const clave = env.TRATO_MI_CLAVE;
+    if (!clave) return fail(503, "owner signing is not configured", origin, allowed);
+    const enviada = request.headers.get("X-Trato-Owner") ?? "";
+    if (!mismoSecreto(enviada, clave)) return fail(401, "owner key missing or wrong", origin, allowed);
+  }
+
   const secreto = env[CUENTAS[cuenta]];
   if (!secreto) return fail(500, `${CUENTAS[cuenta]} is not set`, origin, allowed);
   if (typeof payload.xdr !== "string" || !payload.xdr) return fail(400, "missing xdr", origin, allowed);
@@ -328,7 +357,7 @@ function list(value, fallback) {
 function cors(origin, allowed) {
   const headers = {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Headers": "Content-Type, X-Trato-Owner",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
