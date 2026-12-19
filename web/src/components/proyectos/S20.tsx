@@ -14,7 +14,7 @@ export default function S20() {
 
   <main className="main">
     <h1 className="screen-title">Sumá una entrega</h1>
-    <p className="screen-sub">Cada entrega se paga aparte y se aprueba aparte. El reparto arranca igual al del proyecto.</p>
+    <p className="screen-sub">Cada entrega se paga y se aprueba por separado. Arranca con el reparto del proyecto.</p>
 
     <div className="card">
       <div className="card-head" style={{paddingBottom:'2px'}}><span className="label">Nombre</span></div>

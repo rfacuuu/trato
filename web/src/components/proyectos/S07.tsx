@@ -73,7 +73,7 @@ export default function S07() {
 
   <main className="main">
     <h1 className="screen-title">Armá el equipo y el reparto</h1>
-    <p className="screen-sub">Quien se suma ve su parte y la del resto desde el día uno, antes de que haya plata.</p>
+    <p className="screen-sub">Cada persona ve su parte apenas entra, antes de que el cliente pague.</p>
 
     <div className="field">
       <span className="label">Nombre</span>

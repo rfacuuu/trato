@@ -48,7 +48,7 @@ export default function S03() {
 
   <main className="main">
     <h1 className="screen-title">Reparto del proyecto</h1>
-    <p className="screen-sub">Arrastrá el porcentaje de cada uno. Se puede cambiar hasta que el cliente paga.</p>
+    <p className="screen-sub">Arrastrá los porcentajes. Cuando el cliente paga, el reparto no se cambia más.</p>
 
     <div className="card">
       <div className="summary">

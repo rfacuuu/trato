@@ -55,7 +55,7 @@ export default function S24() {
       </div>
       <div className="footnote" style={{margin:'12px 0 0'}}>
         <svg className="i"><use href="#i-info"/></svg>
-        <span>Si vuelve a fallar, mandale el código 8 a soporte: con eso se ve en el explorador qué pasó.</span>
+        <span>Si vuelve a fallar, mandanos una captura con la hora y lo miramos.</span>
       </div>
     </div>
   </div>

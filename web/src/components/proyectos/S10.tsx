@@ -79,7 +79,7 @@ export default function S10() {
 
     <div className="footnote">
       <svg className="i"><use href="#i-shield-check"/></svg>
-      <span>Facu aprueba cada entrega antes de liberar la plata. Cuando la aprueba, la cobrás vos.</span>
+      <span>Facu aprueba cada entrega. Recién ahí podés cobrar tu parte.</span>
     </div>
   </main>
 </section>

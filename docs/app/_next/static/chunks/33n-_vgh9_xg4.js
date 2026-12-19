@@ -533,30 +533,17 @@ function S01() {
                     className: "screen-title",
                     children: "Proyectos"
                 }),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("p", {
-                    className: "screen-sub",
-                    children: "Cada trabajo con su equipo, su plata y su reparto."
-                }),
-                abiertos.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+                abiertos.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
                     className: "pcard",
                     style: {
                         alignItems: "center",
                         padding: "26px 18px",
                         textAlign: "center"
                     },
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
-                            className: "nm",
-                            children: "Todavía no tenés proyectos"
-                        }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
-                            className: "who",
-                            style: {
-                                marginTop: "2px"
-                            },
-                            children: "Armá el primero con el equipo y el reparto."
-                        })
-                    ]
+                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
+                        className: "nm",
+                        children: "Todavía no tenés proyectos"
+                    })
                 }) : null,
                 abiertos.map((proyecto)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
                         className: "pcard",
@@ -851,7 +838,7 @@ function S03() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("p", {
                         className: "screen-sub",
-                        children: "Arrastrá el porcentaje de cada uno. Se puede cambiar hasta que el cliente paga."
+                        children: "Arrastrá los porcentajes. Cuando el cliente paga, el reparto no se cambia más."
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
                         className: "card",
@@ -1104,10 +1091,6 @@ function S04() {
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("h1", {
                         className: "screen-title",
                         children: "Reparto del proyecto"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("p", {
-                        className: "screen-sub",
-                        children: "Facu te sumó a Identidad Coyuyo. Así se reparte la plata."
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("div", {
                         style: {
@@ -1545,10 +1528,6 @@ function S05() {
                         className: "screen-title",
                         children: "Reparto del proyecto"
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("p", {
-                        className: "screen-sub",
-                        children: "Facu te sumó a Identidad Coyuyo. Así se reparte la plata."
-                    }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("div", {
                         style: {
                             padding: '0 6px'
@@ -1926,10 +1905,6 @@ function S06() {
                         className: "screen-title",
                         children: "Pedidos de reparto"
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("p", {
-                        className: "screen-sub",
-                        children: "Cambios que pidió el equipo. Los resolvés vos."
-                    }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
                         className: "request",
                         children: [
@@ -2189,7 +2164,7 @@ function S07() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("p", {
                         className: "screen-sub",
-                        children: "Quien se suma ve su parte y la del resto desde el día uno, antes de que haya plata."
+                        children: "Cada persona ve su parte apenas entra, antes de que el cliente pague."
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
                         className: "field",
@@ -2796,7 +2771,7 @@ function S10() {
                                 })
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("span", {
-                                children: "Facu aprueba cada entrega antes de liberar la plata. Cuando la aprueba, la cobrás vos."
+                                children: "Facu aprueba cada entrega. Recién ahí podés cobrar tu parte."
                             })
                         ]
                     })
@@ -3582,7 +3557,7 @@ function S14() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsx"])("p", {
                         className: "screen-sub",
-                        children: "Aprobás vos. Hasta que no lo hacés, la plata de esa parte no se libera."
+                        children: "La plata de esa parte no sale hasta que aprobás."
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsxs"])("div", {
                         className: "request",
@@ -3747,7 +3722,7 @@ function S15() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__13["jsx"])("p", {
                         className: "screen-sub",
-                        children: "Aprobás vos. Hasta que no lo hacés, la plata de esa parte no se libera."
+                        children: "La plata de esa parte no sale hasta que aprobás."
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__13["jsxs"])("div", {
                         className: "request",
@@ -4701,7 +4676,7 @@ function S20() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])("p", {
                         className: "screen-sub",
-                        children: "Cada entrega se paga aparte y se aprueba aparte. El reparto arranca igual al del proyecto."
+                        children: "Cada entrega se paga y se aprueba por separado. Arranca con el reparto del proyecto."
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsxs"])("div", {
                         className: "card",
@@ -5261,7 +5236,7 @@ function S22() {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])("p", {
                         className: "screen-sub",
-                        children: "Aceptá tu parte para entrar. Desde ese momento podés marcar entregas."
+                        children: "Cuando aceptás, ya podés marcar tus entregas."
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsxs"])("div", {
                         className: "card",
@@ -5898,7 +5873,7 @@ function S24() {
                                     })
                                 }),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("span", {
-                                    children: "Si vuelve a fallar, mandale el código 8 a soporte: con eso se ve en el explorador qué pasó."
+                                    children: "Si vuelve a fallar, mandanos una captura con la hora y lo miramos."
                                 })
                             ]
                         })

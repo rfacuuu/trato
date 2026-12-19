@@ -12,7 +12,6 @@ export default function S06() {
 
   <main className="main">
     <h1 className="screen-title">Pedidos de reparto</h1>
-    <p className="screen-sub">Cambios que pidió el equipo. Los resolvés vos.</p>
 
     <div className="request">
       <div className="top">

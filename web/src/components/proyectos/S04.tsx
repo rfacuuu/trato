@@ -11,7 +11,6 @@ export default function S04() {
 
   <main className="main">
     <h1 className="screen-title">Reparto del proyecto</h1>
-    <p className="screen-sub">Facu te sumó a Identidad Coyuyo. Así se reparte la plata.</p>
 
     <div style={{padding:'0 6px'}}>
       <span className="chip lock"><svg className="i"><use href="#i-lock-simple"/></svg>Solo el admin lo puede cambiar</span>

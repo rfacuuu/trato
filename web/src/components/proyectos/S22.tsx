@@ -14,7 +14,7 @@ export default function S22() {
 
   <main className="main">
     <h1 className="screen-title">Facu te sumó al proyecto</h1>
-    <p className="screen-sub">Aceptá tu parte para entrar. Desde ese momento podés marcar entregas.</p>
+    <p className="screen-sub">Cuando aceptás, ya podés marcar tus entregas.</p>
 
     <div className="card">
       <div className="card-head">

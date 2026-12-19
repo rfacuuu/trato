@@ -24,12 +24,10 @@ export default function S01() {
 
   <main className="main">
     <h1 className="screen-title">Proyectos</h1>
-    <p className="screen-sub">Cada trabajo con su equipo, su plata y su reparto.</p>
 
     {abiertos.length === 0 ? (
       <div className="pcard" style={{alignItems:"center",padding:"26px 18px",textAlign:"center"}}>
         <div className="nm">Todavía no tenés proyectos</div>
-        <div className="who" style={{marginTop:"2px"}}>Armá el primero con el equipo y el reparto.</div>
       </div>
     ) : null}
 

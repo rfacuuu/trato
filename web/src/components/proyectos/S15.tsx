@@ -23,7 +23,7 @@ export default function S15() {
 
   <main className="main">
     <h1 className="screen-title">Esperando tu OK</h1>
-    <p className="screen-sub">Aprobás vos. Hasta que no lo hacés, la plata de esa parte no se libera.</p>
+    <p className="screen-sub">La plata de esa parte no sale hasta que aprobás.</p>
     <div className="request">
       <div className="top">
         <span className="av av-b">S</span>

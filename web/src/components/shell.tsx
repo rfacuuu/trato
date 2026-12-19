@@ -12,7 +12,6 @@ import { Tabbar, Topbar, type AppTab } from "@/components/chrome";
 import ProyectosStrip from "@/components/proyectos-strip";
 import Saldo from "@/components/saldo";
 import Historial from "@/components/historial";
-import ChainStrip from "@/components/chain";
 import AgentView from "@/components/agent";
 import Enviar from "@/components/enviar";
 import Recibir from "@/components/recibir";
@@ -79,7 +78,6 @@ export default function Shell() {
             </button>
           </div>
         ) : null}
-        {tab === "inicio" ? <ChainStrip /> : null}
         {tab === "inicio" ? <Historial /> : null}
 
         {tab === "enviar" ? <Enviar onFollow={follow} /> : null}
