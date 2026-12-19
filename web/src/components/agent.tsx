@@ -3,6 +3,7 @@
 /** Agent mode: the chat where OpenUI draws each answer as it streams. */
 
 import { Renderer } from "@openuidev/react-lang";
+import LatticeLoader from "@/components/lattice-loader";
 import { ArrowUp } from "@wonder-design/icons-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -24,6 +25,8 @@ export default function AgentView({
   const [busy, setBusy] = useState(false);
   const [streamingId, setStreamingId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [phase, setPhase] = useState<"idle" | "working" | "done" | "error">("idle");
+  const [statusTurn, setStatusTurn] = useState<string | null>(null);
   const turnsRef = useRef<Turn[]>([]);
   const areaRef = useRef<HTMLTextAreaElement | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
@@ -55,6 +58,8 @@ export default function AgentView({
       commit([...turnsRef.current, userTurn, agentTurn]);
       setInput("");
       setBusy(true);
+      setPhase("working");
+      setStatusTurn(agentTurn.id);
       setStreamingId(agentTurn.id);
 
       const error = await drawScreen(text, (soFar) => patch(agentTurn.id, (turn) => ({ ...turn, content: soFar })));
@@ -62,6 +67,8 @@ export default function AgentView({
 
       setBusy(false);
       setStreamingId(null);
+      setPhase(error ? "error" : "done");
+      window.setTimeout(() => setPhase("idle"), 2600);
     },
     [busy, commit, patch],
   );
@@ -123,10 +130,35 @@ export default function AgentView({
               </div>
             ) : (
               <div className="turn-agent" key={turn.id}>
-                <div className="who">
-                  <span className={streamingId === turn.id ? "dot pulse" : "dot"} />
-                  {streamingId === turn.id ? "generando" : "trato"}
-                </div>
+                {turn.id === statusTurn && phase !== "idle" ? (
+                  <div className="agent-status">
+                    <LatticeLoader
+                      status={phase === "error" ? "error" : phase === "done" ? "done" : "working"}
+                      label="Thinking"
+                      doneLabel="Done in"
+                      errorLabel="Failed after"
+                      pattern="orbit"
+                      grid={3}
+                      shape="square"
+                      doneColor="#22c55e"
+                      errorColor="#ef4444"
+                      cellSize={4}
+                      gap={1}
+                      fontSize={15}
+                      step={135}
+                      idleOpacity={0.15}
+                      glow={false}
+                      glowColor=""
+                      showTimer
+                      color="#a855f7"
+                    />
+                  </div>
+                ) : (
+                  <div className="who">
+                    <span className="dot" />
+                    trato
+                  </div>
+                )}
                 {turn.error ? (
                   <div className="t-error">
                     {turn.error}

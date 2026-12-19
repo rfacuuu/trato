@@ -796,3 +796,7 @@ a.tab.on { color: var(--accent); }
   body { background: #ececef; }
   .app { background: var(--bg); box-shadow: 0 0 0 1px rgba(16, 17, 20, 0.04); }
 }
+
+/* ---------- estado del agente ---------- */
+
+.agent-status { padding: 6px 6px 8px; }

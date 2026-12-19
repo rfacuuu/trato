@@ -410,8 +410,135 @@ function ChainStrip() {
 ;
 var __TURBOPACK__imported__module__43476__5 = __TURBOPACK__imported__module__43476__;
 /** Agent mode: the chat where OpenUI draws each answer as it streams. */ var __TURBOPACK__imported__module__50765__ = __turbopack_context__.i(50765);
-var __TURBOPACK__imported__module__78291__ = __turbopack_context__.i(78291);
+// MERGED MODULE: [project]/src/components/lattice-loader.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__43476__6 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__71645__2 = __TURBOPACK__imported__module__71645__;
+"use client";
+;
+;
+function rgba(hex, alpha) {
+    const clean = hex.replace("#", "");
+    const full = clean.length === 3 ? clean.split("").map((c)=>c + c).join("") : clean;
+    const n = parseInt(full, 16);
+    const r = n >> 16 & 255;
+    const g = n >> 8 & 255;
+    const b = n & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+/** Orden de encendido de las celdas según el patrón. */ function order(pattern, grid) {
+    const cells = Array.from({
+        length: grid * grid
+    }, (_, i)=>i);
+    const mid = (grid - 1) / 2;
+    if (pattern === "rows") return cells;
+    if (pattern === "diagonal") {
+        return cells.sort((a, b)=>{
+            const ra = Math.floor(a / grid) + a % grid;
+            const rb = Math.floor(b / grid) + b % grid;
+            return ra - rb || a - b;
+        });
+    }
+    if (pattern === "wave") {
+        return cells.sort((a, b)=>{
+            const ca = Math.floor(a / grid);
+            const cb = Math.floor(b / grid);
+            return Math.abs(ca - mid) - Math.abs(cb - mid) || a - b;
+        });
+    }
+    // orbit: anillos desde afuera hacia adentro, en sentido horario
+    return cells.sort((a, b)=>{
+        const ax = a % grid;
+        const ay = Math.floor(a / grid);
+        const bx = b % grid;
+        const by = Math.floor(b / grid);
+        const ringA = Math.max(Math.abs(ax - mid), Math.abs(ay - mid));
+        const ringB = Math.max(Math.abs(bx - mid), Math.abs(by - mid));
+        if (ringA !== ringB) return ringB - ringA;
+        const angA = Math.atan2(ay - mid, ax - mid);
+        const angB = Math.atan2(by - mid, bx - mid);
+        return angA - angB;
+    });
+}
+function LatticeLoader({ status = "working", label = "Thinking", doneLabel = "Done in", errorLabel = "Failed after", pattern = "orbit", grid = 3, shape = "square", doneColor = "#22c55e", errorColor = "#ef4444", cellSize = 4, gap = 1, fontSize = 15, step = 135, idleOpacity = 0.15, glow = false, glowColor = "", showTimer = true, color = "#a855f7" }) {
+    const [tick, setTick] = (0, __TURBOPACK__imported__module__71645__2["useState"])(0);
+    const [elapsed, setElapsed] = (0, __TURBOPACK__imported__module__71645__2["useState"])(0);
+    const startedAt = (0, __TURBOPACK__imported__module__71645__2["useRef"])(Date.now());
+    const frozen = (0, __TURBOPACK__imported__module__71645__2["useRef"])(null);
+    (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
+        if (status === "working") {
+            if (frozen.current !== null) {
+                frozen.current = null;
+                startedAt.current = Date.now() - elapsed * 1000;
+            }
+            const spin = window.setInterval(()=>setTick((t)=>t + 1), Math.max(step, 40));
+            const clock = window.setInterval(()=>setElapsed((Date.now() - startedAt.current) / 1000), 100);
+            return ()=>{
+                window.clearInterval(spin);
+                window.clearInterval(clock);
+            };
+        }
+        if (frozen.current === null) frozen.current = elapsed;
+        return undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [
+        status,
+        step
+    ]);
+    const active = status === "working" ? tick % (grid * grid) : -1;
+    const lit = status === "done" ? doneColor : status === "error" ? errorColor : color;
+    const seconds = (status === "working" ? elapsed : frozen.current ?? elapsed).toFixed(1);
+    const cells = order(pattern, grid);
+    const radius = shape === "circle" ? "50%" : Math.max(1, Math.round(cellSize / 4));
+    const text = status === "done" ? `${doneLabel} ${seconds}s` : status === "error" ? `${errorLabel} ${seconds}s` : label;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
+        role: "status",
+        "aria-live": "polite",
+        style: {
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            fontFamily: "inherit"
+        },
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("div", {
+                style: {
+                    display: "grid",
+                    gridTemplateColumns: `repeat(${grid}, ${cellSize}px)`,
+                    gap
+                },
+                children: Array.from({
+                    length: grid * grid
+                }, (_, i)=>{
+                    const isActive = status === "working" && cells[active] === i;
+                    const bg = status === "working" ? isActive ? lit : rgba(color, idleOpacity) : rgba(lit, idleOpacity);
+                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("span", {
+                        style: {
+                            width: cellSize,
+                            height: cellSize,
+                            borderRadius: radius,
+                            background: bg,
+                            boxShadow: glow && (isActive || status !== "working") ? `0 0 ${cellSize * 2}px ${glowColor || lit}` : "none",
+                            transition: `background ${Math.min(step, 200)}ms ease`
+                        }
+                    }, i);
+                })
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("span", {
+                style: {
+                    fontSize,
+                    fontWeight: 550,
+                    letterSpacing: "-0.01em",
+                    color: status === "error" ? errorColor : status === "done" ? doneColor : lit,
+                    fontVariantNumeric: "tabular-nums"
+                },
+                children: text
+            })
+        ]
+    });
+}
+var __TURBOPACK__imported__module__78291__ = __turbopack_context__.i(78291);
+var __TURBOPACK__imported__module__71645__3 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__2567__ = __turbopack_context__.i(2567);
 var __TURBOPACK__imported__module__80246__ = __turbopack_context__.i(80246);
 // MERGED MODULE: [project]/src/lib/screen.ts [app-client] (ecmascript)
@@ -483,29 +610,32 @@ async function drawScreen(question, onDelta) {
 ;
 ;
 ;
+;
 function AgentView({ pending, onConsumed }) {
-    const [turns, setTurns] = (0, __TURBOPACK__imported__module__71645__2["useState"])([]);
-    const [input, setInput] = (0, __TURBOPACK__imported__module__71645__2["useState"])("");
-    const [busy, setBusy] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
-    const [streamingId, setStreamingId] = (0, __TURBOPACK__imported__module__71645__2["useState"])(null);
-    const [toast, setToast] = (0, __TURBOPACK__imported__module__71645__2["useState"])(null);
-    const turnsRef = (0, __TURBOPACK__imported__module__71645__2["useRef"])([]);
-    const areaRef = (0, __TURBOPACK__imported__module__71645__2["useRef"])(null);
-    const endRef = (0, __TURBOPACK__imported__module__71645__2["useRef"])(null);
-    const commit = (0, __TURBOPACK__imported__module__71645__2["useCallback"])((next)=>{
+    const [turns, setTurns] = (0, __TURBOPACK__imported__module__71645__3["useState"])([]);
+    const [input, setInput] = (0, __TURBOPACK__imported__module__71645__3["useState"])("");
+    const [busy, setBusy] = (0, __TURBOPACK__imported__module__71645__3["useState"])(false);
+    const [streamingId, setStreamingId] = (0, __TURBOPACK__imported__module__71645__3["useState"])(null);
+    const [toast, setToast] = (0, __TURBOPACK__imported__module__71645__3["useState"])(null);
+    const [phase, setPhase] = (0, __TURBOPACK__imported__module__71645__3["useState"])("idle");
+    const [statusTurn, setStatusTurn] = (0, __TURBOPACK__imported__module__71645__3["useState"])(null);
+    const turnsRef = (0, __TURBOPACK__imported__module__71645__3["useRef"])([]);
+    const areaRef = (0, __TURBOPACK__imported__module__71645__3["useRef"])(null);
+    const endRef = (0, __TURBOPACK__imported__module__71645__3["useRef"])(null);
+    const commit = (0, __TURBOPACK__imported__module__71645__3["useCallback"])((next)=>{
         turnsRef.current = next;
         setTurns(next);
     }, []);
-    const patch = (0, __TURBOPACK__imported__module__71645__2["useCallback"])((id, update)=>{
+    const patch = (0, __TURBOPACK__imported__module__71645__3["useCallback"])((id, update)=>{
         commit(turnsRef.current.map((turn)=>turn.id === id ? update(turn) : turn));
     }, [
         commit
     ]);
-    const flash = (0, __TURBOPACK__imported__module__71645__2["useCallback"])((message)=>{
+    const flash = (0, __TURBOPACK__imported__module__71645__3["useCallback"])((message)=>{
         setToast(message);
         window.setTimeout(()=>setToast(null), 1800);
     }, []);
-    const send = (0, __TURBOPACK__imported__module__71645__2["useCallback"])(async (raw)=>{
+    const send = (0, __TURBOPACK__imported__module__71645__3["useCallback"])(async (raw)=>{
         const text = raw.trim();
         if (!text || busy) return;
         const userTurn = {
@@ -525,6 +655,8 @@ function AgentView({ pending, onConsumed }) {
         ]);
         setInput("");
         setBusy(true);
+        setPhase("working");
+        setStatusTurn(agentTurn.id);
         setStreamingId(agentTurn.id);
         const error = await drawScreen(text, (soFar)=>patch(agentTurn.id, (turn)=>({
                     ...turn,
@@ -536,12 +668,14 @@ function AgentView({ pending, onConsumed }) {
             }));
         setBusy(false);
         setStreamingId(null);
+        setPhase(error ? "error" : "done");
+        window.setTimeout(()=>setPhase("idle"), 2600);
     }, [
         busy,
         commit,
         patch
     ]);
-    const onAction = (0, __TURBOPACK__imported__module__71645__2["useCallback"])((event)=>{
+    const onAction = (0, __TURBOPACK__imported__module__71645__3["useCallback"])((event)=>{
         const action = event;
         if (action.type === "Copy" && action.params?.text) {
             void navigator.clipboard.writeText(String(action.params.text));
@@ -558,16 +692,16 @@ function AgentView({ pending, onConsumed }) {
         flash,
         send
     ]);
-    (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
+    (0, __TURBOPACK__imported__module__71645__3["useEffect"])(()=>{
         endRef.current?.scrollIntoView({
             block: "end"
         });
     }, [
         turns
     ]);
-    const sendRef = (0, __TURBOPACK__imported__module__71645__2["useRef"])(send);
+    const sendRef = (0, __TURBOPACK__imported__module__71645__3["useRef"])(send);
     sendRef.current = send;
-    (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
+    (0, __TURBOPACK__imported__module__71645__3["useEffect"])(()=>{
         if (!pending) return;
         void sendRef.current(pending);
         onConsumed();
@@ -575,7 +709,7 @@ function AgentView({ pending, onConsumed }) {
     }, [
         pending
     ]);
-    (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
+    (0, __TURBOPACK__imported__module__71645__3["useEffect"])(()=>{
         const area = areaRef.current;
         if (!area) return;
         area.style.height = "auto";
@@ -605,13 +739,35 @@ function AgentView({ pending, onConsumed }) {
                         }, turn.id) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("div", {
                             className: "turn-agent",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("div", {
+                                turn.id === statusTurn && phase !== "idle" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("div", {
+                                    className: "agent-status",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])(LatticeLoader, {
+                                        status: phase === "error" ? "error" : phase === "done" ? "done" : "working",
+                                        label: "Thinking",
+                                        doneLabel: "Done in",
+                                        errorLabel: "Failed after",
+                                        pattern: "orbit",
+                                        grid: 3,
+                                        shape: "square",
+                                        doneColor: "#22c55e",
+                                        errorColor: "#ef4444",
+                                        cellSize: 4,
+                                        gap: 1,
+                                        fontSize: 15,
+                                        step: 135,
+                                        idleOpacity: 0.15,
+                                        glow: false,
+                                        glowColor: "",
+                                        showTimer: true,
+                                        color: "#a855f7"
+                                    })
+                                }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("div", {
                                     className: "who",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("span", {
-                                            className: streamingId === turn.id ? "dot pulse" : "dot"
+                                            className: "dot"
                                         }),
-                                        streamingId === turn.id ? "generando" : "trato"
+                                        "trato"
                                     ]
                                 }),
                                 turn.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("div", {
@@ -674,7 +830,7 @@ function AgentView({ pending, onConsumed }) {
 }
 // MERGED MODULE: [project]/src/components/enviar.tsx [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__43476__6 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__43476__7 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__78291__1 = __TURBOPACK__imported__module__78291__;
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/close.js [app-client] (ecmascript)
 ;
@@ -746,12 +902,12 @@ const Plus = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__2["f"])("
 });
 ;
 const __TURBOPACK__default__export__2 = Plus;
-var __TURBOPACK__imported__module__71645__3 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__4 = __TURBOPACK__imported__module__71645__;
 // MERGED MODULE: [project]/src/components/sheet-view.tsx [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__43476__7 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__43476__8 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__50765__1 = __TURBOPACK__imported__module__50765__;
-var __TURBOPACK__imported__module__71645__4 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__5 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__2567__1 = __TURBOPACK__imported__module__2567__;
 var __TURBOPACK__imported__module__80246__2 = __TURBOPACK__imported__module__80246__;
 "use client";
@@ -762,9 +918,9 @@ var __TURBOPACK__imported__module__80246__2 = __TURBOPACK__imported__module__802
 ;
 ;
 function SheetView({ content, streaming, error, onFollow }) {
-    const [toast, setToast] = (0, __TURBOPACK__imported__module__71645__4["useState"])(null);
-    const slotRef = (0, __TURBOPACK__imported__module__71645__4["useRef"])(null);
-    (0, __TURBOPACK__imported__module__71645__4["useEffect"])(()=>{
+    const [toast, setToast] = (0, __TURBOPACK__imported__module__71645__5["useState"])(null);
+    const slotRef = (0, __TURBOPACK__imported__module__71645__5["useRef"])(null);
+    (0, __TURBOPACK__imported__module__71645__5["useEffect"])(()=>{
         if (streaming || !content) return;
         slotRef.current?.scrollIntoView({
             behavior: "smooth",
@@ -774,7 +930,7 @@ function SheetView({ content, streaming, error, onFollow }) {
         streaming,
         content
     ]);
-    const onAction = (0, __TURBOPACK__imported__module__71645__4["useCallback"])((event)=>{
+    const onAction = (0, __TURBOPACK__imported__module__71645__5["useCallback"])((event)=>{
         const action = event;
         if (action.type === "Copy" && action.params?.text) {
             void navigator.clipboard.writeText(String(action.params.text));
@@ -791,27 +947,27 @@ function SheetView({ content, streaming, error, onFollow }) {
     }, [
         onFollow
     ]);
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("div", {
         className: "sheet-slot",
         ref: slotRef,
         children: [
-            error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
+            error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("div", {
                 className: "t-error",
                 children: [
                     error,
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("span", {
                         className: "mono",
                         children: "pantalla de ejemplo; revisá la key del modelo"
                     })
                 ]
             }) : null,
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(__TURBOPACK__imported__module__50765__1["V"], {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])(__TURBOPACK__imported__module__50765__1["V"], {
                 response: content,
                 library: __TURBOPACK__imported__module__2567__1["f"],
                 isStreaming: streaming,
                 onAction: onAction
             }),
-            toast ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("div", {
+            toast ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("div", {
                 className: "toast",
                 children: toast
             }) : null
@@ -819,17 +975,17 @@ function SheetView({ content, streaming, error, onFollow }) {
     });
 }
 function useDrawer() {
-    const [content, setContent] = (0, __TURBOPACK__imported__module__71645__4["useState"])("");
-    const [streaming, setStreaming] = (0, __TURBOPACK__imported__module__71645__4["useState"])(false);
-    const [error, setError] = (0, __TURBOPACK__imported__module__71645__4["useState"])(null);
-    const show = (0, __TURBOPACK__imported__module__71645__4["useCallback"])(async (program)=>{
+    const [content, setContent] = (0, __TURBOPACK__imported__module__71645__5["useState"])("");
+    const [streaming, setStreaming] = (0, __TURBOPACK__imported__module__71645__5["useState"])(false);
+    const [error, setError] = (0, __TURBOPACK__imported__module__71645__5["useState"])(null);
+    const show = (0, __TURBOPACK__imported__module__71645__5["useCallback"])(async (program)=>{
         setError(null);
         setContent("");
         setStreaming(true);
         await (0, __TURBOPACK__imported__module__80246__2["t"])(program, setContent);
         setStreaming(false);
     }, []);
-    const run = (0, __TURBOPACK__imported__module__71645__4["useCallback"])(async (question)=>{
+    const run = (0, __TURBOPACK__imported__module__71645__5["useCallback"])(async (question)=>{
         setError(null);
         setContent("");
         setStreaming(true);
@@ -920,9 +1076,9 @@ function claimProgram(delivery, wallet) {
 ;
 ;
 function Enviar({ onFollow }) {
-    const [work, setWork] = (0, __TURBOPACK__imported__module__71645__3["useState"])("");
-    const [price, setPrice] = (0, __TURBOPACK__imported__module__71645__3["useState"])("");
-    const [parts, setParts] = (0, __TURBOPACK__imported__module__71645__3["useState"])([
+    const [work, setWork] = (0, __TURBOPACK__imported__module__71645__4["useState"])("");
+    const [price, setPrice] = (0, __TURBOPACK__imported__module__71645__4["useState"])("");
+    const [parts, setParts] = (0, __TURBOPACK__imported__module__71645__4["useState"])([
         {
             wallet: "",
             pct: "60"
@@ -953,41 +1109,41 @@ function Enviar({ onFollow }) {
         const split = parts.map((part, index)=>`${part.wallet.trim() || `Colaborador ${index + 1}`} ${part.pct}%`).join(", ");
         void drawer.run(`Armá el trato: ${work.trim()} por ${price} USDC. Reparto: ${split}. Todavía no está en cadena.`);
     }
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
         className: "panel",
         children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("label", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("label", {
                 className: "field",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
                         children: "Trabajo"
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("input", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("input", {
                         value: work,
                         onChange: (event)=>setWork(event.target.value),
                         placeholder: "Identidad visual · Café La Casona"
                     })
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("label", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("label", {
                 className: "field",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
                         children: "Precio"
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
                         className: "field-row",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("input", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("input", {
                                 inputMode: "decimal",
                                 value: price,
                                 onChange: (event)=>setPrice(event.target.value.replace(/[^0-9.]/g, "")),
                                 placeholder: "800"
                             }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("span", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("span", {
                                 className: "unit",
                                 children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(__TURBOPACK__imported__module__43974__1["H"], {
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(__TURBOPACK__imported__module__43974__1["H"], {
                                         size: 16
                                     }),
                                     "USDC"
@@ -997,16 +1153,16 @@ function Enviar({ onFollow }) {
                     })
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
                 className: "field",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
                         children: "Reparto"
                     }),
-                    parts.map((part, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
+                    parts.map((part, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
                             className: "part",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("input", {
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("input", {
                                     className: "mono",
                                     value: part.wallet,
                                     onChange: (event)=>update(index, {
@@ -1015,7 +1171,7 @@ function Enviar({ onFollow }) {
                                     placeholder: "G…",
                                     spellCheck: false
                                 }),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("input", {
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("input", {
                                     className: "pct",
                                     inputMode: "numeric",
                                     value: part.pct,
@@ -1023,24 +1179,24 @@ function Enviar({ onFollow }) {
                                             pct: event.target.value.replace(/[^0-9]/g, "").slice(0, 3)
                                         })
                                 }),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("span", {
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
                                     className: "pct-sign",
                                     children: "%"
                                 }),
-                                parts.length > 1 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("button", {
+                                parts.length > 1 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("button", {
                                     className: "icon-btn",
                                     onClick: ()=>setParts((current)=>current.filter((_, at)=>at !== index)),
                                     "aria-label": "Sacar",
-                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(Close, {
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(Close, {
                                         size: 16
                                     })
                                 }) : null
                             ]
                         }, index)),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
                         className: "parts-foot",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("button", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("button", {
                                 className: "link-btn",
                                 onClick: ()=>setParts((current)=>[
                                             ...current,
@@ -1050,13 +1206,13 @@ function Enviar({ onFollow }) {
                                             }
                                         ]),
                                 children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(Plus, {
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(Plus, {
                                         size: 16
                                     }),
                                     "Sumar"
                                 ]
                             }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("span", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("span", {
                                 className: total === 100 ? "total ok" : "total",
                                 children: [
                                     total,
@@ -1067,18 +1223,18 @@ function Enviar({ onFollow }) {
                     })
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("button", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("button", {
                 className: "primary-btn",
                 disabled: !ready,
                 onClick: build,
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(__TURBOPACK__imported__module__78291__1["f"], {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(__TURBOPACK__imported__module__78291__1["f"], {
                         size: 18
                     }),
                     "Armar el trato"
                 ]
             }),
-            drawer.content || drawer.streaming || drawer.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(SheetView, {
+            drawer.content || drawer.streaming || drawer.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(SheetView, {
                 content: drawer.content,
                 streaming: drawer.streaming,
                 error: drawer.error,
@@ -1089,9 +1245,9 @@ function Enviar({ onFollow }) {
 }
 // MERGED MODULE: [project]/src/components/recibir.tsx [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__43476__8 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__43476__9 = __TURBOPACK__imported__module__43476__;
 /** Recibir: the collaborator side. Put your Stellar address and read what the contract says is yours. */ var __TURBOPACK__imported__module__69552__ = __turbopack_context__.i(69552);
-var __TURBOPACK__imported__module__71645__5 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__6 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__43974__2 = __TURBOPACK__imported__module__43974__;
 var __TURBOPACK__imported__module__80246__4 = __TURBOPACK__imported__module__80246__;
 var __TURBOPACK__imported__module__15284__3 = __TURBOPACK__imported__module__15284__;
@@ -1106,11 +1262,11 @@ var __TURBOPACK__imported__module__15284__3 = __TURBOPACK__imported__module__152
 ;
 ;
 function Recibir({ onFollow }) {
-    const [wallet, setWallet] = (0, __TURBOPACK__imported__module__71645__5["useState"])("");
-    const [delivery, setDelivery] = (0, __TURBOPACK__imported__module__71645__5["useState"])(null);
+    const [wallet, setWallet] = (0, __TURBOPACK__imported__module__71645__6["useState"])("");
+    const [delivery, setDelivery] = (0, __TURBOPACK__imported__module__71645__6["useState"])(null);
     const drawer = useDrawer();
     const ready = wallet.trim().length >= 6 && !drawer.streaming;
-    (0, __TURBOPACK__imported__module__71645__5["useEffect"])(()=>{
+    (0, __TURBOPACK__imported__module__71645__6["useEffect"])(()=>{
         (0, __TURBOPACK__imported__module__15284__3["L"])(1).then(setDelivery).catch(()=>setDelivery(null));
     }, []);
     function read() {
@@ -1120,29 +1276,29 @@ function Recibir({ onFollow }) {
         }
         void drawer.run(`Mi wallet es ${wallet.trim()}. ¿Qué parte me toca de la entrega 1 y ya la cobré?`);
     }
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("div", {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsxs"])("div", {
         className: "panel",
         children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])(ChainStrip, {}),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("label", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(ChainStrip, {}),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsxs"])("label", {
                 className: "field",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("span", {
                         children: "Tu dirección de Stellar"
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("div", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsxs"])("div", {
                         className: "field-row",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("input", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("input", {
                                 className: "mono",
                                 value: wallet,
                                 onChange: (event)=>setWallet(event.target.value),
                                 placeholder: "G…",
                                 spellCheck: false
                             }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("span", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("span", {
                                 className: "unit",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])(__TURBOPACK__imported__module__43974__2["_"], {
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(__TURBOPACK__imported__module__43974__2["_"], {
                                     size: 16
                                 })
                             })
@@ -1150,18 +1306,18 @@ function Recibir({ onFollow }) {
                     })
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsxs"])("button", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsxs"])("button", {
                 className: "primary-btn",
                 disabled: !ready,
                 onClick: read,
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])(__TURBOPACK__imported__module__69552__["f"], {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(__TURBOPACK__imported__module__69552__["f"], {
                         size: 18
                     }),
                     "Ver mi parte"
                 ]
             }),
-            drawer.content || drawer.streaming || drawer.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])(SheetView, {
+            drawer.content || drawer.streaming || drawer.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(SheetView, {
                 content: drawer.content,
                 streaming: drawer.streaming,
                 error: drawer.error,
