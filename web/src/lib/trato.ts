@@ -36,7 +36,7 @@ export type DeliveryView = {
 
 function usdc(stroops: bigint | string | number): string {
   const value = Number(stroops) / 1e7;
-  return value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  return value.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function iso(seconds: bigint | string | number | null | undefined): string | null {

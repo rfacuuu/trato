@@ -1358,7 +1358,7 @@ const READ_SOURCE = "GA5FZOIFXWIQJXAZBVHPJGQEZNXEQWIW6DB632RLAMPTBFV3Q6PWOLO3";
 const EXPLORER_CONTRACT = `https://stellar.expert/explorer/testnet/contract/${CONTRACT_ID}`;
 function usdc(stroops) {
     const value = Number(stroops) / 1e7;
-    return value.toLocaleString("en-US", {
+    return value.toLocaleString("es-AR", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
     });
