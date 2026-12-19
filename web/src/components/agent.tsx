@@ -30,6 +30,8 @@ export default function AgentView({
   const [phase, setPhase] = useState<"idle" | "working" | "done" | "error">("idle");
   const [statusTurn, setStatusTurn] = useState<string | null>(null);
   const turnsRef = useRef<Turn[]>([]);
+  // Cuándo arrancó cada turno del agente, para el contador del loader.
+  const arranque = useRef<Record<string, number>>({});
   const areaRef = useRef<HTMLTextAreaElement | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
 
@@ -57,6 +59,7 @@ export default function AgentView({
 
       const userTurn: Turn = { id: crypto.randomUUID(), role: "user", content: text };
       const agentTurn: Turn = { id: crypto.randomUUID(), role: "assistant", content: "" };
+      arranque.current[agentTurn.id] = Date.now();
       commit([...turnsRef.current, userTurn, agentTurn]);
       setInput("");
       setBusy(true);
@@ -210,6 +213,7 @@ export default function AgentView({
                       glow={false}
                       glowColor=""
                       showTimer
+                      since={arranque.current[turn.id]}
                       color="#a855f7"
                     />
                   </div>

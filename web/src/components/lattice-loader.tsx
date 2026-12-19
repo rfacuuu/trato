@@ -28,6 +28,8 @@ export type LatticeLoaderProps = {
   glow?: boolean;
   glowColor?: string;
   showTimer?: boolean;
+  /** Momento (ms) en que arrancó el trabajo, para que el contador no se reinicie. */
+  since?: number;
   color?: string;
 };
 
@@ -93,11 +95,14 @@ export default function LatticeLoader({
   glow = false,
   glowColor = "",
   showTimer = true,
+  since,
   color = "#a855f7",
 }: LatticeLoaderProps) {
   const [tick, setTick] = useState(0);
   const [elapsed, setElapsed] = useState(0);
-  const startedAt = useRef<number>(Date.now());
+  // `since` es cuándo arrancó el turno: si el loader se vuelve a montar a mitad de camino, el
+  // contador sigue desde el principio real en vez de arrancar de cero ("Listo en 0.0s").
+  const startedAt = useRef<number>(since ?? Date.now());
   const frozen = useRef<number | null>(null);
 
   useEffect(() => {
@@ -113,7 +118,7 @@ export default function LatticeLoader({
         window.clearInterval(clock);
       };
     }
-    if (frozen.current === null) frozen.current = elapsed;
+    if (frozen.current === null) frozen.current = (Date.now() - startedAt.current) / 1000;
     return undefined;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, step]);
