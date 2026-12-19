@@ -268,240 +268,7 @@ function Sprite() {
 // MERGED MODULE: [project]/src/components/proyectos/S01.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__2 = __TURBOPACK__imported__module__43476__;
-// MERGED MODULE: [project]/src/lib/demo-store.ts [app-client] (ecmascript)
-;
-var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__71645__;
-"use client";
-;
-const KEY = "trato.demo.v3";
-const SEMILLA = {
-    proyectos: [
-        {
-            id: "coyuyo",
-            nombre: "Identidad Coyuyo",
-            cliente: "Coyuyo Café · 4 personas",
-            total: 1200,
-            cobrado: 480,
-            estado: "en-curso",
-            personas: [
-                {
-                    nombre: "Facu",
-                    inicial: "F",
-                    rol: "Admin",
-                    pct: 40
-                },
-                {
-                    nombre: "Sofía",
-                    inicial: "S",
-                    rol: "Colaboradora",
-                    pct: 25
-                },
-                {
-                    nombre: "Nico",
-                    inicial: "N",
-                    rol: "Colaborador",
-                    pct: 20
-                },
-                {
-                    nombre: "Juli",
-                    inicial: "J",
-                    rol: "Colaboradora",
-                    pct: 15
-                }
-            ]
-        },
-        {
-            id: "saltadev",
-            nombre: "Landing SaltaDev",
-            cliente: "SaltaDev · 3 personas",
-            total: 450,
-            cobrado: 0,
-            estado: "en-escrow",
-            personas: [
-                {
-                    nombre: "Facu",
-                    inicial: "F",
-                    rol: "Admin",
-                    pct: 50
-                },
-                {
-                    nombre: "Marco",
-                    inicial: "M",
-                    rol: "Colaborador",
-                    pct: 30
-                },
-                {
-                    nombre: "Tomás",
-                    inicial: "T",
-                    rol: "Colaborador",
-                    pct: 20
-                }
-            ]
-        },
-        {
-            id: "cardones",
-            nombre: "Marca Cardones",
-            cliente: "Cardones · cerrado el 4 dic",
-            total: 800,
-            cobrado: 800,
-            estado: "cerrado",
-            personas: [
-                {
-                    nombre: "Facu",
-                    inicial: "F",
-                    rol: "Admin",
-                    pct: 60
-                },
-                {
-                    nombre: "Sofía",
-                    inicial: "S",
-                    rol: "Colaboradora",
-                    pct: 40
-                }
-            ]
-        }
-    ],
-    historial: [
-        {
-            titulo: "Logo y símbolo",
-            sub: "Identidad Coyuyo · Cobrada",
-            monto: 480
-        },
-        {
-            titulo: "Manual de marca",
-            sub: "Identidad Coyuyo · En revisión",
-            monto: 480
-        },
-        {
-            titulo: "Landing",
-            sub: "Identidad Coyuyo · En revisión",
-            monto: 240
-        }
-    ],
-    rechazo: null,
-    entregaPagada: true,
-    evidencia: {
-        titulo: "Manual de marca · Sofía",
-        link: "https://drive.google.com/drive/folders/manual-de-marca"
-    }
-};
-let state = null;
-const subs = new Set();
-function clone(value) {
-    return JSON.parse(JSON.stringify(value));
-}
-function read() {
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    try {
-        const raw = window.localStorage.getItem(KEY);
-        if (!raw) return clone(SEMILLA);
-        const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.proyectos)) return clone(SEMILLA);
-        return {
-            ...clone(SEMILLA),
-            ...parsed
-        };
-    } catch  {
-        return clone(SEMILLA);
-    }
-}
-function current() {
-    if (!state) state = read();
-    return state;
-}
-function commit(next) {
-    state = next;
-    if ("TURBOPACK compile-time truthy", 1) {
-        try {
-            window.localStorage.setItem(KEY, JSON.stringify(next));
-        } catch  {
-        /* modo privado: la demo sigue en memoria */ }
-    }
-    subs.forEach((notify)=>notify());
-}
-function useDemo() {
-    return (0, __TURBOPACK__imported__module__71645__1["useSyncExternalStore"])((notify)=>{
-        subs.add(notify);
-        return ()=>subs.delete(notify);
-    }, current, ()=>SEMILLA);
-}
-const demo = {
-    proyectos: ()=>current().proyectos,
-    proyecto: (id = "coyuyo")=>current().proyectos.find((p)=>p.id === id) ?? current().proyectos[0],
-    historial: ()=>current().historial,
-    rechazo: ()=>current().rechazo,
-    entregaPagada: ()=>current().entregaPagada,
-    evidencia: ()=>current().evidencia,
-    crearProyecto (input) {
-        const id = `p-${Date.now()}`;
-        commit({
-            ...current(),
-            proyectos: [
-                {
-                    id,
-                    nombre: input.nombre,
-                    cliente: input.cliente || `${input.personas.length} personas`,
-                    total: input.total,
-                    cobrado: 0,
-                    estado: "en-escrow",
-                    personas: input.personas
-                },
-                ...current().proyectos
-            ]
-        });
-        return id;
-    },
-    guardarReparto (pcts) {
-        const [primero, ...resto] = current().proyectos;
-        if (!primero) return;
-        const personas = primero.personas.map((persona, index)=>({
-                ...persona,
-                pct: pcts[index] ?? persona.pct
-            }));
-        commit({
-            ...current(),
-            proyectos: current().proyectos.map((proyecto)=>proyecto.id === primero.id ? {
-                    ...proyecto,
-                    personas
-                } : proyecto)
-        });
-    },
-    rechazar (motivo, detalle) {
-        commit({
-            ...current(),
-            rechazo: {
-                motivo,
-                detalle
-            }
-        });
-    },
-    cerrarProyecto (id = "coyuyo") {
-        commit({
-            ...current(),
-            proyectos: current().proyectos.map((proyecto)=>proyecto.id === id ? {
-                    ...proyecto,
-                    estado: "cerrado",
-                    cobrado: proyecto.total
-                } : proyecto)
-        });
-    },
-    marcarEntregada () {
-        commit({
-            ...current(),
-            entregaPagada: true
-        });
-    },
-    reiniciar () {
-        commit(clone(SEMILLA));
-    }
-};
-function plata(n) {
-    return "$" + n.toLocaleString("es-AR", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    });
-}
+var __TURBOPACK__imported__module__52700__ = __turbopack_context__.i(52700);
 ;
 ;
 const AV = [
@@ -521,7 +288,7 @@ function Avatares({ proyecto }) {
     });
 }
 function S01() {
-    const { proyectos } = useDemo();
+    const { proyectos } = (0, __TURBOPACK__imported__module__52700__["v"])();
     const abiertos = proyectos.filter((proyecto)=>proyecto.estado !== "cerrado");
     const cerrados = proyectos.filter((proyecto)=>proyecto.estado === "cerrado");
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("section", {
@@ -575,13 +342,13 @@ function S01() {
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
                                         className: "big",
-                                        children: plata(proyecto.cobrado)
+                                        children: (0, __TURBOPACK__imported__module__52700__["_"])(proyecto.cobrado)
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
                                         className: "of",
                                         children: [
                                             "cobrado de ",
-                                            plata(proyecto.total)
+                                            (0, __TURBOPACK__imported__module__52700__["_"])(proyecto.total)
                                         ]
                                     })
                                 ]
@@ -711,7 +478,7 @@ function S01() {
                                         }),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
                                             className: "chip",
-                                            children: plata(proyecto.total)
+                                            children: (0, __TURBOPACK__imported__module__52700__["_"])(proyecto.total)
                                         })
                                     ]
                                 })
@@ -758,7 +525,8 @@ function S01() {
 ;
 var __TURBOPACK__imported__module__43476__3 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__83653__ = __turbopack_context__.i(83653);
-var __TURBOPACK__imported__module__71645__2 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__52700__1 = __TURBOPACK__imported__module__52700__;
 "use client";
 ;
 ;
@@ -796,11 +564,11 @@ function repartir(pcts, index, valor) {
     return next;
 }
 function S03() {
-    const { proyectos } = useDemo();
+    const { proyectos } = (0, __TURBOPACK__imported__module__52700__1["v"])();
     const proyecto = proyectos[0];
-    const [pcts, setPcts] = (0, __TURBOPACK__imported__module__71645__2["useState"])(()=>proyecto.personas.map((persona)=>persona.pct));
-    const [guardado, setGuardado] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
-    (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
+    const [pcts, setPcts] = (0, __TURBOPACK__imported__module__71645__1["useState"])(()=>proyecto.personas.map((persona)=>persona.pct));
+    const [guardado, setGuardado] = (0, __TURBOPACK__imported__module__71645__1["useState"])(false);
+    (0, __TURBOPACK__imported__module__71645__1["useEffect"])(()=>{
         setPcts(proyecto.personas.map((persona)=>persona.pct));
     }, [
         proyecto.id
@@ -866,7 +634,7 @@ function S03() {
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
                                                 className: "t2",
                                                 children: [
-                                                    plata(proyecto.total),
+                                                    (0, __TURBOPACK__imported__module__52700__1["_"])(proyecto.total),
                                                     " entre ",
                                                     proyecto.personas.length,
                                                     " personas"
@@ -938,7 +706,7 @@ function S03() {
                                                             children: [
                                                                 persona.rol,
                                                                 " · cobra ",
-                                                                plata(proyecto.total * pcts[index] / 100)
+                                                                (0, __TURBOPACK__imported__module__52700__1["_"])(proyecto.total * pcts[index] / 100)
                                                             ]
                                                         })
                                                     ]
@@ -1031,7 +799,7 @@ function S03() {
                             marginTop: '2px'
                         },
                         onClick: ()=>{
-                            demo.guardarReparto(pcts);
+                            __TURBOPACK__imported__module__52700__1["y"].guardarReparto(pcts);
                             setGuardado(true);
                         },
                         children: guardado ? "Reparto guardado" : "Guardar reparto"
@@ -2046,7 +1814,8 @@ function S06() {
 ;
 var __TURBOPACK__imported__module__43476__7 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__83653__4 = __TURBOPACK__imported__module__83653__;
-var __TURBOPACK__imported__module__71645__3 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__2 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__52700__2 = __TURBOPACK__imported__module__52700__;
 "use client";
 ;
 ;
@@ -2105,9 +1874,9 @@ const EQUIPO = [
     return next;
 }
 function S07() {
-    const [nombre, setNombre] = (0, __TURBOPACK__imported__module__71645__3["useState"])("Identidad Coyuyo");
-    const [monto, setMonto] = (0, __TURBOPACK__imported__module__71645__3["useState"])("1200");
-    const [pcts, setPcts] = (0, __TURBOPACK__imported__module__71645__3["useState"])(EQUIPO.map((persona)=>persona.pct));
+    const [nombre, setNombre] = (0, __TURBOPACK__imported__module__71645__2["useState"])("Identidad Coyuyo");
+    const [monto, setMonto] = (0, __TURBOPACK__imported__module__71645__2["useState"])("1200");
+    const [pcts, setPcts] = (0, __TURBOPACK__imported__module__71645__2["useState"])(EQUIPO.map((persona)=>persona.pct));
     const total = Number(monto.replace(/\./g, "").replace(",", ".")) || 0;
     const suma = pcts.reduce((sum, pct)=>sum + pct, 0);
     const valido = nombre.trim().length > 1 && total > 0 && suma === 100;
@@ -2118,7 +1887,7 @@ function S07() {
     }
     function crear() {
         if (!valido) return;
-        demo.crearProyecto({
+        __TURBOPACK__imported__module__52700__2["y"].crearProyecto({
             nombre: nombre.trim(),
             cliente: `${EQUIPO.length} personas`,
             total,
@@ -2273,7 +2042,7 @@ function S07() {
                                                             children: [
                                                                 persona.rol,
                                                                 " · ",
-                                                                plata(total * pcts[index] / 100)
+                                                                (0, __TURBOPACK__imported__module__52700__2["_"])(total * pcts[index] / 100)
                                                             ]
                                                         })
                                                     ]
@@ -2414,7 +2183,7 @@ function S07() {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
                                         className: "prev-amount",
                                         children: [
-                                            plata(total),
+                                            (0, __TURBOPACK__imported__module__52700__2["_"])(total),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
                                                 className: "cur",
                                                 children: "USDC"
@@ -3044,14 +2813,15 @@ function S11() {
 ;
 var __TURBOPACK__imported__module__43476__10 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__83653__7 = __TURBOPACK__imported__module__83653__;
-var __TURBOPACK__imported__module__71645__4 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__3 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__52700__3 = __TURBOPACK__imported__module__52700__;
 ;
 ;
 ;
 ;
 function S12() {
-    const { evidencia } = useDemo();
-    const [ver, setVer] = (0, __TURBOPACK__imported__module__71645__4["useState"])(false);
+    const { evidencia } = (0, __TURBOPACK__imported__module__52700__3["v"])();
+    const [ver, setVer] = (0, __TURBOPACK__imported__module__71645__3["useState"])(false);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("section", {
         className: "screen",
         children: [
@@ -3670,7 +3440,8 @@ function S14() {
 ;
 var __TURBOPACK__imported__module__43476__13 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__83653__10 = __TURBOPACK__imported__module__83653__;
-var __TURBOPACK__imported__module__71645__5 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__4 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__52700__4 = __TURBOPACK__imported__module__52700__;
 "use client";
 ;
 ;
@@ -3683,8 +3454,8 @@ const MOTIVOS = [
     "Otro"
 ];
 function S15() {
-    const [motivo, setMotivo] = (0, __TURBOPACK__imported__module__71645__5["useState"])("Falta una parte");
-    const [detalle, setDetalle] = (0, __TURBOPACK__imported__module__71645__5["useState"])("");
+    const [motivo, setMotivo] = (0, __TURBOPACK__imported__module__71645__4["useState"])("Falta una parte");
+    const [detalle, setDetalle] = (0, __TURBOPACK__imported__module__71645__4["useState"])("");
     const valido = motivo.length > 0 && detalle.trim().length >= 8;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__13["jsxs"])("section", {
         className: "screen",
@@ -3835,7 +3606,7 @@ function S15() {
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__13["jsx"])("button", {
                                     className: "pillbtn dark",
                                     disabled: !valido,
-                                    onClick: ()=>demo.rechazar(motivo, detalle.trim()),
+                                    onClick: ()=>__TURBOPACK__imported__module__52700__4["y"].rechazar(motivo, detalle.trim()),
                                     children: "Rechazar entrega"
                                 })
                             ]
@@ -4170,11 +3941,12 @@ function S16() {
 ;
 var __TURBOPACK__imported__module__43476__15 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__83653__12 = __TURBOPACK__imported__module__83653__;
+var __TURBOPACK__imported__module__52700__5 = __TURBOPACK__imported__module__52700__;
 ;
 ;
 ;
 function S18() {
-    const { rechazo } = useDemo();
+    const { rechazo } = (0, __TURBOPACK__imported__module__52700__5["v"])();
     const motivo = rechazo?.motivo ?? "Falta una parte";
     const detalle = rechazo?.detalle ?? "Faltan las páginas de aplicaciones y el pack de stickers que estaban en el trato.";
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsxs"])("section", {
@@ -4913,13 +4685,14 @@ function S20() {
 ;
 var __TURBOPACK__imported__module__43476__18 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__83653__15 = __TURBOPACK__imported__module__83653__;
-var __TURBOPACK__imported__module__71645__6 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__71645__5 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__52700__6 = __TURBOPACK__imported__module__52700__;
 ;
 ;
 ;
 ;
 function S21({ onClosed }) {
-    const [confirmando, setConfirmando] = (0, __TURBOPACK__imported__module__71645__6["useState"])(false);
+    const [confirmando, setConfirmando] = (0, __TURBOPACK__imported__module__71645__5["useState"])(false);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsxs"])("section", {
         className: "screen",
         children: [
@@ -5177,7 +4950,7 @@ function S21({ onClosed }) {
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])("button", {
                                     className: "pillbtn dark",
                                     onClick: ()=>{
-                                        demo.cerrarProyecto();
+                                        __TURBOPACK__imported__module__52700__6["y"].cerrarProyecto();
                                         setConfirmando(false);
                                         onClosed?.();
                                     },

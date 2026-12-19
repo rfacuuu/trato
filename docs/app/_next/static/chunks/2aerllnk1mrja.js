@@ -277,7 +277,9 @@ function Saldo({ hero = false }) {
 var __TURBOPACK__imported__module__43476__3 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__15284__ = __turbopack_context__.i(15284);
+var __TURBOPACK__imported__module__52700__ = __turbopack_context__.i(52700);
 "use client";
+;
 ;
 ;
 ;
@@ -290,10 +292,15 @@ const ETIQUETA = {
 };
 const EXPLORER_TX = "https://stellar.expert/explorer/testnet/tx/";
 function Historial() {
+    const { proyectos } = (0, __TURBOPACK__imported__module__52700__["v"])();
     const [filas, setFilas] = (0, __TURBOPACK__imported__module__71645__1["useState"])(null);
     const [verTodo, setVerTodo] = (0, __TURBOPACK__imported__module__71645__1["useState"])(false);
     (0, __TURBOPACK__imported__module__71645__1["useEffect"])(()=>{
-        (0, __TURBOPACK__imported__module__15284__["m"])(20).then(setFilas).catch(()=>setFilas([]));
+        const nombres = proyectos.map((proyecto)=>proyecto.nombre).concat([
+            "Identidad Coyuyo",
+            "Landing SaltaDev"
+        ]);
+        (0, __TURBOPACK__imported__module__15284__["m"])(20, Array.from(new Set(nombres))).then(setFilas).catch(()=>setFilas([]));
     }, []);
     const visibles = (filas ?? []).slice(0, 3);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])(__TURBOPACK__imported__module__43476__3["Fragment"], {
@@ -367,13 +374,9 @@ function Historial() {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
                                         className: "hist-main",
                                         children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("span", {
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
                                                 className: "hist-nm",
-                                                children: [
-                                                    ETIQUETA[fila.tipo],
-                                                    " · #",
-                                                    fila.entrega
-                                                ]
+                                                children: (fila.proyecto ? fila.proyecto + " · " : "") + ETIQUETA[fila.tipo] + " · #" + fila.entrega
                                             }),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("span", {
                                                 className: "hist-sub",
@@ -438,13 +441,9 @@ function Historial() {
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
                                             className: "hist-main",
                                             children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("span", {
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
                                                     className: "hist-nm",
-                                                    children: [
-                                                        ETIQUETA[fila.tipo],
-                                                        " · #",
-                                                        fila.entrega
-                                                    ]
+                                                    children: (fila.proyecto ? fila.proyecto + " · " : "") + ETIQUETA[fila.tipo] + " · #" + fila.entrega
                                                 }),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("span", {
                                                     className: "hist-sub",

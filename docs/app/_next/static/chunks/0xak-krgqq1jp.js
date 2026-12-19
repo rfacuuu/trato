@@ -675,6 +675,7 @@ function stringifyError(error) {
 43974, 
 80246, 
 15284, 
+52700, 
 ((__turbopack_context__) => {
 
 
@@ -1417,7 +1418,7 @@ function corta(direccion) {
     if (!direccion) return "";
     return direccion.slice(0, 5) + "…" + direccion.slice(-4);
 }
-async function readActividad(limite = 12) {
+async function readActividad(limite = 12, nombres = []) {
     const rpc = async (method, params)=>{
         const r = await fetch(RPC_URL, {
             method: "POST",
@@ -1449,18 +1450,40 @@ async function readActividad(limite = 12) {
         ],
         limit: 60
     });
+    // El contrato guarda el hash del nombre del proyecto. Calculamos el hash de los nombres que
+    // conocemos y lo comparamos: si coincide, la fila puede decir el nombre sin inventar nada.
+    const porHash = new Map();
+    if (nombres.length) {
+        const codifica = (texto)=>crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+        for (const nombre of nombres){
+            const buffer = await codifica(nombre);
+            porHash.set(Array.from(new Uint8Array(buffer)).map((b)=>b.toString(16).padStart(2, "0")).join(""), nombre);
+        }
+    }
+    const proyectos = new Map();
     const filas = [];
     for (const evento of res.events ?? []){
         const decodifica = (xdr)=>__TURBOPACK__imported__module__13172__["scValToNative"](__TURBOPACK__imported__module__13172__["xdr"].ScVal.fromXDR(xdr, "base64"));
         const temas = (evento.topic ?? []).map(decodifica);
         const tipo = TIPOS[String(temas[0] ?? "")];
         if (!tipo) continue;
+        const entrega = Number(temas[1] ?? 0);
+        if (entrega < 2) continue; // la #1 es una prueba vieja sin pagar: no entra al historial
+        if (!proyectos.has(entrega) && porHash.size) {
+            try {
+                const vista = await readDelivery(entrega);
+                proyectos.set(entrega, porHash.get(vista.metadata_hash) ?? "");
+            } catch  {
+                proyectos.set(entrega, "");
+            }
+        }
         const datos = decodifica(evento.value) ?? {};
         const bruto = datos.price ?? datos.amount ?? 0;
         const quien = String(datos.owner ?? datos.payer ?? datos.collaborator ?? "");
         filas.push({
             tipo,
-            entrega: Number(temas[1] ?? 0),
+            entrega,
+            proyecto: proyectos.get(entrega) ?? "",
             monto: usdc(bruto),
             quien: corta(quien),
             hash: String(evento.txHash ?? ""),
@@ -1910,6 +1933,251 @@ __turbopack_context__.s([
     0,
     Tabbar
 ], 73761);
+// MERGED MODULE: [project]/src/lib/demo-store.ts [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__71645__3 = __TURBOPACK__imported__module__71645__;
+"use client";
+;
+const KEY = "trato.demo.v3";
+const SEMILLA = {
+    proyectos: [
+        {
+            id: "coyuyo",
+            nombre: "Identidad Coyuyo",
+            cliente: "Coyuyo Café · 4 personas",
+            total: 1200,
+            cobrado: 480,
+            estado: "en-curso",
+            personas: [
+                {
+                    nombre: "Facu",
+                    inicial: "F",
+                    rol: "Admin",
+                    pct: 40
+                },
+                {
+                    nombre: "Sofía",
+                    inicial: "S",
+                    rol: "Colaboradora",
+                    pct: 25
+                },
+                {
+                    nombre: "Nico",
+                    inicial: "N",
+                    rol: "Colaborador",
+                    pct: 20
+                },
+                {
+                    nombre: "Juli",
+                    inicial: "J",
+                    rol: "Colaboradora",
+                    pct: 15
+                }
+            ]
+        },
+        {
+            id: "saltadev",
+            nombre: "Landing SaltaDev",
+            cliente: "SaltaDev · 3 personas",
+            total: 450,
+            cobrado: 0,
+            estado: "en-escrow",
+            personas: [
+                {
+                    nombre: "Facu",
+                    inicial: "F",
+                    rol: "Admin",
+                    pct: 50
+                },
+                {
+                    nombre: "Marco",
+                    inicial: "M",
+                    rol: "Colaborador",
+                    pct: 30
+                },
+                {
+                    nombre: "Tomás",
+                    inicial: "T",
+                    rol: "Colaborador",
+                    pct: 20
+                }
+            ]
+        },
+        {
+            id: "cardones",
+            nombre: "Marca Cardones",
+            cliente: "Cardones · cerrado el 4 dic",
+            total: 800,
+            cobrado: 800,
+            estado: "cerrado",
+            personas: [
+                {
+                    nombre: "Facu",
+                    inicial: "F",
+                    rol: "Admin",
+                    pct: 60
+                },
+                {
+                    nombre: "Sofía",
+                    inicial: "S",
+                    rol: "Colaboradora",
+                    pct: 40
+                }
+            ]
+        }
+    ],
+    historial: [
+        {
+            titulo: "Logo y símbolo",
+            sub: "Identidad Coyuyo · Cobrada",
+            monto: 480
+        },
+        {
+            titulo: "Manual de marca",
+            sub: "Identidad Coyuyo · En revisión",
+            monto: 480
+        },
+        {
+            titulo: "Landing",
+            sub: "Identidad Coyuyo · En revisión",
+            monto: 240
+        }
+    ],
+    rechazo: null,
+    entregaPagada: true,
+    evidencia: {
+        titulo: "Manual de marca · Sofía",
+        link: "https://drive.google.com/drive/folders/manual-de-marca"
+    }
+};
+let state = null;
+const subs = new Set();
+function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+}
+function read() {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    try {
+        const raw = window.localStorage.getItem(KEY);
+        if (!raw) return clone(SEMILLA);
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.proyectos)) return clone(SEMILLA);
+        return {
+            ...clone(SEMILLA),
+            ...parsed
+        };
+    } catch  {
+        return clone(SEMILLA);
+    }
+}
+function current() {
+    if (!state) state = read();
+    return state;
+}
+function commit(next) {
+    state = next;
+    if ("TURBOPACK compile-time truthy", 1) {
+        try {
+            window.localStorage.setItem(KEY, JSON.stringify(next));
+        } catch  {
+        /* modo privado: la demo sigue en memoria */ }
+    }
+    subs.forEach((notify)=>notify());
+}
+function useDemo() {
+    return (0, __TURBOPACK__imported__module__71645__3["useSyncExternalStore"])((notify)=>{
+        subs.add(notify);
+        return ()=>subs.delete(notify);
+    }, current, ()=>SEMILLA);
+}
+const demo = {
+    proyectos: ()=>current().proyectos,
+    proyecto: (id = "coyuyo")=>current().proyectos.find((p)=>p.id === id) ?? current().proyectos[0],
+    historial: ()=>current().historial,
+    rechazo: ()=>current().rechazo,
+    entregaPagada: ()=>current().entregaPagada,
+    evidencia: ()=>current().evidencia,
+    crearProyecto (input) {
+        const id = `p-${Date.now()}`;
+        commit({
+            ...current(),
+            proyectos: [
+                {
+                    id,
+                    nombre: input.nombre,
+                    cliente: input.cliente || `${input.personas.length} personas`,
+                    total: input.total,
+                    cobrado: 0,
+                    estado: "en-escrow",
+                    personas: input.personas
+                },
+                ...current().proyectos
+            ]
+        });
+        return id;
+    },
+    guardarReparto (pcts) {
+        const [primero, ...resto] = current().proyectos;
+        if (!primero) return;
+        const personas = primero.personas.map((persona, index)=>({
+                ...persona,
+                pct: pcts[index] ?? persona.pct
+            }));
+        commit({
+            ...current(),
+            proyectos: current().proyectos.map((proyecto)=>proyecto.id === primero.id ? {
+                    ...proyecto,
+                    personas
+                } : proyecto)
+        });
+    },
+    rechazar (motivo, detalle) {
+        commit({
+            ...current(),
+            rechazo: {
+                motivo,
+                detalle
+            }
+        });
+    },
+    cerrarProyecto (id = "coyuyo") {
+        commit({
+            ...current(),
+            proyectos: current().proyectos.map((proyecto)=>proyecto.id === id ? {
+                    ...proyecto,
+                    estado: "cerrado",
+                    cobrado: proyecto.total
+                } : proyecto)
+        });
+    },
+    marcarEntregada () {
+        commit({
+            ...current(),
+            entregaPagada: true
+        });
+    },
+    reiniciar () {
+        commit(clone(SEMILLA));
+    }
+};
+function plata(n) {
+    return "$" + n.toLocaleString("es-AR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+__turbopack_context__.s([
+    "_",
+    0,
+    plata,
+    "v",
+    0,
+    useDemo,
+    "y",
+    0,
+    demo
+], 52700);
 })]})(),25121,((__turbopack_context__, module, exports) => {
 
 module.exports = [

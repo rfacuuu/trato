@@ -98,6 +98,7 @@ export async function readToken(): Promise<TokenInfo> {
 export type Actividad = {
   tipo: "creada" | "pagada" | "cobrada" | "cerrada" | "devuelta";
   entrega: number;
+  proyecto: string;
   monto: string;
   quien: string;
   hash: string;
@@ -118,7 +119,7 @@ function corta(direccion: string): string {
 }
 
 /** Lo que pasó de verdad en el contrato, leído de los eventos de la cadena. */
-export async function readActividad(limite = 12): Promise<Actividad[]> {
+export async function readActividad(limite = 12, nombres: string[] = []): Promise<Actividad[]> {
   const rpc = async (method: string, params: unknown) => {
     const r = await fetch(RPC_URL, {
       method: "POST",
@@ -138,18 +139,43 @@ export async function readActividad(limite = 12): Promise<Actividad[]> {
     limit: 60,
   });
 
+  // El contrato guarda el hash del nombre del proyecto. Calculamos el hash de los nombres que
+  // conocemos y lo comparamos: si coincide, la fila puede decir el nombre sin inventar nada.
+  const porHash = new Map<string, string>();
+  if (nombres.length) {
+    const codifica = (texto: string) => crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+    for (const nombre of nombres) {
+      const buffer = await codifica(nombre);
+      porHash.set(
+        Array.from(new Uint8Array(buffer)).map((b) => b.toString(16).padStart(2, "0")).join(""),
+        nombre,
+      );
+    }
+  }
+  const proyectos = new Map<number, string>();
   const filas: Actividad[] = [];
   for (const evento of res.events ?? []) {
     const decodifica = (xdr: string) => StellarSdk.scValToNative(StellarSdk.xdr.ScVal.fromXDR(xdr, "base64"));
     const temas = (evento.topic ?? []).map(decodifica);
     const tipo = TIPOS[String(temas[0] ?? "")];
     if (!tipo) continue;
+    const entrega = Number(temas[1] ?? 0);
+    if (entrega < 2) continue; // la #1 es una prueba vieja sin pagar: no entra al historial
+    if (!proyectos.has(entrega) && porHash.size) {
+      try {
+        const vista = await readDelivery(entrega);
+        proyectos.set(entrega, porHash.get(vista.metadata_hash) ?? "");
+      } catch {
+        proyectos.set(entrega, "");
+      }
+    }
     const datos = (decodifica(evento.value) ?? {}) as Record<string, unknown>;
     const bruto = (datos.price ?? datos.amount ?? 0) as bigint;
     const quien = String(datos.owner ?? datos.payer ?? datos.collaborator ?? "");
     filas.push({
       tipo,
-      entrega: Number(temas[1] ?? 0),
+      entrega,
+      proyecto: proyectos.get(entrega) ?? "",
       monto: usdc(bruto),
       quien: corta(quien),
       hash: String(evento.txHash ?? ""),

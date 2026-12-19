@@ -8,6 +8,7 @@
 import { useEffect, useState } from "react";
 
 import { EXPLORER_CONTRACT, readActividad, type Actividad } from "@/lib/trato";
+import { useDemo } from "@/lib/demo-store";
 
 const ETIQUETA: Record<Actividad["tipo"], string> = {
   creada: "Entrega creada",
@@ -20,11 +21,13 @@ const ETIQUETA: Record<Actividad["tipo"], string> = {
 export const EXPLORER_TX = "https://stellar.expert/explorer/testnet/tx/";
 
 export default function Historial() {
+  const { proyectos } = useDemo();
   const [filas, setFilas] = useState<Actividad[] | null>(null);
   const [verTodo, setVerTodo] = useState(false);
 
   useEffect(() => {
-    readActividad(20)
+    const nombres = proyectos.map((proyecto) => proyecto.nombre).concat(["Identidad Coyuyo", "Landing SaltaDev"]);
+    readActividad(20, Array.from(new Set(nombres)))
       .then(setFilas)
       .catch(() => setFilas([]));
   }, []);
@@ -75,7 +78,7 @@ export default function Historial() {
               >
                 <div className="hist-main">
                   <span className="hist-nm">
-                    {ETIQUETA[fila.tipo]} · #{fila.entrega}
+                    {(fila.proyecto ? fila.proyecto + " · " : "") + ETIQUETA[fila.tipo] + " · #" + fila.entrega}
                   </span>
                   <span className="hist-sub">
                     {fila.quien ? fila.quien + " · " : ""}
@@ -109,7 +112,7 @@ export default function Historial() {
                 >
                   <div className="hist-main">
                     <span className="hist-nm">
-                      {ETIQUETA[fila.tipo]} · #{fila.entrega}
+                      {(fila.proyecto ? fila.proyecto + " · " : "") + ETIQUETA[fila.tipo] + " · #" + fila.entrega}
                     </span>
                     <span className="hist-sub">
                       {fila.quien ? fila.quien + " · " : ""}
