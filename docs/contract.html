@@ -232,6 +232,7 @@
           <dt>Direcci&oacute;n</dt><dd class="mono" id="wallet-address">&mdash;</dd>
           <dt>Red</dt><dd id="wallet-network">&mdash;</dd>
         </dl>
+        <p class="wallet-msg" id="wallet-testnote" hidden>La cuenta de prueba vive en este navegador: al desconectarla se borra y la pr&oacute;xima vez se crea una nueva.</p>
         <button class="btn ghost" id="wallet-disconnect" type="button">Desconectar</button>
       </div>
     </div>
@@ -525,6 +526,7 @@
     if (bar) bar.textContent = "Ver mi cuenta";
     wEl("wallet-address").textContent = state.address;
     wEl("wallet-network").textContent = state.network;
+    if (wEl("wallet-testnote")) wEl("wallet-testnote").hidden = state.wallet !== "prueba";
     if (state.error) {
       wEl("wallet-summary").textContent = "Saldo no disponible";
     } else if (!state.balances.funded) {
@@ -803,9 +805,15 @@
   wEl("bar-action").addEventListener("click", function () { openSheet("sheet-account"); });
 
   wEl("wallet-disconnect").addEventListener("click", function () {
+    // La cuenta de prueba es descartable: si la desconectás, se borra del navegador
+    // y la próxima conexión crea una nueva. Las wallets reales no se tocan.
+    if (walletState && walletState.wallet === "prueba") {
+      try { window.localStorage.removeItem(TEST_WALLET_KEY); } catch (_) {}
+    }
     walletState = null;
     renderWallet(null);
     walletMsg("");
+    vaultMsg("");
   });
 </script>
 </body>
