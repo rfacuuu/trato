@@ -151,3 +151,13 @@ It needs a funded owner key but writes nothing on chain.
 - The metadata hash is sha256 over a canonical JSON (sorted keys), so the receipt can be rebuilt by anyone from the published metadata.
 - Model provider: OpenClaw runs on whatever model the user configured (this repo does not ship or pay for one). No paid service is required by the code: a public RPC endpoint is enough.
 - The Trato contract and the console page (https://rfacuuu.github.io/trato/) predate this folder; the OpenClaw integration, the MCP server and the console here are new work.
+
+## El mismo agente, dentro del chat de la app
+
+`web/src/lib/agent/` corre este mismo ciclo en el navegador, para que el chat del Agente de la app
+publicada arme la entrega de verdad: el modelo elige una herramienta (`mi_cuenta`, `leer_contrato`,
+`armar_borrador`, `recordar_cuenta`, `crear_entrega`, `estado_entrega`), la herramienta habla con el
+contrato de Stellar testnet y el resultado vuelve al modelo. La diferencia con el CLI es quién firma:
+en la app firma la cuenta de la persona, que vive en su navegador (`lib/agent/account.ts`), porque el
+sitio es estático y no hay servidor que guarde una clave. El modelo entra por el proxy del Worker
+(`worker/`), así que la key tampoco viaja al navegador.

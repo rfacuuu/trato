@@ -10,8 +10,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { library } from "@/lib/library";
 import { useDemo } from "@/lib/demo-store";
 import { drawScreen } from "@/lib/screen";
+import { correrAgente, type Paso } from "@/lib/agent/runtime";
 
-type Turn = { id: string; role: "user" | "assistant"; content: string; error?: string };
+type Turn = { id: string; role: "user" | "assistant"; content: string; error?: string; pasos?: Paso[]; hablado?: string };
 
 export default function AgentView({
   pending,
@@ -63,8 +64,35 @@ export default function AgentView({
       setStatusTurn(agentTurn.id);
       setStreamingId(agentTurn.id);
 
-      const error = await drawScreen(text, (soFar) => patch(agentTurn.id, (turn) => ({ ...turn, content: soFar })));
-      if (error) patch(agentTurn.id, (turn) => ({ ...turn, error }));
+      // Lo que el agente ya habló en los turnos anteriores es el contexto del modelo: la pantalla
+      // que se dibujó no se le manda, porque es la forma de la respuesta, no la conversación.
+      const historia = turnsRef.current
+        .filter((turn) => !turn.error && turn.id !== agentTurn.id)
+        .slice(-6)
+        .map((turn) => ({ role: turn.role, content: turn.role === "assistant" ? turn.hablado ?? "" : turn.content }))
+        .filter((turn) => turn.content.trim().length > 0);
+
+      let hayPrograma = false;
+      const salida = await correrAgente(text, historia, {
+        onPaso: (paso) =>
+          patch(agentTurn.id, (turn) => {
+            // Un paso por herramienta: cuando la misma vuelve con su resultado, reemplaza al anterior.
+            const previos = (turn.pasos ?? []).filter((previo) => previo.label !== paso.label);
+            return { ...turn, pasos: [...previos, paso] };
+          }),
+        onPrograma: (programa) => {
+          hayPrograma = true;
+          patch(agentTurn.id, (turn) => ({ ...turn, content: programa }));
+        },
+      });
+      patch(agentTurn.id, (turn) => ({ ...turn, hablado: salida.hablado }));
+
+      let error: string | null = null;
+      if (!hayPrograma) {
+        // Sin modelo conectado el chat no se queda mudo: cae en la pantalla de siempre.
+        error = await drawScreen(text, (soFar) => patch(agentTurn.id, (turn) => ({ ...turn, content: soFar })));
+        if (error) patch(agentTurn.id, (turn) => ({ ...turn, error: error ?? undefined }));
+      }
 
       setBusy(false);
       setStreamingId(null);
@@ -191,6 +219,19 @@ export default function AgentView({
                     trato
                   </div>
                 )}
+                {turn.pasos?.length ? (
+                  <ul className="a-pasos">
+                    {turn.pasos.map((paso, indice) => (
+                      <li className={`a-paso ${paso.state}`} key={`${paso.label}-${indice}`}>
+                        <span className="a-dot" />
+                        <span>
+                          {paso.label}
+                          {paso.detail ? <span className="a-detail"> · {paso.detail}</span> : null}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
                 {turn.error ? (
                   <div className="t-error">
                     {turn.error}

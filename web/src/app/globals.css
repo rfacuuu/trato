@@ -997,3 +997,23 @@ a.tab.on { color: var(--accent); }
   .hist-row.entra { animation: none; }
   .pstrip .mini-card.beam::after { animation: none; background: linear-gradient(115deg, rgba(99,78,193,.55), rgba(203,188,247,.55)); }
 }
+
+/* Agente: los pasos de las herramientas mientras trabaja, con el violeta de lo que ya pasó. */
+.a-pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.a-paso { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.a-paso .a-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  flex: none;
+  margin-top: 5px;
+}
+.a-paso.ok { color: var(--ink); }
+.a-paso.ok .a-dot { background: var(--accent); }
+.a-paso.fail { color: var(--err); }
+.a-paso.fail .a-dot { background: var(--err); }
+.a-paso .a-detail { color: var(--muted); font-size: 12px; }
+
+/* Un mensaje con una dirección larga no se escapa del globo. */
+.turn-user .bubble { overflow-wrap: anywhere; }
