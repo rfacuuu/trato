@@ -504,6 +504,7 @@ body {
 
 .agent {
   flex-direction: column;
+  flex: 1;
   gap: 12px;
   display: flex;
 }
@@ -537,11 +538,12 @@ body {
 .transcript {
   flex-direction: column;
   gap: 10px;
+  margin-top: auto;
   display: flex;
 }
 
 .end-spacer {
-  height: 150px;
+  height: 162px;
 }
 
 .turn-user {

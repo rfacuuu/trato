@@ -808,12 +808,29 @@ function AgentView({ pending, onConsumed }) {
         flash,
         send
     ]);
+    // El chat se queda pegado abajo mientras la pantalla se va dibujando: el alto cambia con cada
+    // delta y con cada tarjeta que entra, así que se sigue el crecimiento en vez de scrollear una vez.
+    const transcriptRef = (0, __TURBOPACK__imported__module__71645__4["useRef"])(null);
+    const hayTurnos = turns.length > 0;
     (0, __TURBOPACK__imported__module__71645__4["useEffect"])(()=>{
         endRef.current?.scrollIntoView({
             block: "end"
         });
     }, [
         turns
+    ]);
+    (0, __TURBOPACK__imported__module__71645__4["useEffect"])(()=>{
+        const el = transcriptRef.current;
+        if (!el) return;
+        const ro = new ResizeObserver(()=>{
+            endRef.current?.scrollIntoView({
+                block: "end"
+            });
+        });
+        ro.observe(el);
+        return ()=>ro.disconnect();
+    }, [
+        hayTurnos
     ]);
     const sendRef = (0, __TURBOPACK__imported__module__71645__4["useRef"])(send);
     sendRef.current = send;
@@ -860,6 +877,7 @@ function AgentView({ pending, onConsumed }) {
                     }, texto))
             }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("div", {
                 className: "transcript",
+                ref: transcriptRef,
                 children: [
                     turns.map((turn)=>turn.role === "user" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("div", {
                             className: "turn-user",

@@ -1137,7 +1137,7 @@ const SCREENS = __TURBOPACK__imported__module__25121__["default"];
 const KEY_STORAGE = "trato.openui.key";
 const GATEWAY = __TURBOPACK__imported__module__47167__["default"].env.NEXT_PUBLIC_GATEWAY ?? "https://api.thesys.dev/v1";
 const PROXY = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
-const MODEL = __TURBOPACK__imported__module__47167__["default"].env.NEXT_PUBLIC_MODEL ?? "google/gemini-4-hydrogen-free";
+const MODEL = __TURBOPACK__imported__module__47167__["default"].env.NEXT_PUBLIC_MODEL ?? "google/gemini-3.6-flash-free";
 function hasProxy() {
     return Boolean(PROXY);
 }
