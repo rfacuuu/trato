@@ -32,6 +32,8 @@ export type DeliveryView = {
   paid_at: string | null;
   closed_at: string | null;
   metadata_hash: string;
+  /** El nombre del proyecto tal como quedó guardado en los 32 bytes del contrato, si es texto. */
+  metadata_text: string;
 };
 
 function usdc(stroops: bigint | string | number): string {
@@ -45,11 +47,35 @@ function iso(seconds: bigint | string | number | null | undefined): string | nul
   return new Date(n * 1000).toISOString().replace("T", " ").replace(".000Z", " UTC");
 }
 
+function bytesOf(bytes: unknown): number[] {
+  if (!bytes) return [];
+  const crudo = (bytes as { data?: number[] }).data ?? bytes;
+  if (Array.isArray(crudo)) return crudo as number[];
+  if (crudo instanceof Uint8Array) return Array.from(crudo);
+  return [];
+}
+
 function hex(bytes: unknown): string {
-  if (!bytes) return "";
-  const data = (bytes as { data?: number[] }).data ?? (bytes as number[]);
-  if (!Array.isArray(data)) return "";
-  return data.map((b) => b.toString(16).padStart(2, "0")).join("");
+  return bytesOf(bytes)
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+/**
+ * El contrato no tiene campo de nombre: guarda 32 bytes libres. Si ahí hay texto (el nombre del
+ * proyecto, rellenado con ceros), lo devolvemos; si no, cadena vacía y la fila cae al hash.
+ */
+function textoDeBytes(bytes: unknown): string {
+  const datos = bytesOf(bytes);
+  let fin = datos.length;
+  while (fin > 0 && datos[fin - 1] === 0) fin -= 1;
+  if (!fin) return "";
+  try {
+    const texto = new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(datos.slice(0, fin))).trim();
+    return /^[\p{L}\p{N}][\p{L}\p{N} .,'&()\-/]*$/u.test(texto) ? texto : "";
+  } catch {
+    return "";
+  }
 }
 
 export type TokenInfo = { address: string; symbol: string; decimals: number };
@@ -139,8 +165,8 @@ export async function readActividad(limite = 12, nombres: string[] = []): Promis
     limit: 60,
   });
 
-  // El contrato guarda el hash del nombre del proyecto. Calculamos el hash de los nombres que
-  // conocemos y lo comparamos: si coincide, la fila puede decir el nombre sin inventar nada.
+  // El nombre del proyecto viaja en los 32 bytes de metadata: lo leemos tal cual. Para entregas
+  // viejas, que guardaban un sha256, comparamos contra el hash de los nombres que conocemos.
   const porHash = new Map<string, string>();
   if (nombres.length) {
     const codifica = (texto: string) => crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
@@ -160,15 +186,16 @@ export async function readActividad(limite = 12, nombres: string[] = []): Promis
     const tipo = TIPOS[String(temas[0] ?? "")];
     if (!tipo) continue;
     const entrega = Number(temas[1] ?? 0);
-    if (entrega < 2) continue; // la #1 es una prueba vieja sin pagar: no entra al historial
-    if (!proyectos.has(entrega) && porHash.size) {
+    if (!proyectos.has(entrega)) {
       try {
         const vista = await readDelivery(entrega);
-        proyectos.set(entrega, porHash.get(vista.metadata_hash) ?? "");
+        proyectos.set(entrega, vista.metadata_text || porHash.get(vista.metadata_hash) || "");
       } catch {
         proyectos.set(entrega, "");
       }
     }
+    // Al historial solo entran entregas con nombre: las de prueba viejas no tienen y no se muestran.
+    if (!proyectos.get(entrega)) continue;
     const datos = (decodifica(evento.value) ?? {}) as Record<string, unknown>;
     const bruto = (datos.price ?? datos.amount ?? 0) as bigint;
     const quien = String(datos.owner ?? datos.payer ?? datos.collaborator ?? "");
@@ -229,5 +256,6 @@ export async function readDelivery(id = 1): Promise<DeliveryView> {
     paid_at: iso(raw.paid_at as number),
     closed_at: iso(raw.closed_at as number),
     metadata_hash: hex(raw.metadata_hash),
+    metadata_text: textoDeBytes(raw.metadata_hash),
   };
 }

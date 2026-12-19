@@ -36,3 +36,13 @@ Dos proyectos de punta a punta: crear la entrega, pagar al contrato, que cada co
 5. La app lee `getEvents` de ese contrato y arma el historial con el hash de cada transacción.
 
 Las cuentas de prueba son descartables: las llaves quedaron fuera del repo. Nada de esto toca mainnet ni plata real.
+
+## Corrida 2: nombre del proyecto dentro del contrato (entregas #4 y #5)
+
+El contrato no tiene campo de nombre: `create_delivery` recibe 32 bytes libres (`metadata_hash`).
+En estas dos entregas esos 32 bytes llevan el nombre en UTF-8 rellenado con ceros, y la app lo lee de vuelta.
+
+| Proyecto | Entrega | crear | pagar | cobrar A | cobrar B | cerrar |
+|---|---|---|---|---|---|---|
+| Identidad Coyuyo | #4 | `2c41460b47bab2d078ccdfd7c832788e7256ace36f785a653e281cdb56ac342f` | `ab7df24508cd48f5442043cbc4aac6d80cbd49ce101fd59d57b6aab3790152d1` | `b0f19b5f0fee55c27230bf2818107bea63d2d07b9f9bcc34a3f58ee559dd373a` | `2099e743fceb6618f6d1b960d5fa1f5edf6db28a89834153d41ed121c43257de` | `390e44606b7271f349d002be7500d20e85669723719adb62c2112f8f265c3ec4` |
+| Landing SaltaDev | #5 | `226f8d01df14785c36eb9fb7729b942495451eeb3ce0faa58ee7082bf6de49c8` | `5d9ef86d890ed301e5213e65061f0ce971177d9a7dc8c2a1b082e075385a575f` | `d875acadf5c41cb182461dd30739ae5c5fdc5f335fdc9e0b152007f339054092` | `fe89df9f3f4e93317dc5f3cffdbe7bcf4cc96a1834906e66784ecc9267ff8580` | `9267468a8d9cbcb7f095c1c13299716e245826013fab43c51a7aa1d169cc7f12` |
