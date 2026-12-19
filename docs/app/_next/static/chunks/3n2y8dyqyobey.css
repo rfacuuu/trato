@@ -13,6 +13,7 @@
   --line: #10111414;
   --tabbar: 64px;
   --lado: 20px;
+  --arriba: 12px;
   --hero-h: 272px;
 }
 
@@ -53,16 +54,16 @@ body {
 }
 
 .topbar {
+  padding: var(--arriba) 0 6px;
   align-items: center;
   gap: 8px;
-  padding: 16px 0 6px;
   display: flex;
 }
 
 .topbar.grad-top {
   margin: -10px calc(-1 * var(--lado)) 0;
-  padding: 22px var(--lado) 0;
-  align-items: flex-start;
+  padding: calc(var(--arriba) + 10px) var(--lado) 0;
+  align-items: center;
 }
 
 .app.grad-page {
@@ -959,7 +960,7 @@ a.tab.on {
 
 .hero {
   margin: -10px calc(-1 * var(--lado)) 0;
-  padding: 8px var(--lado) 62px;
+  padding: var(--arriba) var(--lado) 62px;
   background: linear-gradient(#634ec1 0%, #6653c4 34%, #7f6ccd 58%, #a99be0 76%, #d5cfee 90%, #f5f5f7 100%);
   flex-direction: column;
   gap: 16px;
@@ -968,7 +969,7 @@ a.tab.on {
 
 .hero .topbar {
   gap: 10px;
-  padding: 4px 0 0;
+  padding: 0;
 }
 
 .hero-top {
@@ -1735,7 +1736,7 @@ a.tab.on {
 }
 
 .invite-page {
-  padding: 24px var(--lado) 40px;
+  padding: calc(var(--arriba) + 10px) var(--lado) 40px;
   min-height: 100vh;
 }
 

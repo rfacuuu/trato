@@ -41,10 +41,10 @@
 }
 
 .proy .topbar {
+  padding: var(--arriba) 0 6px;
   flex: none;
   align-items: center;
   gap: 8px;
-  padding: 16px 0 6px;
   display: flex;
 }
 
