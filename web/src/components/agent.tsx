@@ -198,12 +198,12 @@ export default function AgentView({
                     <LatticeLoader
                       status={phase === "error" ? "error" : phase === "done" ? "done" : "working"}
                       label={turn.pasos?.length ? turn.pasos[turn.pasos.length - 1].label : "Pensando"}
-                      doneLabel="Listo en"
+                      doneLabel="✓ Listo en"
                       errorLabel="Falló a los"
                       pattern="orbit"
                       grid={3}
                       shape="square"
-                      doneColor="#22c55e"
+                      doneColor="#634ec1"
                       errorColor="#ef4444"
                       cellSize={4}
                       gap={1}
