@@ -557,7 +557,7 @@ body {
   box-shadow: 0 -1px 0 var(--line);
   z-index: 45;
   background: #ffffffeb;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   align-items: center;
   display: grid;
   position: fixed;
@@ -583,6 +583,15 @@ body {
 }
 
 .tab.on {
+  color: var(--accent);
+}
+
+a.tab {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+a.tab.on {
   color: var(--accent);
 }
 

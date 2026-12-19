@@ -1,4 +1,4 @@
-:HL["/trato/app/_next/static/chunks/1b6uityl5t1j3.css","style"]
+:HL["/trato/app/_next/static/chunks/3742rcou1d5-i.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"tQVz8IrTCeXJc4ATJv_KD","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"AlSs5GjdMMpJFcOkhBYk4","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

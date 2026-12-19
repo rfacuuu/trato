@@ -277,6 +277,147 @@ if ((typeof exports.default === 'function' || typeof exports.default === 'object
     Object.assign(exports.default, exports);
     module.exports = exports.default;
 }
+}),72383,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    ErrorBoundary: null,
+    ErrorBoundaryHandler: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    ErrorBoundary: function() {
+        return ErrorBoundary;
+    },
+    ErrorBoundaryHandler: function() {
+        return ErrorBoundaryHandler;
+    }
+});
+const _interop_require_wildcard = __turbopack_context__.r(90809);
+const _jsxruntime = __turbopack_context__.r(43476);
+const _react = /*#__PURE__*/ _interop_require_wildcard._(__turbopack_context__.r(71645));
+const _navigationuntracked = __turbopack_context__.r(90373);
+const _isnextroutererror = __turbopack_context__.r(65713);
+const _navfailurehandler = __turbopack_context__.r(78377);
+const _handleisrerror = __turbopack_context__.r(12354);
+const _isbot = __turbopack_context__.r(82604);
+const _approutercontextsharedruntime = __turbopack_context__.r(8372);
+const isBotUserAgent = typeof window !== 'undefined' && (0, _isbot.isBot)(window.navigator.userAgent);
+class ErrorBoundaryHandler extends _react.default.Component {
+    static{
+        this.contextType = _approutercontextsharedruntime.AppRouterContext;
+    }
+    constructor(props){
+        super(props), this.reset = ()=>{
+            this.setState({
+                error: null
+            });
+        }, this.retry = ()=>{
+            (0, _react.startTransition)(()=>{
+                this.context?.refresh();
+                this.reset();
+            });
+        };
+        this.state = {
+            error: null,
+            previousPathname: this.props.pathname
+        };
+    }
+    static getDerivedStateFromError(thrownValue) {
+        if ((0, _isnextroutererror.isNextRouterError)(thrownValue)) {
+            // Re-throw if an expected internal Next.js router error occurs
+            // this means it should be handled by a different boundary (such as a NotFound boundary in a parent segment)
+            throw thrownValue;
+        }
+        return {
+            error: {
+                thrownValue
+            }
+        };
+    }
+    static getDerivedStateFromProps(props, state) {
+        const { error } = state;
+        // if we encounter an error while
+        // a navigation is pending we shouldn't render
+        // the error boundary and instead should fallback
+        // to a hard navigation to attempt recovering
+        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+        /**
+     * Handles reset of the error boundary when a navigation happens.
+     * Ensures the error boundary does not stay enabled when navigating to a new page.
+     * Approach of setState in render is safe as it checks the previous pathname and then overrides
+     * it as outlined in https://react.dev/reference/react/useState#storing-information-from-previous-renders
+     */ if (props.pathname !== state.previousPathname && state.error) {
+            return {
+                error: null,
+                previousPathname: props.pathname
+            };
+        }
+        return {
+            error: state.error,
+            previousPathname: props.pathname
+        };
+    }
+    // Explicit type is needed to avoid the generated `.d.ts` having a wide return type that could be specific to the `@types/react` version.
+    render() {
+        //When it's bot request, segment level error boundary will keep rendering the children,
+        // the final error will be caught by the root error boundary and determine wether need to apply graceful degrade.
+        if (this.state.error && !isBotUserAgent) {
+            const thrownValue = this.state.error.thrownValue;
+            (0, _handleisrerror.handleISRError)({
+                error: thrownValue
+            });
+            return /*#__PURE__*/ (0, _jsxruntime.jsxs)(_jsxruntime.Fragment, {
+                children: [
+                    this.props.errorStyles,
+                    this.props.errorScripts,
+                    /*#__PURE__*/ (0, _jsxruntime.jsx)(this.props.errorComponent, {
+                        // TODO(NAR-804): Docs say this is an Error object, but we don't guarantee that
+                        error: thrownValue,
+                        reset: this.reset,
+                        retry: this.retry
+                    })
+                ]
+            });
+        }
+        return this.props.children;
+    }
+}
+function ErrorBoundary({ errorComponent, errorStyles, errorScripts, children }) {
+    // When we're rendering the missing params shell, this will return null. This
+    // is because we won't be rendering any not found boundaries or error
+    // boundaries for the missing params shell. When this runs on the client
+    // (where these errors can occur), we will get the correct pathname.
+    const pathname = (0, _navigationuntracked.useUntrackedPathname)();
+    if (errorComponent) {
+        return /*#__PURE__*/ (0, _jsxruntime.jsx)(ErrorBoundaryHandler, {
+            pathname: pathname,
+            errorComponent: errorComponent,
+            errorStyles: errorStyles,
+            errorScripts: errorScripts,
+            children: children
+        });
+    }
+    return /*#__PURE__*/ (0, _jsxruntime.jsx)(_jsxruntime.Fragment, {
+        children: children
+    });
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
 }),12354,((__turbopack_context__, module, exports) => {
 
 
@@ -323,6 +464,303 @@ if ((typeof exports.default === 'function' || typeof exports.default === 'object
     Object.assign(exports.default, exports);
     module.exports = exports.default;
 }
+}),78377,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    handleHardNavError: null,
+    useNavFailureHandler: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    handleHardNavError: function() {
+        return handleHardNavError;
+    },
+    useNavFailureHandler: function() {
+        return useNavFailureHandler;
+    }
+});
+const _react = __turbopack_context__.r(71645);
+const _createhreffromurl = __turbopack_context__.r(51191);
+function handleHardNavError(error) {
+    if (typeof window !== 'undefined' && window.next.__pendingUrl && (0, _createhreffromurl.createHrefFromUrl)(new URL(window.location.href)) !== (0, _createhreffromurl.createHrefFromUrl)(window.next.__pendingUrl)) {
+        console.error(`Error occurred during navigation, falling back to hard navigation`, error);
+        window.location.href = window.next.__pendingUrl.toString();
+        return true;
+    }
+    return false;
+}
+function useNavFailureHandler() {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),90373,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "useUntrackedPathname", {
+    enumerable: true,
+    get: function() {
+        return useUntrackedPathname;
+    }
+});
+const _react = __turbopack_context__.r(71645);
+const _hooksclientcontextsharedruntime = __turbopack_context__.r(61994);
+const _serverasyncstorage = __turbopack_context__.r(1425);
+/**
+ * This checks to see if the current render has any unknown route parameters that
+ * would cause the pathname to be dynamic. It's used to trigger a different
+ * render path in the error boundary.
+ *
+ * @returns true if there are any unknown route parameters, false otherwise
+ */ function hasFallbackRouteParams() {
+    // The AsyncLocalStorage module is kept out of the client bundle via the
+    // `./server-async-storage` browser alias; the guard ensures the stub is never
+    // dereferenced in the browser.
+    if (typeof window === 'undefined') {
+        const workUnitStore = _serverasyncstorage.workUnitAsyncStorage.getStore();
+        if (!workUnitStore) return false;
+        switch(workUnitStore.type){
+            case 'prerender':
+            case 'prerender-client':
+            case 'validation-client':
+                const fallbackParams = workUnitStore.fallbackRouteParams;
+                return fallbackParams ? fallbackParams.size > 0 : false;
+            case 'prerender-legacy':
+            case 'request':
+            case 'prerender-runtime':
+            case 'cache':
+            case 'private-cache':
+            case 'unstable-cache':
+            case 'build-time-generator':
+                break;
+            default:
+                workUnitStore;
+        }
+        return false;
+    }
+    return false;
+}
+function useUntrackedPathname() {
+    // If there are any unknown route parameters we would typically throw
+    // an error, but this internal method allows us to return a null value instead
+    // for components that do not propagate the pathname to the static shell (like
+    // the error boundary).
+    if (hasFallbackRouteParams()) {
+        return null;
+    }
+    // This shouldn't cause any issues related to conditional rendering because
+    // the environment will be consistent for the render.
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    return (0, _react.useContext)(_hooksclientcontextsharedruntime.PathnameContext);
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),58442,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    RedirectBoundary: null,
+    RedirectErrorBoundary: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    RedirectBoundary: function() {
+        return RedirectBoundary;
+    },
+    RedirectErrorBoundary: function() {
+        return RedirectErrorBoundary;
+    }
+});
+const _interop_require_wildcard = __turbopack_context__.r(90809);
+const _jsxruntime = __turbopack_context__.r(43476);
+const _react = /*#__PURE__*/ _interop_require_wildcard._(__turbopack_context__.r(71645));
+const _navigation = __turbopack_context__.r(76562);
+const _redirect = __turbopack_context__.r(24063);
+const _redirecterror = __turbopack_context__.r(68391);
+function HandleRedirect({ redirect, reset, redirectType }) {
+    const router = (0, _navigation.useRouter)();
+    (0, _react.useEffect)(()=>{
+        _react.default.startTransition(()=>{
+            if (redirectType === 'push') {
+                router.push(redirect, {});
+            } else {
+                router.replace(redirect, {});
+            }
+            reset();
+        });
+    }, [
+        redirect,
+        redirectType,
+        reset,
+        router
+    ]);
+    return null;
+}
+class RedirectErrorBoundary extends _react.default.Component {
+    constructor(props){
+        super(props);
+        this.state = {
+            redirect: null,
+            redirectType: null
+        };
+    }
+    static getDerivedStateFromError(error) {
+        if ((0, _redirecterror.isRedirectError)(error)) {
+            const url = (0, _redirect.getURLFromRedirectError)(error);
+            const redirectType = (0, _redirect.getRedirectTypeFromError)(error);
+            if ('handled' in error) {
+                // The redirect was already handled. We'll still catch the redirect error
+                // so that we can remount the subtree, but we don't actually need to trigger the
+                // router.push.
+                return {
+                    redirect: null,
+                    redirectType: null
+                };
+            }
+            return {
+                redirect: url,
+                redirectType
+            };
+        }
+        // Re-throw if error is not for redirect
+        throw error;
+    }
+    // Explicit type is needed to avoid the generated `.d.ts` having a wide return type that could be specific to the `@types/react` version.
+    render() {
+        const { redirect, redirectType } = this.state;
+        if (redirect !== null && redirectType !== null) {
+            return /*#__PURE__*/ (0, _jsxruntime.jsx)(HandleRedirect, {
+                redirect: redirect,
+                redirectType: redirectType,
+                reset: ()=>this.setState({
+                        redirect: null
+                    })
+            });
+        }
+        return this.props.children;
+    }
+}
+function RedirectBoundary({ children }) {
+    const router = (0, _navigation.useRouter)();
+    return /*#__PURE__*/ (0, _jsxruntime.jsx)(RedirectErrorBoundary, {
+        router: router,
+        children: children
+    });
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),70725,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "createRouterCacheKey", {
+    enumerable: true,
+    get: function() {
+        return createRouterCacheKey;
+    }
+});
+function createRouterCacheKey(segment) {
+    // if the segment is an array, it means it's a dynamic segment
+    // for example, ['lang', 'en', 'd']. We need to convert it to a string to store it as a cache node key.
+    if (Array.isArray(segment)) {
+        return `${segment[0]}|${segment[1]}|${segment[2]}`;
+    }
+    return segment;
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),27828,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    createHeadKey: null,
+    createSegmentKey: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    createHeadKey: function() {
+        return createHeadKey;
+    },
+    createSegmentKey: function() {
+        return _createroutercachekey.createRouterCacheKey;
+    }
+});
+const _createroutercachekey = __turbopack_context__.r(70725);
+function createHeadKey(varyPath) {
+    // Encode the parts as a JSON array rather than joining them. A catch-all
+    // value and a search string can both contain `/`, so joined strings from
+    // different params could be the same.
+    const parts = [
+        varyPath.value
+    ];
+    let params = varyPath.parent;
+    while(params !== null){
+        const value = params.value;
+        if (typeof value === 'string') {
+            parts.push(value);
+        }
+        params = params.parent;
+    }
+    return JSON.stringify(parts);
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
 }),1425,((__turbopack_context__, module, exports) => {
 
 
@@ -358,6 +796,30 @@ _export(exports, {
 const actionAsyncStorage = undefined;
 const workAsyncStorage = undefined;
 const workUnitAsyncStorage = undefined;
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),1244,((__turbopack_context__, module, exports) => {
+
+
+/**
+ * Create a "Thenable" that does not resolve. This is used to suspend indefinitely when data is not available yet.
+ */ Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "unresolvedThenable", {
+    enumerable: true,
+    get: function() {
+        return unresolvedThenable;
+    }
+});
+const unresolvedThenable = {
+    then: ()=>{}
+};
 if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
     Object.defineProperty(exports.default, '__esModule', {
         value: true
@@ -793,6 +1255,99 @@ if ("TURBOPACK compile-time truthy", 1) {
     module.exports = __turbopack_context__.r(45689);
 } else //TURBOPACK unreachable
 ;
+}),97367,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    MetadataBoundary: null,
+    OutletBoundary: null,
+    RootLayoutBoundary: null,
+    ViewportBoundary: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    MetadataBoundary: function() {
+        return MetadataBoundary;
+    },
+    OutletBoundary: function() {
+        return OutletBoundary;
+    },
+    RootLayoutBoundary: function() {
+        return RootLayoutBoundary;
+    },
+    ViewportBoundary: function() {
+        return ViewportBoundary;
+    }
+});
+const _boundaryconstants = __turbopack_context__.r(54839);
+// We use a namespace object to allow us to recover the name of the function
+// at runtime even when production bundling/minification is used.
+const NameSpace = {
+    [_boundaryconstants.METADATA_BOUNDARY_NAME]: function({ children }) {
+        return children;
+    },
+    [_boundaryconstants.VIEWPORT_BOUNDARY_NAME]: function({ children }) {
+        return children;
+    },
+    [_boundaryconstants.OUTLET_BOUNDARY_NAME]: function({ children }) {
+        return children;
+    },
+    [_boundaryconstants.ROOT_LAYOUT_BOUNDARY_NAME]: function({ children }) {
+        return children;
+    }
+};
+const MetadataBoundary = // so it retains the name inferred from the namespace object
+NameSpace[_boundaryconstants.METADATA_BOUNDARY_NAME.slice(0)];
+const ViewportBoundary = // so it retains the name inferred from the namespace object
+NameSpace[_boundaryconstants.VIEWPORT_BOUNDARY_NAME.slice(0)];
+const OutletBoundary = // so it retains the name inferred from the namespace object
+NameSpace[_boundaryconstants.OUTLET_BOUNDARY_NAME.slice(0)];
+const RootLayoutBoundary = // so it retains the name inferred from the namespace object
+NameSpace[_boundaryconstants.ROOT_LAYOUT_BOUNDARY_NAME.slice(0)];
+}),54839,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    METADATA_BOUNDARY_NAME: null,
+    OUTLET_BOUNDARY_NAME: null,
+    ROOT_LAYOUT_BOUNDARY_NAME: null,
+    VIEWPORT_BOUNDARY_NAME: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    METADATA_BOUNDARY_NAME: function() {
+        return METADATA_BOUNDARY_NAME;
+    },
+    OUTLET_BOUNDARY_NAME: function() {
+        return OUTLET_BOUNDARY_NAME;
+    },
+    ROOT_LAYOUT_BOUNDARY_NAME: function() {
+        return ROOT_LAYOUT_BOUNDARY_NAME;
+    },
+    VIEWPORT_BOUNDARY_NAME: function() {
+        return VIEWPORT_BOUNDARY_NAME;
+    }
+});
+const METADATA_BOUNDARY_NAME = '__next_metadata_boundary__';
+const VIEWPORT_BOUNDARY_NAME = '__next_viewport_boundary__';
+const OUTLET_BOUNDARY_NAME = '__next_outlet_boundary__';
+const ROOT_LAYOUT_BOUNDARY_NAME = '__next_root_layout_boundary__';
 })]})(),35451,((__turbopack_context__, module, exports) => {
 
 (function() {

@@ -42,6 +42,20 @@ export default function Proyectos() {
     const label = clickable?.textContent?.trim() ?? "";
     if (clickable?.tagName === "A") event.preventDefault();
 
+    if (el.closest(".tabbar")) {
+      const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+      const dest: Record<string, string> = {
+        Inicio: `${base}/`,
+        Enviar: `${base}/?tab=enviar`,
+        Recibir: `${base}/?tab=recibir`,
+        Proyectos: `${base}/proyectos/`,
+        Agente: `${base}/?tab=agente`,
+      };
+      const to = dest[label];
+      if (to && !to.endsWith("/proyectos/")) window.location.href = to;
+      return;
+    }
+
     if (el.closest(".iconbtn.plain")) {
       const back = BACK[screen];
       if (back) go(back);

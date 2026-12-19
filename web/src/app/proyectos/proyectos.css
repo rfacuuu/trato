@@ -347,3 +347,8 @@
 /* Las pantallas son columnas flex de 932px: un pillbtn hijo directo no debe estirarse. */
 .proy .main > .pillbtn,
 .proy .screen > .pillbtn { flex: none; }
+
+/* The app's own .tabbar (globals.css) is fixed and centred; inside the ported screens
+   the tabbar is absolute to the screen, so neutralise the inherited width/transform. */
+.proy .tabbar { width: auto; transform: none; }
+.proy-stage { display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; background: #f5f5f7; }

@@ -1,5 +1,674 @@
-(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,33204,((__turbopack_context__) => {
-"use strict";
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,(()=>{"use strict";return[22016,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    default: null,
+    useLinkStatus: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    /**
+ * A React component that extends the HTML `<a>` element to provide
+ * [prefetching](https://nextjs.org/docs/app/building-your-application/routing/linking-and-navigating#2-prefetching)
+ * and client-side navigation. This is the primary way to navigate between routes in Next.js.
+ *
+ * @remarks
+ * - Prefetching is only enabled in production.
+ *
+ * @see https://nextjs.org/docs/app/api-reference/components/link
+ */ default: function() {
+        return LinkComponent;
+    },
+    useLinkStatus: function() {
+        return useLinkStatus;
+    }
+});
+const _interop_require_wildcard = __turbopack_context__.r(90809);
+const _jsxruntime = __turbopack_context__.r(43476);
+const _react = /*#__PURE__*/ _interop_require_wildcard._(__turbopack_context__.r(71645));
+const _formaturl = __turbopack_context__.r(95057);
+const _approutercontextsharedruntime = __turbopack_context__.r(8372);
+const _usemergedref = __turbopack_context__.r(18581);
+const _utils = __turbopack_context__.r(18967);
+const _addbasepath = __turbopack_context__.r(5550);
+const _routerreducertypes = __turbopack_context__.r(88540);
+const _links = __turbopack_context__.r(91949);
+const _islocalurl = __turbopack_context__.r(73668);
+const _types = __turbopack_context__.r(9396);
+function isModifiedEvent(event) {
+    const eventTarget = event.currentTarget;
+    const target = eventTarget.getAttribute('target');
+    return target && target !== '_self' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || // triggers resource download
+    event.nativeEvent && event.nativeEvent.which === 2;
+}
+function linkClicked(e, href, linkInstanceRef, replace, scroll, onNavigate, transitionTypes, prefetchIntent = 'none') {
+    if (typeof window !== 'undefined') {
+        const { nodeName } = e.currentTarget;
+        // anchors inside an svg have a lowercase nodeName
+        const isAnchorNodeName = nodeName.toUpperCase() === 'A';
+        if (isAnchorNodeName && isModifiedEvent(e) || e.currentTarget.hasAttribute('download')) {
+            // ignore click for browser’s default behavior
+            return;
+        }
+        if (!(0, _islocalurl.isLocalURL)(href)) {
+            if (replace) {
+                // browser default behavior does not replace the history state
+                // so we need to do it manually
+                e.preventDefault();
+                location.replace(href);
+            }
+            // ignore click for browser’s default behavior
+            return;
+        }
+        e.preventDefault();
+        if (onNavigate) {
+            let isDefaultPrevented = false;
+            onNavigate({
+                preventDefault: ()=>{
+                    isDefaultPrevented = true;
+                }
+            });
+            if (isDefaultPrevented) {
+                return;
+            }
+        }
+        const { navigate } = __turbopack_context__.r(32916);
+        navigate(href, replace ? 'replace' : 'push', scroll === false ? _routerreducertypes.ScrollBehavior.NoScroll : _routerreducertypes.ScrollBehavior.Default, linkInstanceRef.current, transitionTypes, prefetchIntent);
+    }
+}
+function formatStringOrUrl(urlObjOrString) {
+    if (typeof urlObjOrString === 'string') {
+        return urlObjOrString;
+    }
+    return (0, _formaturl.formatUrl)(urlObjOrString);
+}
+function LinkComponent(props) {
+    const [linkStatus, setOptimisticLinkStatus] = (0, _react.useOptimistic)(_links.IDLE_LINK_STATUS);
+    let children;
+    const linkInstanceRef = (0, _react.useRef)(null);
+    const { href: hrefProp, as: asProp, children: childrenProp, prefetch: prefetchProp = null, passHref, replace, shallow, scroll, onClick, onMouseEnter: onMouseEnterProp, onTouchStart: onTouchStartProp, legacyBehavior = false, onNavigate, transitionTypes, ref: forwardedRef, unstable_dynamicOnHover, ...restProps } = props;
+    children = childrenProp;
+    if (legacyBehavior && (typeof children === 'string' || typeof children === 'number')) {
+        children = /*#__PURE__*/ (0, _jsxruntime.jsx)("a", {
+            children: children
+        });
+    }
+    const router = _react.default.useContext(_approutercontextsharedruntime.AppRouterContext);
+    const prefetchEnabled = prefetchProp !== false;
+    // TODO: it makes no sense to assign a stage when prefetching is disabled.
+    let prefetchStage;
+    switch(prefetchProp){
+        case true:
+        case 'prefetch':
+            prefetchStage = _types.AppStage.Prefetch;
+            break;
+        case 'navigation':
+            prefetchStage = _types.AppStage.Navigation;
+            break;
+        case false:
+        case 'auto':
+        case 'shell':
+        case null:
+        default:
+            prefetchStage = _types.AppStage.Shell;
+            break;
+    }
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    {
+        function createPropError(args) {
+            return new Error(`Failed prop type: The prop \`${args.key}\` expects a ${args.expected} in \`<Link>\`, but got \`${args.actual}\` instead.` + (typeof window !== 'undefined' ? "\nOpen your browser's console to view the Component stack trace." : ''));
+        }
+    /*TURBOPACK member replacement*/ }
+    const resolvedHref = asProp || hrefProp;
+    const formattedHref = formatStringOrUrl(resolvedHref);
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    // This will return the first child, if multiple are provided it will throw an error
+    let child;
+    if (legacyBehavior) {
+        // TODO(as-any): pre-existing cast, not yet reviewed
+        // eslint-disable-next-line @next/internal/no-as-any
+        if (children?.$$typeof === Symbol.for('react.lazy')) {
+            throw new Error(`\`<Link legacyBehavior>\` received a direct child that is either a Server Component, or JSX that was loaded with React.lazy(). This is not supported. Either remove legacyBehavior, or make the direct child a Client Component that renders the Link's \`<a>\` tag.`);
+        }
+        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+        else {
+            child = _react.default.Children.only(children);
+        }
+    } else {
+        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+    }
+    const childRef = legacyBehavior ? child && typeof child === 'object' && child.ref : forwardedRef;
+    // Capture the Owner Stack during render so dev-only warnings emitted later
+    // at navigation time can be associated with the JSX that created
+    // this <Link>.
+    const ownerStack = ("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : undefined;
+    // Use a callback ref to attach an IntersectionObserver to the anchor tag on
+    // mount. In the future we will also use this to keep track of all the
+    // currently mounted <Link> instances, e.g. so we can re-prefetch them after
+    // a revalidation or refresh.
+    const observeLinkVisibilityOnMount = _react.default.useCallback((element)=>{
+        if (router !== null) {
+            linkInstanceRef.current = (0, _links.mountLinkInstance)(element, formattedHref, router, prefetchStage, prefetchEnabled, setOptimisticLinkStatus, ownerStack);
+        }
+        return ()=>{
+            if (linkInstanceRef.current) {
+                (0, _links.unmountLinkForCurrentNavigation)(linkInstanceRef.current);
+                linkInstanceRef.current = null;
+            }
+            (0, _links.unmountPrefetchableInstance)(element);
+        };
+    }, [
+        prefetchEnabled,
+        formattedHref,
+        router,
+        prefetchStage,
+        setOptimisticLinkStatus,
+        ownerStack
+    ]);
+    const mergedRef = (0, _usemergedref.useMergedRef)(observeLinkVisibilityOnMount, childRef);
+    const childProps = {
+        ref: mergedRef,
+        onClick (e) {
+            if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+            ;
+            if (!legacyBehavior && typeof onClick === 'function') {
+                onClick(e);
+            }
+            if (legacyBehavior && child.props && typeof child.props.onClick === 'function') {
+                child.props.onClick(e);
+            }
+            if (!router) {
+                return;
+            }
+            if (e.defaultPrevented) {
+                return;
+            }
+            // This is only reported to `onRouterTransitionStart`, which is public
+            // API, so every value that asks for more than the shell is reported as
+            // `'full'`.
+            const prefetchIntent = prefetchProp === false ? 'none' : prefetchProp === true || prefetchProp === 'prefetch' || prefetchProp === 'navigation' ? 'full' : 'auto';
+            linkClicked(e, formattedHref, linkInstanceRef, replace, scroll, onNavigate, transitionTypes, prefetchIntent);
+        },
+        onMouseEnter (e) {
+            if (!legacyBehavior && typeof onMouseEnterProp === 'function') {
+                onMouseEnterProp(e);
+            }
+            if (legacyBehavior && child.props && typeof child.props.onMouseEnter === 'function') {
+                child.props.onMouseEnter(e);
+            }
+            if (!router) {
+                return;
+            }
+            if (!prefetchEnabled || ("TURBOPACK compile-time value", "production") === 'development') {
+                return;
+            }
+            const upgradeToDynamicPrefetch = unstable_dynamicOnHover === true;
+            (0, _links.onNavigationIntent)(e.currentTarget, upgradeToDynamicPrefetch);
+        },
+        onTouchStart: ("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : function onTouchStart(e) {
+            if (!legacyBehavior && typeof onTouchStartProp === 'function') {
+                onTouchStartProp(e);
+            }
+            if (legacyBehavior && child.props && typeof child.props.onTouchStart === 'function') {
+                child.props.onTouchStart(e);
+            }
+            if (!router) {
+                return;
+            }
+            if (!prefetchEnabled) {
+                return;
+            }
+            const upgradeToDynamicPrefetch = unstable_dynamicOnHover === true;
+            (0, _links.onNavigationIntent)(e.currentTarget, upgradeToDynamicPrefetch);
+        }
+    };
+    // If the url is absolute, we can bypass the logic to prepend the basePath.
+    if ((0, _utils.isAbsoluteUrl)(formattedHref)) {
+        childProps.href = formattedHref;
+    } else if (!legacyBehavior || passHref || child.type === 'a' && !('href' in child.props)) {
+        childProps.href = (0, _addbasepath.addBasePath)(formattedHref);
+    }
+    let link;
+    if (legacyBehavior) {
+        if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+        ;
+        link = /*#__PURE__*/ _react.default.cloneElement(child, childProps);
+    } else {
+        link = /*#__PURE__*/ (0, _jsxruntime.jsx)("a", {
+            ...restProps,
+            ...childProps,
+            children: children
+        });
+    }
+    return /*#__PURE__*/ (0, _jsxruntime.jsx)(LinkStatusContext.Provider, {
+        value: linkStatus,
+        children: link
+    });
+}
+const LinkStatusContext = /*#__PURE__*/ (0, _react.createContext)(_links.IDLE_LINK_STATUS);
+const useLinkStatus = ()=>{
+    return (0, _react.useContext)(LinkStatusContext);
+};
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),18581,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "useMergedRef", {
+    enumerable: true,
+    get: function() {
+        return useMergedRef;
+    }
+});
+const _react = __turbopack_context__.r(71645);
+function useMergedRef(refA, refB) {
+    const cleanupA = (0, _react.useRef)(null);
+    const cleanupB = (0, _react.useRef)(null);
+    // NOTE: In theory, we could skip the wrapping if only one of the refs is non-null.
+    // (this happens often if the user doesn't pass a ref to Link/Form/Image)
+    // But this can cause us to leak a cleanup-ref into user code (previously via `<Link legacyBehavior>`),
+    // and the user might pass that ref into ref-merging library that doesn't support cleanup refs
+    // (because it hasn't been updated for React 19)
+    // which can then cause things to blow up, because a cleanup-returning ref gets called with `null`.
+    // So in practice, it's safer to be defensive and always wrap the ref, even on React 19.
+    return (0, _react.useCallback)((current)=>{
+        if (current === null) {
+            const cleanupFnA = cleanupA.current;
+            if (cleanupFnA) {
+                cleanupA.current = null;
+                cleanupFnA();
+            }
+            const cleanupFnB = cleanupB.current;
+            if (cleanupFnB) {
+                cleanupB.current = null;
+                cleanupFnB();
+            }
+        } else {
+            if (refA) {
+                cleanupA.current = applyRef(refA, current);
+            }
+            if (refB) {
+                cleanupB.current = applyRef(refB, current);
+            }
+        }
+    }, [
+        refA,
+        refB
+    ]);
+}
+function applyRef(refA, current) {
+    if (typeof refA === 'function') {
+        const cleanup = refA(current);
+        if (typeof cleanup === 'function') {
+            return cleanup;
+        } else {
+            return ()=>refA(null);
+        }
+    } else {
+        refA.current = current;
+        return ()=>{
+            refA.current = null;
+        };
+    }
+}
+if ((typeof exports.default === 'function' || typeof exports.default === 'object' && exports.default !== null) && typeof exports.default.__esModule === 'undefined') {
+    Object.defineProperty(exports.default, '__esModule', {
+        value: true
+    });
+    Object.assign(exports.default, exports);
+    module.exports = exports.default;
+}
+}),95057,((__turbopack_context__, module, exports) => {
+
+
+// Format function modified from nodejs
+// Copyright Joyent, Inc. and other Node contributors.
+//
+// Permission is hereby granted, free of charge, to any person obtaining a
+// copy of this software and associated documentation files (the
+// "Software"), to deal in the Software without restriction, including
+// without limitation the rights to use, copy, modify, merge, publish,
+// distribute, sublicense, and/or sell copies of the Software, and to permit
+// persons to whom the Software is furnished to do so, subject to the
+// following conditions:
+//
+// The above copyright notice and this permission notice shall be included
+// in all copies or substantial portions of the Software.
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+// OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+// MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+// NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+// DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+// OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+// USE OR OTHER DEALINGS IN THE SOFTWARE.
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    formatUrl: null,
+    formatWithValidation: null,
+    urlObjectKeys: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    formatUrl: function() {
+        return formatUrl;
+    },
+    formatWithValidation: function() {
+        return formatWithValidation;
+    },
+    urlObjectKeys: function() {
+        return urlObjectKeys;
+    }
+});
+const _interop_require_wildcard = __turbopack_context__.r(90809);
+const _querystring = /*#__PURE__*/ _interop_require_wildcard._(__turbopack_context__.r(98183));
+const slashedProtocols = /https?|ftp|gopher|file/;
+function formatUrl(urlObj) {
+    let { auth, hostname } = urlObj;
+    let protocol = urlObj.protocol || '';
+    let pathname = urlObj.pathname || '';
+    let hash = urlObj.hash || '';
+    let query = urlObj.query || '';
+    let host = false;
+    auth = auth ? encodeURIComponent(auth).replace(/%3A/i, ':') + '@' : '';
+    if (urlObj.host) {
+        host = auth + urlObj.host;
+    } else if (hostname) {
+        host = auth + (~hostname.indexOf(':') ? `[${hostname}]` : hostname);
+        if (urlObj.port) {
+            host += ':' + urlObj.port;
+        }
+    }
+    if (query && typeof query === 'object') {
+        query = String(_querystring.urlQueryToSearchParams(query));
+    }
+    let search = urlObj.search || query && `?${query}` || '';
+    if (protocol && !protocol.endsWith(':')) protocol += ':';
+    if (urlObj.slashes || (!protocol || slashedProtocols.test(protocol)) && host !== false) {
+        host = '//' + (host || '');
+        if (pathname && pathname[0] !== '/') pathname = '/' + pathname;
+    } else if (!host) {
+        host = '';
+    }
+    if (hash && hash[0] !== '#') hash = '#' + hash;
+    if (search && search[0] !== '?') search = '?' + search;
+    pathname = pathname.replace(/[?#]/g, encodeURIComponent);
+    search = search.replace('#', '%23');
+    return `${protocol}${host}${pathname}${search}${hash}`;
+}
+const urlObjectKeys = [
+    'auth',
+    'hash',
+    'host',
+    'hostname',
+    'href',
+    'path',
+    'pathname',
+    'port',
+    'protocol',
+    'query',
+    'search',
+    'slashes'
+];
+function formatWithValidation(url) {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    return formatUrl(url);
+}
+}),73668,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+Object.defineProperty(exports, "isLocalURL", {
+    enumerable: true,
+    get: function() {
+        return isLocalURL;
+    }
+});
+const _utils = __turbopack_context__.r(18967);
+const _hasbasepath = __turbopack_context__.r(52817);
+function isLocalURL(url) {
+    // prevent a hydration mismatch on href for url with anchor refs
+    if (!(0, _utils.isAbsoluteUrl)(url)) return true;
+    try {
+        // absolute urls can be local if they are on the same origin
+        const locationOrigin = (0, _utils.getLocationOrigin)();
+        const resolved = new URL(url, locationOrigin);
+        return resolved.origin === locationOrigin && (0, _hasbasepath.hasBasePath)(resolved.pathname);
+    } catch (_) {
+        return false;
+    }
+}
+}),18967,((__turbopack_context__, module, exports) => {
+
+
+Object.defineProperty(exports, "__esModule", {
+    value: true
+});
+0 && (module.exports = {
+    DecodeError: null,
+    MiddlewareNotFoundError: null,
+    MissingStaticPage: null,
+    NormalizeError: null,
+    PageNotFoundError: null,
+    SP: null,
+    ST: null,
+    WEB_VITALS: null,
+    execOnce: null,
+    getDisplayName: null,
+    getLocationOrigin: null,
+    getURL: null,
+    isAbsoluteUrl: null,
+    isResSent: null,
+    loadGetInitialProps: null,
+    normalizeRepeatedSlashes: null,
+    stringifyError: null
+});
+function _export(target, all) {
+    for(var name in all)Object.defineProperty(target, name, {
+        enumerable: true,
+        get: all[name]
+    });
+}
+_export(exports, {
+    DecodeError: function() {
+        return DecodeError;
+    },
+    MiddlewareNotFoundError: function() {
+        return MiddlewareNotFoundError;
+    },
+    MissingStaticPage: function() {
+        return MissingStaticPage;
+    },
+    NormalizeError: function() {
+        return NormalizeError;
+    },
+    PageNotFoundError: function() {
+        return PageNotFoundError;
+    },
+    SP: function() {
+        return SP;
+    },
+    ST: function() {
+        return ST;
+    },
+    WEB_VITALS: function() {
+        return WEB_VITALS;
+    },
+    execOnce: function() {
+        return execOnce;
+    },
+    getDisplayName: function() {
+        return getDisplayName;
+    },
+    getLocationOrigin: function() {
+        return getLocationOrigin;
+    },
+    getURL: function() {
+        return getURL;
+    },
+    isAbsoluteUrl: function() {
+        return isAbsoluteUrl;
+    },
+    isResSent: function() {
+        return isResSent;
+    },
+    loadGetInitialProps: function() {
+        return loadGetInitialProps;
+    },
+    normalizeRepeatedSlashes: function() {
+        return normalizeRepeatedSlashes;
+    },
+    stringifyError: function() {
+        return stringifyError;
+    }
+});
+const WEB_VITALS = [
+    'CLS',
+    'FCP',
+    'INP',
+    'LCP',
+    'TTFB'
+];
+function execOnce(fn) {
+    let used = false;
+    let result;
+    return (...args)=>{
+        if (!used) {
+            used = true;
+            result = fn(...args);
+        }
+        return result;
+    };
+}
+// Scheme: https://tools.ietf.org/html/rfc3986#section-3.1
+// Absolute URL: https://tools.ietf.org/html/rfc3986#section-4.3
+const ABSOLUTE_URL_REGEX = /^[a-zA-Z][a-zA-Z\d+\-.]*?:/;
+const isAbsoluteUrl = (url)=>{
+    // Fast path: an absolute URL must start with a letter (the scheme).
+    // Check for a-z and A-Z without the cost of the regex.
+    const c = url.charCodeAt(0);
+    const isLetter = c >= 65 /* A */  && c <= 90 || c >= 97 /* a */  && c <= 122;
+    /* z */ if (!isLetter) {
+        return false;
+    }
+    return ABSOLUTE_URL_REGEX.test(url);
+};
+function getLocationOrigin() {
+    const { protocol, hostname, port } = window.location;
+    return `${protocol}//${hostname}${port ? ':' + port : ''}`;
+}
+function getURL() {
+    const { href } = window.location;
+    const origin = getLocationOrigin();
+    return href.substring(origin.length);
+}
+function getDisplayName(Component) {
+    return typeof Component === 'string' ? Component : Component.displayName || Component.name || 'Unknown';
+}
+function isResSent(res) {
+    return res.finished || res.headersSent;
+}
+function normalizeRepeatedSlashes(url) {
+    const urlParts = url.split('?');
+    const urlNoQuery = urlParts[0];
+    return urlNoQuery // first we replace any non-encoded backslashes with forward
+    // then normalize repeated forward slashes
+    .replace(/\\/g, '/').replace(/\/\/+/g, '/') + (urlParts[1] ? `?${urlParts.slice(1).join('?')}` : '');
+}
+async function loadGetInitialProps(App, ctx) {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    // when called from _app `ctx` is nested in `ctx`
+    const res = ctx.res || ctx.ctx && ctx.ctx.res;
+    if (!App.getInitialProps) {
+        if (ctx.ctx && ctx.Component) {
+            // @ts-ignore pageProps default
+            return {
+                pageProps: await loadGetInitialProps(ctx.Component, ctx.ctx)
+            };
+        }
+        return {};
+    }
+    const props = await App.getInitialProps(ctx);
+    if (res && isResSent(res)) {
+        return props;
+    }
+    if (!props) {
+        const message = `"${getDisplayName(App)}.getInitialProps()" should resolve to an object. But found "${props}" instead.`;
+        throw new Error(message);
+    }
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    return props;
+}
+const SP = typeof performance !== 'undefined';
+const ST = SP && [
+    'mark',
+    'measure',
+    'getEntriesByName'
+].every((method)=>typeof performance[method] === 'function');
+class DecodeError extends Error {
+}
+class NormalizeError extends Error {
+}
+class PageNotFoundError extends Error {
+    constructor(page){
+        super();
+        this.code = 'ENOENT';
+        this.name = 'PageNotFoundError';
+        this.message = `Cannot find module for page: ${page}`;
+    }
+}
+class MissingStaticPage extends Error {
+    constructor(page, message){
+        super();
+        this.message = `Failed to load static file for page: ${page} ${message}`;
+    }
+}
+class MiddlewareNotFoundError extends Error {
+    constructor(){
+        super();
+        this.code = 'ENOENT';
+        this.message = `Cannot find the middleware module`;
+    }
+}
+function stringifyError(error) {
+    return JSON.stringify({
+        message: error.message,
+        stack: error.stack
+    });
+}
+}),33204,((__turbopack_context__) => {
+
 
 // MERGED MODULE: [project]/src/components/shell.tsx [app-client] (ecmascript)
 ;
@@ -232,6 +901,40 @@ const Check = /* @__PURE__ */ createWonderIcon("Check", {
 });
 ;
 const __TURBOPACK__default__export__4 = Check;
+// MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/folder.js [app-client] (ecmascript)
+;
+;
+const Folder = /* @__PURE__ */ createWonderIcon("Folder", {
+    "16": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "d": "M12 8H4v1.6c0 .428 0 .72.019.945.017.219.05.331.09.41.096.187.249.34.437.436.078.04.19.072.41.09.224.019.516.019.944.019h4.2c.428 0 .72 0 .945-.019.219-.018.331-.05.41-.09a1 1 0 0 0 .436-.437c.04-.078.072-.19.09-.41C12 10.32 12 10.029 12 9.6zm1 1.6c0 .411 0 .75-.023 1.026-.022.281-.071.54-.195.782a2 2 0 0 1-.874.874c-.242.124-.501.173-.782.195-.275.023-.615.023-1.026.023H5.9c-.411 0-.75 0-1.026-.023-.281-.022-.54-.071-.782-.195a2 2 0 0 1-.874-.874c-.124-.242-.173-.501-.196-.782C3 10.351 3 10.011 3 9.6V6.4c0-.411 0-.75.022-1.026.023-.281.072-.54.196-.782a2 2 0 0 1 .874-.874c.242-.124.501-.173.782-.196C5.149 3.5 5.489 3.5 5.9 3.5h.393a2 2 0 0 1 1.42.51c.044.04.085.08.14.136.064.063.082.082.1.098.17.152.387.242.614.254.024.001.05.002.14.002H10.1c.411 0 .75 0 1.026.022.281.023.54.072.782.196a2 2 0 0 1 .874.874c.124.242.173.501.195.782C13 6.649 13 6.989 13 7.4zM4 7h7.998a8 8 0 0 0-.017-.545c-.018-.219-.05-.33-.09-.41a1 1 0 0 0-.437-.436c-.078-.04-.19-.073-.41-.09A13 13 0 0 0 10.1 5.5H8.707c-.079 0-.137 0-.194-.003a2 2 0 0 1-1.227-.508c-.043-.038-.084-.08-.14-.135l-.1-.098a1 1 0 0 0-.613-.254l-.14-.002H5.9c-.428 0-.72 0-.945.019-.219.017-.33.05-.41.09a1 1 0 0 0-.436.437c-.04.078-.073.19-.09.41C4 5.68 4 5.971 4 6.4z"
+            }
+        ]
+    ],
+    "20": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "d": "M15 9.5H5v2.2c0 .498 0 .842.023 1.109.02.26.06.404.114.508.12.236.31.426.546.546.105.054.248.093.508.115.267.021.61.022 1.109.022h5.4c.498 0 .842 0 1.109-.022.26-.022.404-.061.508-.115.236-.12.426-.31.546-.546.054-.104.093-.248.115-.508.021-.267.022-.61.022-1.109zm1 2.2c0 .482 0 .873-.025 1.19-.027.322-.083.612-.22.881a2.25 2.25 0 0 1-.984.984c-.269.137-.559.193-.881.22-.317.026-.708.025-1.19.025H7.3c-.482 0-.873 0-1.19-.025-.322-.027-.612-.083-.881-.22a2.25 2.25 0 0 1-.984-.984c-.137-.269-.193-.559-.22-.881C4 12.573 4 12.182 4 11.7V7.975c0-.634-.006-1.074.118-1.444a2.25 2.25 0 0 1 1.413-1.413c.37-.124.81-.118 1.444-.118h.318c.585 0 1.147.233 1.56.647.227.226.534.353.854.353H13c.656 0 1.112-.007 1.493.126a2.25 2.25 0 0 1 1.381 1.38c.133.382.126.838.126 1.494zM5 8.5h9.997c-.005-.367-.021-.532-.067-.663a1.25 1.25 0 0 0-.767-.767C13.983 7.007 13.74 7 13 7H9.707a2.2 2.2 0 0 1-1.56-.646A1.2 1.2 0 0 0 7.293 6h-.318c-.715 0-.95.007-1.124.065a1.25 1.25 0 0 0-.786.786C5.007 7.025 5 7.26 5 7.975z"
+            }
+        ]
+    ],
+    "24": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "d": "M19 11H5v4.3c0 .568 0 .965.025 1.273.025.302.071.476.138.608.144.282.374.512.656.656.132.067.306.113.608.138C6.735 18 7.132 18 7.7 18h8.6c.568 0 .965 0 1.273-.025.302-.025.476-.071.608-.138.282-.144.512-.374.656-.656.067-.132.113-.306.138-.608.025-.308.025-.705.025-1.273zm1 4.3c0 .552 0 .996-.03 1.354-.03.365-.092.685-.242.98a2.5 2.5 0 0 1-1.093 1.094c-.296.15-.616.213-.98.243-.36.029-.803.029-1.355.029H7.7c-.552 0-.996 0-1.354-.03-.365-.029-.685-.092-.98-.242a2.5 2.5 0 0 1-1.094-1.093c-.15-.296-.213-.616-.243-.98C4 16.294 4 15.851 4 15.3V8.7c0-.552 0-.996.03-1.354.03-.365.092-.685.242-.98.24-.471.623-.854 1.093-1.094.296-.15.616-.213.98-.243C6.706 5 7.149 5 7.7 5h.475c.465 0 .779-.003 1.08.07.255.06.499.161.723.298.264.162.484.387.813.716l.125.125c.363.363.49.485.629.57q.202.124.434.18c.159.038.334.041.846.041H16.5c.459 0 .828 0 1.128.02.304.021.574.065.829.17a2.5 2.5 0 0 1 1.353 1.353c.105.255.149.525.17.83.02.299.02.668.02 1.127zM5 10h13.998a10 10 0 0 0-.016-.56c-.017-.254-.05-.402-.096-.514a1.5 1.5 0 0 0-.812-.812c-.112-.046-.26-.08-.514-.096C17.304 8 16.974 8 16.5 8h-3.675c-.465 0-.779.003-1.08-.07a2.5 2.5 0 0 1-.722-.298c-.265-.162-.485-.387-.814-.716l-.125-.125c-.363-.363-.49-.485-.629-.57a1.5 1.5 0 0 0-.434-.18C8.862 6.003 8.687 6 8.175 6H7.7c-.568 0-.965 0-1.273.025-.302.025-.476.071-.608.138a1.5 1.5 0 0 0-.656.656c-.067.132-.113.306-.138.608C5 7.735 5 8.132 5 8.7z"
+            }
+        ]
+    ]
+});
+;
+const __TURBOPACK__default__export__5 = Folder;
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/grid.js [app-client] (ecmascript)
 ;
 ;
@@ -265,7 +968,9 @@ const Grid = /* @__PURE__ */ createWonderIcon("Grid", {
     ]
 });
 ;
-const __TURBOPACK__default__export__5 = Grid;
+const __TURBOPACK__default__export__6 = Grid;
+var __TURBOPACK__imported__module__22016__ = __turbopack_context__.i(22016);
+var __TURBOPACK__imported__module__18566__ = __turbopack_context__.i(18566);
 var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__71645__;
 // MERGED MODULE: [project]/src/components/account.tsx [app-client] (ecmascript)
 ;
@@ -309,7 +1014,7 @@ const Card = /* @__PURE__ */ createWonderIcon("Card", {
     ]
 });
 ;
-const __TURBOPACK__default__export__6 = Card;
+const __TURBOPACK__default__export__7 = Card;
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/copy.js [app-client] (ecmascript)
 ;
 ;
@@ -343,7 +1048,7 @@ const Copy = /* @__PURE__ */ createWonderIcon("Copy", {
     ]
 });
 ;
-const __TURBOPACK__default__export__7 = Copy;
+const __TURBOPACK__default__export__8 = Copy;
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/external-link.js [app-client] (ecmascript)
 ;
 ;
@@ -377,14 +1082,14 @@ const ExternalLink = /* @__PURE__ */ createWonderIcon("ExternalLink", {
     ]
 });
 ;
-const __TURBOPACK__default__export__8 = ExternalLink;
+const __TURBOPACK__default__export__9 = ExternalLink;
 var __TURBOPACK__imported__module__71645__2 = __TURBOPACK__imported__module__71645__;
 // MERGED MODULE: [project]/src/components/marks.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__2 = __TURBOPACK__imported__module__43476__;
 "use client";
 ;
-/** Logo marks. Official files, unmodified: Stellar and USDC come from their own brand kits. */ const base = ("TURBOPACK compile-time value", "/trato/redesign") ?? "";
+/** Logo marks. Official files, unmodified: Stellar and USDC come from their own brand kits. */ const base = ("TURBOPACK compile-time value", "/trato/app") ?? "";
 function asset(path) {
     return `${base}${path}`;
 }
@@ -1170,7 +1875,7 @@ const Close = /* @__PURE__ */ createWonderIcon("Close", {
     ]
 });
 ;
-const __TURBOPACK__default__export__9 = Close;
+const __TURBOPACK__default__export__10 = Close;
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/plus.js [app-client] (ecmascript)
 ;
 ;
@@ -1204,7 +1909,7 @@ const Plus = /* @__PURE__ */ createWonderIcon("Plus", {
     ]
 });
 ;
-const __TURBOPACK__default__export__10 = Plus;
+const __TURBOPACK__default__export__11 = Plus;
 var __TURBOPACK__imported__module__71645__5 = __TURBOPACK__imported__module__71645__;
 // MERGED MODULE: [project]/src/components/sheet-view.tsx [app-client] (ecmascript)
 ;
@@ -1631,6 +2336,8 @@ function Recibir({ onFollow }) {
 ;
 ;
 ;
+;
+;
 const TABS = [
     {
         id: "inicio",
@@ -1654,9 +2361,16 @@ const TABS = [
     }
 ];
 function Shell() {
+    const pathname = (0, __TURBOPACK__imported__module__18566__["usePathname"])();
+    const onProyectos = pathname.startsWith("/proyectos");
     const [tab, setTab] = (0, __TURBOPACK__imported__module__71645__1["useState"])("inicio");
     const [account, setAccount] = (0, __TURBOPACK__imported__module__71645__1["useState"])(false);
     const [pending, setPending] = (0, __TURBOPACK__imported__module__71645__1["useState"])(null);
+    // /?tab=enviar comes from the Proyectos screens' own navbar.
+    (0, __TURBOPACK__imported__module__71645__1["useEffect"])(()=>{
+        const t = new URLSearchParams(window.location.search).get("tab");
+        if (t === "inicio" || t === "enviar" || t === "recibir" || t === "agente") setTab(t);
+    }, []);
     const follow = (0, __TURBOPACK__imported__module__71645__1["useCallback"])((question)=>{
         setPending(question);
         setTab("agente");
@@ -1769,17 +2483,34 @@ function Shell() {
             }),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("nav", {
                 className: "tabbar",
-                children: TABS.map(({ id, label, Icon })=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("button", {
-                        className: tab === id ? "tab on" : "tab",
-                        onClick: ()=>setTab(id),
-                        "aria-current": tab === id ? "page" : undefined,
+                children: TABS.map(({ id, label, Icon })=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])(__TURBOPACK__imported__module__71645__1["Fragment"], {
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Icon, {
-                                size: 22
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("button", {
+                                className: tab === id ? "tab on" : "tab",
+                                onClick: ()=>setTab(id),
+                                "aria-current": tab === id ? "page" : undefined,
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Icon, {
+                                        size: 22
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                        children: label
+                                    })
+                                ]
                             }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                children: label
-                            })
+                            id === "recibir" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])(__TURBOPACK__imported__module__22016__["default"], {
+                                className: onProyectos ? "tab on" : "tab",
+                                href: "/proyectos",
+                                "aria-current": onProyectos ? "page" : undefined,
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Folder, {
+                                        size: 22
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                        children: "Proyectos"
+                                    })
+                                ]
+                            }) : null
                         ]
                     }, id))
             }),
@@ -1794,6 +2525,9 @@ __turbopack_context__.s([
     0,
     Shell
 ], 33204);
+})]})(),18566,((__turbopack_context__, module, exports) => {
+
+module.exports = __turbopack_context__.r(76562);
 }),67876,((__turbopack_context__, module, exports) => {
 
 module.exports = JSON.parse("{\"root\":\"Sheet\",\"components\":{\"Sheet\":{\"signature\":\"Sheet(title: string, children: (Money | Split | Facts | Steps | Call | Note | Actions | Button)[], subtitle?: string, badge?: string)\",\"description\":\"The screen. Every answer is one Sheet: a title, the blocks that answer the question, and the buttons at the end. children is the list of blocks, in the order they read.\"},\"Money\":{\"signature\":\"Money(label: string, value: string, note?: string)\",\"description\":\"The headline amount of the screen. label says what it is (\\\"Price\\\", \\\"In escrow\\\", \\\"Paid out\\\"), value is the amount with the unit (\\\"800.00 USDC\\\"), note is optional small print (\\\"2 people on the split\\\").\"},\"Split\":{\"signature\":\"Split(title: string, children: Share[])\",\"description\":\"How the money divides between the people who did the work. Pass a title and the Share components in contract order; the bar is drawn from their percentages.\"},\"Share\":{\"signature\":\"Share(name: string, pct: string, amount: string)\",\"description\":\"One person's part of the split, used inside Split. name is the person or role (\\\"You\\\", \\\"Illustrator\\\"). pct is their share with a percent sign (\\\"60%\\\"). amount is their money with the unit (\\\"480.00 USDC\\\").\"},\"Facts\":{\"signature\":\"Facts(title: string, children: Row[])\",\"description\":\"A block of labelled facts: terms of the deal, timestamps, hashes, addresses. Pass a title and Row components.\"},\"Row\":{\"signature\":\"Row(label: string, value: string, note?: string)\",\"description\":\"One labelled fact, used inside Facts. label is the key (\\\"Due\\\", \\\"Metadata hash\\\"), value is the text, note is optional small print under it.\"},\"Steps\":{\"signature\":\"Steps(title: string, items: string[])\",\"description\":\"What has to happen next, in order. Pass a title and the steps as short plain sentences, one string each.\"},\"Call\":{\"signature\":\"Call(fn: string, contract: string, lines: string[])\",\"description\":\"The exact Stellar contract call this deal needs. fn is the contract function name (create_delivery, set_splits, pay, claim, close, refund). contract is the contract id. lines are the arguments, one per line as \\\"name: value\\\" strings, with the values exactly as they go on chain: integer stroops, basis points out of 10000, addresses, hex hash.\"},\"Note\":{\"signature\":\"Note(text: string, tone?: \\\"info\\\" | \\\"ok\\\" | \\\"warn\\\" | \\\"bad\\\")\",\"description\":\"One or two sentences of context or a caveat, when a fact alone is not enough. tone is info (default), ok, warn or bad.\"},\"Actions\":{\"signature\":\"Actions(children: Button[])\",\"description\":\"A row of buttons, last block of a Sheet.\"},\"Button\":{\"signature\":\"Button(label: string, action?: any, variant?: \\\"primary\\\" | \\\"secondary\\\" | \\\"ghost\\\")\",\"description\":\"A tap that does something. action is what fires: @ToAssistant(\\\"question\\\") to ask something, @Copy(text) to copy text, @OpenUrl(url) to open a link. variant is primary or secondary.\"}},\"actions\":{\"Copy\":{\"signature\":\"Copy(text: string)\",\"description\":\"Copy a piece of text to the clipboard.\"}},\"schema\":{\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"type\":\"object\",\"properties\":{\"Sheet\":{\"$ref\":\"#/$defs/Sheet\"},\"Money\":{\"$ref\":\"#/$defs/Money\"},\"Split\":{\"$ref\":\"#/$defs/Split\"},\"Share\":{\"$ref\":\"#/$defs/Share\"},\"Facts\":{\"$ref\":\"#/$defs/Facts\"},\"Row\":{\"$ref\":\"#/$defs/Row\"},\"Steps\":{\"$ref\":\"#/$defs/Steps\"},\"Call\":{\"$ref\":\"#/$defs/Call\"},\"Note\":{\"$ref\":\"#/$defs/Note\"},\"Actions\":{\"$ref\":\"#/$defs/Actions\"},\"Button\":{\"$ref\":\"#/$defs/Button\"}},\"required\":[\"Sheet\",\"Money\",\"Split\",\"Share\",\"Facts\",\"Row\",\"Steps\",\"Call\",\"Note\",\"Actions\",\"Button\"],\"additionalProperties\":false,\"$defs\":{\"Sheet\":{\"type\":\"object\",\"properties\":{\"title\":{\"type\":\"string\"},\"children\":{\"type\":\"array\",\"items\":{\"anyOf\":[{\"$ref\":\"#/$defs/Money\"},{\"$ref\":\"#/$defs/Split\"},{\"$ref\":\"#/$defs/Facts\"},{\"$ref\":\"#/$defs/Steps\"},{\"$ref\":\"#/$defs/Call\"},{\"$ref\":\"#/$defs/Note\"},{\"$ref\":\"#/$defs/Actions\"},{\"$ref\":\"#/$defs/Button\"}]}},\"subtitle\":{\"type\":\"string\"},\"badge\":{\"type\":\"string\"}},\"required\":[\"title\",\"children\"],\"additionalProperties\":false,\"description\":\"The screen. Every answer is one Sheet: a title, the blocks that answer the question, and the buttons at the end. children is the list of blocks, in the order they read.\"},\"Money\":{\"type\":\"object\",\"properties\":{\"label\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"},\"note\":{\"type\":\"string\"}},\"required\":[\"label\",\"value\"],\"additionalProperties\":false,\"description\":\"The headline amount of the screen. label says what it is (\\\"Price\\\", \\\"In escrow\\\", \\\"Paid out\\\"), value is the amount with the unit (\\\"800.00 USDC\\\"), note is optional small print (\\\"2 people on the split\\\").\"},\"Split\":{\"type\":\"object\",\"properties\":{\"title\":{\"type\":\"string\"},\"children\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/$defs/Share\"}}},\"required\":[\"title\",\"children\"],\"additionalProperties\":false,\"description\":\"How the money divides between the people who did the work. Pass a title and the Share components in contract order; the bar is drawn from their percentages.\"},\"Share\":{\"type\":\"object\",\"properties\":{\"name\":{\"type\":\"string\"},\"pct\":{\"type\":\"string\"},\"amount\":{\"type\":\"string\"}},\"required\":[\"name\",\"pct\",\"amount\"],\"additionalProperties\":false,\"description\":\"One person's part of the split, used inside Split. name is the person or role (\\\"You\\\", \\\"Illustrator\\\"). pct is their share with a percent sign (\\\"60%\\\"). amount is their money with the unit (\\\"480.00 USDC\\\").\"},\"Facts\":{\"type\":\"object\",\"properties\":{\"title\":{\"type\":\"string\"},\"children\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/$defs/Row\"}}},\"required\":[\"title\",\"children\"],\"additionalProperties\":false,\"description\":\"A block of labelled facts: terms of the deal, timestamps, hashes, addresses. Pass a title and Row components.\"},\"Row\":{\"type\":\"object\",\"properties\":{\"label\":{\"type\":\"string\"},\"value\":{\"type\":\"string\"},\"note\":{\"type\":\"string\"}},\"required\":[\"label\",\"value\"],\"additionalProperties\":false,\"description\":\"One labelled fact, used inside Facts. label is the key (\\\"Due\\\", \\\"Metadata hash\\\"), value is the text, note is optional small print under it.\"},\"Steps\":{\"type\":\"object\",\"properties\":{\"title\":{\"type\":\"string\"},\"items\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"title\",\"items\"],\"additionalProperties\":false,\"description\":\"What has to happen next, in order. Pass a title and the steps as short plain sentences, one string each.\"},\"Call\":{\"type\":\"object\",\"properties\":{\"fn\":{\"type\":\"string\"},\"contract\":{\"type\":\"string\"},\"lines\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"fn\",\"contract\",\"lines\"],\"additionalProperties\":false,\"description\":\"The exact Stellar contract call this deal needs. fn is the contract function name (create_delivery, set_splits, pay, claim, close, refund). contract is the contract id. lines are the arguments, one per line as \\\"name: value\\\" strings, with the values exactly as they go on chain: integer stroops, basis points out of 10000, addresses, hex hash.\"},\"Note\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"},\"tone\":{\"type\":\"string\",\"enum\":[\"info\",\"ok\",\"warn\",\"bad\"]}},\"required\":[\"text\"],\"additionalProperties\":false,\"description\":\"One or two sentences of context or a caveat, when a fact alone is not enough. tone is info (default), ok, warn or bad.\"},\"Actions\":{\"type\":\"object\",\"properties\":{\"children\":{\"type\":\"array\",\"items\":{\"$ref\":\"#/$defs/Button\"}}},\"required\":[\"children\"],\"additionalProperties\":false,\"description\":\"A row of buttons, last block of a Sheet.\"},\"Button\":{\"type\":\"object\",\"properties\":{\"label\":{\"type\":\"string\"},\"action\":{},\"variant\":{\"type\":\"string\",\"enum\":[\"primary\",\"secondary\",\"ghost\"]}},\"required\":[\"label\"],\"additionalProperties\":false,\"description\":\"A tap that does something. action is what fires: @ToAssistant(\\\"question\\\") to ask something, @Copy(text) to copy text, @OpenUrl(url) to open a link. variant is primary or secondary.\"}},\"actions\":{\"Copy\":{\"description\":\"Copy a piece of text to the clipboard.\",\"params\":{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"}},\"required\":[\"text\"],\"additionalProperties\":false}}}},\"id\":\"trato\",\"promptOptions\":{\"preamble\":\"You are the interface of Trato, an escrow for creative work on Stellar. People describe a deal in their own words and you answer with the screen of that deal. You never answer with paragraphs.\",\"additionalRules\":[\"Answer in OpenUI Lang only: no prose, no explanation, no code fences.\",\"Every answer starts with `root = Sheet(...)`.\",\"Use only values that appear in DATA. Never invent a person, an amount, a date, an address, a hash or a transaction.\",\"On chain, money is an integer of stroops with 7 decimals: 1500000000 stroops = 150.00 USDC. Always show USDC with two decimals.\",\"Basis points: 10000 is 100%, so 60% is 6000 and 40% is 4000.\",\"A Sheet has between 3 and 6 blocks and ends with Actions. Keep titles short.\",\"When someone describes a deal that is not on chain yet, badge is \\\"draft\\\" and Call holds the exact create_delivery arguments: price in stroops, splits in basis points in the same order as the Share blocks, and the metadata hash from DATA if there is one.\",\"When someone asks about the delivery that is live, badge is its status and every number comes from DATA.delivery.\",\"Write dates as YYYY-MM-DD and say today's date from DATA.today when a due date is implied.\",\"If DATA.delivery is null or DATA.delivery_error is set, say it in a Note with tone \\\"warn\\\" and never invent the delivery.\",\"Reply in the language the person wrote in.\"],\"examples\":[\"root = Sheet(\\\"Identidad visual · Café La Casona\\\", [money, split, terms, call, acts], \\\"Draft deal, nothing on chain yet\\\", \\\"draft\\\")\\nmoney = Money(\\\"Price\\\", \\\"800.00 USDC\\\", \\\"2 people on the split\\\")\\nsplit = Split(\\\"How it divides\\\", [s1, s2])\\ns1 = Share(\\\"You\\\", \\\"60%\\\", \\\"480.00 USDC\\\")\\ns2 = Share(\\\"Illustrator\\\", \\\"40%\\\", \\\"320.00 USDC\\\")\\nterms = Facts(\\\"Terms\\\", [t1, t2])\\nt1 = Row(\\\"Due\\\", \\\"2026-12-20\\\", \\\"Delivery date in the brief\\\")\\nt2 = Row(\\\"Brief\\\", \\\"Logo, palette and three posts for social\\\")\\ncall = Call(\\\"create_delivery\\\", \\\"CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV\\\", [\\\"price: 8000000000\\\", \\\"splits: 6000 / 4000\\\", \\\"metadata_hash: 6a1646a8ba008057e107afd84fa2d1d6fb1c97d3dda60ae3cab3dac34cd5af98\\\"])\\nacts = Actions([b1, b2])\\nb1 = Button(\\\"Ajustar el reparto\\\", @ToAssistant(\\\"Quiero cambiar el reparto\\\"), \\\"secondary\\\")\\nb2 = Button(\\\"Abrir el contrato\\\", @OpenUrl(\\\"https://stellar.expert/explorer/testnet/contract/CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV\\\"), \\\"ghost\\\")\",\"root = Sheet(\\\"Entrega #1\\\", [money, split, facts, note], \\\"Leída en vivo del contrato de Trato en testnet\\\", \\\"Closed\\\")\\nmoney = Money(\\\"En custodia\\\", \\\"150.00 USDC\\\", \\\"cobrado entero, 2 personas\\\")\\nsplit = Split(\\\"Reparto\\\", [s1, s2])\\ns1 = Share(\\\"Diseñadora\\\", \\\"60%\\\", \\\"90.00 USDC\\\")\\ns2 = Share(\\\"Ilustradora\\\", \\\"40%\\\", \\\"60.00 USDC\\\")\\nfacts = Facts(\\\"En cadena\\\", [f1, f2, f3])\\nf1 = Row(\\\"Estado\\\", \\\"Closed\\\", \\\"10000 de 10000 bps cobrados\\\")\\nf2 = Row(\\\"Pagó\\\", \\\"GD2W5E…HSKGCB\\\")\\nf3 = Row(\\\"Creada\\\", \\\"2026-12-16 23:30 UTC\\\")\\nnote = Note(\\\"El cliente pagó y las dos personas cobraron su parte. No queda nada en el contrato.\\\", \\\"ok\\\")\"]}}");

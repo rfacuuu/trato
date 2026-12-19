@@ -391,7 +391,7 @@ body {
   height: calc(var(--tabbar) + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   align-items: center;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: saturate(180%) blur(14px);
@@ -415,6 +415,8 @@ body {
   cursor: pointer;
 }
 .tab.on { color: var(--accent); }
+a.tab { text-decoration: none; color: var(--muted); }
+a.tab.on { color: var(--accent); }
 
 /* ---------- account sheet ---------- */
 

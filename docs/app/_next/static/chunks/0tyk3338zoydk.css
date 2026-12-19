@@ -1763,3 +1763,16 @@
   flex: none;
 }
 
+.proy .tabbar {
+  width: auto;
+  transform: none;
+}
+
+.proy-stage {
+  background: #f5f5f7;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  display: flex;
+}
+

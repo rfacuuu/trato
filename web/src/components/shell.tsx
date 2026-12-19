@@ -5,8 +5,10 @@
  * Enviar and Recibir are fixed screens; inside them OpenUI draws the deal. Agent mode is the chat.
  */
 
-import { Account, Agent, ArrowDown, ArrowUp, Check, Grid } from "@wonder-design/icons-react";
-import { useCallback, useState } from "react";
+import { Account, Agent, ArrowDown, ArrowUp, Check, Folder, Grid } from "@wonder-design/icons-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Fragment, useCallback, useEffect, useState } from "react";
 
 import AccountSheet from "@/components/account";
 import ChainStrip from "@/components/chain";
@@ -25,10 +27,18 @@ const TABS: Array<{ id: Tab; label: string; Icon: typeof Grid }> = [
 ];
 
 export default function Shell() {
+  const pathname = usePathname();
+  const onProyectos = pathname.startsWith("/proyectos");
   const [tab, setTab] = useState<Tab>("inicio");
   const [account, setAccount] = useState(false);
 
   const [pending, setPending] = useState<string | null>(null);
+
+  // /?tab=enviar comes from the Proyectos screens' own navbar.
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get("tab");
+    if (t === "inicio" || t === "enviar" || t === "recibir" || t === "agente") setTab(t);
+  }, []);
 
   const follow = useCallback((question: string) => {
     setPending(question);
@@ -86,15 +96,22 @@ export default function Shell() {
 
       <nav className="tabbar">
         {TABS.map(({ id, label, Icon }) => (
-          <button
-            key={id}
-            className={tab === id ? "tab on" : "tab"}
-            onClick={() => setTab(id)}
-            aria-current={tab === id ? "page" : undefined}
-          >
-            <Icon size={22} />
-            <span>{label}</span>
-          </button>
+          <Fragment key={id}>
+            <button
+              className={tab === id ? "tab on" : "tab"}
+              onClick={() => setTab(id)}
+              aria-current={tab === id ? "page" : undefined}
+            >
+              <Icon size={22} />
+              <span>{label}</span>
+            </button>
+            {id === "recibir" ? (
+              <Link className={onProyectos ? "tab on" : "tab"} href="/proyectos" aria-current={onProyectos ? "page" : undefined}>
+                <Folder size={22} />
+                <span>Proyectos</span>
+              </Link>
+            ) : null}
+          </Fragment>
         ))}
       </nav>
 
