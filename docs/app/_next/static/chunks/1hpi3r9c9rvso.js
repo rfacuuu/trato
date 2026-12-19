@@ -6606,7 +6606,7 @@ function Proyectos() {
                     style: {
                         background: "#fff",
                         width: "100%",
-                        maxWidth: 480,
+                        maxWidth: 430,
                         margin: "0 auto",
                         borderRadius: "22px 22px 0 0",
                         padding: "12px 14px 20px",

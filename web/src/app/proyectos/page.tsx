@@ -185,7 +185,7 @@ export default function Proyectos() {
           onClick={(e) => { if (e.target === e.currentTarget) setMenu(false); }}
           style={{ position: "fixed", inset: 0, background: "rgba(16,17,20,.28)", display: "flex", alignItems: "flex-end", zIndex: 60 }}
         >
-          <div style={{ background: "#fff", width: "100%", maxWidth: 480, margin: "0 auto", borderRadius: "22px 22px 0 0", padding: "12px 14px 20px", boxShadow: "0 -8px 30px rgba(16,17,20,.18)" }}>
+          <div style={{ background: "#fff", width: "100%", maxWidth: 430, margin: "0 auto", borderRadius: "22px 22px 0 0", padding: "12px 14px 20px", boxShadow: "0 -8px 30px rgba(16,17,20,.18)" }}>
             <div style={{ width: 38, height: 4, borderRadius: 2, background: "#d3d3da", margin: "0 auto 14px" }} />
             <div style={{ fontSize: 11.5, fontWeight: 700, color: "#6e7079", letterSpacing: ".07em", textTransform: "uppercase", padding: "0 6px 6px" }}>
               Estados de borde
