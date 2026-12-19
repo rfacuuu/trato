@@ -36,6 +36,7 @@ export default function S10() {
     <div className="card" style={{marginTop:'6px'}}>
       <div className="card-head" style={{paddingBottom:'4px'}}>
         <span className="label">Tus entregas</span>
+        <a className="link" href="#">Ver reparto</a>
       </div>
       <div className="list">
         <div className="row">

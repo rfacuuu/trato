@@ -35,7 +35,10 @@ export default function S16() {
     <div className="card" style={{marginTop:'6px'}}>
       <div className="card-head" style={{paddingBottom:'2px'}}>
         <span className="label">Equipo</span>
-        <a className="link" href="#">Reparto</a>
+        <span style={{display:'flex',gap:'14px'}}>
+          <a className="link" href="#">Invitar</a>
+          <a className="link" href="#">Reparto</a>
+        </span>
       </div>
       <div className="list">
         <div className="row">
@@ -62,6 +65,11 @@ export default function S16() {
     </div>
 
     <button className="pillbtn dark" style={{marginTop:'2px'}}>Revisar 2 entregas</button>
+    <div style={{display:'flex',gap:'8px',marginTop:'8px',flex:'none'}}>
+      <button className="pillbtn">Sumar entrega</button>
+      <button className="pillbtn">Cerrar proyecto</button>
+    </div>
+    <a className="link" href="#" style={{alignSelf:'center',marginTop:'12px',color:'var(--muted)'}}>Estados de borde</a>
     <div className="footnote">
       <svg className="i"><use href="#i-lock-simple"/></svg>
       <span>Cada parte se libera cuando aprobás la entrega de esa persona. El reparto no cambia sin tu firma.</span>

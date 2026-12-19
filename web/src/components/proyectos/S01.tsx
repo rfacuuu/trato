@@ -55,6 +55,16 @@ export default function S01() {
     <div className="pcard" style={{gap:0}}>
       <div className="head">
         <div className="txt">
+          <div className="nm">2 entregas esperando tu OK</div>
+          <div className="who">Sofía y Nico · Identidad Coyuyo</div>
+        </div>
+        <span className="chip warn">Revisar</span>
+      </div>
+    </div>
+
+    <div className="pcard" style={{gap:0}}>
+      <div className="head">
+        <div className="txt">
           <div className="nm">1 pedido de reparto</div>
           <div className="who">Sofía · Identidad Coyuyo · hace 2 h</div>
         </div>
