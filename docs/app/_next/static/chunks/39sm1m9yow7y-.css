@@ -1117,6 +1117,13 @@ a.tab.on {
   font-weight: 650;
 }
 
+.clave-dueno {
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  display: flex;
+}
+
 .cuenta-cambiar {
   gap: 8px;
   margin: 4px 0 2px;
@@ -1215,6 +1222,100 @@ a.tab.on {
   color: var(--muted);
   margin: 6px 2px 0;
   font-size: 11.5px;
+}
+
+.sheet.login .field {
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0;
+  display: flex;
+}
+
+.sheet.login .field > span {
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sheet.login .field input {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: #f6f6f8;
+  border: 0;
+  border-radius: 14px;
+  outline: 0;
+  padding: 12px 14px;
+  font-size: 15px;
+}
+
+.sheet.login .field input:focus {
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.login-error {
+  color: var(--err);
+  margin: 2px 2px 0;
+  font-size: 13px;
+}
+
+.sheet.login .primary-btn {
+  margin-top: 6px;
+}
+
+.jurado-toggle {
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 10px 0 4px;
+  display: flex;
+}
+
+.jurado-txt {
+  flex-direction: column;
+  gap: 3px;
+  display: flex;
+}
+
+.jurado-sub {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.switch {
+  cursor: pointer;
+  background: #e2e2e6;
+  border: 0;
+  border-radius: 999px;
+  flex: none;
+  width: 46px;
+  height: 28px;
+  transition: background .18s;
+  position: relative;
+}
+
+.switch i {
+  background: #fff;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  transition: transform .18s;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  box-shadow: 0 1px 3px #10111440;
+}
+
+.switch.on {
+  background: var(--accent);
+}
+
+.switch.on i {
+  transform: translateX(18px);
 }
 
 .sheet-backdrop {
