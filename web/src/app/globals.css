@@ -18,6 +18,13 @@
      saldo, títulos, tarjetas y listas). El hero y los carruseles sangran a los bordes
      con -var(--lado) y vuelven a alinear con este mismo valor adentro. */
   --lado: 20px;
+  /* Aire entre el header (logo y avatar) y el primer bloque de la pantalla. El mismo en todas. */
+  --aire-header: 16px;
+  /* Escala única de botones: primario y secundario. */
+  --btn: 48px;
+  --btn-2: 40px;
+  /* Radio único de tarjeta. */
+  --radio: 22px;
   /* Aire entre el borde de arriba y la fila del logo y el avatar: el mismo en todas las
      pantallas. El logo se centra contra el avatar, así queda a 22 px en todas. */
   --arriba: 12px;
@@ -186,6 +193,8 @@ body {
 /* ---------- fixed screens ---------- */
 
 .panel { display: flex; flex-direction: column; gap: 12px; }
+/* El form no traía layout propio: los campos y el botón quedaban pegados entre sí. */
+.panel form { display: flex; flex-direction: column; gap: 12px; }
 
 .chain {
   display: flex;
@@ -227,8 +236,8 @@ body {
   box-shadow: 0 1px 2px rgba(16, 17, 20, 0.04), 0 12px 30px rgba(16, 17, 20, 0.05);
 }
 .field > span {
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: 10.5px;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--muted);
   font-weight: 600;
@@ -237,10 +246,11 @@ body {
 
 .field input {
   width: 100%;
+  height: 48px;
   background: #f6f6f8;
   border: 0;
   border-radius: 14px;
-  padding: 12px 14px;
+  padding: 0 14px;
   color: var(--ink);
   font: inherit;
   font-size: 15px;
@@ -292,9 +302,9 @@ body {
   background: transparent;
   color: var(--accent);
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
-  padding: 6px 2px;
+  padding: 4px 2px;
   cursor: pointer;
 }
 
@@ -304,14 +314,15 @@ body {
   justify-content: center;
   gap: 8px;
   width: 100%;
+  height: var(--btn);
   border: 0;
   border-radius: 999px;
   background: var(--accent);
   color: #fff;
   font: inherit;
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 600;
-  padding: 15px 20px;
+  padding: 0 20px;
   text-decoration: none;
   cursor: pointer;
 }
@@ -324,7 +335,8 @@ body {
 
 /* El agente ocupa el alto que queda entre el header y la barra, así los mensajes se apoyan
    abajo y la conversación crece hacia arriba. */
-.agent { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+/* Aire del header al primer bloque: el mismo valor que el titulo del resto de las pantallas. */
+.agent { flex: 1; display: flex; flex-direction: column; gap: 12px; padding-top: 6px; }
 
 .starters { display: flex; flex-direction: column; gap: 8px; }
 .starter {
@@ -587,7 +599,7 @@ a.tab.on { color: var(--accent); }
   font-weight: 600;
   color: var(--muted);
 }
-.hist-link { font-size: 13px; font-weight: 600; color: var(--accent); }
+.hist-link { font-size: 15px; font-weight: 600; color: var(--accent); }
 .hist-card {
   background: var(--card);
   border-radius: 22px;

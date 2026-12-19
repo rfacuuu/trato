@@ -112,7 +112,7 @@ export default function ReputacionPage() {
                 </div>
                 <div className="fig">
                   <span className="big">{rep.cobrado_usdc}</span>
-                  <span className="of">TST cobrados en total</span>
+                  <span className="of">cobrados en total</span>
                 </div>
                 {dolar && aNumero(rep.cobrado_usdc) > 0 && <div className="ars">≈ $ {pesos(aNumero(rep.cobrado_usdc), dolar.ars)} ARS</div>}
                 {rep.cerradas_lista.length > 0 && (
@@ -121,7 +121,7 @@ export default function ReputacionPage() {
                       <li key={d.id}>
                         <span>{d.nombre}</span>
                         <span className="mono">{d.fecha ?? `#${d.id}`}</span>
-                        <strong>{d.monto} TST</strong>
+                        <strong>{d.monto}</strong>
                       </li>
                     ))}
                   </ul>

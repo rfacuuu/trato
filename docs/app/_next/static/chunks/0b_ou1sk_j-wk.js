@@ -582,13 +582,9 @@ function ProjectCard({ d, ars, onClick }) {
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
                 className: "fig",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                         className: "big",
-                        children: [
-                            d.paid_out_usdc,
-                            " ",
-                            __TURBOPACK__imported__module__15284__["n"]
-                        ]
+                        children: d.paid_out_usdc
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
                         className: "of",
@@ -718,12 +714,9 @@ function ReputacionCard({ address, ars }) {
                                 className: "big",
                                 children: rep.cobrado_usdc
                             }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                                 className: "of",
-                                children: [
-                                    __TURBOPACK__imported__module__15284__["n"],
-                                    " cobrados en total"
-                                ]
+                                children: "cobrados en total"
                             })
                         ]
                     }),
@@ -815,12 +808,8 @@ function NewDelivery({ account, busy, cancel, create }) {
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("label", {
                 className: "field",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
-                        children: [
-                            "Precio en ",
-                            __TURBOPACK__imported__module__15284__["n"],
-                            " de prueba"
-                        ]
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                        children: "Precio"
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("input", {
                         required: true,
@@ -1252,13 +1241,9 @@ function ProjectWorkspace({ account }) {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                         className: "label",
-                        children: [
-                            "Stellar testnet · ",
-                            __TURBOPACK__imported__module__15284__["n"],
-                            " de prueba"
-                        ]
+                        children: "Stellar testnet"
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("h1", {
                         className: "screen-title",
@@ -1422,13 +1407,9 @@ function ProjectWorkspace({ account }) {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
                                         className: "fig",
                                         "data-tour": "precio",
-                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("strong", {
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("strong", {
                                             className: "big",
-                                            children: [
-                                                detail.price_usdc,
-                                                " ",
-                                                __TURBOPACK__imported__module__15284__["n"]
-                                            ]
+                                            children: detail.price_usdc
                                         })
                                     }),
                                     dolar ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
@@ -1445,8 +1426,6 @@ function ProjectWorkspace({ account }) {
                                         children: [
                                             "Cobrado: ",
                                             detail.paid_out_usdc,
-                                            " ",
-                                            __TURBOPACK__imported__module__15284__["n"],
                                             " · ",
                                             detail.claimed_count,
                                             " de ",
@@ -1478,12 +1457,8 @@ function ProjectWorkspace({ account }) {
                                                             "%"
                                                         ]
                                                     }),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("strong", {
-                                                        children: [
-                                                            s.amount_usdc,
-                                                            " ",
-                                                            __TURBOPACK__imported__module__15284__["n"]
-                                                        ]
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("strong", {
+                                                        children: s.amount_usdc
                                                     })
                                                 ]
                                             }, s.collaborator))
@@ -1503,7 +1478,7 @@ function ProjectWorkspace({ account }) {
                                                 className: "primary-btn",
                                                 disabled: stopped,
                                                 onClick: ()=>transaction("pay"),
-                                                children: rol === "cliente" ? `Pagar ${detail.price_usdc} ${__TURBOPACK__imported__module__15284__["n"]}` : owner ? "Depositar con mi cuenta" : `Depositar ${detail.price_usdc} ${__TURBOPACK__imported__module__15284__["n"]}`
+                                                children: rol === "cliente" ? `Pagar ${detail.price_usdc}` : owner ? "Depositar con mi cuenta" : `Depositar ${detail.price_usdc}`
                                             }),
                                             detail.status === "Created" && owner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
                                                 className: "of",
@@ -1591,7 +1566,7 @@ function ProjectWorkspace({ account }) {
                                 "aria-label": "Confirmar operación",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("strong", {
-                                        children: confirmation.action === "pay" ? `¿Depositar ${detail.price_usdc} ${__TURBOPACK__imported__module__15284__["n"]}?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"
+                                        children: confirmation.action === "pay" ? `¿Depositar ${detail.price_usdc}?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("p", {
                                         children: [

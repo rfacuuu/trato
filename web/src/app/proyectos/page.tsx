@@ -10,7 +10,6 @@ import { CUENTAS, useCuenta, type Cuenta } from "@/lib/accounts";
 import {
   CONTRACT_ID,
   EXPLORER_CONTRACT,
-  TOKEN_SYMBOL,
   readClaimed,
   readDelivery,
   readOwnerDeliveries,
@@ -89,7 +88,7 @@ function ProjectCard({ d, ars, onClick }: { d: DeliveryView; ars?: number; onCli
   return <button className="pcard project-row" onClick={onClick}>
     <div className="head"><div className="txt"><div className="nm">{name(d)}</div><div className="who">#{d.id} · {d.splits.length} en el reparto</div></div>
       <span className={d.status === "Paid" ? "chip ok" : "chip"}>{states[d.status] ?? d.status}</span></div>
-    <div className="fig"><span className="big">{d.paid_out_usdc} {TOKEN_SYMBOL}</span><span className="of">de {d.price_usdc}</span></div>
+    <div className="fig"><span className="big">{d.paid_out_usdc}</span><span className="of">de {d.price_usdc}</span></div>
     {ars ? <div className="ars">≈ $ {pesos(aNumero(d.price_usdc), ars)} ARS</div> : null}
     <div className="bar"><i style={{ width: `${d.claimed_pct}%` }} /></div>
   </button>;
@@ -118,7 +117,7 @@ function ReputacionCard({ address, ars }: { address: string; ars?: number }) {
         <div className="rep-cell"><div className="n">{rep.depositadas}</div><div className="k">con depósito</div></div>
         <div className="rep-cell"><div className="n">{rep.clientes}</div><div className="k">clientes</div></div>
       </div>
-      <div className="fig"><span className="big">{rep.cobrado_usdc}</span><span className="of">{TOKEN_SYMBOL} cobrados en total</span></div>
+      <div className="fig"><span className="big">{rep.cobrado_usdc}</span><span className="of">cobrados en total</span></div>
       {ars && aNumero(rep.cobrado_usdc) > 0 ? <div className="ars">≈ $ {pesos(aNumero(rep.cobrado_usdc), ars)} ARS</div> : null}
       <p className="of">{rep.entregas} {rep.entregas === 1 ? "entrega creada" : "entregas creadas"}{rep.desde ? ` · desde ${rep.desde}` : ""}.</p>
     </>}
@@ -147,7 +146,7 @@ function NewDelivery({ account, busy, cancel, create }: { account: Cuenta; busy:
   return <form className="pcard project-forms" onSubmit={submit}>
     <h2 className="nm">Nueva entrega</h2>
     <label className="field"><span>Nombre de la entrega</span><input required maxLength={32} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
-    <label className="field"><span>Precio en {TOKEN_SYMBOL} de prueba</span><input required inputMode="decimal" placeholder="0,01" value={price} onChange={(e) => setPrice(e.target.value)} />
+    <label className="field"><span>Precio</span><input required inputMode="decimal" placeholder="0,01" value={price} onChange={(e) => setPrice(e.target.value)} />
       {dolar && enPesos > 0 ? <span className="ars">≈ $ {pesos(enPesos, dolar.ars)} ARS · {dolar.fuente}</span> : null}
     </label>
     {splits.map((s, i) => <div className="project-split-fields" key={i}>
@@ -387,7 +386,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
   const gruposOrdenados = [...grupos].sort((a, b) => orden.indexOf(a[0]) - orden.indexOf(b[0]));
 
   return <div className="main project-live">
-    <header><span className="label">Stellar testnet · {TOKEN_SYMBOL} de prueba</span><h1 className="screen-title">Proyectos</h1>
+    <header><span className="label">Stellar testnet</span><h1 className="screen-title">Proyectos</h1>
       <p className="screen-sub">{account.nombre} · {short(account.direccion)}{rol ? ` · ${NOMBRE_ROL[rol]}` : ""}</p>
       <div className="project-links rol-links">
         <button type="button" className="link rol-link" onClick={() => setOnboarding(true)}>Cambiar rol</button>
@@ -409,14 +408,14 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       {!detail && !detailError && <p role="status">Leyendo la entrega #{selected}…</p>}
       {detail && <>
         <article className="pcard"><div className="head"><div className="txt"><h2 className="nm">{name(detail)}</h2><div className="who">{owner ? "Administrás el trato" : share ? "Estás en el reparto" : "Vista del trato"}</div></div><span className="chip">{states[detail.status] ?? detail.status}</span></div>
-          <div className="fig" data-tour="precio"><strong className="big">{detail.price_usdc} {TOKEN_SYMBOL}</strong></div>
+          <div className="fig" data-tour="precio"><strong className="big">{detail.price_usdc}</strong></div>
           {dolar ? <div className="ars">≈ $ {pesos(aNumero(detail.price_usdc), dolar.ars)} ARS · {dolar.fuente}</div> : null}
-          <p className="of">Cobrado: {detail.paid_out_usdc} {TOKEN_SYMBOL} · {detail.claimed_count} de {detail.splits.length} cuentas</p>
+          <p className="of">Cobrado: {detail.paid_out_usdc} · {detail.claimed_count} de {detail.splits.length} cuentas</p>
           <div className="bar"><i style={{ width: `${detail.claimed_pct}%` }} /></div>
-          <ul className="project-split-list" data-tour="reparto">{detail.splits.map((s) => <li key={s.collaborator}><span className="mono" title={s.collaborator}>{s.collaborator === account.direccion ? "Vos" : short(s.collaborator)}</span><span>{s.pct}%</span><strong>{s.amount_usdc} {TOKEN_SYMBOL}</strong></li>)}</ul>
+          <ul className="project-split-list" data-tour="reparto">{detail.splits.map((s) => <li key={s.collaborator}><span className="mono" title={s.collaborator}>{s.collaborator === account.direccion ? "Vos" : short(s.collaborator)}</span><span>{s.pct}%</span><strong>{s.amount_usdc}</strong></li>)}</ul>
           {detail.payer && <p className="of">Depositó: {detail.payer === account.direccion ? "vos" : short(detail.payer)}</p>}
           <div data-tour="acciones">
-          {detail.status === "Created" && <button type="button" className="primary-btn" disabled={stopped} onClick={() => transaction("pay")}>{rol === "cliente" ? `Pagar ${detail.price_usdc} ${TOKEN_SYMBOL}` : owner ? "Depositar con mi cuenta" : `Depositar ${detail.price_usdc} ${TOKEN_SYMBOL}`}</button>}
+          {detail.status === "Created" && <button type="button" className="primary-btn" disabled={stopped} onClick={() => transaction("pay")}>{rol === "cliente" ? `Pagar ${detail.price_usdc}` : owner ? "Depositar con mi cuenta" : `Depositar ${detail.price_usdc}`}</button>}
           {detail.status === "Created" && owner && <p className="of">Podés depositar vos o pasarle el enlace a quien vaya a pagar.</p>}
           {detail.status === "Created" && <button type="button" className="link" onClick={() => void copiarEnlace(detail.id)}>Copiar enlace para pagar</button>}
           {copiado && <p className="of" role="status">{copiado}</p>}
@@ -431,7 +430,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
             <a className="link" href={EXPLORER_CONTRACT} target="_blank" rel="noreferrer">Ver contrato en el explorador</a>
           </details>
         </article>
-        {confirmation && <div className="pcard project-result" aria-label="Confirmar operación"><strong>{confirmation.action === "pay" ? `¿Depositar ${detail.price_usdc} ${TOKEN_SYMBOL}?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"}</strong><p>Se firma con {account.nombre} en testnet. No usa dinero real.</p>{confirmation.action === "pay" && owner && <p>El depósito sale de la misma cuenta que creó la entrega.</p>}<div className="project-links"><button className="primary-btn" type="button" disabled={stopped} onClick={() => void run(confirmation)}>Confirmar</button><button className="link" type="button" onClick={() => setConfirmation(null)}>Cancelar</button></div></div>}
+        {confirmation && <div className="pcard project-result" aria-label="Confirmar operación"><strong>{confirmation.action === "pay" ? `¿Depositar ${detail.price_usdc}?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"}</strong><p>Se firma con {account.nombre} en testnet. No usa dinero real.</p>{confirmation.action === "pay" && owner && <p>El depósito sale de la misma cuenta que creó la entrega.</p>}<div className="project-links"><button className="primary-btn" type="button" disabled={stopped} onClick={() => void run(confirmation)}>Confirmar</button><button className="link" type="button" onClick={() => setConfirmation(null)}>Cancelar</button></div></div>}
         {(owner || share) && <ReputacionCard address={detail.owner} ars={dolar?.ars} />}
         {(owner || share) && <article className="pcard" data-tour="registro">
           <h2 className="nm">Entrega del trabajo · registro local</h2>

@@ -25,7 +25,7 @@ export function programaBorrador(borrador: Borrador, dicho: string): string {
   const partes = borrador.partes;
   const lineas = [
     `root = Sheet("${limpio(borrador.titulo, 70)}", [money, split, facts, note, acts], "Borrador, todavía no está en cadena", "borrador")`,
-    `money = Money("Precio", "${borrador.precio_usdc} ${TOKEN_SYMBOL}", "${partes.length} ${partes.length === 1 ? "persona" : "personas"} en el reparto")`,
+    `money = Money("Precio", "${borrador.precio_usdc}", "${partes.length} ${partes.length === 1 ? "persona" : "personas"} en el reparto")`,
     `split = Split("Cómo se reparte", [${partes.map((_, indice) => `s${indice + 1}`).join(", ")}])`,
     ...partes.map(
       (parte, indice) => `s${indice + 1} = Share("${limpio(parte.nombre, 28)}", "${parte.pct}%", "${parte.monto_usdc}")`,

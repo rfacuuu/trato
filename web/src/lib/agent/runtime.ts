@@ -95,7 +95,7 @@ function etiqueta(nombre: string, args: Record<string, unknown>, estado: EstadoA
     case "armar_borrador": {
       const partes = estado.borrador?.partes ?? [];
       const reparto = partes.map((parte) => `${parte.pct}%`).join(" / ");
-      const precio = estado.borrador ? `${estado.borrador.precio_usdc} ${TOKEN_SYMBOL}` : String(args.precio_usdc ?? "");
+      const precio = estado.borrador ? estado.borrador.precio_usdc : String(args.precio_usdc ?? "");
       return { label: "Armando el reparto", detail: [precio, reparto].filter(Boolean).join(" · ") };
     }
     case "recordar_cuenta":
@@ -124,7 +124,7 @@ function resumenEstado(estado: EstadoAgente) {
     borrador: estado.borrador
       ? {
           titulo: estado.borrador.titulo,
-          precio: `${estado.borrador.precio_usdc} ${TOKEN_SYMBOL}`,
+          precio: estado.borrador.precio_usdc,
           partes: estado.borrador.partes.map((parte) => ({ nombre: parte.nombre, pct: `${parte.pct}%`, cuenta: parte.cuenta })),
           faltan_cuentas: estado.borrador.faltan,
         }

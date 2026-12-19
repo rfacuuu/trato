@@ -326,7 +326,7 @@ export async function leerContrato(): Promise<{
     const vistos = new Set<number>();
     entregas = actividad
       .filter((fila) => (vistos.has(fila.entrega) ? false : vistos.add(fila.entrega)))
-      .map((fila) => ({ id: fila.entrega, proyecto: fila.proyecto, estado: fila.tipo, monto: `${fila.monto} ${TOKEN_SYMBOL}` }));
+      .map((fila) => ({ id: fila.entrega, proyecto: fila.proyecto, estado: fila.tipo, monto: fila.monto }));
   } catch {
     /* el historial es opcional para responder */
   }
@@ -344,7 +344,7 @@ export type ResultadoHerramienta = { ok: boolean; datos?: unknown; error?: strin
 function resumenBorrador(borrador: Borrador) {
   return {
     titulo: borrador.titulo,
-    precio: `${borrador.precio_usdc} ${TOKEN_SYMBOL}`,
+    precio: borrador.precio_usdc,
     partes: borrador.partes.map((parte) => ({
       nombre: parte.nombre,
       pct: `${parte.pct}%`,
@@ -411,9 +411,9 @@ export async function ejecutarHerramienta(
             id: vista.id,
             titulo: vista.metadata_text || null,
             estado: vista.status,
-            precio: `${vista.price_usdc} ${TOKEN_SYMBOL}`,
+            precio: vista.price_usdc,
             cobrado: `${vista.claimed_pct}%`,
-            partes: vista.splits.map((parte) => ({ cuenta: parte.collaborator, pct: `${parte.pct}%`, monto: `${parte.amount_usdc} ${TOKEN_SYMBOL}` })),
+            partes: vista.splits.map((parte) => ({ cuenta: parte.collaborator, pct: `${parte.pct}%`, monto: parte.amount_usdc })),
           },
         };
       }

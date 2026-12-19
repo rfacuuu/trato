@@ -198,7 +198,7 @@ function ReputacionPage() {
                                             }),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                                                 className: "of",
-                                                children: "TST cobrados en total"
+                                                children: "cobrados en total"
                                             })
                                         ]
                                     }),
@@ -221,11 +221,8 @@ function ReputacionPage() {
                                                         className: "mono",
                                                         children: d.fecha ?? `#${d.id}`
                                                     }),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("strong", {
-                                                        children: [
-                                                            d.monto,
-                                                            " TST"
-                                                        ]
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("strong", {
+                                                        children: d.monto
                                                     })
                                                 ]
                                             }, d.id))

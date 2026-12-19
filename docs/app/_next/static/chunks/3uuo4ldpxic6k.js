@@ -11778,10 +11778,6 @@ function ProyectosStrip() {
                         className: "label",
                         children: "Tus proyectos"
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                        className: "nota",
-                        children: "Montos en TST"
-                    }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__22016__["default"], {
                         className: "link",
                         href: "/proyectos",
@@ -12063,7 +12059,7 @@ function Historial() {
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
                                         className: "hist-amt",
-                                        children: fila.monto !== "0,00" ? `${fila.monto} ${__TURBOPACK__imported__module__15284__1["n"]}` : ""
+                                        children: fila.monto !== "0,00" ? fila.monto : ""
                                     })
                                 ]
                             }, fila.hash))
@@ -12131,7 +12127,7 @@ function Historial() {
                                         }),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
                                             className: "hist-amt",
-                                            children: fila.monto !== "0,00" ? `${fila.monto} ${__TURBOPACK__imported__module__15284__1["n"]}` : ""
+                                            children: fila.monto !== "0,00" ? fila.monto : ""
                                         })
                                     ]
                                 }, fila.hash))
@@ -12690,7 +12686,6 @@ async function drawScreen(question, onDelta) {
 }
 // MERGED MODULE: [project]/src/lib/agent/runtime.ts [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__15284__4 = __TURBOPACK__imported__module__15284__;
 // MERGED MODULE: [project]/src/lib/agent/tools.ts [app-client] (ecmascript)
 ;
 /**
@@ -12701,7 +12696,7 @@ var __TURBOPACK__imported__module__15284__4 = __TURBOPACK__imported__module__152
  * firmando con la cuenta de esta persona. Acá no hay servidor: la cadena es el estado.
  */ var __TURBOPACK__imported__module__13172__ = __turbopack_context__.i(13172);
 var __TURBOPACK__imported__module__73904__ = __turbopack_context__.i(73904);
-var __TURBOPACK__imported__module__15284__5 = __TURBOPACK__imported__module__15284__;
+var __TURBOPACK__imported__module__15284__4 = __TURBOPACK__imported__module__15284__;
 // MERGED MODULE: [project]/src/lib/agent/account.ts [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__13172__1 = __TURBOPACK__imported__module__13172__;
@@ -12795,7 +12790,7 @@ function aUsdc(stroops) {
     });
 }
 function textoUsdc(stroops) {
-    return `${aUsdc(stroops)} ${__TURBOPACK__imported__module__15284__5["n"]}`;
+    return `${aUsdc(stroops)} ${__TURBOPACK__imported__module__15284__4["n"]}`;
 }
 function contactos() {
     if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
@@ -12930,9 +12925,9 @@ async function crearEntrega(borrador) {
     let enviada;
     try {
         const cliente = await __TURBOPACK__imported__module__73904__["Client"].from({
-            contractId: __TURBOPACK__imported__module__15284__5["z"],
+            contractId: __TURBOPACK__imported__module__15284__4["z"],
             networkPassphrase: __TURBOPACK__imported__module__13172__["Networks"].TESTNET,
-            rpcUrl: __TURBOPACK__imported__module__15284__5["E"],
+            rpcUrl: __TURBOPACK__imported__module__15284__4["E"],
             publicKey: sesion.direccion
         });
         const transaccion = await cliente.create_delivery({
@@ -12988,37 +12983,37 @@ async function crearEntrega(borrador) {
     };
 }
 async function leerContrato() {
-    let moneda = __TURBOPACK__imported__module__15284__5["n"];
+    let moneda = __TURBOPACK__imported__module__15284__4["n"];
     try {
-        moneda = (await (0, __TURBOPACK__imported__module__15284__5["A"])()).symbol || __TURBOPACK__imported__module__15284__5["n"];
+        moneda = (await (0, __TURBOPACK__imported__module__15284__4["A"])()).symbol || __TURBOPACK__imported__module__15284__4["n"];
     } catch  {
     /* si la cadena no responde queda el símbolo de la configuración de testnet */ }
     let entregas = [];
     try {
-        const actividad = await (0, __TURBOPACK__imported__module__15284__5["m"])(6);
+        const actividad = await (0, __TURBOPACK__imported__module__15284__4["m"])(6);
         const vistos = new Set();
         entregas = actividad.filter((fila)=>vistos.has(fila.entrega) ? false : vistos.add(fila.entrega)).map((fila)=>({
                 id: fila.entrega,
                 proyecto: fila.proyecto,
                 estado: fila.tipo,
-                monto: `${fila.monto} ${__TURBOPACK__imported__module__15284__5["n"]}`
+                monto: fila.monto
             }));
     } catch  {
     /* el historial es opcional para responder */ }
     return {
-        contrato: __TURBOPACK__imported__module__15284__5["z"],
+        contrato: __TURBOPACK__imported__module__15284__4["z"],
         red: "Stellar testnet",
         moneda,
         entregas
     };
 }
 async function estadoEntrega(id) {
-    return (0, __TURBOPACK__imported__module__15284__5["L"])(id);
+    return (0, __TURBOPACK__imported__module__15284__4["L"])(id);
 }
 function resumenBorrador(borrador) {
     return {
         titulo: borrador.titulo,
-        precio: `${borrador.precio_usdc} ${__TURBOPACK__imported__module__15284__5["n"]}`,
+        precio: borrador.precio_usdc,
         partes: borrador.partes.map((parte)=>({
                 nombre: parte.nombre,
                 pct: `${parte.pct}%`,
@@ -13045,7 +13040,7 @@ async function ejecutarHerramienta(nombre, args, estado) {
                             cuenta: sesion.direccion,
                             nombre: sesion.nombre,
                             red: "Stellar testnet",
-                            contrato: __TURBOPACK__imported__module__15284__5["z"]
+                            contrato: __TURBOPACK__imported__module__15284__4["z"]
                         }
                     };
                 }
@@ -13118,12 +13113,12 @@ async function ejecutarHerramienta(nombre, args, estado) {
                             id: vista.id,
                             titulo: vista.metadata_text || null,
                             estado: vista.status,
-                            precio: `${vista.price_usdc} ${__TURBOPACK__imported__module__15284__5["n"]}`,
+                            precio: vista.price_usdc,
                             cobrado: `${vista.claimed_pct}%`,
                             partes: vista.splits.map((parte)=>({
                                     cuenta: parte.collaborator,
                                     pct: `${parte.pct}%`,
-                                    monto: `${parte.amount_usdc} ${__TURBOPACK__imported__module__15284__5["n"]}`
+                                    monto: parte.amount_usdc
                                 }))
                         }
                     };
@@ -13143,7 +13138,7 @@ async function ejecutarHerramienta(nombre, args, estado) {
 }
 // MERGED MODULE: [project]/src/lib/agent/program.ts [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__15284__6 = __TURBOPACK__imported__module__15284__;
+var __TURBOPACK__imported__module__15284__5 = __TURBOPACK__imported__module__15284__;
 "use client";
 ;
 ;
@@ -13157,7 +13152,7 @@ function programaBorrador(borrador, dicho) {
     const partes = borrador.partes;
     const lineas = [
         `root = Sheet("${limpio(borrador.titulo, 70)}", [money, split, facts, note, acts], "Borrador, todavía no está en cadena", "borrador")`,
-        `money = Money("Precio", "${borrador.precio_usdc} ${__TURBOPACK__imported__module__15284__6["n"]}", "${partes.length} ${partes.length === 1 ? "persona" : "personas"} en el reparto")`,
+        `money = Money("Precio", "${borrador.precio_usdc}", "${partes.length} ${partes.length === 1 ? "persona" : "personas"} en el reparto")`,
         `split = Split("Cómo se reparte", [${partes.map((_, indice)=>`s${indice + 1}`).join(", ")}])`,
         ...partes.map((parte, indice)=>`s${indice + 1} = Share("${limpio(parte.nombre, 28)}", "${parte.pct}%", "${parte.monto_usdc}")`),
         `facts = Facts("Detalles", [f1, f2, f3])`,
@@ -13172,7 +13167,7 @@ function programaBorrador(borrador, dicho) {
     }
     lineas.push(`acts = Actions([b1, b2])`);
     lineas.push(borrador.faltan.length ? `b1 = Button("Cambiar el reparto", @ToAssistant("Quiero cambiar el reparto de este trato"), "secondary")` : `b1 = Button("Crear la entrega", @ToAssistant("Creá la entrega"), "primary")`);
-    lineas.push(`b2 = Button("Abrir el contrato", @OpenUrl("${__TURBOPACK__imported__module__15284__6["_"]}"), "ghost")`);
+    lineas.push(`b2 = Button("Abrir el contrato", @OpenUrl("${__TURBOPACK__imported__module__15284__5["_"]}"), "ghost")`);
     return lineas.join("\n");
 }
 function programaEntrega(entrega, tx, dicho, nombres = {}, tituloDeRespaldo = "") {
@@ -13183,7 +13178,7 @@ function programaEntrega(entrega, tx, dicho, nombres = {}, tituloDeRespaldo = ""
     const notaMoneda = cobrado ? `${entrega.claimed_pct}% cobrado entre ${partes.length} cuentas` : "el cliente todavía no pagó";
     const lineas = [
         `root = Sheet("Entrega #${entrega.id} · ${limpio(titulo, 60)}", [money, split, facts, note, acts], "Creada en el contrato · Stellar testnet", "creada")`,
-        `money = Money("${etiquetaMoneda}", "${entrega.price_usdc} ${__TURBOPACK__imported__module__15284__6["n"]}", "${notaMoneda}")`,
+        `money = Money("${etiquetaMoneda}", "${entrega.price_usdc} ${__TURBOPACK__imported__module__15284__5["n"]}", "${notaMoneda}")`,
         `split = Split("Cómo se reparte", [${partes.map((_, indice)=>`s${indice + 1}`).join(", ")}])`,
         ...partes.map((parte, indice)=>{
             const nombre = nombres[parte.collaborator] ?? `${parte.collaborator.slice(0, 6)}…${parte.collaborator.slice(-4)}`;
@@ -13198,7 +13193,7 @@ function programaEntrega(entrega, tx, dicho, nombres = {}, tituloDeRespaldo = ""
     if (tx) {
         lineas.push(`b1 = Button("Ver la transacción", @OpenUrl("https://stellar.expert/explorer/testnet/tx/${tx}"), "primary")`);
     } else {
-        lineas.push(`b1 = Button("Abrir el contrato", @OpenUrl("${__TURBOPACK__imported__module__15284__6["_"]}"), "ghost")`);
+        lineas.push(`b1 = Button("Abrir el contrato", @OpenUrl("${__TURBOPACK__imported__module__15284__5["_"]}"), "ghost")`);
     }
     lineas.push(`b2 = Button("¿Cómo sigue?", @ToAssistant("¿Cómo sigue la entrega #${entrega.id}?"), "secondary")`);
     return lineas.join("\n");
@@ -13218,12 +13213,12 @@ function programaCharla(dicho, entregas = []) {
 }
 // MERGED MODULE: [project]/src/lib/agent/prompt.ts [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__15284__7 = __TURBOPACK__imported__module__15284__;
+var __TURBOPACK__imported__module__15284__6 = __TURBOPACK__imported__module__15284__;
 ;
 function sistema(hoy = new Date().toISOString().slice(0, 10)) {
     return `Sos el agente de Trato, la app donde alguien que hizo un trabajo creativo arma el trato con su cliente y con quien trabajó, y cobra por el contrato.
 
-Contrato de Trato en Stellar testnet: ${__TURBOPACK__imported__module__15284__7["z"]}
+Contrato de Trato en Stellar testnet: ${__TURBOPACK__imported__module__15284__6["z"]}
 Hoy es ${hoy}.
 
 ## Cómo hablás
@@ -13256,7 +13251,6 @@ Una herramienta por respuesta. Después de cada herramienta te llega su resultad
 7. No repitas una herramienta si el resultado no cambió: si ya armaste el borrador, no lo armes de nuevo con los mismos datos.`;
 }
 "use client";
-;
 ;
 ;
 ;
@@ -13343,7 +13337,7 @@ function etiqueta(nombre, args, estado) {
             {
                 const partes = estado.borrador?.partes ?? [];
                 const reparto = partes.map((parte)=>`${parte.pct}%`).join(" / ");
-                const precio = estado.borrador ? `${estado.borrador.precio_usdc} ${__TURBOPACK__imported__module__15284__4["n"]}` : String(args.precio_usdc ?? "");
+                const precio = estado.borrador ? estado.borrador.precio_usdc : String(args.precio_usdc ?? "");
                 return {
                     label: "Armando el reparto",
                     detail: [
@@ -13382,7 +13376,7 @@ function resumenEstado(estado) {
     return {
         borrador: estado.borrador ? {
             titulo: estado.borrador.titulo,
-            precio: `${estado.borrador.precio_usdc} ${__TURBOPACK__imported__module__15284__4["n"]}`,
+            precio: estado.borrador.precio_usdc,
             partes: estado.borrador.partes.map((parte)=>({
                     nombre: parte.nombre,
                     pct: `${parte.pct}%`,
@@ -14244,10 +14238,10 @@ function useDrawer() {
 }
 var __TURBOPACK__imported__module__43974__ = __turbopack_context__.i(43974);
 var __TURBOPACK__imported__module__80246__2 = __TURBOPACK__imported__module__80246__;
-var __TURBOPACK__imported__module__15284__8 = __TURBOPACK__imported__module__15284__;
+var __TURBOPACK__imported__module__15284__7 = __TURBOPACK__imported__module__15284__;
 // MERGED MODULE: [project]/src/lib/compose.ts [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__15284__9 = __TURBOPACK__imported__module__15284__;
+var __TURBOPACK__imported__module__15284__8 = __TURBOPACK__imported__module__15284__;
 "use client";
 ;
 function short(address) {
@@ -14282,10 +14276,10 @@ function draftProgram(input) {
         `money = Money("Precio", "${usd(price)} USDC", "${shares.length} personas en el reparto")`,
         `split = Split("Reparto", [${shares.map((_, index)=>`s${index + 1}`).join(", ")}])`,
         ...rows,
-        `call = Call("create_delivery", "${__TURBOPACK__imported__module__15284__9["z"]}", ["price: ${stroops}", "splits: ${bps}"])`,
+        `call = Call("create_delivery", "${__TURBOPACK__imported__module__15284__8["z"]}", ["price: ${stroops}", "splits: ${bps}"])`,
         `acts = Actions([b1, b2])`,
         `b1 = Button("Ajustar el reparto", @ToAssistant("Quiero cambiar el reparto de este trato"), "secondary")`,
-        `b2 = Button("Abrir el contrato", @OpenUrl("${__TURBOPACK__imported__module__15284__9["_"]}"), "ghost")`
+        `b2 = Button("Abrir el contrato", @OpenUrl("${__TURBOPACK__imported__module__15284__8["_"]}"), "ghost")`
     ].join("\n");
 }
 function claimProgram(delivery, wallet) {
@@ -14306,7 +14300,7 @@ function claimProgram(delivery, wallet) {
         lines.push(`note = Note("Esta wallet no está en el reparto de la entrega #${delivery.id}.", "warn")`);
     }
     lines.push(`acts = Actions([b1])`);
-    lines.push(`b1 = Button("Abrir el contrato", @OpenUrl("${__TURBOPACK__imported__module__15284__9["_"]}"), "ghost")`);
+    lines.push(`b1 = Button("Abrir el contrato", @OpenUrl("${__TURBOPACK__imported__module__15284__8["_"]}"), "ghost")`);
     return lines.join("\n");
 }
 "use client";
@@ -14319,10 +14313,10 @@ function claimProgram(delivery, wallet) {
 ;
 ;
 ;
-const showAmount = (n)=>`${n.toLocaleString("es-AR", {
+const showAmount = (n)=>n.toLocaleString("es-AR", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
-    })} ${__TURBOPACK__imported__module__15284__8["n"]}`;
+    });
 ;
 function Enviar({ onFollow }) {
     const [work, setWork] = (0, __TURBOPACK__imported__module__71645__7["useState"])("");
@@ -14487,7 +14481,7 @@ function Enviar({ onFollow }) {
             const inv = await (0, __TURBOPACK__imported__module__71081__["B"])({
                 trabajo: work.trim() || "un trato",
                 precio: price || "0",
-                moneda: __TURBOPACK__imported__module__15284__8["n"],
+                moneda: __TURBOPACK__imported__module__15284__7["n"],
                 creador: "Facundo",
                 persona: {
                     nombre: part.nombre.trim(),
@@ -14556,7 +14550,7 @@ function Enviar({ onFollow }) {
             return;
         }
         const split = parts.map((part, index)=>`${part.nombre.trim() || `Colaborador ${index + 1}`} ${part.pct}% (${part.inv?.direccion ?? "sin dirección"})`).join(", ");
-        void drawer.run(`Armá el trato: ${work.trim()} por ${price} ${__TURBOPACK__imported__module__15284__8["n"]}. Reparto: ${split}. Todavía no está en cadena.`);
+        void drawer.run(`Armá el trato: ${work.trim()} por ${price}. Reparto: ${split}. Todavía no está en cadena.`);
     }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
         className: "panel panel-enviar",
@@ -14585,12 +14579,8 @@ function Enviar({ onFollow }) {
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("label", {
                 className: "field",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("span", {
-                        children: [
-                            "Precio en ",
-                            __TURBOPACK__imported__module__15284__8["n"],
-                            " de prueba"
-                        ]
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
+                        children: "Precio"
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
                         className: "field-row",
@@ -14601,14 +14591,11 @@ function Enviar({ onFollow }) {
                                 onChange: (event)=>setPrice(event.target.value.replace(/[^0-9.]/g, "")),
                                 placeholder: "0,00"
                             }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("span", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
                                 className: "unit",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(__TURBOPACK__imported__module__43974__["H"], {
-                                        size: 16
-                                    }),
-                                    __TURBOPACK__imported__module__15284__8["n"]
-                                ]
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(__TURBOPACK__imported__module__43974__["H"], {
+                                    size: 16
+                                })
                             })
                         ]
                     })
@@ -14887,7 +14874,7 @@ var __TURBOPACK__imported__module__22016__1 = __TURBOPACK__imported__module__220
 var __TURBOPACK__imported__module__71645__10 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__13172__2 = __TURBOPACK__imported__module__13172__;
 var __TURBOPACK__imported__module__1502__4 = __TURBOPACK__imported__module__1502__;
-var __TURBOPACK__imported__module__15284__10 = __TURBOPACK__imported__module__15284__;
+var __TURBOPACK__imported__module__15284__9 = __TURBOPACK__imported__module__15284__;
 "use client";
 ;
 ;
@@ -14912,8 +14899,8 @@ function Recibir() {
         }
         setBusy(true);
         try {
-            const view = await (0, __TURBOPACK__imported__module__15284__10["L"])(Number(id));
-            const claimed = view.status === "Closed" || view.status === "Paid" && view.splits.some((s)=>s.collaborator === address) && await (0, __TURBOPACK__imported__module__15284__10["y"])(view.id, address);
+            const view = await (0, __TURBOPACK__imported__module__15284__9["L"])(Number(id));
+            const claimed = view.status === "Closed" || view.status === "Paid" && view.splits.some((s)=>s.collaborator === address) && await (0, __TURBOPACK__imported__module__15284__9["y"])(view.id, address);
             setResult({
                 view,
                 address,
@@ -15008,10 +14995,7 @@ function Recibir() {
                                 children: [
                                     mine.pct,
                                     "% · ",
-                                    mine.amount_usdc,
-                                    " ",
-                                    __TURBOPACK__imported__module__15284__10["n"],
-                                    " de prueba"
+                                    mine.amount_usdc
                                 ]
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("span", {

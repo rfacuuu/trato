@@ -21,7 +21,7 @@ import { UsdcMark } from "@/components/marks";
 import { hasProxy, storedKey } from "@/lib/demo";
 import { TOKEN_SYMBOL } from "@/lib/trato";
 
-const showAmount = (n: number) => `${n.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${TOKEN_SYMBOL}`;
+const showAmount = (n: number) => n.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 import { draftProgram } from "@/lib/compose";
 
 type Part = { nombre: string; pct: string; inv?: Invitacion; creando?: boolean; error?: string; cambio?: boolean };
@@ -211,7 +211,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
       .map((part, index) => `${part.nombre.trim() || `Colaborador ${index + 1}`} ${part.pct}% (${part.inv?.direccion ?? "sin dirección"})`)
       .join(", ");
     void drawer.run(
-      `Armá el trato: ${work.trim()} por ${price} ${TOKEN_SYMBOL}. Reparto: ${split}. Todavía no está en cadena.`,
+      `Armá el trato: ${work.trim()} por ${price}. Reparto: ${split}. Todavía no está en cadena.`,
     );
   }
 
@@ -226,7 +226,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
       </label>
 
       <label className="field">
-        <span>Precio en {TOKEN_SYMBOL} de prueba</span>
+        <span>Precio</span>
         <div className="field-row">
           <input
             inputMode="decimal"
@@ -236,7 +236,6 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
           />
           <span className="unit">
             <UsdcMark size={16} />
-            {TOKEN_SYMBOL}
           </span>
         </div>
       </label>

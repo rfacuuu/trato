@@ -65,7 +65,7 @@ export default function Invitacion() {
               <span className="invite-k">Te toca</span>
               <span className="invite-pct">{inv.persona.pct}%</span>
               <span className="invite-amt">
-                {inv.precio ? `${(Number(inv.precio) * inv.persona.pct / 100).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${inv.moneda}` : inv.moneda}
+                {inv.precio ? (Number(inv.precio) * inv.persona.pct / 100).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ""}
               </span>
               <span className="invite-nombre">{inv.persona.nombre}</span>
             </div>

@@ -52,7 +52,7 @@ export default function ProyectosStrip() {
   }, [account]);
   const current = account?.direccion === state?.address ? state : null;
   return <div className="pstrip">
-    <div className="card-head"><span className="label">Tus proyectos</span><span className="nota">Montos en TST</span><Link className="link" href="/proyectos">Ver todos</Link></div>
+    <div className="card-head"><span className="label">Tus proyectos</span><Link className="link" href="/proyectos">Ver todos</Link></div>
     {current?.rows.length ? <div className="strip">{current.rows.map((d) => <Link className="mini-card" key={d.id} href={`/proyectos/?entrega=${d.id}`}>
       <div className="mini-top">
         <Avatares entrega={d} propia={account?.direccion} />

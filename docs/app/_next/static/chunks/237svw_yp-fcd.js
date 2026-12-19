@@ -90,10 +90,10 @@ function Invitacion() {
                                 }),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                                     className: "invite-amt",
-                                    children: inv.precio ? `${(Number(inv.precio) * inv.persona.pct / 100).toLocaleString("es-AR", {
+                                    children: inv.precio ? (Number(inv.precio) * inv.persona.pct / 100).toLocaleString("es-AR", {
                                         minimumFractionDigits: 2,
                                         maximumFractionDigits: 2
-                                    })} ${inv.moneda}` : inv.moneda
+                                    }) : ""
                                 }),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                                     className: "invite-nombre",

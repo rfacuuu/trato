@@ -7,7 +7,7 @@
 
 import { useEffect, useState } from "react";
 
-import { EXPLORER_CONTRACT, TOKEN_SYMBOL, readActividad, type Actividad } from "@/lib/trato";
+import { EXPLORER_CONTRACT, readActividad, type Actividad } from "@/lib/trato";
 
 const ETIQUETA: Record<Actividad["tipo"], string> = {
   creada: "Entrega creada",
@@ -83,7 +83,7 @@ export default function Historial() {
                     {fila.hash.slice(0, 8)}…
                   </span>
                 </div>
-                <span className="hist-amt">{fila.monto !== "0,00" ? `${fila.monto} ${TOKEN_SYMBOL}` : ""}</span>
+                <span className="hist-amt">{fila.monto !== "0,00" ? fila.monto : ""}</span>
               </a>
             ))}
           </div>
@@ -117,7 +117,7 @@ export default function Historial() {
                       {fila.hash.slice(0, 8)}…
                     </span>
                   </div>
-                  <span className="hist-amt">{fila.monto !== "0,00" ? `${fila.monto} ${TOKEN_SYMBOL}` : ""}</span>
+                  <span className="hist-amt">{fila.monto !== "0,00" ? fila.monto : ""}</span>
                 </a>
               ))}
             </div>
