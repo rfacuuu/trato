@@ -556,7 +556,7 @@ a.tab.on { color: var(--accent); }
 }
 .hero .topbar { padding: 4px 0 0; gap: 10px; }
 /* Inicio: el logo arriba a la izquierda, como en el resto, y debajo el avatar con el saludo. */
-.hero-top { flex-direction: column; align-items: flex-start; gap: 14px; }
+.hero-top { flex-direction: column; align-items: flex-start; gap: 22px; }
 .hero-row { display: flex; align-items: center; gap: 10px; }
 .hero-av {
   margin-left: 0;

@@ -947,7 +947,7 @@ a.tab.on {
 .hero-top {
   flex-direction: column;
   align-items: flex-start;
-  gap: 14px;
+  gap: 22px;
 }
 
 .hero-row {
