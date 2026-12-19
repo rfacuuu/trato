@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Tabbar, Topbar } from "@/components/chrome";
 import Login from "@/components/login";
 import Onboarding from "@/components/onboarding";
+import Tour, { marcarTourVisto, olvidarTour, tourVisto, type PasoTour } from "@/components/tour";
 import { CUENTAS, useCuenta, type Cuenta } from "@/lib/accounts";
 import {
   CONTRACT_ID,
@@ -22,6 +23,29 @@ import { aNumero, pesos, useDolar } from "@/lib/rates";
 import { NOMBRE_ROL, useRol } from "@/lib/roles";
 import { cobrarEnLote } from "@/lib/lote";
 import "./proyectos.css";
+
+const PASOS_TOUR: PasoTour[] = [
+  {
+    selector: '[data-tour="precio"]',
+    titulo: "La plata queda en el contrato",
+    texto: "El cliente deposita y la plata queda acá, en el contrato de Stellar, hasta que la entrega se hace. No pasa por la cuenta de nadie.",
+  },
+  {
+    selector: '[data-tour="reparto"]',
+    titulo: "Cada uno con su parte",
+    texto: "El reparto dice quién hizo qué y cuánto le toca. Cada socio cobra su parte por separado, sin depender de quien juntó la plata.",
+  },
+  {
+    selector: '[data-tour="registro"]',
+    titulo: "Entregar y aprobar",
+    texto: "Cada parte marca que entregó y el dueño aprueba. Esto queda en este navegador: el depósito habilita el cobro igual.",
+  },
+  {
+    selector: '[data-tour="acciones"]',
+    titulo: "Cobrar y cerrar",
+    texto: "Acá se firma cada paso: depositar, cobrar y cerrar. Con la entrega depositada, cada socio cobra su parte y el dueño cierra cuando están todas.",
+  },
+];
 
 const states: Record<string, string> = { Created: "Esperando depósito", Paid: "Depositada", Closed: "Cerrada", Refunded: "Reembolsada" };
 const name = (d: DeliveryView) => d.metadata_text || `Entrega #${d.id}`;
@@ -145,6 +169,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
   const [rol, setRol] = useRol();
   const { dolar } = useDolar();
   const [onboarding, setOnboarding] = useState(false);
+  const [tour, setTour] = useState(false);
   const [rows, setRows] = useState<DeliveryView[]>([]);
   const [listing, setListing] = useState(true);
   const [refrescando, setRefrescando] = useState(false);
@@ -198,6 +223,15 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       setListing(false);
       setRefrescando(false);
       guardarLista(account.direccion, filas);
+      // El tour del jurado se abre solo la primera vez, sobre una entrega pendiente: los pasos
+      // hablan del contrato y del reparto, y eso se ve en la ficha.
+      if (!tourVisto() && !new URLSearchParams(location.search).get("entrega")) {
+        const pendiente = filas.find((d) => d.status === "Created");
+        if (pendiente) {
+          show(pendiente.id);
+          window.setTimeout(() => setTour(true), 700);
+        }
+      }
       if (owners.some((r) => r.status === "rejected") || batch.some((r) => r.status === "rejected")) setListError("No pude leer parte de la lista de Stellar. Podés actualizar o abrir una entrega por número.");
       // Lo que se puede cobrar de una: entregas depositadas donde esta cuenta está en el reparto y
       // todavía no cobró. Se pregunta a la cadena, no al navegador.
@@ -355,7 +389,10 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
   return <div className="main project-live">
     <header><span className="label">Stellar testnet · {TOKEN_SYMBOL} de prueba</span><h1 className="screen-title">Proyectos</h1>
       <p className="screen-sub">{account.nombre} · {short(account.direccion)}{rol ? ` · ${NOMBRE_ROL[rol]}` : ""}</p>
-      <button type="button" className="link rol-link" onClick={() => setOnboarding(true)}>Cambiar rol</button>
+      <div className="project-links rol-links">
+        <button type="button" className="link rol-link" onClick={() => setOnboarding(true)}>Cambiar rol</button>
+        <button type="button" className="link rol-link" onClick={() => { olvidarTour(); setTour(true); }}>Ayuda</button>
+      </div>
     </header>
     {tx && <div className="pcard project-result" role={tx.error ? "alert" : "status"}>{tx.text}
       {tx.hash && <a className="link" href={transactionLink(tx.hash)} target="_blank" rel="noreferrer">Ver transacción · {short(tx.hash)}</a>}
@@ -372,12 +409,13 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       {!detail && !detailError && <p role="status">Leyendo la entrega #{selected}…</p>}
       {detail && <>
         <article className="pcard"><div className="head"><div className="txt"><h2 className="nm">{name(detail)}</h2><div className="who">{owner ? "Administrás el trato" : share ? "Estás en el reparto" : "Vista del trato"}</div></div><span className="chip">{states[detail.status] ?? detail.status}</span></div>
-          <div className="fig"><strong className="big">{detail.price_usdc} {TOKEN_SYMBOL}</strong></div>
+          <div className="fig" data-tour="precio"><strong className="big">{detail.price_usdc} {TOKEN_SYMBOL}</strong></div>
           {dolar ? <div className="ars">≈ $ {pesos(aNumero(detail.price_usdc), dolar.ars)} ARS · {dolar.fuente}</div> : null}
           <p className="of">Cobrado: {detail.paid_out_usdc} {TOKEN_SYMBOL} · {detail.claimed_count} de {detail.splits.length} cuentas</p>
           <div className="bar"><i style={{ width: `${detail.claimed_pct}%` }} /></div>
-          <ul className="project-split-list">{detail.splits.map((s) => <li key={s.collaborator}><span className="mono" title={s.collaborator}>{s.collaborator === account.direccion ? "Vos" : short(s.collaborator)}</span><span>{s.pct}%</span><strong>{s.amount_usdc} {TOKEN_SYMBOL}</strong></li>)}</ul>
+          <ul className="project-split-list" data-tour="reparto">{detail.splits.map((s) => <li key={s.collaborator}><span className="mono" title={s.collaborator}>{s.collaborator === account.direccion ? "Vos" : short(s.collaborator)}</span><span>{s.pct}%</span><strong>{s.amount_usdc} {TOKEN_SYMBOL}</strong></li>)}</ul>
           {detail.payer && <p className="of">Depositó: {detail.payer === account.direccion ? "vos" : short(detail.payer)}</p>}
+          <div data-tour="acciones">
           {detail.status === "Created" && <button type="button" className="primary-btn" disabled={stopped} onClick={() => transaction("pay")}>{rol === "cliente" ? `Pagar ${detail.price_usdc} ${TOKEN_SYMBOL}` : owner ? "Depositar con mi cuenta" : `Depositar ${detail.price_usdc} ${TOKEN_SYMBOL}`}</button>}
           {detail.status === "Created" && owner && <p className="of">Podés depositar vos o pasarle el enlace a quien vaya a pagar.</p>}
           {detail.status === "Created" && <button type="button" className="link" onClick={() => void copiarEnlace(detail.id)}>Copiar enlace para pagar</button>}
@@ -386,6 +424,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
           {detail.status === "Paid" && share && claimed === true && <p className="of">Tu parte ya fue cobrada.</p>}
           {detail.status === "Paid" && share && claimed === null && !detailError && <p className="of">Consultando tu cobro…</p>}
           {detail.status === "Paid" && owner && detail.claimed_bps === 10000 && <button type="button" className="primary-btn" disabled={stopped} onClick={() => transaction("close")}>Cerrar entrega</button>}
+          </div>
           <details className="tech"><summary>Opciones técnicas</summary>
             <p className="of">Entrega #{detail.id} · contrato <span className="mono">{short(CONTRACT_ID)}</span></p>
             <p className="of">Hash de metadata <span className="mono">{detail.metadata_hash.slice(0, 24)}…</span></p>
@@ -394,7 +433,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
         </article>
         {confirmation && <div className="pcard project-result" aria-label="Confirmar operación"><strong>{confirmation.action === "pay" ? `¿Depositar ${detail.price_usdc} ${TOKEN_SYMBOL}?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"}</strong><p>Se firma con {account.nombre} en testnet. No usa dinero real.</p>{confirmation.action === "pay" && owner && <p>El depósito sale de la misma cuenta que creó la entrega.</p>}<div className="project-links"><button className="primary-btn" type="button" disabled={stopped} onClick={() => void run(confirmation)}>Confirmar</button><button className="link" type="button" onClick={() => setConfirmation(null)}>Cancelar</button></div></div>}
         {(owner || share) && <ReputacionCard address={detail.owner} ars={dolar?.ars} />}
-        {(owner || share) && <article className="pcard">
+        {(owner || share) && <article className="pcard" data-tour="registro">
           <h2 className="nm">Entrega del trabajo · registro local</h2>
           <p className="of">Esto se guarda solo en este navegador. No se comparte ni cambia el contrato. El depósito habilita el cobro sin esperar esta aprobación.</p>
           {share && !review.delivered.includes(account.direccion) && !final(detail) && <button className="link" type="button" onClick={() => changeReview({ delivered: [...review.delivered, account.direccion], approved: false })}>Marcar como entregada</button>}
@@ -422,6 +461,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       {gruposOrdenados.map(([heading, group]) => group.length > 0 && <section key={heading} className="project-group"><h2 className="label">{heading}</h2>{group.map((d) => <ProjectCard key={d.id} d={d} ars={dolar?.ars} onClick={() => show(d.id)} />)}</section>)}
     </>}
     {onboarding && <Onboarding actual={rol} onDone={() => setOnboarding(false)} />}
+    {tour && <Tour pasos={PASOS_TOUR} onDone={() => { setTour(false); }} />}
   </div>;
 }
 

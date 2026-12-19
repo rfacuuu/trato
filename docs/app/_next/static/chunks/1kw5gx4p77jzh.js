@@ -153,6 +153,168 @@ function Onboarding({ onDone, actual }) {
         })
     });
 }
+// MERGED MODULE: [project]/src/components/tour.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__43476__2 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__71645__3 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__3258__1 = __TURBOPACK__imported__module__3258__;
+"use client";
+;
+;
+;
+const CLAVE1 = "trato.tour.v1";
+function tourVisto() {
+    try {
+        return localStorage.getItem(CLAVE1) === "1";
+    } catch  {
+        return true;
+    }
+}
+function marcarTourVisto() {
+    try {
+        localStorage.setItem(CLAVE1, "1");
+    } catch  {
+    /* sin storage se vuelve a mostrar la próxima vez */ }
+}
+function olvidarTour() {
+    try {
+        localStorage.removeItem(CLAVE1);
+    } catch  {
+    /* idem */ }
+}
+function Tour({ pasos, onDone }) {
+    const [paso, setPaso] = (0, __TURBOPACK__imported__module__71645__3["useState"])(0);
+    const [rect, setRect] = (0, __TURBOPACK__imported__module__71645__3["useState"])(null);
+    const actual = pasos[paso];
+    const medir = (0, __TURBOPACK__imported__module__71645__3["useCallback"])(()=>{
+        if (!actual) return;
+        const el = document.querySelector(actual.selector);
+        setRect(el ? el.getBoundingClientRect() : null);
+    }, [
+        actual
+    ]);
+    (0, __TURBOPACK__imported__module__71645__3["useLayoutEffect"])(()=>{
+        if (!actual) return;
+        const el = document.querySelector(actual.selector);
+        el?.scrollIntoView({
+            block: "center",
+            behavior: "smooth"
+        });
+        medir();
+        const id = window.setInterval(medir, 250);
+        window.addEventListener("resize", medir);
+        window.addEventListener("scroll", medir, true);
+        return ()=>{
+            window.clearInterval(id);
+            window.removeEventListener("resize", medir);
+            window.removeEventListener("scroll", medir, true);
+        };
+    }, [
+        actual,
+        medir
+    ]);
+    (0, __TURBOPACK__imported__module__71645__3["useEffect"])(()=>{
+        function tecla(e) {
+            if (e.key === "Escape") {
+                marcarTourVisto();
+                onDone();
+            }
+        }
+        window.addEventListener("keydown", tecla);
+        return ()=>window.removeEventListener("keydown", tecla);
+    }, [
+        onDone
+    ]);
+    if (!actual) return null;
+    function cerrar() {
+        marcarTourVisto();
+        onDone();
+    }
+    function siguiente() {
+        if (paso + 1 >= pasos.length) cerrar();
+        else setPaso(paso + 1);
+    }
+    // El globo va debajo del elemento; si no entra, arriba. Sin esto, en los pasos de abajo el
+    // globo se salía de la pantalla y tapaba justo lo que estaba señalando.
+    const ancho = 340;
+    const margen = 14;
+    const altoGlobo = 250;
+    const abajo = rect ? rect.bottom + margen : 0;
+    const arriba = rect ? rect.top - margen - altoGlobo : 0;
+    const top = rect ? abajo + altoGlobo <= window.innerHeight - 12 ? abajo : Math.max(12, arriba) : 0;
+    const estiloGlobo = rect ? {
+        top,
+        left: Math.max(12, Math.min(rect.left, window.innerWidth - ancho - 12)),
+        width: ancho
+    } : {
+        top: "50%",
+        left: "50%",
+        width: ancho,
+        transform: "translate(-50%, -50%)"
+    };
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])(__TURBOPACK__imported__module__3258__1["f"], {
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+            className: "tour",
+            role: "dialog",
+            "aria-modal": "true",
+            "aria-label": `Paso ${paso + 1} de ${pasos.length}`,
+            children: [
+                rect ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
+                    className: "tour-foco",
+                    style: {
+                        top: rect.top - 6,
+                        left: rect.left - 6,
+                        width: rect.width + 12,
+                        height: rect.height + 12,
+                        borderRadius: 22
+                    }
+                }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
+                    className: "tour-velo"
+                }),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+                    className: "tour-globo",
+                    style: estiloGlobo,
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
+                            className: "tour-paso",
+                            children: [
+                                "Paso ",
+                                paso + 1,
+                                " de ",
+                                pasos.length
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("h2", {
+                            className: "tour-titulo",
+                            children: actual.titulo
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("p", {
+                            className: "tour-texto",
+                            children: actual.texto
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+                            className: "tour-acciones",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("button", {
+                                    type: "button",
+                                    className: "tour-saltear",
+                                    onClick: cerrar,
+                                    children: "Saltear"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("button", {
+                                    type: "button",
+                                    className: "tour-siguiente",
+                                    onClick: siguiente,
+                                    children: paso + 1 >= pasos.length ? "Listo" : "Siguiente"
+                                })
+                            ]
+                        })
+                    ]
+                })
+            ]
+        })
+    });
+}
 var __TURBOPACK__imported__module__1502__ = __turbopack_context__.i(1502);
 var __TURBOPACK__imported__module__15284__ = __turbopack_context__.i(15284);
 // MERGED MODULE: [project]/src/lib/delivery-actions.ts [app-client] (ecmascript)
@@ -311,6 +473,29 @@ async function cobrarEnLote(ids, ejecutar, opciones = {}) {
 ;
 ;
 ;
+;
+const PASOS_TOUR = [
+    {
+        selector: '[data-tour="precio"]',
+        titulo: "La plata queda en el contrato",
+        texto: "El cliente deposita y la plata queda acá, en el contrato de Stellar, hasta que la entrega se hace. No pasa por la cuenta de nadie."
+    },
+    {
+        selector: '[data-tour="reparto"]',
+        titulo: "Cada uno con su parte",
+        texto: "El reparto dice quién hizo qué y cuánto le toca. Cada socio cobra su parte por separado, sin depender de quien juntó la plata."
+    },
+    {
+        selector: '[data-tour="registro"]',
+        titulo: "Entregar y aprobar",
+        texto: "Cada parte marca que entregó y el dueño aprueba. Esto queda en este navegador: el depósito habilita el cobro igual."
+    },
+    {
+        selector: '[data-tour="acciones"]',
+        titulo: "Cobrar y cerrar",
+        texto: "Acá se firma cada paso: depositar, cobrar y cerrar. Con la entrega depositada, cada socio cobra su parte y el dueño cierra cuando están todas."
+    }
+];
 const states = {
     Created: "Esperando depósito",
     Paid: "Depositada",
@@ -765,6 +950,7 @@ function ProjectWorkspace({ account }) {
     const [rol, setRol] = useRol();
     const { dolar } = (0, __TURBOPACK__imported__module__77167__["S"])();
     const [onboarding, setOnboarding] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
+    const [tour, setTour] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
     const [rows, setRows] = (0, __TURBOPACK__imported__module__71645__["useState"])([]);
     const [listing, setListing] = (0, __TURBOPACK__imported__module__71645__["useState"])(true);
     const [refrescando, setRefrescando] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
@@ -823,6 +1009,15 @@ function ProjectWorkspace({ account }) {
             setListing(false);
             setRefrescando(false);
             guardarLista(account.direccion, filas);
+            // El tour del jurado se abre solo la primera vez, sobre una entrega pendiente: los pasos
+            // hablan del contrato y del reparto, y eso se ve en la ficha.
+            if (!tourVisto() && !new URLSearchParams(location.search).get("entrega")) {
+                const pendiente = filas.find((d)=>d.status === "Created");
+                if (pendiente) {
+                    show(pendiente.id);
+                    window.setTimeout(()=>setTour(true), 700);
+                }
+            }
             if (owners.some((r)=>r.status === "rejected") || batch.some((r)=>r.status === "rejected")) setListError("No pude leer parte de la lista de Stellar. Podés actualizar o abrir una entrega por número.");
             // Lo que se puede cobrar de una: entregas depositadas donde esta cuenta está en el reparto y
             // todavía no cobró. Se pregunta a la cadena, no al navegador.
@@ -1078,11 +1273,25 @@ function ProjectWorkspace({ account }) {
                             rol ? ` · ${NOMBRE_ROL[rol]}` : ""
                         ]
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
-                        type: "button",
-                        className: "link rol-link",
-                        onClick: ()=>setOnboarding(true),
-                        children: "Cambiar rol"
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                        className: "project-links rol-links",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                                type: "button",
+                                className: "link rol-link",
+                                onClick: ()=>setOnboarding(true),
+                                children: "Cambiar rol"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                                type: "button",
+                                className: "link rol-link",
+                                onClick: ()=>{
+                                    olvidarTour();
+                                    setTour(true);
+                                },
+                                children: "Ayuda"
+                            })
+                        ]
                     })
                 ]
             }),
@@ -1212,6 +1421,7 @@ function ProjectWorkspace({ account }) {
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
                                         className: "fig",
+                                        "data-tour": "precio",
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("strong", {
                                             className: "big",
                                             children: [
@@ -1254,6 +1464,7 @@ function ProjectWorkspace({ account }) {
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("ul", {
                                         className: "project-split-list",
+                                        "data-tour": "reparto",
                                         children: detail.splits.map((s)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("li", {
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
@@ -1284,49 +1495,54 @@ function ProjectWorkspace({ account }) {
                                             detail.payer === account.direccion ? "vos" : short(detail.payer)
                                         ]
                                     }),
-                                    detail.status === "Created" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
-                                        type: "button",
-                                        className: "primary-btn",
-                                        disabled: stopped,
-                                        onClick: ()=>transaction("pay"),
-                                        children: rol === "cliente" ? `Pagar ${detail.price_usdc} ${__TURBOPACK__imported__module__15284__["n"]}` : owner ? "Depositar con mi cuenta" : `Depositar ${detail.price_usdc} ${__TURBOPACK__imported__module__15284__["n"]}`
-                                    }),
-                                    detail.status === "Created" && owner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
-                                        className: "of",
-                                        children: "Podés depositar vos o pasarle el enlace a quien vaya a pagar."
-                                    }),
-                                    detail.status === "Created" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
-                                        type: "button",
-                                        className: "link",
-                                        onClick: ()=>void copiarEnlace(detail.id),
-                                        children: "Copiar enlace para pagar"
-                                    }),
-                                    copiado && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
-                                        className: "of",
-                                        role: "status",
-                                        children: copiado
-                                    }),
-                                    detail.status === "Paid" && share && claimed === false && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
-                                        type: "button",
-                                        className: "primary-btn",
-                                        disabled: stopped,
-                                        onClick: ()=>transaction("claim"),
-                                        children: "Cobrar mi parte"
-                                    }),
-                                    detail.status === "Paid" && share && claimed === true && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
-                                        className: "of",
-                                        children: "Tu parte ya fue cobrada."
-                                    }),
-                                    detail.status === "Paid" && share && claimed === null && !detailError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
-                                        className: "of",
-                                        children: "Consultando tu cobro…"
-                                    }),
-                                    detail.status === "Paid" && owner && detail.claimed_bps === 10000 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
-                                        type: "button",
-                                        className: "primary-btn",
-                                        disabled: stopped,
-                                        onClick: ()=>transaction("close"),
-                                        children: "Cerrar entrega"
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                                        "data-tour": "acciones",
+                                        children: [
+                                            detail.status === "Created" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                                                type: "button",
+                                                className: "primary-btn",
+                                                disabled: stopped,
+                                                onClick: ()=>transaction("pay"),
+                                                children: rol === "cliente" ? `Pagar ${detail.price_usdc} ${__TURBOPACK__imported__module__15284__["n"]}` : owner ? "Depositar con mi cuenta" : `Depositar ${detail.price_usdc} ${__TURBOPACK__imported__module__15284__["n"]}`
+                                            }),
+                                            detail.status === "Created" && owner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
+                                                className: "of",
+                                                children: "Podés depositar vos o pasarle el enlace a quien vaya a pagar."
+                                            }),
+                                            detail.status === "Created" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                                                type: "button",
+                                                className: "link",
+                                                onClick: ()=>void copiarEnlace(detail.id),
+                                                children: "Copiar enlace para pagar"
+                                            }),
+                                            copiado && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
+                                                className: "of",
+                                                role: "status",
+                                                children: copiado
+                                            }),
+                                            detail.status === "Paid" && share && claimed === false && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                                                type: "button",
+                                                className: "primary-btn",
+                                                disabled: stopped,
+                                                onClick: ()=>transaction("claim"),
+                                                children: "Cobrar mi parte"
+                                            }),
+                                            detail.status === "Paid" && share && claimed === true && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
+                                                className: "of",
+                                                children: "Tu parte ya fue cobrada."
+                                            }),
+                                            detail.status === "Paid" && share && claimed === null && !detailError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
+                                                className: "of",
+                                                children: "Consultando tu cobro…"
+                                            }),
+                                            detail.status === "Paid" && owner && detail.claimed_bps === 10000 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                                                type: "button",
+                                                className: "primary-btn",
+                                                disabled: stopped,
+                                                onClick: ()=>transaction("close"),
+                                                children: "Cerrar entrega"
+                                            })
+                                        ]
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("details", {
                                         className: "tech",
@@ -1413,6 +1629,7 @@ function ProjectWorkspace({ account }) {
                             }),
                             (owner || share) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("article", {
                                 className: "pcard",
+                                "data-tour": "registro",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("h2", {
                                         className: "nm",
@@ -1606,6 +1823,12 @@ function ProjectWorkspace({ account }) {
             onboarding && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Onboarding, {
                 actual: rol,
                 onDone: ()=>setOnboarding(false)
+            }),
+            tour && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Tour, {
+                pasos: PASOS_TOUR,
+                onDone: ()=>{
+                    setTour(false);
+                }
             })
         ]
     });
