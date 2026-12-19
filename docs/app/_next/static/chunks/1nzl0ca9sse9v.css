@@ -917,7 +917,7 @@ a.tab.on {
   padding: var(--arriba) var(--lado) 62px;
   background: linear-gradient(#634ec1 0%, #6653c4 34%, #7f6ccd 58%, #a99be0 76%, #d5cfee 90%, #f5f5f7 100%);
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
   display: flex;
 }
 
@@ -929,7 +929,7 @@ a.tab.on {
 .hero-top {
   flex-direction: column;
   align-items: stretch;
-  gap: 20px;
+  gap: 30px;
 }
 
 .hero-bar {

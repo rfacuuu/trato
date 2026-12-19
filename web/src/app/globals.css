@@ -533,12 +533,12 @@ a.tab.on { color: var(--accent); }
   background: linear-gradient(180deg, #634ec1 0%, #6653c4 34%, #7f6ccd 58%, #a99be0 76%, #d5cfee 90%, #f5f5f7 100%);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 .hero .topbar { padding: 0; gap: 10px; }
 /* Inicio: el logo a la izquierda y el avatar a la derecha, igual que en el resto de las
    pantallas; el saludo va debajo, sin avatar al lado para no duplicar. */
-.hero-top { flex-direction: column; align-items: stretch; gap: 20px; }
+.hero-top { flex-direction: column; align-items: stretch; gap: 30px; }
 .hero-bar { display: flex; align-items: center; gap: 8px; }
 .hero-greet { display: flex; flex-direction: column; line-height: 1.2; }
 .hero-hi { font-size: 12.5px; font-weight: 500; color: rgba(255, 255, 255, 0.78); }
