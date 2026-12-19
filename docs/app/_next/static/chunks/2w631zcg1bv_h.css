@@ -571,14 +571,20 @@
 
 @media (hover: hover) {
   .proy .pcard[role="button"]:hover {
+    background: #fbfaff;
     transform: translateY(-1px);
     box-shadow: 0 2px 4px #1011140d, 0 18px 44px #1011141a;
+  }
+
+  .proy .pcard[role="button"]:hover .head .go {
+    transform: translateX(2px);
   }
 }
 
 .proy .pcard .head .go {
   color: var(--muted);
   flex: none;
+  transition: transform .16s, color .16s;
 }
 
 .proy .pcard[role="button"]:hover .head .go {

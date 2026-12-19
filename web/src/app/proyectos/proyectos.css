@@ -150,9 +150,11 @@
   .proy .pcard[role="button"]:hover {
     box-shadow: 0 2px 4px rgba(16,17,20,.05), 0 18px 44px rgba(16,17,20,.10);
     transform: translateY(-1px);
+    background: #fbfaff;
   }
+  .proy .pcard[role="button"]:hover .head .go { transform: translateX(2px); }
 }
-.proy .pcard .head .go { color: var(--muted); flex: none; }
+.proy .pcard .head .go { color: var(--muted); flex: none; transition: transform .16s ease, color .16s ease; }
 .proy .pcard[role="button"]:hover .head .go { color: var(--accent); }
 .proy .pcard .head { display: flex; align-items: center; gap: 10px; }
 .proy .pcard .head .txt { flex: 1; min-width: 0; }
