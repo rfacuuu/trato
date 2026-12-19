@@ -8,13 +8,13 @@ export function asset(path: string) {
   return `${base}${path}`;
 }
 
-/** El lockup oficial de Trato, el vector de Facu tal cual: símbolo + "Trato" en blanco y
- *  violeta, pensado para ir sobre el gradiente. */
+/** El lockup oficial de Trato en negativo pleno: el vector de Facu con todo en blanco,
+ *  símbolo y palabra, para que se lea entero sobre el gradiente. */
 export function TratoLockup({ height = 19 }: { height?: number }) {
   return (
     <img
       className="mark trato-lockup"
-      src={asset("/brand/trato-lockup.svg")}
+      src={asset("/brand/trato-lockup-blanco.svg")}
       height={height}
       alt="Trato"
     />

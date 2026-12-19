@@ -1307,7 +1307,7 @@ function Enviar({ onFollow }) {
                                     onChange: (event)=>update(index, {
                                             wallet: event.target.value
                                         }),
-                                    placeholder: "G…",
+                                    placeholder: "Dirección de Stellar",
                                     spellCheck: false
                                 }),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("input", {

@@ -75,7 +75,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
               className="mono"
               value={part.wallet}
               onChange={(event) => update(index, { wallet: event.target.value })}
-              placeholder="G…"
+              placeholder="Dirección de Stellar"
               spellCheck={false}
             />
             <input

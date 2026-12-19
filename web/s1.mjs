@@ -1,0 +1,20 @@
+import puppeteer from "puppeteer-core";
+const B = "http://127.0.0.1:4408/trato/app/proyectos/";
+const b = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", args: ["--no-sandbox"] });
+const p = await b.newPage();
+await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+await p.goto(B, { waitUntil: "domcontentloaded" });
+await new Promise((r) => setTimeout(r, 2500));
+const before = await p.evaluate(() => {
+  const cs = (sel) => { const el = document.querySelector(sel); if (!el) return null; const s = getComputedStyle(el); return { overflow: s.overflow, overflowY: s.overflowY, height: s.height, maxHeight: s.maxHeight, position: s.position, touchAction: s.touchAction }; };
+  return { scrollH: document.documentElement.scrollHeight, bodyScrollH: document.body.scrollHeight, innerH: innerHeight, y: scrollY, html: cs("html"), body: cs("body"), app: cs(".app"), stage: cs(".proy-stage"), proy: cs(".proy"), screen: cs(".proy .screen") };
+});
+await p.mouse.move(195, 400);
+await p.mouse.wheel({ deltaY: 600 });
+await new Promise((r) => setTimeout(r, 600));
+const afterWheel = await p.evaluate(() => scrollY);
+await p.evaluate(() => window.scrollTo(0, 900));
+await new Promise((r) => setTimeout(r, 300));
+const afterScrollTo = await p.evaluate(() => scrollY);
+console.log(JSON.stringify({ before, afterWheel, afterScrollTo }, null, 1));
+await b.close();
