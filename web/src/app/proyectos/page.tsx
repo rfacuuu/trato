@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Tabbar, Topbar } from "@/components/chrome";
-import EntradaDemo from "@/components/demo-entry";
 import Login from "@/components/login";
 import Onboarding from "@/components/onboarding";
 import Tour, { marcarTourVisto, olvidarTour, tourVisto, type PasoTour } from "@/components/tour";
@@ -387,7 +386,6 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
   const gruposOrdenados = [...grupos].sort((a, b) => orden.indexOf(a[0]) - orden.indexOf(b[0]));
 
   return <div className="main project-live">
-    <EntradaDemo />
     <header><span className="label">Stellar testnet</span><h1 className="screen-title">Proyectos</h1>
       <p className="screen-sub">{account.nombre} · {short(account.direccion)}{rol ? ` · ${NOMBRE_ROL[rol]}` : ""}</p>
       <div className="project-links rol-links">

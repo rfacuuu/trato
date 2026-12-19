@@ -403,9 +403,15 @@ async function entrar(request, env, origin, allowed) {
  * es de testnet y no mueve plata real, así que el camino del jurado no depende de que alguien
  * abra una credencial a mano.
  */
+const JURADOS_DESDE = "2026-12-20T13:00:00Z"; // 20/12 10:00 en Argentina
+
 async function entrarDemo(request, env, origin, allowed) {
   const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
   if (limited(ip)) return fail(429, "too many requests, wait a minute", origin, allowed);
+  const desde = Date.parse(env.TRATO_JURADOS_DESDE || JURADOS_DESDE);
+  if (Number.isFinite(desde) && Date.now() < desde) {
+    return fail(403, "El acceso para jurados se habilita el 20/12 a las 10:00.", origin, allowed);
+  }
   const token = await firmarSesion("demo", env);
   if (!token) return fail(503, "la sesión no está configurada", origin, allowed);
   return new Response(JSON.stringify({ token, cuenta: "demo", nombre: CREDENCIALES.demo.nombre }), {

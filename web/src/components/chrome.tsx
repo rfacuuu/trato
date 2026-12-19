@@ -28,7 +28,7 @@ function AvisoDemo() {
   const sesion = useSesion();
   if (!esDemo(sesion)) return null;
   return <div className="demo-aviso">
-    <span>Estás en la demo</span>
+    <span>Estás en el acceso de jurados</span>
     <button type="button" onClick={() => { reiniciarDemo(); location.reload(); }}>Reiniciar demo</button>
   </div>;
 }

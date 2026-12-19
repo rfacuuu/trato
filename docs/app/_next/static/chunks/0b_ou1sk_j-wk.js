@@ -7,7 +7,6 @@ var __TURBOPACK__imported__module__43476__ = __turbopack_context__.i(43476);
 var __TURBOPACK__imported__module__22016__ = __turbopack_context__.i(22016);
 var __TURBOPACK__imported__module__71645__ = __turbopack_context__.i(71645);
 var __TURBOPACK__imported__module__73761__ = __turbopack_context__.i(73761);
-var __TURBOPACK__imported__module__97617__ = __turbopack_context__.i(97617);
 var __TURBOPACK__imported__module__71922__ = __turbopack_context__.i(71922);
 // MERGED MODULE: [project]/src/components/onboarding.tsx [app-client] (ecmascript)
 ;
@@ -461,7 +460,6 @@ async function cobrarEnLote(ids, ejecutar, opciones = {}) {
     return resultados;
 }
 "use client";
-;
 ;
 ;
 ;
@@ -1241,7 +1239,6 @@ function ProjectWorkspace({ account }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
         className: "main project-live",
         children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__97617__["f"], {}),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {

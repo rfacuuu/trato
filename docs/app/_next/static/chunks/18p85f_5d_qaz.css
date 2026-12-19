@@ -2726,3 +2726,28 @@ a.tab.on {
   overflow-wrap: anywhere;
 }
 
+.jurados {
+  justify-content: center;
+  min-height: 70vh;
+}
+
+.jurados-card {
+  background: var(--card);
+  border-radius: var(--radio);
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 20px 20px;
+  display: flex;
+  box-shadow: 0 1px 2px #1011140a, 0 12px 30px #1011140f;
+}
+
+.jurados-card .brand {
+  margin-bottom: 6px;
+}
+
+.jurados-card .of {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
