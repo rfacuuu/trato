@@ -79,7 +79,7 @@ export default function Account({ onClose }: { onClose: () => void }) {
           <span>Detalles técnicos</span>
           <ChevronLeft
             size={16}
-            style={{ transform: open ? "rotate(-90deg)" : "rotate(90deg)", transition: "transform .18s" }}
+            style={{ transform: open ? "rotate(90deg)" : "rotate(-90deg)", transition: "transform .18s" }}
           />
         </button>
 

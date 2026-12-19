@@ -1575,7 +1575,7 @@ function Account1({ onClose }) {
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(ChevronLeft, {
                             size: 16,
                             style: {
-                                transform: open ? "rotate(-90deg)" : "rotate(90deg)",
+                                transform: open ? "rotate(90deg)" : "rotate(-90deg)",
                                 transition: "transform .18s"
                             }
                         })
