@@ -1558,6 +1558,42 @@ a.tab.on {
   display: inline-block;
 }
 
+.field .rep-nombre {
+  letter-spacing: -.01em;
+  width: 100%;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.field .rep-campo input {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  width: 34px;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field .rep-campo {
+  width: auto;
+}
+
+.rep-pct {
+  font-size: 30px;
+}
+
+.rep-t2 {
+  line-height: 1.25;
+}
+
 .rep-personas {
   flex-direction: column;
   display: flex;

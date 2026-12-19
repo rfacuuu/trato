@@ -798,6 +798,17 @@ a.tab.on { color: var(--accent); }
 .rep-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .rep-legend b { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
 
+.field .rep-nombre {
+  width: 100%; border: 0; background: transparent; padding: 0; border-radius: 0;
+  font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink);
+}
+.field .rep-campo input {
+  width: 34px; border: 0; background: transparent; padding: 0; text-align: right;
+  font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.field .rep-campo { width: auto; }
+.rep-pct { font-size: 30px; }
+.rep-t2 { line-height: 1.25; }
 .rep-personas { display: flex; flex-direction: column; }
 .rep-persona { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
 .rep-persona:first-child { border-top: 0; padding-top: 2px; }
