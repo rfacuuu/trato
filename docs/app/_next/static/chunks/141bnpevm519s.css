@@ -1742,6 +1742,10 @@ a.tab.on {
   line-height: 1.45;
 }
 
+.panel-enviar h1.screen-title + p.screen-sub {
+  margin-top: -6px;
+}
+
 @keyframes hist-entra {
   from {
     opacity: 0;

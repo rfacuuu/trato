@@ -1241,7 +1241,7 @@ function Enviar({ onFollow }) {
         void drawer.run(`Armá el trato: ${work.trim()} por ${price} USDC. Reparto: ${split}. Todavía no está en cadena.`);
     }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
-        className: "panel",
+        className: "panel panel-enviar",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("h1", {
                 className: "screen-title",
