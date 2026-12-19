@@ -70,6 +70,32 @@ export async function aprobarInvitacion(id: string, aprobada = true): Promise<In
   return cuerpo;
 }
 
+export async function actualizarInvitacion(
+  id: string,
+  datos: { nombre?: string; pct?: number; trabajo?: string; precio?: string },
+): Promise<Invitacion> {
+  const r = await fetch(`${base()}/invite/update`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token()}` },
+    body: JSON.stringify({ id, ...datos }),
+  });
+  const cuerpo = (await r.json().catch(() => ({}))) as Invitacion & { error?: { message?: string } };
+  if (!r.ok) throw new Error(cuerpo.error?.message ?? "No pude actualizar la invitación.");
+  return cuerpo;
+}
+
+export async function anularInvitacion(id: string): Promise<void> {
+  const r = await fetch(`${base()}/invite/void`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token()}` },
+    body: JSON.stringify({ id }),
+  });
+  if (!r.ok) {
+    const cuerpo = (await r.json().catch(() => ({}))) as { error?: { message?: string } };
+    throw new Error(cuerpo.error?.message ?? "No pude anular el link.");
+  }
+}
+
 export async function estadosInvitaciones(ids: string[]): Promise<Invitacion[]> {
   if (!ids.length) return [];
   const r = await fetch(`${base()}/invites?ids=${encodeURIComponent(ids.join(","))}`, {

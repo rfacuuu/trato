@@ -14039,6 +14039,7 @@ function Enviar({ onFollow }) {
     ]);
     const [aviso, setAviso] = (0, __TURBOPACK__imported__module__71645__6["useState"])(null);
     const drawer = useDrawer();
+    const enviado = (0, __TURBOPACK__imported__module__71645__6["useRef"])({});
     // El reparto sobrevive a cambiar de pantalla o recargar: los links ya emitidos no se pierden.
     (0, __TURBOPACK__imported__module__71645__6["useEffect"])(()=>{
         try {
@@ -14135,6 +14136,40 @@ function Enviar({ onFollow }) {
                 return part;
             }));
     }
+    // El invitado ve el porcentaje que hay guardado en el worker: si Facu lo corrige, se manda.
+    (0, __TURBOPACK__imported__module__71645__6["useEffect"])(()=>{
+        const temporizador = window.setTimeout(()=>{
+            parts.forEach((part)=>{
+                if (!part.inv) return;
+                const huella = `${part.nombre.trim()}|${part.pct}|${work.trim()}|${price}`;
+                if (enviado.current[part.inv.id] === huella) return;
+                enviado.current[part.inv.id] = huella;
+                const id = part.inv.id;
+                void (0, __TURBOPACK__imported__module__71081__["_"])(id, {
+                    nombre: part.nombre.trim(),
+                    pct: Number(part.pct) || 0,
+                    trabajo: work.trim(),
+                    precio: price
+                }).then((nueva)=>{
+                    setParts((actual)=>actual.map((fila)=>fila.inv?.id === nueva.id ? {
+                                ...fila,
+                                inv: {
+                                    ...fila.inv,
+                                    ...nueva
+                                },
+                                cambio: true
+                            } : fila));
+                }).catch(()=>{
+                    delete enviado.current[id];
+                });
+            });
+        }, 700);
+        return ()=>window.clearTimeout(temporizador);
+    }, [
+        parts,
+        work,
+        price
+    ]);
     async function invitar(index) {
         const part = parts[index];
         if (!part.nombre.trim()) {
@@ -14158,9 +14193,11 @@ function Enviar({ onFollow }) {
                     pct: Number(part.pct) || 0
                 }
             });
+            enviado.current[inv.id] = `${part.nombre.trim()}|${part.pct}|${work.trim()}|${price}`;
             update(index, {
                 inv,
-                creando: false
+                creando: false,
+                cambio: false
             });
         } catch (problema) {
             update(index, {
@@ -14178,11 +14215,30 @@ function Enviar({ onFollow }) {
                 inv: {
                     ...inv,
                     ...actualizada
-                }
+                },
+                cambio: false
             });
         } catch (problema) {
             update(index, {
                 error: problema instanceof Error ? problema.message : "No pude aprobarla"
+            });
+        }
+    }
+    async function anular(index) {
+        const inv = parts[index].inv;
+        if (!inv) return;
+        try {
+            await (0, __TURBOPACK__imported__module__71081__["L"])(inv.id);
+            delete enviado.current[inv.id];
+            update(index, {
+                inv: undefined,
+                cambio: false
+            });
+            setAviso("Link anulado");
+            window.setTimeout(()=>setAviso(null), 1600);
+        } catch (problema) {
+            update(index, {
+                error: problema instanceof Error ? problema.message : "No pude anular el link"
             });
         }
     }
@@ -14262,8 +14318,7 @@ function Enviar({ onFollow }) {
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(SplitBar, {
                         partes: parts.map((part)=>({
                                 nombre: part.nombre.trim(),
-                                pct: Number(part.pct) || 0,
-                                fijo: !!part.inv
+                                pct: Number(part.pct) || 0
                             })),
                         onRepartir: repartir
                     }),
@@ -14271,7 +14326,7 @@ function Enviar({ onFollow }) {
                         className: "split-pie",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
-                                children: parts.some((part)=>part.inv) ? "El reparto con link enviado queda fijo" : "Arrastrá las líneas para repartir"
+                                children: "Arrastrá las líneas para repartir"
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
                                 className: total === 100 ? "total ok" : "total",
@@ -14297,8 +14352,6 @@ function Enviar({ onFollow }) {
                                             className: "pct",
                                             inputMode: "numeric",
                                             value: part.pct,
-                                            disabled: !!part.inv,
-                                            title: part.inv ? "Ya mandaste el link con este porcentaje" : undefined,
                                             onChange: (event)=>update(index, {
                                                     pct: event.target.value.replace(/[^0-9]/g, "").slice(0, 3)
                                                 })
@@ -14372,8 +14425,17 @@ function Enviar({ onFollow }) {
                                             target: "_blank",
                                             rel: "noopener",
                                             children: "Mandar por WhatsApp"
+                                        }),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("button", {
+                                            className: "link-btn anular",
+                                            onClick: ()=>void anular(index),
+                                            children: "Anular link"
                                         })
                                     ]
+                                }) : null,
+                                part.cambio ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("p", {
+                                    className: "part-aviso",
+                                    children: "Cambiaste el porcentaje, aprobalo de nuevo."
                                 }) : null,
                                 part.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("p", {
                                     className: "login-error",

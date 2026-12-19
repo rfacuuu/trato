@@ -1440,6 +1440,16 @@ a.tab.on {
   display: inline-flex;
 }
 
+.part-aviso {
+  color: var(--warn);
+  margin: 0 0 2px 2px;
+  font-size: 12px;
+}
+
+.link-btn.anular {
+  color: var(--muted);
+}
+
 .chip-estado {
   border-radius: 999px;
   padding: 3px 9px;

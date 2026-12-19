@@ -254,6 +254,38 @@ async function aprobarInvitacion(id, aprobada = true) {
     if (!r.ok) throw new Error(cuerpo.error?.message ?? "No pude aprobarla.");
     return cuerpo;
 }
+async function actualizarInvitacion(id, datos) {
+    const r = await fetch(`${base()}/invite/update`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token()}`
+        },
+        body: JSON.stringify({
+            id,
+            ...datos
+        })
+    });
+    const cuerpo = await r.json().catch(()=>({}));
+    if (!r.ok) throw new Error(cuerpo.error?.message ?? "No pude actualizar la invitación.");
+    return cuerpo;
+}
+async function anularInvitacion(id) {
+    const r = await fetch(`${base()}/invite/void`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token()}`
+        },
+        body: JSON.stringify({
+            id
+        })
+    });
+    if (!r.ok) {
+        const cuerpo = await r.json().catch(()=>({}));
+        throw new Error(cuerpo.error?.message ?? "No pude anular el link.");
+    }
+}
 async function estadosInvitaciones(ids) {
     if (!ids.length) return [];
     const r = await fetch(`${base()}/invites?ids=${encodeURIComponent(ids.join(","))}`, {
@@ -270,18 +302,24 @@ function linkWhatsapp(link, nombre, trabajo, pct) {
     return `https://wa.me/?text=${encodeURIComponent(texto)}`;
 }
 __turbopack_context__.s([
+    "$",
+    0,
+    leerInvitacion,
     "A",
     0,
     linkWhatsapp,
     "B",
     0,
     crearInvitacion,
+    "L",
+    0,
+    anularInvitacion,
     "Y",
     0,
     estadosInvitaciones,
     "_",
     0,
-    leerInvitacion,
+    actualizarInvitacion,
     "b",
     0,
     cargarDireccion,

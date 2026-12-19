@@ -283,6 +283,51 @@ async function aprobarInvitacion(request, env, origin, allowed) {
   return jsonDe(datos, origin, allowed);
 }
 
+async function actualizarInvitacion(request, env, origin, allowed) {
+  const sesion = await cuentaDeLaSesion(request, env);
+  if (!sesion) return fail(401, "hace falta entrar", origin, allowed);
+  if (!env.DEMO) return fail(503, "falta el almacenamiento", origin, allowed);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "body is not JSON", origin, allowed);
+  }
+  const id = String(body.id ?? "");
+  const crudo = id ? await env.DEMO.get(INVITE_PREFIX + id) : null;
+  if (!crudo) return fail(404, "esa invitación no existe", origin, allowed);
+  const datos = JSON.parse(crudo);
+  if (body.pct !== undefined) {
+    const pct = Math.round(Number(body.pct));
+    if (!Number.isFinite(pct) || pct < 0 || pct > 100) return fail(400, "ese porcentaje no sirve", origin, allowed);
+    datos.persona.pct = pct;
+    // Si ya estaba aprobada, cambió el número: la aprobación se cae y hay que darla de nuevo.
+    if (datos.estado === "aprobada") datos.estado = "cargada";
+  }
+  if (body.nombre !== undefined) datos.persona.nombre = String(body.nombre).slice(0, 60);
+  if (body.trabajo !== undefined) datos.trabajo = String(body.trabajo).slice(0, 120);
+  if (body.precio !== undefined) datos.precio = String(body.precio).slice(0, 20);
+  datos.actualizada = Date.now();
+  await guardarInvitacion(env, datos);
+  return jsonDe(datos, origin, allowed);
+}
+
+async function anularInvitacion(request, env, origin, allowed) {
+  const sesion = await cuentaDeLaSesion(request, env);
+  if (!sesion) return fail(401, "hace falta entrar", origin, allowed);
+  if (!env.DEMO) return fail(503, "falta el almacenamiento", origin, allowed);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "body is not JSON", origin, allowed);
+  }
+  const id = String(body.id ?? "");
+  if (!id) return fail(400, "falta el id", origin, allowed);
+  await env.DEMO.delete(INVITE_PREFIX + id);
+  return jsonDe({ id, anulada: true }, origin, allowed);
+}
+
 async function estadoInvitaciones(request, env, origin, allowed) {
   const sesion = await cuentaDeLaSesion(request, env);
   if (!sesion) return fail(401, "hace falta entrar", origin, allowed);
@@ -673,6 +718,8 @@ export default {
     }
     if (ruta === "/invite/address") return cargarDireccion(request, env, origin, allowed);
     if (ruta === "/invite/approve") return aprobarInvitacion(request, env, origin, allowed);
+    if (ruta === "/invite/update") return actualizarInvitacion(request, env, origin, allowed);
+    if (ruta === "/invite/void") return anularInvitacion(request, env, origin, allowed);
     if (ruta === "/invites") return estadoInvitaciones(request, env, origin, allowed);
     if (ruta === "/admin/jurado") {
       return request.method === "GET" ? estadoJurado(request, env, origin, allowed) : cambiarJurado(request, env, origin, allowed);

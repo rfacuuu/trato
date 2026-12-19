@@ -3,9 +3,17 @@
 /** Enviar: the admin side. Price, who gets paid and how much, and the deal the model draws. */
 
 import { ArrowUp, Close, Copy, Plus } from "@wonder-design/icons-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { aprobarInvitacion, crearInvitacion, estadosInvitaciones, linkWhatsapp, type Invitacion } from "@/lib/invites";
+import {
+  actualizarInvitacion,
+  anularInvitacion,
+  aprobarInvitacion,
+  crearInvitacion,
+  estadosInvitaciones,
+  linkWhatsapp,
+  type Invitacion,
+} from "@/lib/invites";
 
 import SplitBar from "@/components/split-bar";
 import { SheetView, useDrawer } from "@/components/sheet-view";
@@ -13,7 +21,7 @@ import { UsdcMark } from "@/components/marks";
 import { hasProxy, storedKey } from "@/lib/demo";
 import { draftProgram } from "@/lib/compose";
 
-type Part = { nombre: string; pct: string; inv?: Invitacion; creando?: boolean; error?: string };
+type Part = { nombre: string; pct: string; inv?: Invitacion; creando?: boolean; error?: string; cambio?: boolean };
 
 export default function Enviar({ onFollow }: { onFollow: (question: string) => void }) {
   const [work, setWork] = useState("");
@@ -24,6 +32,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
   ]);
   const [aviso, setAviso] = useState<string | null>(null);
   const drawer = useDrawer();
+  const enviado = useRef<Record<string, string>>({});
 
   // El reparto sobrevive a cambiar de pantalla o recargar: los links ya emitidos no se pierden.
   useEffect(() => {
@@ -114,6 +123,34 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
     );
   }
 
+  // El invitado ve el porcentaje que hay guardado en el worker: si Facu lo corrige, se manda.
+  useEffect(() => {
+    const temporizador = window.setTimeout(() => {
+      parts.forEach((part) => {
+        if (!part.inv) return;
+        const huella = `${part.nombre.trim()}|${part.pct}|${work.trim()}|${price}`;
+        if (enviado.current[part.inv.id] === huella) return;
+        enviado.current[part.inv.id] = huella;
+        const id = part.inv.id;
+        void actualizarInvitacion(id, {
+          nombre: part.nombre.trim(),
+          pct: Number(part.pct) || 0,
+          trabajo: work.trim(),
+          precio: price,
+        })
+          .then((nueva) => {
+            setParts((actual) =>
+              actual.map((fila) => (fila.inv?.id === nueva.id ? { ...fila, inv: { ...fila.inv, ...nueva }, cambio: true } : fila)),
+            );
+          })
+          .catch(() => {
+            delete enviado.current[id];
+          });
+      });
+    }, 700);
+    return () => window.clearTimeout(temporizador);
+  }, [parts, work, price]);
+
   async function invitar(index: number) {
     const part = parts[index];
     if (!part.nombre.trim()) {
@@ -129,7 +166,8 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
         creador: "Facundo",
         persona: { nombre: part.nombre.trim(), pct: Number(part.pct) || 0 },
       });
-      update(index, { inv, creando: false });
+      enviado.current[inv.id] = `${part.nombre.trim()}|${part.pct}|${work.trim()}|${price}`;
+      update(index, { inv, creando: false, cambio: false });
     } catch (problema) {
       update(index, { creando: false, error: problema instanceof Error ? problema.message : "No pude crear la invitación" });
     }
@@ -140,9 +178,23 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
     if (!inv) return;
     try {
       const actualizada = await aprobarInvitacion(inv.id, true);
-      update(index, { inv: { ...inv, ...actualizada } });
+      update(index, { inv: { ...inv, ...actualizada }, cambio: false });
     } catch (problema) {
       update(index, { error: problema instanceof Error ? problema.message : "No pude aprobarla" });
+    }
+  }
+
+  async function anular(index: number) {
+    const inv = parts[index].inv;
+    if (!inv) return;
+    try {
+      await anularInvitacion(inv.id);
+      delete enviado.current[inv.id];
+      update(index, { inv: undefined, cambio: false });
+      setAviso("Link anulado");
+      window.setTimeout(() => setAviso(null), 1600);
+    } catch (problema) {
+      update(index, { error: problema instanceof Error ? problema.message : "No pude anular el link" });
     }
   }
 
@@ -191,12 +243,11 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
           partes={parts.map((part) => ({
             nombre: part.nombre.trim(),
             pct: Number(part.pct) || 0,
-            fijo: !!part.inv,
           }))}
           onRepartir={repartir}
         />
         <div className="split-pie">
-          <span>{parts.some((part) => part.inv) ? "El reparto con link enviado queda fijo" : "Arrastrá las líneas para repartir"}</span>
+          <span>Arrastrá las líneas para repartir</span>
           <span className={total === 100 ? "total ok" : "total"}>
             {total === 100 ? "100%" : total > 100 ? `Sobra ${total - 100}%` : `Falta ${100 - total}%`}
           </span>
@@ -214,8 +265,6 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
                 className="pct"
                 inputMode="numeric"
                 value={part.pct}
-                disabled={!!part.inv}
-                title={part.inv ? "Ya mandaste el link con este porcentaje" : undefined}
                 onChange={(event) => update(index, { pct: event.target.value.replace(/[^0-9]/g, "").slice(0, 3) })}
               />
               <span className="pct-sign">%</span>
@@ -267,8 +316,12 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
                 >
                   Mandar por WhatsApp
                 </a>
+                <button className="link-btn anular" onClick={() => void anular(index)}>
+                  Anular link
+                </button>
               </div>
             ) : null}
+            {part.cambio ? <p className="part-aviso">Cambiaste el porcentaje, aprobalo de nuevo.</p> : null}
             {part.error ? <p className="login-error">{part.error}</p> : null}
           </div>
         ))}
