@@ -172,7 +172,7 @@ export default function Proyectos() {
         {screen === "rechazado" && <S18 />}
         {screen === "cobrado" && <S19 />}
         {screen === "nuevaEntrega" && <S20 />}
-        {screen === "cerrar" && <S21 />}
+        {screen === "cerrar" && <S21 onClosed={() => go("lista")} />}
         {screen === "invitacion" && <S22 />}
         {screen === "sinPagar" && <S23 />}
         {screen === "errorCobrar" && <S24 />}

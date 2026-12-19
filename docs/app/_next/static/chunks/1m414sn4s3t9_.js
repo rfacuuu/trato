@@ -4943,7 +4943,7 @@ var __TURBOPACK__imported__module__71645__6 = __TURBOPACK__imported__module__716
 ;
 ;
 ;
-function S21() {
+function S21({ onClosed }) {
     const [confirmando, setConfirmando] = (0, __TURBOPACK__imported__module__71645__6["useState"])(false);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsxs"])("section", {
         className: "screen",
@@ -5204,6 +5204,7 @@ function S21() {
                                     onClick: ()=>{
                                         demo.cerrarProyecto();
                                         setConfirmando(false);
+                                        onClosed?.();
                                     },
                                     children: "Sí, cerrar el proyecto"
                                 })
@@ -6617,7 +6618,9 @@ function Proyectos() {
                                 screen === "rechazado" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S18, {}),
                                 screen === "cobrado" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S19, {}),
                                 screen === "nuevaEntrega" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S20, {}),
-                                screen === "cerrar" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S21, {}),
+                                screen === "cerrar" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S21, {
+                                    onClosed: ()=>go("lista")
+                                }),
                                 screen === "invitacion" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S22, {}),
                                 screen === "sinPagar" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S23, {}),
                                 screen === "errorCobrar" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(S24, {}),

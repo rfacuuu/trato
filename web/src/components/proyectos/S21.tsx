@@ -3,7 +3,7 @@ import { useState } from "react";
 
 import { demo } from "@/lib/demo-store";
 
-export default function S21() {
+export default function S21({ onClosed }: { onClosed?: () => void }) {
   const [confirmando, setConfirmando] = useState(false);
   return (
 <section className="screen" >
@@ -64,7 +64,7 @@ export default function S21() {
         <p className="sub" style={{margin:'0 0 4px'}}>No se puede deshacer: después no se agrega plata, no se suma gente y el reparto no se cambia.</p>
         <div className="actions">
           <button className="pillbtn ghost-btn" style={{flex:'0 0 auto',padding:'0 22px'}} onClick={() => setConfirmando(false)}>Cancelar</button>
-          <button className="pillbtn dark" onClick={() => { demo.cerrarProyecto(); setConfirmando(false); }}>Sí, cerrar el proyecto</button>
+          <button className="pillbtn dark" onClick={() => { demo.cerrarProyecto(); setConfirmando(false); onClosed?.(); }}>Sí, cerrar el proyecto</button>
         </div>
       </div>
     </div>
