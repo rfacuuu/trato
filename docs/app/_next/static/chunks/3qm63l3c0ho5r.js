@@ -670,6 +670,7 @@ function stringifyError(error) {
 }),73761,91591, 
 69552, 
 78291, 
+83653, 
 70793, 
 43974, 
 80246, 
@@ -1002,6 +1003,45 @@ const Card = /* @__PURE__ */ createWonderIcon("Card", {
 });
 ;
 const __TURBOPACK__default__export__6 = Card;
+// MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/chevron-left.js [app-client] (ecmascript)
+;
+;
+const ChevronLeft = /* @__PURE__ */ createWonderIcon("ChevronLeft", {
+    "16": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "d": "M9.354 4.646a.5.5 0 0 0-.707 0l-3 3a.5.5 0 0 0 0 .707l3 3a.5.5 0 0 0 .707-.707L6.707 8l2.647-2.647a.5.5 0 0 0 0-.707"
+            }
+        ]
+    ],
+    "20": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "d": "M10.646 5.646a.5.5 0 0 1 .707.707L7.708 10l3.647 3.646a.5.5 0 0 1-.708.707l-4-4a.5.5 0 0 1 0-.707z"
+            }
+        ]
+    ],
+    "24": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "d": "M13.854 7.354a.5.5 0 0 0-.707-.707l-5 5a.5.5 0 0 0 0 .707l5 5a.5.5 0 0 0 .707-.707L9.207 12z"
+            }
+        ]
+    ]
+});
+;
+const __TURBOPACK__default__export__7 = ChevronLeft;
+__turbopack_context__.s([
+    "f",
+    0,
+    ChevronLeft
+], 83653);
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/copy.js [app-client] (ecmascript)
 ;
 ;
@@ -1035,7 +1075,7 @@ const Copy = /* @__PURE__ */ createWonderIcon("Copy", {
     ]
 });
 ;
-const __TURBOPACK__default__export__7 = Copy;
+const __TURBOPACK__default__export__8 = Copy;
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/external-link.js [app-client] (ecmascript)
 ;
 ;
@@ -1069,7 +1109,7 @@ const ExternalLink = /* @__PURE__ */ createWonderIcon("ExternalLink", {
     ]
 });
 ;
-const __TURBOPACK__default__export__8 = ExternalLink;
+const __TURBOPACK__default__export__9 = ExternalLink;
 __turbopack_context__.s([
     "f",
     0,
@@ -1334,6 +1374,38 @@ function hex(bytes) {
     if (!Array.isArray(data)) return "";
     return data.map((b)=>b.toString(16).padStart(2, "0")).join("");
 }
+async function readToken() {
+    const server = new __TURBOPACK__imported__module__13172__["rpc"].Server(RPC_URL);
+    const account = new __TURBOPACK__imported__module__13172__["Account"](READ_SOURCE, "0");
+    async function call(contract, method) {
+        const tx = new __TURBOPACK__imported__module__13172__["TransactionBuilder"](account, {
+            fee: "1000000",
+            networkPassphrase: __TURBOPACK__imported__module__13172__["Networks"].TESTNET
+        }).addOperation(contract.call(method)).setTimeout(30).build();
+        const sim = await server.simulateTransaction(tx);
+        if ("error" in sim && sim.error) throw new Error(String(sim.error));
+        const retval = sim.result?.retval;
+        if (!retval) throw new Error("the contract returned nothing");
+        return __TURBOPACK__imported__module__13172__["scValToNative"](retval);
+    }
+    const address = String(await call(new __TURBOPACK__imported__module__13172__["Contract"](CONTRACT_ID), "token"));
+    const token = new __TURBOPACK__imported__module__13172__["Contract"](address);
+    let symbol = "";
+    let decimals = 7;
+    try {
+        symbol = String(await call(token, "symbol"));
+    } catch  {
+    /* SEP-41 metadata is optional */ }
+    try {
+        decimals = Number(await call(token, "decimals"));
+    } catch  {
+    /* keep the default */ }
+    return {
+        address,
+        symbol,
+        decimals
+    };
+}
 async function readDelivery(id = 1) {
     const server = new __TURBOPACK__imported__module__13172__["rpc"].Server(RPC_URL);
     const contract = new __TURBOPACK__imported__module__13172__["Contract"](CONTRACT_ID);
@@ -1376,6 +1448,9 @@ async function readDelivery(id = 1) {
     };
 }
 __turbopack_context__.s([
+    "$",
+    0,
+    readToken,
     "L",
     0,
     readDelivery,
@@ -1397,8 +1472,25 @@ const REPO = "https://github.com/rfacuuu/trato";
 function Account1({ onClose }) {
     const proxy = hasProxy();
     const [draft, setDraft] = (0, __TURBOPACK__imported__module__71645__2["useState"])("");
-    const [saved, setSaved] = (0, __TURBOPACK__imported__module__71645__2["useState"])(Boolean(storedKey()));
-    const connected = proxy || saved;
+    const [saved, setSaved] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
+    const [open, setOpen] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
+    const [moneda, setMoneda] = (0, __TURBOPACK__imported__module__71645__2["useState"])("USDC");
+    (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
+        setSaved(Boolean(storedKey()));
+        let alive = true;
+        readToken().then((info)=>{
+            if (alive && info.symbol) setMoneda(info.symbol);
+        }).catch(()=>{
+        /* si la cadena no responde queda la del despliegue */ });
+        return ()=>{
+            alive = false;
+        };
+    }, []);
+    function salir() {
+        saveKey("");
+        const base = ("TURBOPACK compile-time value", "/trato/app") ?? "";
+        window.location.href = `${base}/`;
+    }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
         className: "sheet-backdrop",
         onClick: onClose,
@@ -1410,76 +1502,23 @@ function Account1({ onClose }) {
                     className: "sheet-grab"
                 }),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-                    className: "sheet-row",
+                    className: "profile-head",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                            className: "sheet-k",
-                            children: "Red"
+                            className: "profile-av",
+                            children: "FR"
                         }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
-                            className: "sheet-v row-mark",
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                            className: "profile-id",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(StellarMark, {
-                                    size: 16
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
+                                    className: "profile-name",
+                                    children: "Facundo"
                                 }),
-                                "Stellar testnet"
-                            ]
-                        })
-                    ]
-                }),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-                    className: "sheet-row",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                            className: "sheet-k",
-                            children: "Contrato"
-                        }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("button", {
-                            className: "sheet-v mono copy-row",
-                            onClick: ()=>void navigator.clipboard.writeText(CONTRACT_ID),
-                            children: [
-                                CONTRACT_ID.slice(0, 6),
-                                "…",
-                                CONTRACT_ID.slice(-6),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(Copy, {
-                                    size: 14
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
+                                    className: "profile-sub",
+                                    children: "Tu cuenta"
                                 })
-                            ]
-                        })
-                    ]
-                }),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-                    className: "sheet-row",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                            className: "sheet-k",
-                            children: "Contratos"
-                        }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
-                            className: "sheet-v row-mark",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(StellarMark, {
-                                    size: 16
-                                }),
-                                "Stellar Smart Contracts"
-                            ]
-                        })
-                    ]
-                }),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-                    className: "sheet-row",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                            className: "sheet-k",
-                            children: "Moneda"
-                        }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
-                            className: "sheet-v row-mark",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(UsdcMark, {
-                                    size: 16
-                                }),
-                                "USDC"
                             ]
                         })
                     ]
@@ -1507,67 +1546,169 @@ function Account1({ onClose }) {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
                             className: "sheet-k",
-                            children: "Código"
+                            children: "Moneda"
                         }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("a", {
-                            className: "sheet-v row-mark link",
-                            href: REPO,
-                            target: "_blank",
-                            rel: "noopener",
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
+                            className: "sheet-v row-mark",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(GithubMark, {
+                                moneda === "USDC" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(UsdcMark, {
                                     size: 16
-                                }),
-                                "rfacuuu/trato"
+                                }) : null,
+                                moneda
                             ]
                         })
                     ]
                 }),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-                    className: "sheet-row",
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
+                    className: "profile-out",
+                    onClick: salir,
+                    children: "Salir"
+                }),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("button", {
+                    className: "tech-toggle",
+                    onClick: ()=>setOpen((value)=>!value),
+                    "aria-expanded": open,
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                            className: "sheet-k",
-                            children: "Modelo"
+                            children: "Detalles técnicos"
                         }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                            className: "sheet-v",
-                            children: connected ? MODEL : "sin conectar"
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(ChevronLeft, {
+                            size: 16,
+                            style: {
+                                transform: open ? "rotate(-90deg)" : "rotate(90deg)",
+                                transition: "transform .18s"
+                            }
                         })
                     ]
                 }),
-                proxy ? null : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-                    className: "keyline",
+                open ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                    className: "tech",
                     children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("input", {
-                            type: "password",
-                            value: draft,
-                            placeholder: "sk-th-…",
-                            onChange: (event)=>setDraft(event.target.value)
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                            className: "sheet-row",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "sheet-k",
+                                    children: "Red"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
+                                    className: "sheet-v row-mark",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(StellarMark, {
+                                            size: 16
+                                        }),
+                                        "Stellar testnet"
+                                    ]
+                                })
+                            ]
                         }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
-                            className: "link-btn",
-                            onClick: ()=>{
-                                saveKey(draft);
-                                setSaved(Boolean(draft.trim()));
-                                setDraft("");
-                            },
-                            children: "Guardar"
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                            className: "sheet-row",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "sheet-k",
+                                    children: "Contrato"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("button", {
+                                    className: "sheet-v mono copy-row",
+                                    onClick: ()=>void navigator.clipboard.writeText(CONTRACT_ID),
+                                    children: [
+                                        CONTRACT_ID.slice(0, 6),
+                                        "…",
+                                        CONTRACT_ID.slice(-6),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(Copy, {
+                                            size: 14
+                                        })
+                                    ]
+                                })
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                            className: "sheet-row",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "sheet-k",
+                                    children: "Contratos"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
+                                    className: "sheet-v row-mark",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(StellarMark, {
+                                            size: 16
+                                        }),
+                                        "Stellar Smart Contracts"
+                                    ]
+                                })
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                            className: "sheet-row",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "sheet-k",
+                                    children: "Código"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("a", {
+                                    className: "sheet-v row-mark link",
+                                    href: REPO,
+                                    target: "_blank",
+                                    rel: "noopener",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(GithubMark, {
+                                            size: 16
+                                        }),
+                                        "rfacuuu/trato"
+                                    ]
+                                })
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                            className: "sheet-row",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "sheet-k",
+                                    children: "Modelo"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "sheet-v",
+                                    children: proxy || saved ? MODEL : "sin conectar"
+                                })
+                            ]
+                        }),
+                        proxy ? null : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                            className: "keyline",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("input", {
+                                    type: "password",
+                                    value: draft,
+                                    placeholder: "sk-th-…",
+                                    onChange: (event)=>setDraft(event.target.value)
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
+                                    className: "link-btn",
+                                    onClick: ()=>{
+                                        saveKey(draft);
+                                        setSaved(Boolean(draft.trim()));
+                                        setDraft("");
+                                    },
+                                    children: "Guardar"
+                                })
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("a", {
+                            className: "primary-btn",
+                            href: EXPLORER_CONTRACT,
+                            target: "_blank",
+                            rel: "noopener",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(ExternalLink, {
+                                    size: 18
+                                }),
+                                "Ver el contrato"
+                            ]
                         })
                     ]
-                }),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("a", {
-                    className: "primary-btn",
-                    href: EXPLORER_CONTRACT,
-                    target: "_blank",
-                    rel: "noopener",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(ExternalLink, {
-                            size: 18
-                        }),
-                        "Ver el contrato"
-                    ]
-                })
+                }) : null
             ]
         })
     });

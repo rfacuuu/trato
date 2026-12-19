@@ -1098,6 +1098,75 @@ a.tab.on {
   margin-top: 8px;
 }
 
+.profile-head {
+  align-items: center;
+  gap: 13px;
+  padding: 2px 0 12px;
+  display: flex;
+}
+
+.profile-av {
+  background: var(--accent);
+  color: #fff;
+  letter-spacing: .01em;
+  border-radius: 50%;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  font-size: 15px;
+  font-weight: 700;
+  display: grid;
+}
+
+.profile-name {
+  letter-spacing: -.02em;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.profile-sub {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.profile-out {
+  height: 48px;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  background: #f6f6f8;
+  border: 0;
+  border-radius: 999px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.tech-toggle {
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+}
+
+.tech {
+  border-top: 1px solid var(--line);
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 6px;
+  display: flex;
+}
+
 .t-sheet {
   background: var(--card);
   border: 0;

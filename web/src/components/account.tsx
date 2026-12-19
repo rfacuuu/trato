@@ -1,57 +1,58 @@
 "use client";
 
-/** What used to be loose text in the page: the network, the contract and the model, one tap away. */
+/**
+ * Lo que abre la foto de perfil: quién sos y con qué cuenta. Lo técnico (red, contrato, código,
+ * modelo) vive abajo, colapsado, porque no es lo primero que alguien quiere ver.
+ */
 
-import { Card, Copy, ExternalLink } from "@wonder-design/icons-react";
-import { useState } from "react";
+import { Card, ChevronLeft, Copy, ExternalLink } from "@wonder-design/icons-react";
+import { useEffect, useState } from "react";
 
 import { GithubMark, StellarMark, UsdcMark } from "@/components/marks";
 import { hasProxy, MODEL, saveKey, storedKey } from "@/lib/demo";
-import { CONTRACT_ID, EXPLORER_CONTRACT } from "@/lib/trato";
+import { CONTRACT_ID, EXPLORER_CONTRACT, readToken } from "@/lib/trato";
 
 const REPO = "https://github.com/rfacuuu/trato";
 
 export default function Account({ onClose }: { onClose: () => void }) {
   const proxy = hasProxy();
   const [draft, setDraft] = useState("");
-  const [saved, setSaved] = useState(Boolean(storedKey()));
-  const connected = proxy || saved;
+  const [saved, setSaved] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [moneda, setMoneda] = useState("USDC");
+
+  useEffect(() => {
+    setSaved(Boolean(storedKey()));
+    let alive = true;
+    readToken()
+      .then((info) => {
+        if (alive && info.symbol) setMoneda(info.symbol);
+      })
+      .catch(() => {
+        /* si la cadena no responde queda la del despliegue */
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  function salir() {
+    saveKey("");
+    const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+    window.location.href = `${base}/`;
+  }
 
   return (
     <div className="sheet-backdrop" onClick={onClose}>
       <div className="sheet" onClick={(event) => event.stopPropagation()}>
         <div className="sheet-grab" />
 
-        <div className="sheet-row">
-          <span className="sheet-k">Red</span>
-          <span className="sheet-v row-mark">
-            <StellarMark size={16} />
-            Stellar testnet
-          </span>
-        </div>
-
-        <div className="sheet-row">
-          <span className="sheet-k">Contrato</span>
-          <button className="sheet-v mono copy-row" onClick={() => void navigator.clipboard.writeText(CONTRACT_ID)}>
-            {CONTRACT_ID.slice(0, 6)}…{CONTRACT_ID.slice(-6)}
-            <Copy size={14} />
-          </button>
-        </div>
-
-        <div className="sheet-row">
-          <span className="sheet-k">Contratos</span>
-          <span className="sheet-v row-mark">
-            <StellarMark size={16} />
-            Stellar Smart Contracts
-          </span>
-        </div>
-
-        <div className="sheet-row">
-          <span className="sheet-k">Moneda</span>
-          <span className="sheet-v row-mark">
-            <UsdcMark size={16} />
-            USDC
-          </span>
+        <div className="profile-head">
+          <span className="profile-av">FR</span>
+          <div className="profile-id">
+            <div className="profile-name">Facundo</div>
+            <div className="profile-sub">Tu cuenta</div>
+          </div>
         </div>
 
         <div className="sheet-row">
@@ -63,43 +64,94 @@ export default function Account({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="sheet-row">
-          <span className="sheet-k">Código</span>
-          <a className="sheet-v row-mark link" href={REPO} target="_blank" rel="noopener">
-            <GithubMark size={16} />
-            rfacuuu/trato
-          </a>
+          <span className="sheet-k">Moneda</span>
+          <span className="sheet-v row-mark">
+            {moneda === "USDC" ? <UsdcMark size={16} /> : null}
+            {moneda}
+          </span>
         </div>
 
-        <div className="sheet-row">
-          <span className="sheet-k">Modelo</span>
-          <span className="sheet-v">{connected ? MODEL : "sin conectar"}</span>
-        </div>
+        <button className="profile-out" onClick={salir}>
+          Salir
+        </button>
 
-        {proxy ? null : (
-          <div className="keyline">
-            <input
-              type="password"
-              value={draft}
-              placeholder="sk-th-…"
-              onChange={(event) => setDraft(event.target.value)}
-            />
-            <button
-              className="link-btn"
-              onClick={() => {
-                saveKey(draft);
-                setSaved(Boolean(draft.trim()));
-                setDraft("");
-              }}
-            >
-              Guardar
-            </button>
+        <button className="tech-toggle" onClick={() => setOpen((value) => !value)} aria-expanded={open}>
+          <span>Detalles técnicos</span>
+          <ChevronLeft
+            size={16}
+            style={{ transform: open ? "rotate(-90deg)" : "rotate(90deg)", transition: "transform .18s" }}
+          />
+        </button>
+
+        {open ? (
+          <div className="tech">
+            <div className="sheet-row">
+              <span className="sheet-k">Red</span>
+              <span className="sheet-v row-mark">
+                <StellarMark size={16} />
+                Stellar testnet
+              </span>
+            </div>
+
+            <div className="sheet-row">
+              <span className="sheet-k">Contrato</span>
+              <button
+                className="sheet-v mono copy-row"
+                onClick={() => void navigator.clipboard.writeText(CONTRACT_ID)}
+              >
+                {CONTRACT_ID.slice(0, 6)}…{CONTRACT_ID.slice(-6)}
+                <Copy size={14} />
+              </button>
+            </div>
+
+            <div className="sheet-row">
+              <span className="sheet-k">Contratos</span>
+              <span className="sheet-v row-mark">
+                <StellarMark size={16} />
+                Stellar Smart Contracts
+              </span>
+            </div>
+
+            <div className="sheet-row">
+              <span className="sheet-k">Código</span>
+              <a className="sheet-v row-mark link" href={REPO} target="_blank" rel="noopener">
+                <GithubMark size={16} />
+                rfacuuu/trato
+              </a>
+            </div>
+
+            <div className="sheet-row">
+              <span className="sheet-k">Modelo</span>
+              <span className="sheet-v">{proxy || saved ? MODEL : "sin conectar"}</span>
+            </div>
+
+            {proxy ? null : (
+              <div className="keyline">
+                <input
+                  type="password"
+                  value={draft}
+                  placeholder="sk-th-…"
+                  onChange={(event) => setDraft(event.target.value)}
+                />
+                <button
+                  className="link-btn"
+                  onClick={() => {
+                    saveKey(draft);
+                    setSaved(Boolean(draft.trim()));
+                    setDraft("");
+                  }}
+                >
+                  Guardar
+                </button>
+              </div>
+            )}
+
+            <a className="primary-btn" href={EXPLORER_CONTRACT} target="_blank" rel="noopener">
+              <ExternalLink size={18} />
+              Ver el contrato
+            </a>
           </div>
-        )}
-
-        <a className="primary-btn" href={EXPLORER_CONTRACT} target="_blank" rel="noopener">
-          <ExternalLink size={18} />
-          Ver el contrato
-        </a>
+        ) : null}
       </div>
     </div>
   );

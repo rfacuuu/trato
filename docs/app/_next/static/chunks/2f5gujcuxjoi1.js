@@ -585,46 +585,12 @@ function S01() {
 // MERGED MODULE: [project]/src/components/proyectos/S03.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__3 = __TURBOPACK__imported__module__43476__;
-// MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/chevron-left.js [app-client] (ecmascript)
+var __TURBOPACK__imported__module__83653__ = __turbopack_context__.i(83653);
+// MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/more.js [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__91591__ = __turbopack_context__.i(91591);
 ;
-const ChevronLeft = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__["f"])("ChevronLeft", {
-    "16": [
-        [
-            "path",
-            {
-                "fill": "currentColor",
-                "d": "M9.354 4.646a.5.5 0 0 0-.707 0l-3 3a.5.5 0 0 0 0 .707l3 3a.5.5 0 0 0 .707-.707L6.707 8l2.647-2.647a.5.5 0 0 0 0-.707"
-            }
-        ]
-    ],
-    "20": [
-        [
-            "path",
-            {
-                "fill": "currentColor",
-                "d": "M10.646 5.646a.5.5 0 0 1 .707.707L7.708 10l3.647 3.646a.5.5 0 0 1-.708.707l-4-4a.5.5 0 0 1 0-.707z"
-            }
-        ]
-    ],
-    "24": [
-        [
-            "path",
-            {
-                "fill": "currentColor",
-                "d": "M13.854 7.354a.5.5 0 0 0-.707-.707l-5 5a.5.5 0 0 0 0 .707l5 5a.5.5 0 0 0 .707-.707L9.207 12z"
-            }
-        ]
-    ]
-});
-;
-const __TURBOPACK__default__export__ = ChevronLeft;
-// MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/more.js [app-client] (ecmascript)
-;
-var __TURBOPACK__imported__module__91591__1 = __TURBOPACK__imported__module__91591__;
-;
-const More = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__1["f"])("More", {
+const More = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__["f"])("More", {
     "16": [
         [
             "path",
@@ -654,7 +620,7 @@ const More = /* @__PURE__ */ (0, __TURBOPACK__imported__module__91591__1["f"])("
     ]
 });
 ;
-const __TURBOPACK__default__export__1 = More;
+const __TURBOPACK__default__export__ = More;
 ;
 ;
 function S03() {
@@ -666,7 +632,7 @@ function S03() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])(__TURBOPACK__imported__module__83653__["f"], {
                             size: 20
                         })
                     }),
@@ -1075,6 +1041,7 @@ function S03() {
 // MERGED MODULE: [project]/src/components/proyectos/S04.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__4 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__1 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S04() {
@@ -1086,7 +1053,7 @@ function S04() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(__TURBOPACK__imported__module__83653__1["f"], {
                             size: 20
                         })
                     }),
@@ -1520,6 +1487,7 @@ function S04() {
 // MERGED MODULE: [project]/src/components/proyectos/S05.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__5 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__2 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S05() {
@@ -1531,7 +1499,7 @@ function S05() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])(__TURBOPACK__imported__module__83653__2["f"], {
                             size: 20
                         })
                     }),
@@ -1902,6 +1870,7 @@ function S05() {
 // MERGED MODULE: [project]/src/components/proyectos/S06.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__6 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__3 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S06() {
@@ -1913,7 +1882,7 @@ function S06() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(__TURBOPACK__imported__module__83653__3["f"], {
                             size: 20
                         })
                     }),
@@ -2536,6 +2505,7 @@ function S07() {
 // MERGED MODULE: [project]/src/components/proyectos/S10.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__8 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__4 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S10() {
@@ -2547,7 +2517,7 @@ function S10() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])(__TURBOPACK__imported__module__83653__4["f"], {
                             size: 20
                         })
                     }),
@@ -2845,6 +2815,7 @@ function S10() {
 // MERGED MODULE: [project]/src/components/proyectos/S11.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__9 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__5 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S11() {
@@ -2856,7 +2827,7 @@ function S11() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsx"])(__TURBOPACK__imported__module__83653__5["f"], {
                             size: 20
                         })
                     }),
@@ -3110,6 +3081,7 @@ function S11() {
 // MERGED MODULE: [project]/src/components/proyectos/S12.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__10 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__6 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S12() {
@@ -3121,7 +3093,7 @@ function S12() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])(__TURBOPACK__imported__module__83653__6["f"], {
                             size: 20
                         })
                     }),
@@ -3354,6 +3326,7 @@ function S12() {
 // MERGED MODULE: [project]/src/components/proyectos/S13.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__11 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__7 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S13() {
@@ -3365,7 +3338,7 @@ function S13() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__11["jsx"])(__TURBOPACK__imported__module__83653__7["f"], {
                             size: 20
                         })
                     }),
@@ -3536,6 +3509,7 @@ function S13() {
 // MERGED MODULE: [project]/src/components/proyectos/S14.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__12 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__8 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S14() {
@@ -3547,7 +3521,7 @@ function S14() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__12["jsx"])(__TURBOPACK__imported__module__83653__8["f"], {
                             size: 20
                         })
                     }),
@@ -3687,6 +3661,7 @@ function S14() {
 // MERGED MODULE: [project]/src/components/proyectos/S15.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__13 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__9 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S15() {
@@ -3698,7 +3673,7 @@ function S15() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__13["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__13["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__13["jsx"])(__TURBOPACK__imported__module__83653__9["f"], {
                             size: 20
                         })
                     }),
@@ -3847,6 +3822,7 @@ function S15() {
 // MERGED MODULE: [project]/src/components/proyectos/S16.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__14 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__10 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S16() {
@@ -3858,7 +3834,7 @@ function S16() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__14["jsx"])(__TURBOPACK__imported__module__83653__10["f"], {
                             size: 20
                         })
                     }),
@@ -4172,6 +4148,7 @@ function S16() {
 // MERGED MODULE: [project]/src/components/proyectos/S18.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__15 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__11 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S18() {
@@ -4183,7 +4160,7 @@ function S18() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__15["jsx"])(__TURBOPACK__imported__module__83653__11["f"], {
                             size: 20
                         })
                     }),
@@ -4432,6 +4409,7 @@ function S18() {
 // MERGED MODULE: [project]/src/components/proyectos/S19.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__16 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__12 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S19() {
@@ -4443,7 +4421,7 @@ function S19() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__16["jsx"])(__TURBOPACK__imported__module__83653__12["f"], {
                             size: 20
                         })
                     }),
@@ -4639,6 +4617,7 @@ function S19() {
 // MERGED MODULE: [project]/src/components/proyectos/S20.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__17 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__13 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S20() {
@@ -4650,7 +4629,7 @@ function S20() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__17["jsx"])(__TURBOPACK__imported__module__83653__13["f"], {
                             size: 20
                         })
                     }),
@@ -4922,6 +4901,7 @@ function S20() {
 // MERGED MODULE: [project]/src/components/proyectos/S21.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__18 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__14 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S21() {
@@ -4933,7 +4913,7 @@ function S21() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__18["jsx"])(__TURBOPACK__imported__module__83653__14["f"], {
                             size: 20
                         })
                     }),
@@ -5154,6 +5134,7 @@ function S21() {
 // MERGED MODULE: [project]/src/components/proyectos/S22.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__19 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__15 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S22() {
@@ -5165,7 +5146,7 @@ function S22() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__19["jsx"])(__TURBOPACK__imported__module__83653__15["f"], {
                             size: 20
                         })
                     }),
@@ -5417,6 +5398,7 @@ function S22() {
 // MERGED MODULE: [project]/src/components/proyectos/S23.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__20 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__16 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S23() {
@@ -5428,7 +5410,7 @@ function S23() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__20["jsx"])(__TURBOPACK__imported__module__83653__16["f"], {
                             size: 20
                         })
                     }),
@@ -5614,6 +5596,7 @@ function S23() {
 // MERGED MODULE: [project]/src/components/proyectos/S24.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__21 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__17 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S24() {
@@ -5625,7 +5608,7 @@ function S24() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__21["jsx"])(__TURBOPACK__imported__module__83653__17["f"], {
                             size: 20
                         })
                     }),
@@ -5861,6 +5844,7 @@ function S24() {
 // MERGED MODULE: [project]/src/components/proyectos/S25.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__22 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__18 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S25() {
@@ -5872,7 +5856,7 @@ function S25() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__22["jsx"])(__TURBOPACK__imported__module__83653__18["f"], {
                             size: 20
                         })
                     }),
@@ -6145,6 +6129,7 @@ function S25() {
 // MERGED MODULE: [project]/src/components/proyectos/S26.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__23 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__83653__19 = __TURBOPACK__imported__module__83653__;
 ;
 ;
 function S26() {
@@ -6156,7 +6141,7 @@ function S26() {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])("button", {
                         className: "iconbtn plain",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])(ChevronLeft, {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__23["jsx"])(__TURBOPACK__imported__module__83653__19["f"], {
                             size: 20
                         })
                     }),

@@ -52,6 +52,48 @@ function hex(bytes: unknown): string {
   return data.map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+export type TokenInfo = { address: string; symbol: string; decimals: number };
+
+/**
+ * Which SEP-41 asset this deployment of the contract moves. The contract fixes one token in its
+ * constructor, so every delivery is priced in it; nothing here assumes USDC, it asks the chain.
+ */
+export async function readToken(): Promise<TokenInfo> {
+  const server = new StellarSdk.rpc.Server(RPC_URL);
+  const account = new StellarSdk.Account(READ_SOURCE, "0");
+
+  async function call(contract: StellarSdk.Contract, method: string): Promise<unknown> {
+    const tx = new StellarSdk.TransactionBuilder(account, {
+      fee: "1000000",
+      networkPassphrase: StellarSdk.Networks.TESTNET,
+    })
+      .addOperation(contract.call(method))
+      .setTimeout(30)
+      .build();
+    const sim = await server.simulateTransaction(tx);
+    if ("error" in sim && sim.error) throw new Error(String(sim.error));
+    const retval = (sim as { result?: { retval?: unknown } }).result?.retval;
+    if (!retval) throw new Error("the contract returned nothing");
+    return StellarSdk.scValToNative(retval as StellarSdk.xdr.ScVal);
+  }
+
+  const address = String(await call(new StellarSdk.Contract(CONTRACT_ID), "token"));
+  const token = new StellarSdk.Contract(address);
+  let symbol = "";
+  let decimals = 7;
+  try {
+    symbol = String(await call(token, "symbol"));
+  } catch {
+    /* SEP-41 metadata is optional */
+  }
+  try {
+    decimals = Number(await call(token, "decimals"));
+  } catch {
+    /* keep the default */
+  }
+  return { address, symbol, decimals };
+}
+
 /** Reads one delivery straight from the Trato contract on Stellar testnet. Read-only, nothing is signed. */
 export async function readDelivery(id = 1): Promise<DeliveryView> {
   const server = new StellarSdk.rpc.Server(RPC_URL);
