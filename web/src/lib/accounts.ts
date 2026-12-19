@@ -86,6 +86,41 @@ export function useCuenta(): Cuenta | null {
   return actual ? CUENTAS.find((cuenta) => cuenta.id === actual.cuenta) ?? null : null;
 }
 
+/**
+ * Entra a la demo de jurados: un pedido al worker, sin usuario ni clave ni wallet. Es la misma
+ * sesión firmada que emite /login para la cuenta demo, que solo existe en testnet.
+ */
+export async function entrarDemo(): Promise<Sesion | null> {
+  const proxy = process.env.NEXT_PUBLIC_GATEWAY_PROXY ?? "";
+  try {
+    const r = await fetch(`${proxy.replace(/\/+$/, "")}/demo`, { method: "POST" });
+    if (!r.ok) return null;
+    const cuerpo = (await r.json()) as Partial<Sesion>;
+    if (!cuerpo.token || !cuerpo.cuenta) return null;
+    const sesion: Sesion = { token: cuerpo.token, cuenta: cuerpo.cuenta, nombre: cuerpo.nombre ?? "Cuenta demo" };
+    guardarSesion(sesion);
+    return sesion;
+  } catch {
+    return null;
+  }
+}
+
+export function esDemo(sesion: Sesion | null): boolean {
+  return sesion?.cuenta === "demo";
+}
+
+/** Vuelve la demo a su estado inicial: borra lo que la app guardó en este navegador, menos la sesión. */
+export function reiniciarDemo(): void {
+  if (typeof window === "undefined") return;
+  const claves: string[] = [];
+  for (let i = 0; i < window.localStorage.length; i += 1) {
+    const clave = window.localStorage.key(i);
+    if (clave && clave.startsWith("trato.") && clave !== CLAVE) claves.push(clave);
+  }
+  for (const clave of claves) window.localStorage.removeItem(clave);
+  window.dispatchEvent(new Event(EVENTO));
+}
+
 /** Lee si la credencial de jurado está abierta (solo la cuenta dueña puede verlo y cambiarlo). */
 export async function estadoJurado(token: string): Promise<boolean | null> {
   const proxy = process.env.NEXT_PUBLIC_GATEWAY_PROXY ?? "";

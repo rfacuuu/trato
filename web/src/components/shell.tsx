@@ -10,6 +10,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { Tabbar, Topbar, type AppTab } from "@/components/chrome";
 import ProyectosStrip from "@/components/proyectos-strip";
+import EntradaDemo from "@/components/demo-entry";
 import Login from "@/components/login";
 import Saldo from "@/components/saldo";
 import Historial from "@/components/historial";
@@ -47,6 +48,7 @@ export default function Shell() {
 
   return (
     <div className={"app" + (tab === "inicio" ? "" : " grad-page")}>
+      <EntradaDemo />
       {tab === "inicio" ? null : <Topbar />}
 
       <main className="main">

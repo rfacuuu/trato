@@ -9,9 +9,11 @@ var __TURBOPACK__imported__module__43476__ = __turbopack_context__.i(43476);
  */ var __TURBOPACK__imported__module__22016__ = __turbopack_context__.i(22016);
 var __TURBOPACK__imported__module__71645__ = __turbopack_context__.i(71645);
 var __TURBOPACK__imported__module__73761__ = __turbopack_context__.i(73761);
+var __TURBOPACK__imported__module__97617__ = __turbopack_context__.i(97617);
 var __TURBOPACK__imported__module__77167__ = __turbopack_context__.i(77167);
 var __TURBOPACK__imported__module__15284__ = __turbopack_context__.i(15284);
 "use client";
+;
 ;
 ;
 ;
@@ -62,6 +64,7 @@ function ReputacionPage() {
         className: "app grad-page project-container",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__73761__["d"], {}),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__97617__["f"], {}),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("main", {
                 className: "main",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
@@ -402,6 +405,40 @@ function useCuenta() {
     const actual = useSesion();
     return actual ? CUENTAS.find((cuenta)=>cuenta.id === actual.cuenta) ?? null : null;
 }
+async function entrarDemo() {
+    const proxy = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+    try {
+        const r = await fetch(`${proxy.replace(/\/+$/, "")}/demo`, {
+            method: "POST"
+        });
+        if (!r.ok) return null;
+        const cuerpo = await r.json();
+        if (!cuerpo.token || !cuerpo.cuenta) return null;
+        const sesion = {
+            token: cuerpo.token,
+            cuenta: cuerpo.cuenta,
+            nombre: cuerpo.nombre ?? "Cuenta demo"
+        };
+        guardarSesion(sesion);
+        return sesion;
+    } catch  {
+        return null;
+    }
+}
+function esDemo(sesion) {
+    return sesion?.cuenta === "demo";
+}
+function reiniciarDemo() {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    const claves = [];
+    for(let i = 0; i < window.localStorage.length; i += 1){
+        const clave = window.localStorage.key(i);
+        if (clave && clave.startsWith("trato.") && clave !== CLAVE) claves.push(clave);
+    }
+    for (const clave of claves)window.localStorage.removeItem(clave);
+    window.dispatchEvent(new Event(EVENTO));
+}
 async function estadoJurado(token) {
     const proxy = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
     try {
@@ -447,6 +484,9 @@ __turbopack_context__.s([
     "N",
     0,
     cambiarJurado,
+    "U",
+    0,
+    esDemo,
     "c",
     0,
     salir,
@@ -456,10 +496,16 @@ __turbopack_context__.s([
     "e",
     0,
     guardarSesion,
+    "k",
+    0,
+    entrarDemo,
     "s",
     0,
     cuentaActual,
     "t",
+    0,
+    reiniciarDemo,
+    "u",
     0,
     useSesion,
     "z",

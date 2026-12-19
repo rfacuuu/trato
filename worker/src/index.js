@@ -397,6 +397,23 @@ async function entrar(request, env, origin, allowed) {
   });
 }
 
+/**
+ * Entrar a la demo de jurados: un solo toque desde la app, sin usuario ni clave. Emite la misma
+ * sesión firmada que /login para la cuenta demo, con el mismo tope de pedidos por IP. La cuenta
+ * es de testnet y no mueve plata real, así que el camino del jurado no depende de que alguien
+ * abra una credencial a mano.
+ */
+async function entrarDemo(request, env, origin, allowed) {
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  if (limited(ip)) return fail(429, "too many requests, wait a minute", origin, allowed);
+  const token = await firmarSesion("demo", env);
+  if (!token) return fail(503, "la sesión no está configurada", origin, allowed);
+  return new Response(JSON.stringify({ token, cuenta: "demo", nombre: CREDENCIALES.demo.nombre }), {
+    status: 200,
+    headers: { ...cors(origin, allowed), "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+}
+
 /** La cuenta de la sesión elige el secreto: no hay forma de pedir otra llave. */
 const CUENTAS = {
   demo: "STELLAR_SECRET_DEMO",
@@ -715,7 +732,6 @@ async function apiDeliveries(request, env, origin, allowed) {
   if (limited(ip)) return fail(429, "too many requests, wait a minute", origin, allowed);
   const cuenta = await cuentaDeLaSesion(request, env);
   if (!cuenta) return fail(401, "Falta el token de sesión: Authorization: Bearer <token>.", origin, allowed);
-  if (cuenta === "demo" && !(await juradoActivo(env))) return fail(403, "La cuenta de jurado está cerrada.", origin, allowed);
   const direccion = testnet.accounts[cuenta];
 
   if (request.method === "GET") {
@@ -845,7 +861,6 @@ async function transactDelivery(request, env, origin, allowed, ctx) {
   if (limited(ip)) return fail(429, "too many requests, wait a minute", origin, allowed);
   const cuenta = await cuentaDeLaSesion(request, env);
   if (cuenta !== "mia" && cuenta !== "demo") return fail(401, "Entrá a Trato para firmar.", origin, allowed);
-  if (cuenta === "demo" && !(await juradoActivo(env))) return fail(403, "La cuenta de jurado está cerrada.", origin, allowed);
   let input;
   try {
     const raw = await request.text();
@@ -955,6 +970,7 @@ export default {
       return fail(405, "only POST", origin, allowed);
     }
     if (ruta === "/login") return entrar(request, env, origin, allowed);
+    if (ruta === "/demo") return entrarDemo(request, env, origin, allowed);
     if (ruta === "/invite") {
       if (request.method === "GET") return leerInvitacion(request, env, origin, allowed);
       return crearInvitacion(request, env, origin, allowed);

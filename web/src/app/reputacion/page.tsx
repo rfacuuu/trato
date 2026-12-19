@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 
 import { Tabbar, Topbar } from "@/components/chrome";
+import EntradaDemo from "@/components/demo-entry";
 import { aNumero, pesos, useDolar } from "@/lib/rates";
 import { readReputacion, type Reputacion } from "@/lib/trato";
 import "../proyectos/proyectos.css";
@@ -61,6 +62,7 @@ export default function ReputacionPage() {
   return (
     <div className="app grad-page project-container">
       <Topbar />
+      <EntradaDemo />
       <main className="main">
         <div className="proy">
           <div className="main project-live">

@@ -9,7 +9,7 @@
 import { useState } from "react";
 
 import Portal from "@/components/portal";
-import { guardarSesion, type Sesion } from "@/lib/accounts";
+import { entrarDemo, guardarSesion, type Sesion } from "@/lib/accounts";
 import { StellarMark } from "@/components/marks";
 
 const PROXY = process.env.NEXT_PUBLIC_GATEWAY_PROXY ?? "";
@@ -19,6 +19,7 @@ export default function Login({ onPick }: { onPick: (sesion: Sesion) => void }) 
   const [clave, setClave] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
+  const [demo, setDemo] = useState(false);
 
   async function entrar() {
     if (enviando) return;
@@ -48,6 +49,22 @@ export default function Login({ onPick }: { onPick: (sesion: Sesion) => void }) 
       setError("No pude hablar con el servidor. Probá de nuevo.");
     } finally {
       setEnviando(false);
+    }
+  }
+
+  async function entrarDeDemo() {
+    if (demo) return;
+    setError(null);
+    setDemo(true);
+    try {
+      const sesion = await entrarDemo();
+      if (!sesion) {
+        setError("No pude abrir la demo. Probá de nuevo.");
+        return;
+      }
+      onPick(sesion);
+    } finally {
+      setDemo(false);
     }
   }
 
@@ -97,7 +114,10 @@ export default function Login({ onPick }: { onPick: (sesion: Sesion) => void }) 
         <button className="primary-btn" disabled={enviando || !usuario.trim() || !clave} onClick={() => void entrar()}>
           {enviando ? "Entrando…" : "Entrar"}
         </button>
-        <p className="login-pie">Nada de esto toca mainnet: es plata de prueba.</p>
+        <button className="demo-btn" type="button" disabled={demo} onClick={() => void entrarDeDemo()}>
+          {demo ? "Abriendo la demo…" : "Probar la demo"}
+        </button>
+        <p className="login-pie">La demo entra sin usuario ni clave, a una cuenta de prueba en Stellar testnet.</p>
       </div>
     </div>
     </Portal>

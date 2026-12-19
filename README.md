@@ -1,3 +1,5 @@
+**Demo para jurados:** https://rfacuuu.github.io/trato/app/proyectos/?demo=1 — entra en un toque, sin wallet, sin clave y sin instalar nada. Adentro hay tres tratos ya armados en Stellar testnet: uno esperando depósito, uno depositado y uno listo para cobrar y cerrar.
+
 # Trato
 
 **El cliente paga en USDC y la plata queda en un contrato hasta que la entrega se hace. El reparto entre los socios queda en la cadena.**

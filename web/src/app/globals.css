@@ -331,6 +331,23 @@ body {
 
 .sheet-slot { margin-top: 4px; display: flex; flex-direction: column; gap: 10px; }
 
+/* ---------- aviso y botón de la demo de jurados ---------- */
+
+.demo-aviso { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 12px; color: var(--accent); }
+.demo-aviso span { flex: 1; }
+.demo-aviso button {
+  border: 0; background: var(--wash); color: var(--accent); border-radius: 999px;
+  height: 28px; padding: 0 10px; font: inherit; font-size: 12px; font-weight: 650; cursor: pointer;
+}
+.grad-page .demo-aviso { color: rgba(255, 255, 255, 0.86); }
+.grad-page .demo-aviso button { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+.sheet.login .demo-btn {
+  height: var(--btn-2); border: 1px solid var(--accent-soft); border-radius: 999px;
+  background: var(--wash); color: var(--accent); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.sheet.login .demo-btn:disabled { opacity: 0.5; }
+
 /* ---------- agent ---------- */
 
 /* El agente ocupa el alto que queda entre el header y la barra, así los mensajes se apoyan

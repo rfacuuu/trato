@@ -42,6 +42,7 @@ function Login({ onPick }) {
     const [clave, setClave] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
     const [error, setError] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
     const [enviando, setEnviando] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
+    const [demo, setDemo] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
     async function entrar() {
         if (enviando) return;
         setError(null);
@@ -73,6 +74,21 @@ function Login({ onPick }) {
             setError("No pude hablar con el servidor. Probá de nuevo.");
         } finally{
             setEnviando(false);
+        }
+    }
+    async function entrarDeDemo() {
+        if (demo) return;
+        setError(null);
+        setDemo(true);
+        try {
+            const sesion = await (0, __TURBOPACK__imported__module__1502__["k"])();
+            if (!sesion) {
+                setError("No pude abrir la demo. Probá de nuevo.");
+                return;
+            }
+            onPick(sesion);
+        } finally{
+            setDemo(false);
         }
     }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Portal, {
@@ -154,9 +170,16 @@ function Login({ onPick }) {
                         onClick: ()=>void entrar(),
                         children: enviando ? "Entrando…" : "Entrar"
                     }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                        className: "demo-btn",
+                        type: "button",
+                        disabled: demo,
+                        onClick: ()=>void entrarDeDemo(),
+                        children: demo ? "Abriendo la demo…" : "Probar la demo"
+                    }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
                         className: "login-pie",
-                        children: "Nada de esto toca mainnet: es plata de prueba."
+                        children: "La demo entra sin usuario ni clave, a una cuenta de prueba en Stellar testnet."
                     })
                 ]
             })
@@ -303,6 +326,40 @@ function useCuenta() {
     const actual = useSesion();
     return actual ? CUENTAS.find((cuenta)=>cuenta.id === actual.cuenta) ?? null : null;
 }
+async function entrarDemo() {
+    const proxy = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+    try {
+        const r = await fetch(`${proxy.replace(/\/+$/, "")}/demo`, {
+            method: "POST"
+        });
+        if (!r.ok) return null;
+        const cuerpo = await r.json();
+        if (!cuerpo.token || !cuerpo.cuenta) return null;
+        const sesion = {
+            token: cuerpo.token,
+            cuenta: cuerpo.cuenta,
+            nombre: cuerpo.nombre ?? "Cuenta demo"
+        };
+        guardarSesion(sesion);
+        return sesion;
+    } catch  {
+        return null;
+    }
+}
+function esDemo(sesion) {
+    return sesion?.cuenta === "demo";
+}
+function reiniciarDemo() {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    const claves = [];
+    for(let i = 0; i < window.localStorage.length; i += 1){
+        const clave = window.localStorage.key(i);
+        if (clave && clave.startsWith("trato.") && clave !== CLAVE) claves.push(clave);
+    }
+    for (const clave of claves)window.localStorage.removeItem(clave);
+    window.dispatchEvent(new Event(EVENTO));
+}
 async function estadoJurado(token) {
     const proxy = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
     try {
@@ -348,6 +405,9 @@ __turbopack_context__.s([
     "N",
     0,
     cambiarJurado,
+    "U",
+    0,
+    esDemo,
     "c",
     0,
     salir,
@@ -357,10 +417,16 @@ __turbopack_context__.s([
     "e",
     0,
     guardarSesion,
+    "k",
+    0,
+    entrarDemo,
     "s",
     0,
     cuentaActual,
     "t",
+    0,
+    reiniciarDemo,
+    "u",
     0,
     useSesion,
     "z",

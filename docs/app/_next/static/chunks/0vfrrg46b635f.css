@@ -472,6 +472,57 @@ body {
   display: flex;
 }
 
+.demo-aviso {
+  color: var(--accent);
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  font-size: 12px;
+  display: flex;
+}
+
+.demo-aviso span {
+  flex: 1;
+}
+
+.demo-aviso button {
+  background: var(--wash);
+  color: var(--accent);
+  height: 28px;
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.grad-page .demo-aviso {
+  color: #ffffffdb;
+}
+
+.grad-page .demo-aviso button {
+  color: #fff;
+  background: #ffffff29;
+}
+
+.sheet.login .demo-btn {
+  height: var(--btn-2);
+  border: 1px solid var(--accent-soft);
+  background: var(--wash);
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sheet.login .demo-btn:disabled {
+  opacity: .5;
+}
+
 .agent {
   flex-direction: column;
   flex: 1;

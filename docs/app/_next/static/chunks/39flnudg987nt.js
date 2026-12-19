@@ -673,6 +673,7 @@ function stringifyError(error) {
 15284, 
 81266, 
 80246, 
+97617, 
 ((__turbopack_context__) => {
 
 
@@ -1643,7 +1644,7 @@ const REPO = "https://github.com/rfacuuu/trato";
 function Account1({ onClose }) {
     const proxy = hasProxy();
     const cuenta = (0, __TURBOPACK__imported__module__1502__["z"])();
-    const sesionActual = (0, __TURBOPACK__imported__module__1502__["t"])();
+    const sesionActual = (0, __TURBOPACK__imported__module__1502__["u"])();
     const [jurado, setJurado] = (0, __TURBOPACK__imported__module__71645__2["useState"])(null);
     const [cambiando, setCambiando] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
     (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
@@ -2003,8 +2004,10 @@ function Account1({ onClose }) {
         })
     }), document.body);
 }
+var __TURBOPACK__imported__module__1502__1 = __TURBOPACK__imported__module__1502__;
 var __TURBOPACK__imported__module__43974__1 = __TURBOPACK__imported__module__43974__;
 "use client";
+;
 ;
 ;
 ;
@@ -2033,6 +2036,26 @@ const TABS = [
         Icon: Agent
     }
 ];
+/** Aviso de la demo de jurados: dice donde esta parado y devuelve la app a su estado inicial. */ function AvisoDemo() {
+    const sesion = (0, __TURBOPACK__imported__module__1502__1["u"])();
+    if (!(0, __TURBOPACK__imported__module__1502__1["U"])(sesion)) return null;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+        className: "demo-aviso",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                children: "Estás en la demo"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                type: "button",
+                onClick: ()=>{
+                    (0, __TURBOPACK__imported__module__1502__1["t"])();
+                    location.reload();
+                },
+                children: "Reiniciar demo"
+            })
+        ]
+    });
+}
 function Topbar({ hero = false }) {
     const [account, setAccount] = (0, __TURBOPACK__imported__module__71645__1["useState"])(false);
     const [saludo, setSaludo] = (0, __TURBOPACK__imported__module__71645__1["useState"])("Buen día");
@@ -2042,6 +2065,7 @@ function Topbar({ hero = false }) {
     }, []);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])(__TURBOPACK__imported__module__43476__["Fragment"], {
         children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(AvisoDemo, {}),
             hero ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
                 className: "topbar hero-top",
                 children: [
@@ -2151,6 +2175,28 @@ __turbopack_context__.s([
     0,
     Tabbar
 ], 73761);
+// MERGED MODULE: [project]/src/components/demo-entry.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__71645__4 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__1502__2 = __TURBOPACK__imported__module__1502__;
+"use client";
+;
+;
+function EntradaDemo() {
+    (0, __TURBOPACK__imported__module__71645__4["useEffect"])(()=>{
+        if (new URLSearchParams(location.search).get("demo") !== "1") return;
+        if ((0, __TURBOPACK__imported__module__1502__2["d"])()) return;
+        void (0, __TURBOPACK__imported__module__1502__2["k"])().then((nueva)=>{
+            if (nueva) location.replace(location.pathname);
+        });
+    }, []);
+    return null;
+}
+__turbopack_context__.s([
+    "f",
+    0,
+    EntradaDemo
+], 97617);
 })]})(),25121,((__turbopack_context__, module, exports) => {
 
 module.exports = [

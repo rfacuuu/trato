@@ -11841,6 +11841,7 @@ function ProyectosStrip() {
         ]
     });
 }
+var __TURBOPACK__imported__module__97617__ = __turbopack_context__.i(97617);
 var __TURBOPACK__imported__module__71922__ = __turbopack_context__.i(71922);
 // MERGED MODULE: [project]/src/components/saldo.tsx [app-client] (ecmascript)
 ;
@@ -15029,6 +15030,7 @@ var __TURBOPACK__imported__module__1502__5 = __TURBOPACK__imported__module__1502
 ;
 ;
 ;
+;
 function Shell() {
     const [tab, setTab] = (0, __TURBOPACK__imported__module__71645__["useState"])("inicio");
     // La cuenta se elige una vez y queda en el navegador; sin cuenta, la app no arranca.
@@ -15054,6 +15056,7 @@ function Shell() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
         className: "app" + (tab === "inicio" ? "" : " grad-page"),
         children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__97617__["f"], {}),
             tab === "inicio" ? null : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__73761__["d"], {}),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("main", {
                 className: "main",

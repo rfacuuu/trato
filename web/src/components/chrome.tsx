@@ -10,6 +10,7 @@ import Link from "next/link";
 import { Fragment, useEffect, useState } from "react";
 
 import AccountSheet from "@/components/account";
+import { esDemo, reiniciarDemo, useSesion } from "@/lib/accounts";
 import { TratoLockup } from "@/components/marks";
 
 export type AppTab = "inicio" | "enviar" | "recibir" | "agente";
@@ -22,6 +23,16 @@ const TABS: Array<{ id: AppTab; label: string; Icon: typeof Grid }> = [
   { id: "agente", label: "Agente", Icon: Agent },
 ];
 
+/** Aviso de la demo de jurados: dice donde esta parado y devuelve la app a su estado inicial. */
+function AvisoDemo() {
+  const sesion = useSesion();
+  if (!esDemo(sesion)) return null;
+  return <div className="demo-aviso">
+    <span>Estás en la demo</span>
+    <button type="button" onClick={() => { reiniciarDemo(); location.reload(); }}>Reiniciar demo</button>
+  </div>;
+}
+
 export function Topbar({ hero = false }: { hero?: boolean }) {
   const [account, setAccount] = useState(false);
   const [saludo, setSaludo] = useState("Buen día");
@@ -33,6 +44,7 @@ export function Topbar({ hero = false }: { hero?: boolean }) {
 
   return (
     <>
+      <AvisoDemo />
       {hero ? (
         <header className="topbar hero-top">
           <div className="hero-bar">
