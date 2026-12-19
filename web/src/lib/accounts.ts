@@ -105,6 +105,14 @@ export async function entrarDemo(): Promise<Sesion | null> {
   }
 }
 
+/** Cuando se habilita la cuenta de jurados en el selector. Se cambia aca y listo. */
+export const JURADOS_DESDE = process.env.NEXT_PUBLIC_JURADOS_DESDE ?? "2026-12-20T13:00:00Z";
+
+export function juradosDisponible(ahora: number = Date.now()): boolean {
+  const desde = Date.parse(JURADOS_DESDE);
+  return !Number.isFinite(desde) || ahora >= desde;
+}
+
 export function esDemo(sesion: Sesion | null): boolean {
   return sesion?.cuenta === "demo";
 }

@@ -1,4 +1,4 @@
-**Demo para jurados:** https://rfacuuu.github.io/trato/app/proyectos/?demo=1 — entra en un toque, sin wallet, sin clave y sin instalar nada. Adentro hay tres tratos ya armados en Stellar testnet: uno esperando depósito, uno depositado y uno listo para cobrar y cerrar.
+**Acceso para jurados:** https://rfacuuu.github.io/trato/app/proyectos/ — se habilita el 20/12 a las 10:00 en el selector de cuentas de la entrada. Adentro hay tres tratos ya armados en Stellar testnet: uno esperando depósito, uno depositado y uno listo para cobrar y cerrar.
 
 # Trato
 

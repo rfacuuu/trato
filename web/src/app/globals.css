@@ -1270,13 +1270,7 @@ a.tab.on { color: var(--accent); }
 /* Un mensaje con una dirección larga no se escapa del globo. */
 .turn-user .bubble { overflow-wrap: anywhere; }
 
-/* ---------- acceso para jurados ---------- */
+/* ---------- cuenta de jurados en el selector ---------- */
 
-.jurados { justify-content: center; min-height: 70vh; }
-.jurados-card {
-  display: flex; flex-direction: column; gap: 10px;
-  background: var(--card); border-radius: var(--radio); padding: 22px 20px 20px;
-  box-shadow: 0 1px 2px rgba(16, 17, 20, 0.04), 0 12px 30px rgba(16, 17, 20, 0.06);
-}
-.jurados-card .brand { margin-bottom: 6px; }
-.jurados-card .of { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.login-cuentas { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.login-cuentas > span { font-size: 12px; color: var(--muted); text-align: center; }

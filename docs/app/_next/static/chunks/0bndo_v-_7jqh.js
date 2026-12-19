@@ -1,0 +1,604 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,(()=>{"use strict";return[71922,3258, 
+((__turbopack_context__) => {
+
+
+// MERGED MODULE: [project]/src/components/login.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__43476__ = __turbopack_context__.i(43476);
+/**
+ * La puerta de entrada: usuario y clave, sin registro ni recuperación. Los valida el worker y
+ * devuelve un token de sesión; acá solo se guarda. Se dibuja recién cuando React está montado,
+ * así que si el botón se ve, el toque responde.
+ */ var __TURBOPACK__imported__module__71645__ = __turbopack_context__.i(71645);
+// MERGED MODULE: [project]/src/components/portal.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__74080__ = __turbopack_context__.i(74080);
+"use client";
+;
+;
+function Portal({ children }) {
+    const [montado, setMontado] = (0, __TURBOPACK__imported__module__71645__1["useState"])(false);
+    (0, __TURBOPACK__imported__module__71645__1["useEffect"])(()=>setMontado(true), []);
+    if (!montado) return null;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__74080__["createPortal"])(children, document.body);
+}
+__turbopack_context__.s([
+    "f",
+    0,
+    Portal
+], 3258);
+var __TURBOPACK__imported__module__1502__ = __turbopack_context__.i(1502);
+var __TURBOPACK__imported__module__43974__ = __turbopack_context__.i(43974);
+"use client";
+;
+;
+;
+;
+;
+const PROXY = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+function Login({ onPick }) {
+    const [usuario, setUsuario] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
+    const [clave, setClave] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
+    const [error, setError] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
+    const [enviando, setEnviando] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
+    const [jurado, setJurado] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
+    const [hayJurado, setHayJurado] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
+    async function entrar() {
+        if (enviando) return;
+        setError(null);
+        setEnviando(true);
+        try {
+            const respuesta = await fetch(`${PROXY.replace(/\/+$/, "")}/login`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    usuario,
+                    clave
+                })
+            });
+            const cuerpo = await respuesta.json().catch(()=>({}));
+            if (!respuesta.ok || !cuerpo.token || !cuerpo.cuenta) {
+                setError(respuesta.status === 401 ? "Usuario o clave incorrectos." : respuesta.status === 429 ? "Muchos intentos seguidos. Esperá un minuto." : "No pude entrar. Probá de nuevo.");
+                return;
+            }
+            const sesion = {
+                token: cuerpo.token,
+                cuenta: cuerpo.cuenta,
+                nombre: cuerpo.nombre ?? ""
+            };
+            (0, __TURBOPACK__imported__module__1502__["e"])(sesion);
+            onPick(sesion);
+        } catch  {
+            setError("No pude hablar con el servidor. Probá de nuevo.");
+        } finally{
+            setEnviando(false);
+        }
+    }
+    // La cuenta de jurados aparece sola el 20/12 a las 10:00: no hace falta tocar codigo ni deployar.
+    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>setHayJurado((0, __TURBOPACK__imported__module__1502__["o"])()), []);
+    async function entrarComoJurado() {
+        if (jurado) return;
+        setError(null);
+        setJurado(true);
+        try {
+            const sesion = await (0, __TURBOPACK__imported__module__1502__["k"])();
+            if (!sesion) {
+                setError("No pude abrir la cuenta de jurados. Proba de nuevo.");
+                return;
+            }
+            onPick(sesion);
+        } finally{
+            setJurado(false);
+        }
+    }
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Portal, {
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+            className: "sheet-backdrop login-velo",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                className: "sheet login",
+                role: "dialog",
+                "aria-modal": "true",
+                "aria-label": "Entrar a Trato",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+                        className: "sheet-grab"
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                        className: "login-head",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                className: "login-mark",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__["_"], {
+                                    size: 20
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+                                        className: "profile-name",
+                                        children: "Entrá a Trato"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+                                        className: "profile-sub",
+                                        children: "Con el usuario y la clave que te pasaron"
+                                    })
+                                ]
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("label", {
+                        className: "field",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                children: "Usuario"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("input", {
+                                value: usuario,
+                                autoCapitalize: "none",
+                                autoCorrect: "off",
+                                spellCheck: false,
+                                onChange: (event)=>setUsuario(event.target.value)
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("label", {
+                        className: "field",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                children: "Clave"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("input", {
+                                type: "password",
+                                value: clave,
+                                autoCapitalize: "none",
+                                autoCorrect: "off",
+                                spellCheck: false,
+                                onChange: (event)=>setClave(event.target.value),
+                                onKeyDown: (event)=>{
+                                    if (event.key === "Enter") void entrar();
+                                }
+                            })
+                        ]
+                    }),
+                    error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
+                        className: "login-error",
+                        children: error
+                    }) : null,
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                        className: "primary-btn",
+                        disabled: enviando || !usuario.trim() || !clave,
+                        onClick: ()=>void entrar(),
+                        children: enviando ? "Entrando…" : "Entrar"
+                    }),
+                    hayJurado && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                        className: "login-cuentas",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                children: "O entrá a la cuenta de jurados"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                                className: "demo-btn",
+                                type: "button",
+                                disabled: jurado,
+                                onClick: ()=>void entrarComoJurado(),
+                                children: jurado ? "Abriendo…" : "Cuenta de jurados"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
+                        className: "login-pie",
+                        children: "Nada de esto toca mainnet: es plata de prueba."
+                    })
+                ]
+            })
+        })
+    });
+}
+__turbopack_context__.s([
+    "f",
+    0,
+    Login
+], 71922);
+}),43974,((__turbopack_context__) => {
+
+
+var __TURBOPACK__imported__module__43476__ = __turbopack_context__.i(43476);
+"use client";
+;
+/** Logo marks. Official files, unmodified: Stellar and USDC come from their own brand kits. */ const base = ("TURBOPACK compile-time value", "/trato/app") ?? "";
+function asset(path) {
+    return `${base}${path}`;
+}
+function TratoLockup({ height = 19 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
+        className: "mark trato-lockup",
+        src: asset("/brand/trato-lockup-blanco.svg"),
+        height: height,
+        alt: "Trato"
+    });
+}
+function TratoMark({ size = 20 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
+        className: "mark trato-mark",
+        src: asset("/brand/trato-simbolo.svg"),
+        width: size,
+        height: size,
+        alt: ""
+    });
+}
+function StellarMark({ size = 20 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
+        className: "mark",
+        src: asset("/brand/stellar.svg"),
+        width: size,
+        height: size,
+        alt: "Stellar"
+    });
+}
+function UsdcMark({ size = 20 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
+        className: "mark",
+        src: asset("/brand/usdc.svg"),
+        width: size,
+        height: size,
+        alt: "USDC"
+    });
+}
+function GithubMark({ size = 20 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("img", {
+        className: "mark",
+        src: asset("/brand/github.svg"),
+        width: size,
+        height: size,
+        alt: "GitHub"
+    });
+}
+__turbopack_context__.s([
+    "H",
+    0,
+    UsdcMark,
+    "N",
+    0,
+    TratoLockup,
+    "_",
+    0,
+    StellarMark,
+    "q",
+    0,
+    GithubMark
+]);
+}),1502,((__turbopack_context__) => {
+
+
+var __TURBOPACK__imported__module__47167__ = /*#__PURE__*/ __turbopack_context__.i(47167);
+/**
+ * La sesión de la app: se entra con usuario y clave contra el worker, y la sesión dice con qué
+ * cuenta se firma. Nada de esto decide permisos acá: el worker valida las credenciales y firma
+ * solo si el token de la sesión corresponde a la cuenta pedida.
+ */ var __TURBOPACK__imported__module__71645__ = __turbopack_context__.i(71645);
+var __TURBOPACK__imported__module__64705__ = __turbopack_context__.i(64705);
+"use client";
+;
+;
+const CUENTAS = [
+    {
+        id: "demo",
+        nombre: "Cuenta demo",
+        detalle: "Para jurados · ya fondeada en testnet",
+        direccion: __TURBOPACK__imported__module__64705__["default"].accounts.demo
+    },
+    {
+        id: "mia",
+        nombre: "Mi cuenta",
+        detalle: "La que uso para probar los tratos",
+        direccion: __TURBOPACK__imported__module__64705__["default"].accounts.mia
+    }
+];
+const CLAVE = "trato.sesion";
+const EVENTO = "trato-cuenta";
+function sesion() {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    try {
+        const crudo = window.localStorage.getItem(CLAVE);
+        if (!crudo) return null;
+        const datos = JSON.parse(crudo);
+        if (!datos?.token || !CUENTAS.some((cuenta)=>cuenta.id === datos.cuenta)) return null;
+        return datos;
+    } catch  {
+        return null;
+    }
+}
+function guardarSesion(nueva) {
+    window.localStorage.setItem(CLAVE, JSON.stringify(nueva));
+    window.dispatchEvent(new Event(EVENTO));
+}
+function salir() {
+    window.localStorage.removeItem(CLAVE);
+    window.dispatchEvent(new Event(EVENTO));
+}
+function cuentaActual() {
+    const actual = sesion();
+    return actual ? CUENTAS.find((cuenta)=>cuenta.id === actual.cuenta) ?? null : null;
+}
+function useSesion() {
+    const [actual, setActual] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
+    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
+        setActual(sesion());
+        const cambia = ()=>setActual(sesion());
+        window.addEventListener(EVENTO, cambia);
+        return ()=>window.removeEventListener(EVENTO, cambia);
+    }, []);
+    return actual;
+}
+function useCuenta() {
+    const actual = useSesion();
+    return actual ? CUENTAS.find((cuenta)=>cuenta.id === actual.cuenta) ?? null : null;
+}
+async function entrarDemo() {
+    const proxy = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+    try {
+        const r = await fetch(`${proxy.replace(/\/+$/, "")}/demo`, {
+            method: "POST"
+        });
+        if (!r.ok) return null;
+        const cuerpo = await r.json();
+        if (!cuerpo.token || !cuerpo.cuenta) return null;
+        const sesion = {
+            token: cuerpo.token,
+            cuenta: cuerpo.cuenta,
+            nombre: cuerpo.nombre ?? "Cuenta demo"
+        };
+        guardarSesion(sesion);
+        return sesion;
+    } catch  {
+        return null;
+    }
+}
+const JURADOS_DESDE = __TURBOPACK__imported__module__47167__["default"].env.NEXT_PUBLIC_JURADOS_DESDE ?? "2026-12-20T13:00:00Z";
+function juradosDisponible(ahora = Date.now()) {
+    const desde = Date.parse(JURADOS_DESDE);
+    return !Number.isFinite(desde) || ahora >= desde;
+}
+function esDemo(sesion) {
+    return sesion?.cuenta === "demo";
+}
+function reiniciarDemo() {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    const claves = [];
+    for(let i = 0; i < window.localStorage.length; i += 1){
+        const clave = window.localStorage.key(i);
+        if (clave && clave.startsWith("trato.") && clave !== CLAVE) claves.push(clave);
+    }
+    for (const clave of claves)window.localStorage.removeItem(clave);
+    window.dispatchEvent(new Event(EVENTO));
+}
+async function estadoJurado(token) {
+    const proxy = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+    try {
+        const r = await fetch(`${proxy.replace(/\/+$/, "")}/admin/jurado`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+        if (!r.ok) return null;
+        const cuerpo = await r.json();
+        return Boolean(cuerpo.activo);
+    } catch  {
+        return null;
+    }
+}
+async function cambiarJurado(token, activo) {
+    const proxy = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+    try {
+        const r = await fetch(`${proxy.replace(/\/+$/, "")}/admin/jurado`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                activo
+            })
+        });
+        if (!r.ok) return null;
+        const cuerpo = await r.json();
+        return Boolean(cuerpo.activo);
+    } catch  {
+        return null;
+    }
+}
+__turbopack_context__.s([
+    "$",
+    0,
+    estadoJurado,
+    "H",
+    0,
+    CUENTAS,
+    "N",
+    0,
+    cambiarJurado,
+    "U",
+    0,
+    esDemo,
+    "c",
+    0,
+    salir,
+    "d",
+    0,
+    sesion,
+    "e",
+    0,
+    guardarSesion,
+    "k",
+    0,
+    entrarDemo,
+    "o",
+    0,
+    juradosDisponible,
+    "s",
+    0,
+    cuentaActual,
+    "t",
+    0,
+    reiniciarDemo,
+    "u",
+    0,
+    useSesion,
+    "z",
+    0,
+    useCuenta
+]);
+}),71081,((__turbopack_context__) => {
+
+
+/** Invitaciones al reparto: el que arma el trato no pega direcciones, cada persona pone la suya. */ var __TURBOPACK__imported__module__1502__ = __turbopack_context__.i(1502);
+"use client";
+;
+const PROXY = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+const base = ()=>PROXY.replace(/\/+$/, "");
+function token() {
+    const actual = (0, __TURBOPACK__imported__module__1502__["d"])();
+    if (!actual) throw new Error("Se cerró la sesión. Volvé a entrar.");
+    return actual.token;
+}
+async function crearInvitacion(datos) {
+    const r = await fetch(`${base()}/invite`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token()}`
+        },
+        body: JSON.stringify(datos)
+    });
+    const cuerpo = await r.json().catch(()=>({}));
+    if (!r.ok || !cuerpo.id) throw new Error(cuerpo.error?.message ?? "No pude crear la invitación.");
+    return cuerpo;
+}
+async function leerInvitacion(id) {
+    const r = await fetch(`${base()}/invite?id=${encodeURIComponent(id)}`);
+    if (!r.ok) return null;
+    return await r.json().catch(()=>null);
+}
+async function cargarDireccion(id, direccion) {
+    const r = await fetch(`${base()}/invite/address`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            id,
+            direccion
+        })
+    });
+    const cuerpo = await r.json().catch(()=>({}));
+    if (!r.ok) throw new Error(cuerpo.error?.message ?? "No pude guardar la dirección.");
+    return cuerpo;
+}
+async function aprobarInvitacion(id, aprobada = true) {
+    const r = await fetch(`${base()}/invite/approve`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token()}`
+        },
+        body: JSON.stringify({
+            id,
+            aprobada
+        })
+    });
+    const cuerpo = await r.json().catch(()=>({}));
+    if (!r.ok) throw new Error(cuerpo.error?.message ?? "No pude aprobarla.");
+    return cuerpo;
+}
+async function actualizarInvitacion(id, datos) {
+    const r = await fetch(`${base()}/invite/update`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token()}`
+        },
+        body: JSON.stringify({
+            id,
+            ...datos
+        })
+    });
+    const cuerpo = await r.json().catch(()=>({}));
+    if (!r.ok) throw new Error(cuerpo.error?.message ?? "No pude actualizar la invitación.");
+    return cuerpo;
+}
+async function anularInvitacion(id) {
+    const r = await fetch(`${base()}/invite/void`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token()}`
+        },
+        body: JSON.stringify({
+            id
+        })
+    });
+    if (!r.ok) {
+        const cuerpo = await r.json().catch(()=>({}));
+        throw new Error(cuerpo.error?.message ?? "No pude anular el link.");
+    }
+}
+async function estadosInvitaciones(ids) {
+    if (!ids.length) return [];
+    const r = await fetch(`${base()}/invites?ids=${encodeURIComponent(ids.join(","))}`, {
+        headers: {
+            Authorization: `Bearer ${token()}`
+        }
+    });
+    if (!r.ok) return [];
+    const cuerpo = await r.json().catch(()=>({}));
+    return cuerpo.invitaciones ?? [];
+}
+function linkWhatsapp(link, nombre, trabajo, pct) {
+    const texto = `Hola ${nombre}, te sumé al reparto de "${trabajo}" (${pct}%). Entrá a este link y poné tu dirección de Stellar: ${link}`;
+    return `https://wa.me/?text=${encodeURIComponent(texto)}`;
+}
+__turbopack_context__.s([
+    "$",
+    0,
+    leerInvitacion,
+    "A",
+    0,
+    linkWhatsapp,
+    "B",
+    0,
+    crearInvitacion,
+    "L",
+    0,
+    anularInvitacion,
+    "Y",
+    0,
+    estadosInvitaciones,
+    "_",
+    0,
+    actualizarInvitacion,
+    "b",
+    0,
+    cargarDireccion,
+    "q",
+    0,
+    aprobarInvitacion
+]);
+})]})(),64705,((__turbopack_context__, module, exports) => {
+
+module.exports = {
+    "contractId": "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E",
+    "rpcUrl": "https://soroban-testnet.stellar.org",
+    "readSource": "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI",
+    "tokenId": "CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI",
+    "tokenSymbol": "TST",
+    "accounts": {
+        "demo": "GCOOYPF6UOJVGCKTPJCGMUGZ7RZEMXI2ZKG7ZUB4NRQFQDWAAXZEH572",
+        "mia": "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI"
+    }
+};
+})]);

@@ -1,4 +1,0 @@
-:HL["/trato/app/_next/static/chunks/18p85f_5d_qaz.css","style"]
-2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":"jurados","h":96,"c":"$Q2"}]]
-0:{"b":"n5YNPwL3GoZtXrdvYhaOr","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

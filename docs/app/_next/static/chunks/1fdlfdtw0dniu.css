@@ -2726,28 +2726,18 @@ a.tab.on {
   overflow-wrap: anywhere;
 }
 
-.jurados {
-  justify-content: center;
-  min-height: 70vh;
-}
-
-.jurados-card {
-  background: var(--card);
-  border-radius: var(--radio);
+.login-cuentas {
+  border-top: 1px solid var(--line);
   flex-direction: column;
-  gap: 10px;
-  padding: 22px 20px 20px;
+  gap: 8px;
+  margin-top: 4px;
+  padding-top: 12px;
   display: flex;
-  box-shadow: 0 1px 2px #1011140a, 0 12px 30px #1011140f;
 }
 
-.jurados-card .brand {
-  margin-bottom: 6px;
-}
-
-.jurados-card .of {
+.login-cuentas > span {
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.45;
+  text-align: center;
+  font-size: 12px;
 }
 

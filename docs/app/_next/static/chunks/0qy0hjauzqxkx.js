@@ -160,6 +160,7 @@ __turbopack_context__.s([
 }),1502,((__turbopack_context__) => {
 
 
+var __TURBOPACK__imported__module__47167__ = /*#__PURE__*/ __turbopack_context__.i(47167);
 /**
  * La sesión de la app: se entra con usuario y clave contra el worker, y la sesión dice con qué
  * cuenta se firma. Nada de esto decide permisos acá: el worker valida las credenciales y firma
@@ -244,6 +245,11 @@ async function entrarDemo() {
         return null;
     }
 }
+const JURADOS_DESDE = __TURBOPACK__imported__module__47167__["default"].env.NEXT_PUBLIC_JURADOS_DESDE ?? "2026-12-20T13:00:00Z";
+function juradosDisponible(ahora = Date.now()) {
+    const desde = Date.parse(JURADOS_DESDE);
+    return !Number.isFinite(desde) || ahora >= desde;
+}
 function esDemo(sesion) {
     return sesion?.cuenta === "demo";
 }
@@ -318,6 +324,9 @@ __turbopack_context__.s([
     "k",
     0,
     entrarDemo,
+    "o",
+    0,
+    juradosDisponible,
     "s",
     0,
     cuentaActual,

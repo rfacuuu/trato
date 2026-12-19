@@ -6,10 +6,10 @@
  * así que si el botón se ve, el toque responde.
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Portal from "@/components/portal";
-import { guardarSesion, type Sesion } from "@/lib/accounts";
+import { entrarDemo, guardarSesion, juradosDisponible, type Sesion } from "@/lib/accounts";
 import { StellarMark } from "@/components/marks";
 
 const PROXY = process.env.NEXT_PUBLIC_GATEWAY_PROXY ?? "";
@@ -19,6 +19,8 @@ export default function Login({ onPick }: { onPick: (sesion: Sesion) => void }) 
   const [clave, setClave] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
+  const [jurado, setJurado] = useState(false);
+  const [hayJurado, setHayJurado] = useState(false);
 
   async function entrar() {
     if (enviando) return;
@@ -48,6 +50,25 @@ export default function Login({ onPick }: { onPick: (sesion: Sesion) => void }) 
       setError("No pude hablar con el servidor. Probá de nuevo.");
     } finally {
       setEnviando(false);
+    }
+  }
+
+  // La cuenta de jurados aparece sola el 20/12 a las 10:00: no hace falta tocar codigo ni deployar.
+  useEffect(() => setHayJurado(juradosDisponible()), []);
+
+  async function entrarComoJurado() {
+    if (jurado) return;
+    setError(null);
+    setJurado(true);
+    try {
+      const sesion = await entrarDemo();
+      if (!sesion) {
+        setError("No pude abrir la cuenta de jurados. Proba de nuevo.");
+        return;
+      }
+      onPick(sesion);
+    } finally {
+      setJurado(false);
     }
   }
 
@@ -97,6 +118,12 @@ export default function Login({ onPick }: { onPick: (sesion: Sesion) => void }) 
         <button className="primary-btn" disabled={enviando || !usuario.trim() || !clave} onClick={() => void entrar()}>
           {enviando ? "Entrando…" : "Entrar"}
         </button>
+        {hayJurado && <div className="login-cuentas">
+          <span>O entrá a la cuenta de jurados</span>
+          <button className="demo-btn" type="button" disabled={jurado} onClick={() => void entrarComoJurado()}>
+            {jurado ? "Abriendo…" : "Cuenta de jurados"}
+          </button>
+        </div>}
         <p className="login-pie">Nada de esto toca mainnet: es plata de prueba.</p>
       </div>
     </div>
