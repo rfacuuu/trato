@@ -1,65 +1,128 @@
 "use client";
 
 /**
- * Historial de trabajos del Inicio: las entregas que ya existen en los proyectos, con su estado.
- * Los importes son los de las entregas, tal como los muestra el diseño; no hay números inventados.
+ * Historial de trabajos: lo que pasó de verdad en el contrato, leído de los eventos de la cadena.
+ * Cada fila lleva su hash y abre la transacción en stellar.expert, así se verifica sin creernos.
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const TRABAJOS = [
-  { nombre: "Logo y símbolo", proyecto: "Identidad Coyuyo", estado: "Cobrada", monto: 480 },
-  { nombre: "Manual de marca", proyecto: "Identidad Coyuyo", estado: "En escrow", monto: 480 },
-  { nombre: "Landing", proyecto: "Identidad Coyuyo", estado: "Sin empezar", monto: 240 },
-  { nombre: "Marca Cardones", proyecto: "Marca Cardones", estado: "Cerrado el 4 dic", monto: 800 },
-];
+import { EXPLORER_CONTRACT, readActividad, type Actividad } from "@/lib/trato";
 
-const fmt = (n: number) =>
-  "$" + n.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ETIQUETA: Record<Actividad["tipo"], string> = {
+  creada: "Entrega creada",
+  pagada: "El cliente pagó",
+  cobrada: "Cobró un colaborador",
+  cerrada: "Entrega cerrada",
+  devuelta: "Devuelta al cliente",
+};
+
+export const EXPLORER_TX = "https://stellar.expert/explorer/testnet/tx/";
 
 export default function Historial() {
+  const [filas, setFilas] = useState<Actividad[] | null>(null);
   const [verTodo, setVerTodo] = useState(false);
+
+  useEffect(() => {
+    readActividad(20)
+      .then(setFilas)
+      .catch(() => setFilas([]));
+  }, []);
+
+  const visibles = (filas ?? []).slice(0, 3);
+
   return (
     <>
-    <section className="historial">
-      <div className="hist-head">
-        <span className="hist-label">Historial de trabajos</span>
-        <button className="hist-link" onClick={() => setVerTodo(true)} style={{border:0,background:"transparent",font:"inherit",padding:0,cursor:"pointer"}}>Ver todo</button>
-      </div>
-      <div className="hist-card">
-        {TRABAJOS.map((t) => (
-          <div className="hist-row" key={t.nombre}>
-            <div className="hist-main">
-              <span className="hist-nm">{t.nombre}</span>
-              <span className="hist-sub">
-                {t.proyecto === t.nombre ? t.estado : `${t.proyecto} · ${t.estado}`}
-              </span>
+      <section className="historial">
+        <div className="hist-head">
+          <span className="hist-label">Historial de trabajos</span>
+          <button
+            className="hist-link"
+            onClick={() => setVerTodo(true)}
+            style={{ border: 0, background: "transparent", font: "inherit", padding: 0, cursor: "pointer" }}
+          >
+            Ver todo
+          </button>
+        </div>
+
+        {filas === null ? (
+          <div className="hist-card">
+            <div className="hist-row">
+              <div className="hist-main">
+                <span className="hist-sub">Leyendo la cadena…</span>
+              </div>
             </div>
-            <span className="hist-amt">{fmt(t.monto)}</span>
           </div>
-        ))}
-      </div>
-    </section>
+        ) : filas.length === 0 ? (
+          <div className="hist-card">
+            <div className="hist-row">
+              <div className="hist-main">
+                <span className="hist-nm">Todavía no hay movimientos</span>
+                <span className="hist-sub">Cuando el contrato registre algo, aparece acá.</span>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="hist-card">
+            {visibles.map((fila) => (
+              <a
+                className="hist-row"
+                key={fila.hash}
+                href={EXPLORER_TX + fila.hash}
+                target="_blank"
+                rel="noopener"
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
+                <div className="hist-main">
+                  <span className="hist-nm">
+                    {ETIQUETA[fila.tipo]} · #{fila.entrega}
+                  </span>
+                  <span className="hist-sub">
+                    {fila.quien ? fila.quien + " · " : ""}
+                    {fila.hash.slice(0, 8)}…
+                  </span>
+                </div>
+                <span className="hist-amt">{fila.monto !== "0,00" ? "$" + fila.monto : ""}</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
 
       {verTodo ? (
         <div className="sheet-backdrop" onClick={() => setVerTodo(false)}>
           <div className="sheet" onClick={(event) => event.stopPropagation()}>
             <div className="sheet-grab" />
-            <div className="hist-head" style={{marginBottom:"6px"}}>
+            <div className="hist-head" style={{ marginBottom: "6px" }}>
               <span className="hist-label">Historial de trabajos</span>
-              <span className="hist-sub">{TRABAJOS.length} trabajos</span>
+              <span className="hist-sub">{(filas ?? []).length} movimientos en cadena</span>
             </div>
             <div className="hist-card">
-              {TRABAJOS.map((t) => (
-                <div className="hist-row" key={t.nombre + t.proyecto}>
+              {(filas ?? []).map((fila) => (
+                <a
+                  className="hist-row"
+                  key={fila.hash}
+                  href={EXPLORER_TX + fila.hash}
+                  target="_blank"
+                  rel="noopener"
+                  style={{ textDecoration: "none", color: "inherit" }}
+                >
                   <div className="hist-main">
-                    <span className="hist-nm">{t.nombre}</span>
-                    <span className="hist-sub">{t.proyecto} · {t.estado}</span>
+                    <span className="hist-nm">
+                      {ETIQUETA[fila.tipo]} · #{fila.entrega}
+                    </span>
+                    <span className="hist-sub">
+                      {fila.quien ? fila.quien + " · " : ""}
+                      {fila.hash.slice(0, 8)}…
+                    </span>
                   </div>
-                  <span className="hist-amt">{fmt(t.monto)}</span>
-                </div>
+                  <span className="hist-amt">{fila.monto !== "0,00" ? "$" + fila.monto : ""}</span>
+                </a>
               ))}
             </div>
+            <a className="link" href={EXPLORER_CONTRACT} target="_blank" rel="noopener" style={{ padding: "10px 0", color: "var(--accent)", fontSize: 13, fontWeight: 600, textDecoration: "none" }}>
+              Ver el contrato en el explorer
+            </a>
           </div>
         </div>
       ) : null}

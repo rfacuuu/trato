@@ -1351,7 +1351,7 @@ __turbopack_context__.s([
 var __TURBOPACK__imported__module__47167__1 = __TURBOPACK__imported__module__47167__;
 var __TURBOPACK__imported__module__13172__ = __turbopack_context__.i(13172);
 ;
-const CONTRACT_ID = __TURBOPACK__imported__module__47167__1["default"].env.TRATO_CONTRACT_ID ?? "CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV";
+const CONTRACT_ID = __TURBOPACK__imported__module__47167__1["default"].env.TRATO_CONTRACT_ID ?? "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E";
 const RPC_URL = __TURBOPACK__imported__module__47167__1["default"].env.STELLAR_RPC_URL ?? "https://soroban-testnet.stellar.org";
 // Any existing account works as the simulation source: nothing is signed.
 const READ_SOURCE = "GA5FZOIFXWIQJXAZBVHPJGQEZNXEQWIW6DB632RLAMPTBFV3Q6PWOLO3";
@@ -1406,6 +1406,52 @@ async function readToken() {
         decimals
     };
 }
+const TIPOS = {
+    created: "creada",
+    paid: "pagada",
+    claimed: "cobrada",
+    closed: "cerrada",
+    refunded: "devuelta"
+};
+function corta(direccion) {
+    if (!direccion) return "";
+    return direccion.slice(0, 5) + "…" + direccion.slice(-4);
+}
+async function readActividad(limite = 12) {
+    const server = new __TURBOPACK__imported__module__13172__["rpc"].Server(RPC_URL);
+    const latest = await server.getLatestLedger();
+    const res = await server.getEvents({
+        startLedger: Math.max(1, latest.sequence - 20000),
+        filters: [
+            {
+                type: "contract",
+                contractIds: [
+                    CONTRACT_ID
+                ]
+            }
+        ],
+        limit: 60
+    });
+    const filas = [];
+    for (const evento of res.events){
+        const nombre = String(__TURBOPACK__imported__module__13172__["scValToNative"](evento.topic[0]) ?? "");
+        const tipo = TIPOS[nombre];
+        if (!tipo) continue;
+        const entrega = Number(__TURBOPACK__imported__module__13172__["scValToNative"](evento.topic[1] ?? evento.topic[0]) ?? 0);
+        const datos = __TURBOPACK__imported__module__13172__["scValToNative"](evento.value) ?? {};
+        const bruto = datos.price ?? datos.amount ?? 0;
+        const quien = String(datos.owner ?? datos.payer ?? datos.collaborator ?? "");
+        filas.push({
+            tipo,
+            entrega,
+            monto: usdc(bruto),
+            quien: corta(quien),
+            hash: evento.txHash,
+            cuando: Number(evento.ledgerClosedAt ? Date.parse(evento.ledgerClosedAt) / 1000 : 0)
+        });
+    }
+    return filas.reverse().slice(0, limite);
+}
 async function readDelivery(id = 1) {
     const server = new __TURBOPACK__imported__module__13172__["rpc"].Server(RPC_URL);
     const contract = new __TURBOPACK__imported__module__13172__["Contract"](CONTRACT_ID);
@@ -1457,6 +1503,9 @@ __turbopack_context__.s([
     "_",
     0,
     EXPLORER_CONTRACT,
+    "m",
+    0,
+    readActividad,
     "z",
     0,
     CONTRACT_ID

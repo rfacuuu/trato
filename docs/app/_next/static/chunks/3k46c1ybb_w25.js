@@ -276,41 +276,26 @@ function Saldo({ hero = false }) {
 ;
 var __TURBOPACK__imported__module__43476__3 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__71645__;
+var __TURBOPACK__imported__module__15284__ = __turbopack_context__.i(15284);
 "use client";
 ;
 ;
-const TRABAJOS = [
-    {
-        nombre: "Logo y símbolo",
-        proyecto: "Identidad Coyuyo",
-        estado: "Cobrada",
-        monto: 480
-    },
-    {
-        nombre: "Manual de marca",
-        proyecto: "Identidad Coyuyo",
-        estado: "En escrow",
-        monto: 480
-    },
-    {
-        nombre: "Landing",
-        proyecto: "Identidad Coyuyo",
-        estado: "Sin empezar",
-        monto: 240
-    },
-    {
-        nombre: "Marca Cardones",
-        proyecto: "Marca Cardones",
-        estado: "Cerrado el 4 dic",
-        monto: 800
-    }
-];
-const fmt1 = (n)=>"$" + n.toLocaleString("es-AR", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    });
+;
+const ETIQUETA = {
+    creada: "Entrega creada",
+    pagada: "El cliente pagó",
+    cobrada: "Cobró un colaborador",
+    cerrada: "Entrega cerrada",
+    devuelta: "Devuelta al cliente"
+};
+const EXPLORER_TX = "https://stellar.expert/explorer/testnet/tx/";
 function Historial() {
+    const [filas, setFilas] = (0, __TURBOPACK__imported__module__71645__1["useState"])(null);
     const [verTodo, setVerTodo] = (0, __TURBOPACK__imported__module__71645__1["useState"])(false);
+    (0, __TURBOPACK__imported__module__71645__1["useEffect"])(()=>{
+        (0, __TURBOPACK__imported__module__15284__["m"])(20).then(setFilas).catch(()=>setFilas([]));
+    }, []);
+    const visibles = (filas ?? []).slice(0, 3);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])(__TURBOPACK__imported__module__43476__3["Fragment"], {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("section", {
@@ -337,30 +322,75 @@ function Historial() {
                             })
                         ]
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
+                    filas === null ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
                         className: "hist-card",
-                        children: TRABAJOS.map((t)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
+                            className: "hist-row",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
+                                className: "hist-main",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                    className: "hist-sub",
+                                    children: "Leyendo la cadena…"
+                                })
+                            })
+                        })
+                    }) : filas.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
+                        className: "hist-card",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
+                            className: "hist-row",
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
+                                className: "hist-main",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                        className: "hist-nm",
+                                        children: "Todavía no hay movimientos"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                        className: "hist-sub",
+                                        children: "Cuando el contrato registre algo, aparece acá."
+                                    })
+                                ]
+                            })
+                        })
+                    }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
+                        className: "hist-card",
+                        children: visibles.map((fila)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("a", {
                                 className: "hist-row",
+                                href: EXPLORER_TX + fila.hash,
+                                target: "_blank",
+                                rel: "noopener",
+                                style: {
+                                    textDecoration: "none",
+                                    color: "inherit"
+                                },
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
                                         className: "hist-main",
                                         children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("span", {
                                                 className: "hist-nm",
-                                                children: t.nombre
+                                                children: [
+                                                    ETIQUETA[fila.tipo],
+                                                    " · #",
+                                                    fila.entrega
+                                                ]
                                             }),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("span", {
                                                 className: "hist-sub",
-                                                children: t.proyecto === t.nombre ? t.estado : `${t.proyecto} · ${t.estado}`
+                                                children: [
+                                                    fila.quien ? fila.quien + " · " : "",
+                                                    fila.hash.slice(0, 8),
+                                                    "…"
+                                                ]
                                             })
                                         ]
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
                                         className: "hist-amt",
-                                        children: fmt1(t.monto)
+                                        children: fila.monto !== "0,00" ? "$" + fila.monto : ""
                                     })
                                 ]
-                            }, t.nombre))
+                            }, fila.hash))
                     })
                 ]
             }),
@@ -387,40 +417,65 @@ function Historial() {
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("span", {
                                     className: "hist-sub",
                                     children: [
-                                        TRABAJOS.length,
-                                        " trabajos"
+                                        (filas ?? []).length,
+                                        " movimientos en cadena"
                                     ]
                                 })
                             ]
                         }),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
                             className: "hist-card",
-                            children: TRABAJOS.map((t)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
+                            children: (filas ?? []).map((fila)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("a", {
                                     className: "hist-row",
+                                    href: EXPLORER_TX + fila.hash,
+                                    target: "_blank",
+                                    rel: "noopener",
+                                    style: {
+                                        textDecoration: "none",
+                                        color: "inherit"
+                                    },
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
                                             className: "hist-main",
                                             children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("span", {
                                                     className: "hist-nm",
-                                                    children: t.nombre
+                                                    children: [
+                                                        ETIQUETA[fila.tipo],
+                                                        " · #",
+                                                        fila.entrega
+                                                    ]
                                                 }),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("span", {
                                                     className: "hist-sub",
                                                     children: [
-                                                        t.proyecto,
-                                                        " · ",
-                                                        t.estado
+                                                        fila.quien ? fila.quien + " · " : "",
+                                                        fila.hash.slice(0, 8),
+                                                        "…"
                                                     ]
                                                 })
                                             ]
                                         }),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
                                             className: "hist-amt",
-                                            children: fmt1(t.monto)
+                                            children: fila.monto !== "0,00" ? "$" + fila.monto : ""
                                         })
                                     ]
-                                }, t.nombre + t.proyecto))
+                                }, fila.hash))
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("a", {
+                            className: "link",
+                            href: __TURBOPACK__imported__module__15284__["_"],
+                            target: "_blank",
+                            rel: "noopener",
+                            style: {
+                                padding: "10px 0",
+                                color: "var(--accent)",
+                                fontSize: 13,
+                                fontWeight: 600,
+                                textDecoration: "none"
+                            },
+                            children: "Ver el contrato en el explorer"
                         })
                     ]
                 })
@@ -575,7 +630,7 @@ var __TURBOPACK__imported__module__80246__ = __turbopack_context__.i(80246);
  */ var __TURBOPACK__imported__module__67876__ = __turbopack_context__.i(67876);
 var __TURBOPACK__imported__module__22948__ = __turbopack_context__.i(22948);
 var __TURBOPACK__imported__module__80246__1 = __TURBOPACK__imported__module__80246__;
-var __TURBOPACK__imported__module__15284__ = __turbopack_context__.i(15284);
+var __TURBOPACK__imported__module__15284__1 = __TURBOPACK__imported__module__15284__;
 "use client";
 ;
 ;
@@ -586,7 +641,7 @@ async function systemPrompt() {
     let delivery = null;
     let deliveryError = null;
     try {
-        delivery = await (0, __TURBOPACK__imported__module__15284__["L"])(1);
+        delivery = await (0, __TURBOPACK__imported__module__15284__1["L"])(1);
     } catch (error) {
         deliveryError = error instanceof Error ? error.message : String(error);
     }
@@ -602,7 +657,7 @@ async function systemPrompt() {
         JSON.stringify({
             today: new Date().toISOString().slice(0, 10),
             network: "Stellar testnet",
-            contract_id: __TURBOPACK__imported__module__15284__["z"],
+            contract_id: __TURBOPACK__imported__module__15284__1["z"],
             delivery,
             delivery_error: deliveryError
         }, null, 2)
@@ -1028,7 +1083,7 @@ var __TURBOPACK__imported__module__43974__ = __turbopack_context__.i(43974);
 var __TURBOPACK__imported__module__80246__3 = __TURBOPACK__imported__module__80246__;
 // MERGED MODULE: [project]/src/lib/compose.ts [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__15284__1 = __TURBOPACK__imported__module__15284__;
+var __TURBOPACK__imported__module__15284__2 = __TURBOPACK__imported__module__15284__;
 "use client";
 ;
 function short(address) {
@@ -1063,10 +1118,10 @@ function draftProgram(input) {
         `money = Money("Precio", "${usd(price)} USDC", "${shares.length} personas en el reparto")`,
         `split = Split("Reparto", [${shares.map((_, index)=>`s${index + 1}`).join(", ")}])`,
         ...rows,
-        `call = Call("create_delivery", "${__TURBOPACK__imported__module__15284__1["z"]}", ["price: ${stroops}", "splits: ${bps}"])`,
+        `call = Call("create_delivery", "${__TURBOPACK__imported__module__15284__2["z"]}", ["price: ${stroops}", "splits: ${bps}"])`,
         `acts = Actions([b1, b2])`,
         `b1 = Button("Ajustar el reparto", @ToAssistant("Quiero cambiar el reparto de este trato"), "secondary")`,
-        `b2 = Button("Abrir el contrato", @OpenUrl("${__TURBOPACK__imported__module__15284__1["_"]}"), "ghost")`
+        `b2 = Button("Abrir el contrato", @OpenUrl("${__TURBOPACK__imported__module__15284__2["_"]}"), "ghost")`
     ].join("\n");
 }
 function claimProgram(delivery, wallet) {
@@ -1087,7 +1142,7 @@ function claimProgram(delivery, wallet) {
         lines.push(`note = Note("Esta wallet no está en el reparto de la entrega #${delivery.id}.", "warn")`);
     }
     lines.push(`acts = Actions([b1])`);
-    lines.push(`b1 = Button("Abrir el contrato", @OpenUrl("${__TURBOPACK__imported__module__15284__1["_"]}"), "ghost")`);
+    lines.push(`b1 = Button("Abrir el contrato", @OpenUrl("${__TURBOPACK__imported__module__15284__2["_"]}"), "ghost")`);
     return lines.join("\n");
 }
 "use client";
@@ -1289,7 +1344,7 @@ var __TURBOPACK__imported__module__43476__9 = __TURBOPACK__imported__module__434
  */ var __TURBOPACK__imported__module__70793__ = __turbopack_context__.i(70793);
 var __TURBOPACK__imported__module__71645__7 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__43974__1 = __TURBOPACK__imported__module__43974__;
-var __TURBOPACK__imported__module__15284__2 = __TURBOPACK__imported__module__15284__;
+var __TURBOPACK__imported__module__15284__3 = __TURBOPACK__imported__module__15284__;
 "use client";
 ;
 ;
@@ -1306,8 +1361,8 @@ function ChainStrip() {
     const [delivery, setDelivery] = (0, __TURBOPACK__imported__module__71645__7["useState"])(null);
     const [moneda, setMoneda] = (0, __TURBOPACK__imported__module__71645__7["useState"])("USDC");
     (0, __TURBOPACK__imported__module__71645__7["useEffect"])(()=>{
-        (0, __TURBOPACK__imported__module__15284__2["L"])(1).then(setDelivery).catch(()=>setDelivery(null));
-        (0, __TURBOPACK__imported__module__15284__2["$"])().then((info)=>{
+        (0, __TURBOPACK__imported__module__15284__3["L"])(1).then(setDelivery).catch(()=>setDelivery(null));
+        (0, __TURBOPACK__imported__module__15284__3["$"])().then((info)=>{
             if (info.symbol) setMoneda(info.symbol);
         }).catch(()=>{
         /* si la cadena no responde queda la del despliegue */ });
@@ -1317,7 +1372,7 @@ function ChainStrip() {
     const estado = ESTADO[delivery.status] ?? delivery.status;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__9["jsxs"])("a", {
         className: "chain",
-        href: __TURBOPACK__imported__module__15284__2["_"],
+        href: __TURBOPACK__imported__module__15284__3["_"],
         target: "_blank",
         rel: "noopener",
         title: "Abre el contrato en el explorer de Stellar",
@@ -1363,7 +1418,7 @@ function ChainStrip() {
 }
 var __TURBOPACK__imported__module__43974__2 = __TURBOPACK__imported__module__43974__;
 var __TURBOPACK__imported__module__80246__4 = __TURBOPACK__imported__module__80246__;
-var __TURBOPACK__imported__module__15284__3 = __TURBOPACK__imported__module__15284__;
+var __TURBOPACK__imported__module__15284__4 = __TURBOPACK__imported__module__15284__;
 "use client";
 ;
 ;
@@ -1380,7 +1435,7 @@ function Recibir({ onFollow }) {
     const drawer = useDrawer();
     const ready = wallet.trim().length >= 6 && !drawer.streaming;
     (0, __TURBOPACK__imported__module__71645__6["useEffect"])(()=>{
-        (0, __TURBOPACK__imported__module__15284__3["L"])(1).then(setDelivery).catch(()=>setDelivery(null));
+        (0, __TURBOPACK__imported__module__15284__4["L"])(1).then(setDelivery).catch(()=>setDelivery(null));
     }, []);
     function read() {
         if (!(0, __TURBOPACK__imported__module__80246__4["d"])() && !(0, __TURBOPACK__imported__module__80246__4["x"])() && delivery) {
