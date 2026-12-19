@@ -49,7 +49,9 @@
   color: #fff;
   background:
     radial-gradient(120% 90% at 50% -20%, #8f7ce4 0%, #6b55c9 45%, #5340a8 100%);
-  box-shadow: 0 1px 2px rgba(16,17,20,.06), 0 18px 44px rgba(99,78,193,.28);
+  /* La tarjeta del monto cae sobre el gradiente de la página, que también es violeta:
+     el filo claro y la sombra más honda la separan para que no se lea como un manchón. */
+  box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 1px 2px rgba(16,17,20,.06), 0 22px 50px rgba(41,25,92,.32);
 }
 .proy .hero-top { display: flex; align-items: center; gap: 8px; }
 .proy .chip-glass {
