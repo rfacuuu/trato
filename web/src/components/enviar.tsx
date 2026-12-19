@@ -2,39 +2,82 @@
 
 /** Enviar: the admin side. Price, who gets paid and how much, and the deal the model draws. */
 
-import { ArrowUp, Close, Plus } from "@wonder-design/icons-react";
+import { ArrowUp, Close, Copy, Plus } from "@wonder-design/icons-react";
 import { useState } from "react";
+
+import { aprobarInvitacion, crearInvitacion, linkWhatsapp, type Invitacion } from "@/lib/invites";
 
 import { SheetView, useDrawer } from "@/components/sheet-view";
 import { UsdcMark } from "@/components/marks";
 import { hasProxy, storedKey } from "@/lib/demo";
 import { draftProgram } from "@/lib/compose";
 
-type Part = { wallet: string; pct: string };
+type Part = { nombre: string; pct: string; inv?: Invitacion; creando?: boolean; error?: string };
 
 export default function Enviar({ onFollow }: { onFollow: (question: string) => void }) {
   const [work, setWork] = useState("");
   const [price, setPrice] = useState("");
   const [parts, setParts] = useState<Part[]>([
-    { wallet: "", pct: "60" },
-    { wallet: "", pct: "40" },
+    { nombre: "", pct: "60" },
+    { nombre: "", pct: "40" },
   ]);
+  const [aviso, setAviso] = useState<string | null>(null);
   const drawer = useDrawer();
 
   const total = parts.reduce((sum, part) => sum + (Number(part.pct) || 0), 0);
-  const ready = work.trim().length > 0 && Number(price) > 0 && parts.length > 0 && total === 100 && !drawer.streaming;
+  const aprobadas = parts.filter((part) => part.inv?.estado === "aprobada").length;
+  const faltan = parts.length - aprobadas;
+  const ready =
+    work.trim().length > 0 &&
+    Number(price) > 0 &&
+    parts.length > 0 &&
+    total === 100 &&
+    faltan === 0 &&
+    !drawer.streaming;
 
   function update(index: number, patch: Partial<Part>) {
     setParts((current) => current.map((part, at) => (at === index ? { ...part, ...patch } : part)));
   }
 
+  async function invitar(index: number) {
+    const part = parts[index];
+    if (!part.nombre.trim()) {
+      update(index, { error: "Ponele un nombre primero" });
+      return;
+    }
+    update(index, { creando: true, error: undefined });
+    try {
+      const inv = await crearInvitacion({
+        trabajo: work.trim() || "un trato",
+        precio: price || "0",
+        moneda: "USDC",
+        creador: "Facundo",
+        persona: { nombre: part.nombre.trim(), pct: Number(part.pct) || 0 },
+      });
+      update(index, { inv, creando: false });
+    } catch (problema) {
+      update(index, { creando: false, error: problema instanceof Error ? problema.message : "No pude crear la invitación" });
+    }
+  }
+
+  async function aprobar(index: number) {
+    const inv = parts[index].inv;
+    if (!inv) return;
+    try {
+      const actualizada = await aprobarInvitacion(inv.id, true);
+      update(index, { inv: { ...inv, ...actualizada } });
+    } catch (problema) {
+      update(index, { error: problema instanceof Error ? problema.message : "No pude aprobarla" });
+    }
+  }
+
   function build() {
     if (!hasProxy() && !storedKey()) {
-      void drawer.show(draftProgram({ work, price, parts }));
+      void drawer.show(draftProgram({ work, price, parts: parts.map((p) => ({ wallet: p.inv?.direccion ?? "", pct: p.pct })) }));
       return;
     }
     const split = parts
-      .map((part, index) => `${part.wallet.trim() || `Colaborador ${index + 1}`} ${part.pct}%`)
+      .map((part, index) => `${part.nombre.trim() || `Colaborador ${index + 1}`} ${part.pct}% (${part.inv?.direccion ?? "sin dirección"})`)
       .join(", ");
     void drawer.run(
       `Armá el trato: ${work.trim()} por ${price} USDC. Reparto: ${split}. Todavía no está en cadena.`,
@@ -70,34 +113,76 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
       <div className="field">
         <span>Reparto</span>
         {parts.map((part, index) => (
-          <div className="part" key={index}>
-            <input
-              className="mono"
-              value={part.wallet}
-              onChange={(event) => update(index, { wallet: event.target.value })}
-              placeholder="Dirección de Stellar"
-              spellCheck={false}
-            />
-            <input
-              className="pct"
-              inputMode="numeric"
-              value={part.pct}
-              onChange={(event) => update(index, { pct: event.target.value.replace(/[^0-9]/g, "").slice(0, 3) })}
-            />
-            <span className="pct-sign">%</span>
-            {parts.length > 1 ? (
-              <button
-                className="icon-btn"
-                onClick={() => setParts((current) => current.filter((_, at) => at !== index))}
-                aria-label="Sacar"
-              >
-                <Close size={16} />
-              </button>
+          <div className="part-row" key={index}>
+            <div className="part">
+              <input
+                value={part.nombre}
+                onChange={(event) => update(index, { nombre: event.target.value })}
+                placeholder="Nombre"
+                spellCheck={false}
+              />
+              <input
+                className="pct"
+                inputMode="numeric"
+                value={part.pct}
+                onChange={(event) => update(index, { pct: event.target.value.replace(/[^0-9]/g, "").slice(0, 3) })}
+              />
+              <span className="pct-sign">%</span>
+              {parts.length > 1 ? (
+                <button
+                  className="icon-btn"
+                  onClick={() => setParts((current) => current.filter((_, at) => at !== index))}
+                  aria-label="Sacar"
+                >
+                  <Close size={16} />
+                </button>
+              ) : null}
+            </div>
+
+            <div className="part-estado">
+              {!part.inv ? (
+                <button className="link-btn" disabled={part.creando} onClick={() => void invitar(index)}>
+                  {part.creando ? "Creando el link…" : "Invitar"}
+                </button>
+              ) : part.inv.estado === "aprobada" ? (
+                <span className="chip-estado ok">Aprobada · {part.inv.direccion?.slice(0, 5)}…{part.inv.direccion?.slice(-4)}</span>
+              ) : part.inv.estado === "cargada" ? (
+                <>
+                  <span className="chip-estado listo">Cargó su dirección</span>
+                  <button className="link-btn" onClick={() => void aprobar(index)}>Aprobar</button>
+                </>
+              ) : (
+                <span className="chip-estado falta">Falta que cargue la dirección</span>
+              )}
+            </div>
+
+            {part.inv && part.inv.estado !== "aprobada" ? (
+              <div className="part-link">
+                <button
+                  className="link-btn"
+                  onClick={() => {
+                    void navigator.clipboard.writeText(part.inv?.url ?? "");
+                    setAviso("Link copiado");
+                    window.setTimeout(() => setAviso(null), 1600);
+                  }}
+                >
+                  <Copy size={14} /> Copiar link
+                </button>
+                <a
+                  className="link-btn"
+                  href={linkWhatsapp(part.inv.url ?? "", part.nombre, work.trim() || "un trato", Number(part.pct) || 0)}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Mandar por WhatsApp
+                </a>
+              </div>
             ) : null}
+            {part.error ? <p className="login-error">{part.error}</p> : null}
           </div>
         ))}
         <div className="parts-foot">
-          <button className="link-btn" onClick={() => setParts((current) => [...current, { wallet: "", pct: "" }])}>
+          <button className="link-btn" onClick={() => setParts((current) => [...current, { nombre: "", pct: "" }])}>
             <Plus size={16} />
             Sumar
           </button>
@@ -107,8 +192,9 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
 
       <button className="primary-btn" disabled={!ready} onClick={build}>
         <ArrowUp size={18} />
-        Armar el trato
+        {faltan > 0 ? `Faltan ${faltan} ${faltan === 1 ? "dirección" : "direcciones"}` : "Armar el trato"}
       </button>
+      {aviso ? <div className="toast">{aviso}</div> : null}
 
       {drawer.content || drawer.streaming || drawer.error ? (
         <SheetView content={drawer.content} streaming={drawer.streaming} error={drawer.error} onFollow={onFollow} />

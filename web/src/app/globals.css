@@ -685,6 +685,28 @@ a.tab.on { color: var(--accent); }
 .switch.on { background: var(--accent); }
 .switch.on i { transform: translateX(18px); }
 
+
+/* ---------- reparto con invitaciones ---------- */
+.part-row { display: flex; flex-direction: column; gap: 4px; }
+.part-estado { display: flex; align-items: center; gap: 8px; padding-left: 2px; }
+.part-link { display: flex; gap: 14px; padding: 2px 0 4px 2px; }
+.part-link .link-btn { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; }
+.chip-estado { font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 3px 9px; }
+.chip-estado.ok { background: #e6f7ec; color: #12703a; }
+.chip-estado.listo { background: var(--accent-soft); color: var(--accent); }
+.chip-estado.falta { background: #f6f6f8; color: var(--muted); }
+
+/* ---------- página de la invitación ---------- */
+.invite-page { padding: 24px 10px 40px; min-height: 100vh; }
+.invite-panel { gap: 14px; }
+.invite-card { display: flex; flex-direction: column; gap: 2px; background: var(--card); border-radius: 22px; padding: 18px; box-shadow: 0 1px 2px rgba(16,17,20,.04), 0 14px 40px rgba(16,17,20,.06); }
+.invite-k { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.invite-pct { font-size: 40px; font-weight: 700; letter-spacing: -.04em; color: var(--accent); line-height: 1.1; }
+.invite-amt { font-size: 15px; font-weight: 600; }
+.invite-nombre { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.invite-ok { background: #e6f7ec; color: #12703a; border-radius: 16px; padding: 14px; font-size: 14px; }
+.invite-pie { font-size: 12px; color: var(--muted); margin: 2px 2px 0; }
+
 /* ---------- account sheet ---------- */
 
 /* Panel de cuenta: hoja que sube desde el borde de abajo, con el fondo oscurecido.

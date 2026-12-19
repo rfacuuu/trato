@@ -184,6 +184,125 @@ async function cambiarJurado(request, env, origin, allowed) {
   });
 }
 
+/**
+ * Invitaciones al reparto: el que arma el trato no pega direcciones a mano. Carga nombre y
+ * porcentaje, y cada persona recibe un link con un id imposible de adivinar, donde pone su
+ * dirección de Stellar. Solo puede tocar su dirección y solo mientras el dueño no la aprobó.
+ */
+const INVITE_PREFIX = "inv:";
+const APP_URL = "https://rfacuuu.github.io/trato/app";
+
+function idDeInvitacion() {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return base64Url(bytes);
+}
+
+function direccionValida(direccion) {
+  return /^G[A-Z2-7]{55}$/.test(String(direccion ?? "").trim());
+}
+
+async function guardarInvitacion(env, datos) {
+  await env.DEMO.put(INVITE_PREFIX + datos.id, JSON.stringify(datos));
+  return datos;
+}
+
+async function crearInvitacion(request, env, origin, allowed) {
+  const sesion = await cuentaDeLaSesion(request, env);
+  if (!sesion) return fail(401, "hace falta entrar", origin, allowed);
+  if (!env.DEMO) return fail(503, "falta el almacenamiento", origin, allowed);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "body is not JSON", origin, allowed);
+  }
+  const persona = body.persona ?? {};
+  const datos = {
+    id: idDeInvitacion(),
+    trabajo: String(body.trabajo ?? "").slice(0, 120),
+    precio: String(body.precio ?? "").slice(0, 20),
+    moneda: String(body.moneda ?? "USDC").slice(0, 8),
+    creador: String(body.creador ?? "").slice(0, 60),
+    persona: { nombre: String(persona.nombre ?? "").slice(0, 60), pct: Number(persona.pct) || 0 },
+    direccion: null,
+    estado: "pendiente",
+    creada: Date.now(),
+  };
+  if (!datos.trabajo || !datos.persona.nombre) return fail(400, "falta el trabajo o el nombre", origin, allowed);
+  await guardarInvitacion(env, datos);
+  return jsonDe({ ...datos, url: `${APP_URL}/invitacion/?id=${datos.id}` }, origin, allowed);
+}
+
+async function leerInvitacion(request, env, origin, allowed) {
+  if (!env.DEMO) return fail(503, "falta el almacenamiento", origin, allowed);
+  const id = new URL(request.url).searchParams.get("id") ?? "";
+  const crudo = id ? await env.DEMO.get(INVITE_PREFIX + id) : null;
+  if (!crudo) return fail(404, "esa invitación no existe", origin, allowed);
+  return jsonDe(JSON.parse(crudo), origin, allowed);
+}
+
+async function cargarDireccion(request, env, origin, allowed) {
+  if (!env.DEMO) return fail(503, "falta el almacenamiento", origin, allowed);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "body is not JSON", origin, allowed);
+  }
+  const id = String(body.id ?? "");
+  const crudo = id ? await env.DEMO.get(INVITE_PREFIX + id) : null;
+  if (!crudo) return fail(404, "esa invitación no existe", origin, allowed);
+  const datos = JSON.parse(crudo);
+  if (datos.estado === "aprobada") return fail(409, "esa dirección ya está aprobada", origin, allowed);
+  const direccion = String(body.direccion ?? "").trim().toUpperCase();
+  if (!direccionValida(direccion)) return fail(400, "esa no es una dirección de Stellar", origin, allowed);
+  datos.direccion = direccion;
+  datos.estado = "cargada";
+  await guardarInvitacion(env, datos);
+  return jsonDe(datos, origin, allowed);
+}
+
+async function aprobarInvitacion(request, env, origin, allowed) {
+  const sesion = await cuentaDeLaSesion(request, env);
+  if (!sesion) return fail(401, "hace falta entrar", origin, allowed);
+  if (!env.DEMO) return fail(503, "falta el almacenamiento", origin, allowed);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "body is not JSON", origin, allowed);
+  }
+  const id = String(body.id ?? "");
+  const crudo = id ? await env.DEMO.get(INVITE_PREFIX + id) : null;
+  if (!crudo) return fail(404, "esa invitación no existe", origin, allowed);
+  const datos = JSON.parse(crudo);
+  if (!datos.direccion) return fail(400, "todavía no cargó su dirección", origin, allowed);
+  datos.estado = body.aprobada === false ? "cargada" : "aprobada";
+  await guardarInvitacion(env, datos);
+  return jsonDe(datos, origin, allowed);
+}
+
+async function estadoInvitaciones(request, env, origin, allowed) {
+  const sesion = await cuentaDeLaSesion(request, env);
+  if (!sesion) return fail(401, "hace falta entrar", origin, allowed);
+  if (!env.DEMO) return fail(503, "falta el almacenamiento", origin, allowed);
+  const ids = (new URL(request.url).searchParams.get("ids") ?? "").split(",").filter(Boolean).slice(0, 20);
+  const salida = [];
+  for (const id of ids) {
+    const crudo = await env.DEMO.get(INVITE_PREFIX + id);
+    if (crudo) salida.push(JSON.parse(crudo));
+  }
+  return jsonDe({ invitaciones: salida }, origin, allowed);
+}
+
+function jsonDe(datos, origin, allowed) {
+  return new Response(JSON.stringify(datos), {
+    status: 200,
+    headers: { ...cors(origin, allowed), "Content-Type": "application/json", "Cache-Control": "no-store" },
+  });
+}
+
 async function entrar(request, env, origin, allowed) {
   const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
   if (limited(ip)) return fail(429, "too many attempts, wait a minute", origin, allowed);
@@ -543,11 +662,18 @@ export default {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors(origin, allowed) });
     }
-    const rutaAdmin = new URL(request.url).pathname === "/admin/jurado";
-    if (request.method !== "POST" && !(rutaAdmin && request.method === "GET")) {
+    const rutaGet = ["/admin/jurado", "/invite", "/invites"].includes(new URL(request.url).pathname);
+    if (request.method !== "POST" && !(rutaGet && request.method === "GET")) {
       return fail(405, "only POST", origin, allowed);
     }
     if (ruta === "/login") return entrar(request, env, origin, allowed);
+    if (ruta === "/invite") {
+      if (request.method === "GET") return leerInvitacion(request, env, origin, allowed);
+      return crearInvitacion(request, env, origin, allowed);
+    }
+    if (ruta === "/invite/address") return cargarDireccion(request, env, origin, allowed);
+    if (ruta === "/invite/approve") return aprobarInvitacion(request, env, origin, allowed);
+    if (ruta === "/invites") return estadoInvitaciones(request, env, origin, allowed);
     if (ruta === "/admin/jurado") {
       return request.method === "GET" ? estadoJurado(request, env, origin, allowed) : cambiarJurado(request, env, origin, allowed);
     }
