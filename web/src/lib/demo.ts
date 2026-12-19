@@ -19,7 +19,9 @@ export const SCREENS = screens as Screen[];
 const KEY_STORAGE = "trato.openui.key";
 const GATEWAY = process.env.NEXT_PUBLIC_GATEWAY ?? "https://api.thesys.dev/v1";
 const PROXY = process.env.NEXT_PUBLIC_GATEWAY_PROXY ?? "";
-export const MODEL = process.env.NEXT_PUBLIC_MODEL ?? "google/gemini-4-hydrogen-free";
+// El flash arranca a escribir en ~1 s y el hydrogen tarda ~4,5 s en el primer token: en el chat
+// la diferencia se siente. Los dos están en la allowlist del worker.
+export const MODEL = process.env.NEXT_PUBLIC_MODEL ?? "google/gemini-3.6-flash-free";
 
 /** True when the key lives in a proxy, so nobody has to paste one. */
 export function hasProxy(): boolean {

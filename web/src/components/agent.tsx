@@ -92,9 +92,22 @@ export default function AgentView({
     [flash, send],
   );
 
+  // El chat se queda pegado abajo mientras la pantalla se va dibujando: el alto cambia con cada
+  // delta y con cada tarjeta que entra, así que se sigue el crecimiento en vez de scrollear una vez.
+  const transcriptRef = useRef<HTMLDivElement | null>(null);
+  const hayTurnos = turns.length > 0;
   useEffect(() => {
     endRef.current?.scrollIntoView({ block: "end" });
   }, [turns]);
+  useEffect(() => {
+    const el = transcriptRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      endRef.current?.scrollIntoView({ block: "end" });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [hayTurnos]);
 
   const sendRef = useRef(send);
   sendRef.current = send;
@@ -141,7 +154,7 @@ export default function AgentView({
           ))}
         </div>
       ) : (
-        <div className="transcript">
+        <div className="transcript" ref={transcriptRef}>
           {turns.map((turn) =>
             turn.role === "user" ? (
               <div className="turn-user" key={turn.id}>

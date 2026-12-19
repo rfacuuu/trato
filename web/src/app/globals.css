@@ -361,7 +361,9 @@ body {
 
 /* ---------- agent ---------- */
 
-.agent { display: flex; flex-direction: column; gap: 12px; }
+/* El agente ocupa el alto que queda entre el header y la barra, así los mensajes se apoyan
+   abajo y la conversación crece hacia arriba. */
+.agent { flex: 1; display: flex; flex-direction: column; gap: 12px; }
 
 .starters { display: flex; flex-direction: column; gap: 8px; }
 .starter {
@@ -381,8 +383,12 @@ body {
 }
 .starter:active { transform: scale(0.99); }
 
-.transcript { display: flex; flex-direction: column; gap: 10px; }
-.end-spacer { height: 150px; }
+/* El chat nace desde abajo: con el margen automático el transcript se apoya arriba del
+   composer cuando hay poco contenido y scrollea normal cuando la conversación crece. */
+.transcript { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+/* Deja el último mensaje arriba del composer (que flota sobre la barra): 74 px de composer +
+   74 de la barra, más un poco de aire. */
+.end-spacer { height: 162px; }
 
 .turn-user { display: flex; justify-content: flex-end; padding: 6px 4px 0; }
 .turn-user .bubble {
