@@ -82,7 +82,7 @@ export default function Account({ onClose }: { onClose: () => void }) {
   }
 
   const saldoTexto =
-    estado === "error" ? "sin datos" : monto === null ? "—" : monto.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    estado === "error" ? "sin datos" : monto === null ? "—" : `$${monto.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   if (!montado) return null;
 

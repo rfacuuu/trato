@@ -59,7 +59,7 @@ export default function ProyectosStrip() {
         <span className={`chip${d.claimed_pct > 0 ? " ok" : ""}`}>{d.claimed_pct}%</span>
       </div>
       <div className="mini-nm">{d.metadata_text || `Entrega #${d.id}`}</div>
-      <div className="mini-amt">{d.paid_out_usdc} <span>de {d.price_usdc}</span></div>
+      <div className="mini-amt">${d.paid_out_usdc} <span>de ${d.price_usdc}</span></div>
       <div className="bar"><i style={{ width: `${d.claimed_pct}%` }} /></div>
     </Link>)}</div> : <p className="screen-sub">{current?.unavailable ? "No pude consultar tus entregas en testnet." : current ? "Todavía no creaste entregas." : account ? "Leyendo tus entregas en Stellar testnet…" : "Entrá para consultar tus entregas."}</p>}
   </div>;

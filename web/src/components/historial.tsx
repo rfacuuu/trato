@@ -83,7 +83,7 @@ export default function Historial() {
                     {fila.hash.slice(0, 8)}…
                   </span>
                 </div>
-                <span className="hist-amt">{fila.monto !== "0,00" ? fila.monto : ""}</span>
+                <span className="hist-amt">{fila.monto !== "0,00" ? `$${fila.monto}` : ""}</span>
               </a>
             ))}
           </div>
@@ -117,7 +117,7 @@ export default function Historial() {
                       {fila.hash.slice(0, 8)}…
                     </span>
                   </div>
-                  <span className="hist-amt">{fila.monto !== "0,00" ? fila.monto : ""}</span>
+                  <span className="hist-amt">{fila.monto !== "0,00" ? `$${fila.monto}` : ""}</span>
                 </a>
               ))}
             </div>

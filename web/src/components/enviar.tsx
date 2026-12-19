@@ -249,7 +249,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
             <div className="rep-asig">asignado</div>
             <div className="rep-t2">
               {Number(price) > 0
-                ? `${showAmount(Number(price))} · ${parts.length} pers.`
+                ? `$${showAmount(Number(price))} · ${parts.length} pers.`
                 : `entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`}
             </div>
           </div>
@@ -294,7 +294,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
                   </div>
                   <div className="rep-rol">
                     {index === 0 ? "Admin" : "Colaborador"} ·{" "}
-                    {showAmount(((Number(price) || 0) * (Number(part.pct) || 0)) / 100)}
+                    ${showAmount(((Number(price) || 0) * (Number(part.pct) || 0)) / 100)}
                   </div>
                 </div>
                 <label className="rep-campo">

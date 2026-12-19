@@ -29,7 +29,7 @@ export default function Saldo({ hero = false }: { hero?: boolean }) {
       <div className="saldo-top">
         <span className="saldo-label">Saldo en la cuenta</span>
         <span className="saldo-total">
-          {valor}
+          ${valor}
         </span>
       </div>
       <div className="saldo-legend">

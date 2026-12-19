@@ -41,7 +41,7 @@ export default function Recibir() {
     {error && <p className="login-error" role="alert">{error}</p>}
     {result && <section className="field" aria-live="polite">
       <strong>{result.view.metadata_text || `Entrega #${result.view.id}`}</strong>
-      {mine ? <><span>{mine.pct}% · {mine.amount_usdc}</span><span>{result.claimed ? "Tu parte ya fue cobrada." : result.view.status === "Paid" ? "El depósito está confirmado." : result.view.status === "Refunded" ? "El depósito fue devuelto." : "Todavía no hay depósito."}</span></> : <span>Esa cuenta no está en el reparto.</span>}
+      {mine ? <><span>{mine.pct}% · ${mine.amount_usdc}</span><span>{result.claimed ? "Tu parte ya fue cobrada." : result.view.status === "Paid" ? "El depósito está confirmado." : result.view.status === "Refunded" ? "El depósito fue devuelto." : "Todavía no hay depósito."}</span></> : <span>Esa cuenta no está en el reparto.</span>}
       <Link className="link" href={`/proyectos/?entrega=${result.view.id}`}>{mine && !result.claimed && result.view.status === "Paid" && cuenta?.direccion === result.address ? "Ir a cobrar" : "Abrir entrega"}</Link>
     </section>}
   </div>;

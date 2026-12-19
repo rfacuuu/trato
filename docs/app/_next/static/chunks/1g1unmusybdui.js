@@ -582,14 +582,17 @@ function ProjectCard({ d, ars, onClick }) {
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
                 className: "fig",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
                         className: "big",
-                        children: d.paid_out_usdc
+                        children: [
+                            "$",
+                            d.paid_out_usdc
+                        ]
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
                         className: "of",
                         children: [
-                            "de ",
+                            "de $",
                             d.price_usdc
                         ]
                     })
@@ -710,9 +713,12 @@ function ReputacionCard({ address, ars }) {
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
                         className: "fig",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
                                 className: "big",
-                                children: rep.cobrado_usdc
+                                children: [
+                                    "$",
+                                    rep.cobrado_usdc
+                                ]
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                                 className: "of",
@@ -1407,9 +1413,12 @@ function ProjectWorkspace({ account }) {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
                                         className: "fig",
                                         "data-tour": "precio",
-                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("strong", {
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("strong", {
                                             className: "big",
-                                            children: detail.price_usdc
+                                            children: [
+                                                "$",
+                                                detail.price_usdc
+                                            ]
                                         })
                                     }),
                                     dolar ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
@@ -1424,7 +1433,7 @@ function ProjectWorkspace({ account }) {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("p", {
                                         className: "of",
                                         children: [
-                                            "Cobrado: ",
+                                            "Cobrado: $",
                                             detail.paid_out_usdc,
                                             " · ",
                                             detail.claimed_count,
@@ -1457,8 +1466,11 @@ function ProjectWorkspace({ account }) {
                                                             "%"
                                                         ]
                                                     }),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("strong", {
-                                                        children: s.amount_usdc
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("strong", {
+                                                        children: [
+                                                            "$",
+                                                            s.amount_usdc
+                                                        ]
                                                     })
                                                 ]
                                             }, s.collaborator))
@@ -1478,7 +1490,7 @@ function ProjectWorkspace({ account }) {
                                                 className: "primary-btn",
                                                 disabled: stopped,
                                                 onClick: ()=>transaction("pay"),
-                                                children: rol === "cliente" ? `Pagar ${detail.price_usdc}` : owner ? "Depositar con mi cuenta" : `Depositar ${detail.price_usdc}`
+                                                children: rol === "cliente" ? `Pagar $${detail.price_usdc}` : owner ? "Depositar con mi cuenta" : `Depositar $${detail.price_usdc}`
                                             }),
                                             detail.status === "Created" && owner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
                                                 className: "of",
@@ -1566,7 +1578,7 @@ function ProjectWorkspace({ account }) {
                                 "aria-label": "Confirmar operación",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("strong", {
-                                        children: confirmation.action === "pay" ? `¿Depositar ${detail.price_usdc}?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"
+                                        children: confirmation.action === "pay" ? `¿Depositar $${detail.price_usdc}?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("p", {
                                         children: [

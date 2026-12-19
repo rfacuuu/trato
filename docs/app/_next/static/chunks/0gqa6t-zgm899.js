@@ -11814,11 +11814,12 @@ function ProyectosStrip() {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
                                 className: "mini-amt",
                                 children: [
+                                    "$",
                                     d.paid_out_usdc,
                                     " ",
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
                                         children: [
-                                            "de ",
+                                            "de $",
                                             d.price_usdc
                                         ]
                                     })
@@ -11905,9 +11906,12 @@ function Saldo({ hero = false }) {
                         className: "saldo-label",
                         children: "Saldo en la cuenta"
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
                         className: "saldo-total",
-                        children: valor
+                        children: [
+                            "$",
+                            valor
+                        ]
                     })
                 ]
             }),
@@ -12053,7 +12057,7 @@ function Historial() {
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
                                         className: "hist-amt",
-                                        children: fila.monto !== "0,00" ? fila.monto : ""
+                                        children: fila.monto !== "0,00" ? `$${fila.monto}` : ""
                                     })
                                 ]
                             }, fila.hash))
@@ -12121,7 +12125,7 @@ function Historial() {
                                         }),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
                                             className: "hist-amt",
-                                            children: fila.monto !== "0,00" ? fila.monto : ""
+                                            children: fila.monto !== "0,00" ? `$${fila.monto}` : ""
                                         })
                                     ]
                                 }, fila.hash))
@@ -14620,7 +14624,7 @@ function Enviar({ onFollow }) {
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("div", {
                                         className: "rep-t2",
-                                        children: Number(price) > 0 ? `${showAmount(Number(price))} · ${parts.length} pers.` : `entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`
+                                        children: Number(price) > 0 ? `$${showAmount(Number(price))} · ${parts.length} pers.` : `entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`
                                     })
                                 ]
                             }),
@@ -14697,6 +14701,7 @@ function Enviar({ onFollow }) {
                                                             index === 0 ? "Admin" : "Colaborador",
                                                             " ·",
                                                             " ",
+                                                            "$",
                                                             showAmount((Number(price) || 0) * (Number(part.pct) || 0) / 100)
                                                         ]
                                                     })
@@ -14988,7 +14993,7 @@ function Recibir() {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("span", {
                                 children: [
                                     mine.pct,
-                                    "% · ",
+                                    "% · $",
                                     mine.amount_usdc
                                 ]
                             }),

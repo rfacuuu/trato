@@ -192,9 +192,12 @@ function ReputacionPage() {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
                                         className: "fig",
                                         children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
                                                 className: "big",
-                                                children: rep.cobrado_usdc
+                                                children: [
+                                                    "$",
+                                                    rep.cobrado_usdc
+                                                ]
                                             }),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                                                 className: "of",
@@ -221,8 +224,11 @@ function ReputacionPage() {
                                                         className: "mono",
                                                         children: d.fecha ?? `#${d.id}`
                                                     }),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("strong", {
-                                                        children: d.monto
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("strong", {
+                                                        children: [
+                                                            "$",
+                                                            d.monto
+                                                        ]
                                                     })
                                                 ]
                                             }, d.id))
