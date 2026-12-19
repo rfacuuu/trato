@@ -292,7 +292,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
                     {index === 0 ? <span className="rep-vos">vos</span> : null}
                   </div>
                   <div className="rep-rol">
-                    {index === 0 ? "Admin" : "Colaborador"} · cobra{" "}
+                    {index === 0 ? "Admin" : "Colaborador"} ·{" "}
                     {plataUSDC(((Number(price) || 0) * (Number(part.pct) || 0)) / 100)}
                   </div>
                 </div>

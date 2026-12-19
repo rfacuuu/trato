@@ -14256,7 +14256,7 @@ function Enviar({ onFollow }) {
                                                         className: "rep-rol",
                                                         children: [
                                                             index === 0 ? "Admin" : "Colaborador",
-                                                            " · cobra",
+                                                            " ·",
                                                             " ",
                                                             (0, __TURBOPACK__imported__module__52700__2["B"])((Number(price) || 0) * (Number(part.pct) || 0) / 100)
                                                         ]
