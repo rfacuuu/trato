@@ -6,7 +6,7 @@
 ![Stellar testnet](https://img.shields.io/badge/Stellar-testnet-7d00ff?logo=stellar&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-[Probar la demo](https://rfacuuu.github.io/trato/) · [Video de 90 s](https://rfacuuu.github.io/trato/trato-demo-voz.mp4) · [Contrato activo](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E) · [La Bóveda](docs/BOVEDA.md) · [Estado del build](STATUS.md)
+[Probar la demo](https://rfacuuu.github.io/trato/app/proyectos/) · [Video de 90 s](https://rfacuuu.github.io/trato/trato-demo-voz.mp4) · [Contrato activo](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E) · [La Bóveda](docs/BOVEDA.md) · [Estado del build](STATUS.md)
 
 ![La demo leyendo la entrega #1 del contrato de Trato en Stellar testnet](docs/screenshot.png)
 

@@ -31,6 +31,31 @@ const description = (error: unknown) => error instanceof Error ? error.message :
 type Review = { delivered: string[]; approved: boolean };
 const noReview: Review = { delivered: [], approved: false };
 const reviewKey = (id: number) => `trato.proyectos.review.${CONTRACT_ID}.${id}`;
+
+/**
+ * La última lista que se vio, guardada en este navegador. La cadena tarda varios segundos en
+ * contestar ocho entregas; con esto la pantalla abre con lo de la última visita y se refresca
+ * atrás. Los cobros y depósitos igual se validan contra la cadena antes de firmar, así que una
+ * fila vieja no puede mover plata: solo se ve un instante.
+ */
+const listaKey = (direccion: string) => `trato.proyectos.lista.${CONTRACT_ID}.${direccion}`;
+function leerLista(direccion: string): { filas: DeliveryView[]; cuando: number } | null {
+  try {
+    const crudo = localStorage.getItem(listaKey(direccion));
+    if (!crudo) return null;
+    const datos = JSON.parse(crudo) as { filas?: DeliveryView[]; cuando?: number };
+    return Array.isArray(datos?.filas) && datos.filas.length ? { filas: datos.filas, cuando: Number(datos.cuando) || 0 } : null;
+  } catch {
+    return null;
+  }
+}
+function guardarLista(direccion: string, filas: DeliveryView[]) {
+  try {
+    localStorage.setItem(listaKey(direccion), JSON.stringify({ filas: filas.slice(0, 24), cuando: Date.now() }));
+  } catch {
+    /* sin storage se abre con la cadena, como antes */
+  }
+}
 function readReview(id: number): Review {
   try { return JSON.parse(localStorage.getItem(reviewKey(id)) ?? "null") ?? noReview; }
   catch { return noReview; }
@@ -122,6 +147,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
   const [onboarding, setOnboarding] = useState(false);
   const [rows, setRows] = useState<DeliveryView[]>([]);
   const [listing, setListing] = useState(true);
+  const [refrescando, setRefrescando] = useState(false);
   const [listError, setListError] = useState("");
   const [selected, setSelected] = useState<number | null>(null);
   const [detail, setDetail] = useState<DeliveryView | null>(null);
@@ -151,7 +177,15 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
 
   useEffect(() => {
     let current = true;
-    setListing(true);
+    const cache = leerLista(account.direccion);
+    if (cache) {
+      setRows(cache.filas);
+      setListing(false);
+      setRefrescando(true);
+    } else {
+      setListing(true);
+      setRefrescando(false);
+    }
     setListError("");
     (async () => {
       const owners = await Promise.allSettled(CUENTAS.map((a) => readOwnerDeliveries(a.direccion)));
@@ -162,6 +196,8 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       const filas = batch.flatMap((r) => r.status === "fulfilled" ? [r.value] : []).filter((d) => d.owner === account.direccion || d.payer === account.direccion || d.splits.some((s) => s.collaborator === account.direccion));
       setRows(filas);
       setListing(false);
+      setRefrescando(false);
+      guardarLista(account.direccion, filas);
       if (owners.some((r) => r.status === "rejected") || batch.some((r) => r.status === "rejected")) setListError("No pude leer parte de la lista de Stellar. Podés actualizar o abrir una entrega por número.");
       // Lo que se puede cobrar de una: entregas depositadas donde esta cuenta está en el reparto y
       // todavía no cobró. Se pregunta a la cadena, no al navegador.
@@ -380,6 +416,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       {cobrables.length > 0 && <p className="of">Tenés {cobrables.length} {cobrables.length === 1 ? "cobro pendiente" : "cobros pendientes"}: se firman de a uno, en orden.</p>}
       <form ref={findRef} className="pcard project-find" onSubmit={(e) => { e.preventDefault(); const id = Number(deliveryId); if (Number.isSafeInteger(id) && id > 0) show(id); }}><label className="field"><span>Número de entrega</span><input type="number" required min={1} step={1} value={deliveryId} onChange={(e) => setDeliveryId(e.target.value)} placeholder="Ej. 17" /></label><button type="submit" className="link" disabled={busy}>Abrir entrega</button></form>
       {listing && <p role="status">Leyendo proyectos en Stellar testnet…</p>}
+      {refrescando && <p className="of" role="status">Actualizando desde Stellar…</p>}
       {listError && <p className="login-error" role="alert">{listError}</p>}
       {!listing && !listError && !rows.length && <p className="screen-sub">Todavía no aparecen entregas para tu cuenta. Podés abrir una por número.</p>}
       {gruposOrdenados.map(([heading, group]) => group.length > 0 && <section key={heading} className="project-group"><h2 className="label">{heading}</h2>{group.map((d) => <ProjectCard key={d.id} d={d} ars={dolar?.ars} onClick={() => show(d.id)} />)}</section>)}

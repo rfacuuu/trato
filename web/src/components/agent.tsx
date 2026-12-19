@@ -10,6 +10,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { library } from "@/lib/library";
 import { useDemo } from "@/lib/demo-store";
+import { cuentaActual } from "@/lib/accounts";
+import { readDelivery, readOwnerDeliveries } from "@/lib/trato";
 import { drawScreen } from "@/lib/screen";
 import { correrAgente, type Paso } from "@/lib/agent/runtime";
 
@@ -168,23 +170,54 @@ export default function AgentView({
     area.style.height = `${Math.min(area.scrollHeight, 120)}px`;
   }, [input]);
 
-  // Las sugerencias salen de lo que el usuario tiene, no de un proyecto de la demo: si tiene
-  // proyectos, lo nombran; si todavía no tiene ninguno, sirven para arrancar de cero.
-  const abiertos = proyectos.filter((proyecto) => proyecto.estado !== "cerrado");
-  const primero = abiertos[0] ?? proyectos[0];
-  const starters = primero
+  // Las sugerencias nombran entregas que existen de verdad: las de la cuenta, leídas del
+  // contrato. Antes salían de los proyectos de ejemplo del navegador y podían nombrar un
+  // trabajo que no está en la lista. Si la cuenta todavía no tiene ninguna, arrancan de cero.
+  const [reales, setReales] = useState<{ id: number; nombre: string; estado: string }[]>([]);
+  useEffect(() => {
+    const cuenta = cuentaActual();
+    if (!cuenta) return;
+    let vivo = true;
+    (async () => {
+      const ids = (await readOwnerDeliveries(cuenta.direccion)).slice(-4).reverse();
+      const vistas = await Promise.allSettled(ids.map((id) => readDelivery(id)));
+      if (!vivo) return;
+      setReales(
+        vistas.flatMap((vista) =>
+          vista.status === "fulfilled"
+            ? [{ id: vista.value.id, nombre: vista.value.metadata_text || `Entrega #${vista.value.id}`, estado: vista.value.status }]
+            : [],
+        ),
+      );
+    })().catch(() => {});
+    return () => {
+      vivo = false;
+    };
+  }, []);
+
+  const abiertas = reales.filter((entrega) => entrega.estado !== "Closed" && entrega.estado !== "Refunded");
+  const primera = abiertas[0] ?? reales[0];
+  const deEjemplo = proyectos.filter((proyecto) => proyecto.estado !== "cerrado")[0] ?? proyectos[0];
+  const starters = primera
     ? [
-        `¿Cómo va ${primero.nombre}?`,
-        `¿Quién cobró en ${primero.nombre}?`,
-        `El cliente de ${primero.nombre} sumó trabajo: ¿cómo queda el reparto?`,
+        `¿Cómo va ${primera.nombre}?`,
+        `¿Quién cobró en ${primera.nombre}?`,
+        `El cliente de ${primera.nombre} sumó trabajo: ¿cómo queda el reparto?`,
         "¿Qué tengo para cobrar?",
       ]
-    : [
-        "Le hice la identidad visual a un café por 800 USDC, 60/40 con una ilustradora",
-        "Somos tres en el proyecto: ¿cómo reparto?",
-        "¿Qué pasa si el cliente no paga?",
-        "¿Qué necesito para crear un trato?",
-      ];
+    : deEjemplo
+      ? [
+          `¿Cómo va ${deEjemplo.nombre}?`,
+          "¿Qué tengo para cobrar?",
+          "¿Cómo reparto un trato entre tres?",
+          "¿Qué necesito para crear un trato?",
+        ]
+      : [
+          "Le hice la identidad visual a un café por 800 USDC, 60/40 con una ilustradora",
+          "Somos tres en el proyecto: ¿cómo reparto?",
+          "¿Qué pasa si el cliente no paga?",
+          "¿Qué necesito para crear un trato?",
+        ];
 
   return (
     <div className="agent">
