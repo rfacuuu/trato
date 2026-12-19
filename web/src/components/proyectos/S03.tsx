@@ -83,7 +83,19 @@ export default function S03() {
               </div>
               <div className="role">{persona.rol} · cobra {plata((proyecto.total * pcts[index]) / 100)}</div>
             </div>
-            <span className="pct">{pcts[index]}%</span>
+            <div className="pct-edit">
+              <input
+                inputMode="numeric"
+                value={pcts[index]}
+                aria-label={`Porcentaje de ${persona.nombre}`}
+                onChange={(event) => {
+                  const limpio = event.target.value.replace(/[^0-9]/g, "").slice(0, 3);
+                  setGuardado(false);
+                  setPcts(repartir(pcts, index, limpio === "" ? 0 : Number(limpio)));
+                }}
+              />
+              <span>%</span>
+            </div>
           </div>
           <div className="slider">
             <div className="track"></div>

@@ -749,11 +749,22 @@ function S03() {
                                                         })
                                                     ]
                                                 }),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("span", {
-                                                    className: "pct",
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
+                                                    className: "pct-edit",
                                                     children: [
-                                                        pcts[index],
-                                                        "%"
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("input", {
+                                                            inputMode: "numeric",
+                                                            value: pcts[index],
+                                                            "aria-label": `Porcentaje de ${persona.nombre}`,
+                                                            onChange: (event)=>{
+                                                                const limpio = event.target.value.replace(/[^0-9]/g, "").slice(0, 3);
+                                                                setGuardado(false);
+                                                                setPcts(repartir(pcts, index, limpio === "" ? 0 : Number(limpio)));
+                                                            }
+                                                        }),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                                            children: "%"
+                                                        })
                                                     ]
                                                 })
                                             ]

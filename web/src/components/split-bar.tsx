@@ -8,7 +8,7 @@ const VIOLETA = [0x63, 0x4e, 0xc1];
 const ROSA = [0xc1, 0x40, 0x7f];
 
 /** Rampa de violeta a rosa: con dos personas hay violeta y rosa, con cuatro, cuatro pasos parejos. */
-function rampa(cantidad: number): string[] {
+export function rampa(cantidad: number): string[] {
   if (cantidad <= 1) return ["#634ec1"];
   return Array.from({ length: cantidad }, (_, indice) => {
     const paso = indice / (cantidad - 1);
@@ -26,9 +26,11 @@ export type Bloque = { nombre: string; pct: number; fijo?: boolean };
 export default function SplitBar({
   partes,
   onRepartir,
+  fina = false,
 }: {
   partes: Bloque[];
   onRepartir: (indice: number, a: number, b: number) => void;
+  fina?: boolean;
 }) {
   const barra = useRef<HTMLDivElement>(null);
   const [ancho, setAncho] = useState(0);
@@ -86,7 +88,7 @@ export default function SplitBar({
   });
 
   return (
-    <div className={`split${arrastre ? " arrastrando" : ""}`} ref={barra}>
+    <div className={`split${fina ? " fina" : ""}${arrastre ? " arrastrando" : ""}`} ref={barra}>
       {posiciones.map(({ parte, indice, pct, desde }) => {
         const anchoPx = (pct / 100) * ancho;
         return (
@@ -95,15 +97,15 @@ export default function SplitBar({
             className="split-bloque"
             style={{
               left: `${desde}%`,
-              width: `${pct}%`,
+              width: fina ? `calc(${pct}% - 3px)` : `${pct}%`,
               background: colores[indice % colores.length],
               minWidth: pct > 0 ? 4 : 0,
             }}
           >
-            {anchoPx > 64 ? (
+            {!fina && anchoPx > 64 ? (
               <span className="split-nombre">{parte.nombre || `Persona ${indice + 1}`}</span>
             ) : null}
-            {anchoPx > 26 ? <span className="split-pct">{Math.round(parte.pct)}%</span> : null}
+            {!fina && anchoPx > 26 ? <span className="split-pct">{Math.round(parte.pct)}%</span> : null}
           </div>
         );
       })}

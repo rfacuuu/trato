@@ -778,6 +778,59 @@ a.tab.on { color: var(--accent); }
 .chip-estado.listo { background: var(--accent-soft); color: var(--accent); }
 .chip-estado.falta { background: #f6f6f8; color: var(--muted); }
 
+/* ---------- reparto, misma familia que la página del proyecto ---------- */
+.split.fina { height: 14px; border-radius: 999px; background: transparent; margin-bottom: 0; }
+.split.fina .split-bloque { border-radius: 999px; padding: 0; }
+.split.fina .split-falta { border-radius: 999px; }
+.split.fina .split-asa { width: 26px; }
+.split.fina .split-asa::after { width: 4px; height: 16px; background: #fff; box-shadow: 0 1px 3px rgba(16, 17, 20, 0.28); }
+
+.rep-resumen { display: flex; align-items: center; gap: 14px; }
+.rep-pct { font-size: 34px; font-weight: 650; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.rep-txt { flex: 1; }
+.rep-asig { font-size: 14.5px; font-weight: 600; }
+.rep-t2 { color: var(--muted); font-size: 12.5px; }
+.rep-chip {
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 10px;
+}
+.rep-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--muted); font-size: 12px; }
+.rep-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.rep-legend b { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+
+.rep-personas { display: flex; flex-direction: column; }
+.rep-persona { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.rep-persona:first-child { border-top: 0; padding-top: 2px; }
+.rep-persona.me { background: var(--wash); border-radius: 18px; padding: 12px; border-top: 0; margin: 4px -6px; }
+.rep-ph { display: flex; align-items: center; gap: 10px; }
+.rep-av {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 12px; font-weight: 700; color: #fff; flex: none;
+}
+.rep-datos { flex: 1; min-width: 0; }
+.rep-nm { display: flex; align-items: center; gap: 6px; }
+.rep-nombre {
+  border: 0; background: transparent; font: inherit; font-size: 14.5px; font-weight: 600;
+  letter-spacing: -0.01em; padding: 0; width: 100%; min-width: 0; color: var(--ink);
+}
+.rep-nombre:focus { outline: none; }
+.rep-vos {
+  font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--accent);
+  background: var(--accent-soft); border-radius: 999px; padding: 2px 7px; font-weight: 600; flex: none;
+}
+.rep-rol { color: var(--muted); font-size: 12px; margin-top: 1px; }
+.rep-campo {
+  display: inline-flex; align-items: center; gap: 2px; background: #f6f6f8;
+  border-radius: 12px; padding: 6px 8px; flex: none;
+}
+.rep-campo:focus-within { box-shadow: 0 0 0 2px var(--accent-soft); }
+.rep-campo input {
+  width: 34px; border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600;
+  text-align: right; font-variant-numeric: tabular-nums; padding: 0; color: var(--ink);
+}
+.rep-campo input:focus { outline: none; }
+.rep-campo span { font-size: 12.5px; color: var(--muted); }
+
 /* ---------- página de la invitación ---------- */
 .invite-page { padding: 24px 10px 40px; min-height: 100vh; }
 .invite-panel { gap: 14px; }

@@ -15,10 +15,11 @@ import {
   type Invitacion,
 } from "@/lib/invites";
 
-import SplitBar from "@/components/split-bar";
+import SplitBar, { rampa } from "@/components/split-bar";
 import { SheetView, useDrawer } from "@/components/sheet-view";
 import { UsdcMark } from "@/components/marks";
 import { hasProxy, storedKey } from "@/lib/demo";
+import { plata } from "@/lib/demo-store";
 import { draftProgram } from "@/lib/compose";
 
 type Part = { nombre: string; pct: string; inv?: Invitacion; creando?: boolean; error?: string; cambio?: boolean };
@@ -239,92 +240,130 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
 
       <div className="field">
         <span>Reparto</span>
+
+        <div className="rep-resumen">
+          <div className="rep-pct">{total}%</div>
+          <div className="rep-txt">
+            <div className="rep-asig">asignado</div>
+            <div className="rep-t2">
+              {Number(price) > 0
+                ? `${plata(Number(price))} entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`
+                : `entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`}
+            </div>
+          </div>
+          <span className="rep-chip">Borrador</span>
+        </div>
+
         <SplitBar
-          partes={parts.map((part) => ({
-            nombre: part.nombre.trim(),
-            pct: Number(part.pct) || 0,
-          }))}
+          fina
+          partes={parts.map((part) => ({ nombre: part.nombre.trim(), pct: Number(part.pct) || 0 }))}
           onRepartir={repartir}
         />
-        <div className="split-pie">
-          <span>Arrastrá las líneas para repartir</span>
-          <span className={total === 100 ? "total ok" : "total"}>
-            {total === 100 ? "100%" : total > 100 ? `Sobra ${total - 100}%` : `Falta ${100 - total}%`}
-          </span>
+
+        <div className="rep-legend">
+          {parts.map((part, index) => (
+            <span key={index}>
+              <b style={{ background: rampa(parts.length)[index % rampa(parts.length).length] }} />
+              {part.nombre.trim() || `Persona ${index + 1}`} {Number(part.pct) || 0}%
+            </span>
+          ))}
         </div>
-        {parts.map((part, index) => (
-          <div className="part-row" key={index}>
-            <div className="part">
-              <input
-                value={part.nombre}
-                onChange={(event) => update(index, { nombre: event.target.value })}
-                placeholder="Nombre"
-                spellCheck={false}
-              />
-              <input
-                className="pct"
-                inputMode="numeric"
-                value={part.pct}
-                onChange={(event) => update(index, { pct: event.target.value.replace(/[^0-9]/g, "").slice(0, 3) })}
-              />
-              <span className="pct-sign">%</span>
-              {parts.length > 1 ? (
-                <button
-                  className="icon-btn"
-                  onClick={() => setParts((current) => current.filter((_, at) => at !== index))}
-                  aria-label="Sacar"
-                >
-                  <Close size={16} />
-                </button>
-              ) : null}
-            </div>
 
-            <div className="part-estado">
-              {!part.inv ? (
-                <button className="link-btn" disabled={part.creando} onClick={() => void invitar(index)}>
-                  {part.creando ? "Creando el link…" : "Invitar"}
-                </button>
-              ) : part.inv.estado === "aprobada" ? (
-                <span className="chip-estado ok">✓ Aprobada · {part.inv.direccion?.slice(0, 5)}…{part.inv.direccion?.slice(-4)}</span>
-              ) : part.inv.estado === "cargada" ? (
-                <>
-                  <span className="chip-estado listo">Cargó su dirección</span>
-                  <button className="link-btn" onClick={() => void aprobar(index)}>Aprobar</button>
-                </>
-              ) : (
-                <span className="chip-estado falta">Falta que cargue la dirección</span>
-              )}
-            </div>
-
-            {part.inv && part.inv.estado !== "aprobada" ? (
-              <div className="part-link">
-                <button
-                  className="link-btn"
-                  onClick={() => {
-                    void navigator.clipboard.writeText(part.inv?.url ?? "");
-                    setAviso("Link copiado");
-                    window.setTimeout(() => setAviso(null), 1600);
-                  }}
-                >
-                  <Copy size={14} /> Copiar link
-                </button>
-                <a
-                  className="link-btn"
-                  href={linkWhatsapp(part.inv.url ?? "", part.nombre, work.trim() || "un trato", Number(part.pct) || 0)}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Mandar por WhatsApp
-                </a>
-                <button className="link-btn anular" onClick={() => void anular(index)}>
-                  Anular link
-                </button>
+        <div className="rep-personas">
+          {parts.map((part, index) => (
+            <div className={`rep-persona${index === 0 ? " me" : ""}`} key={index}>
+              <div className="rep-ph">
+                <span className="rep-av" style={{ background: rampa(parts.length)[index % rampa(parts.length).length] }}>
+                  {(part.nombre.trim()[0] ?? "?").toUpperCase()}
+                </span>
+                <div className="rep-datos">
+                  <div className="rep-nm">
+                    <input
+                      className="rep-nombre"
+                      value={part.nombre}
+                      onChange={(event) => update(index, { nombre: event.target.value })}
+                      placeholder="Nombre"
+                      spellCheck={false}
+                    />
+                    {index === 0 ? <span className="rep-vos">vos</span> : null}
+                  </div>
+                  <div className="rep-rol">
+                    {index === 0 ? "Admin" : "Colaborador"} · cobra{" "}
+                    {plata(((Number(price) || 0) * (Number(part.pct) || 0)) / 100)}
+                  </div>
+                </div>
+                <label className="rep-campo">
+                  <input
+                    inputMode="numeric"
+                    value={part.pct}
+                    aria-label={`Porcentaje de ${part.nombre.trim() || `la persona ${index + 1}`}`}
+                    onChange={(event) => update(index, { pct: event.target.value.replace(/[^0-9]/g, "").slice(0, 3) })}
+                  />
+                  <span>%</span>
+                </label>
+                {parts.length > 1 ? (
+                  <button
+                    className="icon-btn"
+                    onClick={() => setParts((current) => current.filter((_, at) => at !== index))}
+                    aria-label="Sacar"
+                  >
+                    <Close size={16} />
+                  </button>
+                ) : null}
               </div>
-            ) : null}
-            {part.cambio ? <p className="part-aviso">Cambiaste el porcentaje, aprobalo de nuevo.</p> : null}
-            {part.error ? <p className="login-error">{part.error}</p> : null}
-          </div>
-        ))}
+
+              <div className="part-estado">
+                {!part.inv ? (
+                  <button className="link-btn" disabled={part.creando} onClick={() => void invitar(index)}>
+                    {part.creando ? "Creando el link…" : "Invitar"}
+                  </button>
+                ) : part.inv.estado === "aprobada" ? (
+                  <span className="chip-estado ok">
+                    ✓ Aprobada · {part.inv.direccion?.slice(0, 5)}…{part.inv.direccion?.slice(-4)}
+                  </span>
+                ) : part.inv.estado === "cargada" ? (
+                  <>
+                    <span className="chip-estado listo">Cargó su dirección</span>
+                    <button className="link-btn" onClick={() => void aprobar(index)}>
+                      Aprobar
+                    </button>
+                  </>
+                ) : (
+                  <span className="chip-estado falta">Falta que cargue la dirección</span>
+                )}
+              </div>
+
+              {part.inv && part.inv.estado !== "aprobada" ? (
+                <div className="part-link">
+                  <button
+                    className="link-btn"
+                    onClick={() => {
+                      void navigator.clipboard.writeText(part.inv?.url ?? "");
+                      setAviso("Link copiado");
+                      window.setTimeout(() => setAviso(null), 1600);
+                    }}
+                  >
+                    <Copy size={14} /> Copiar link
+                  </button>
+                  <a
+                    className="link-btn"
+                    href={linkWhatsapp(part.inv.url ?? "", part.nombre, work.trim() || "un trato", Number(part.pct) || 0)}
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Mandar por WhatsApp
+                  </a>
+                  <button className="link-btn anular" onClick={() => void anular(index)}>
+                    Anular link
+                  </button>
+                </div>
+              ) : null}
+              {part.cambio ? <p className="part-aviso">Cambiaste el porcentaje, aprobalo de nuevo.</p> : null}
+              {part.error ? <p className="login-error">{part.error}</p> : null}
+            </div>
+          ))}
+        </div>
+
         <div className="parts-foot">
           <button
             className="link-btn"
@@ -343,6 +382,9 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
             <Plus size={16} />
             Sumar
           </button>
+          <span className={total === 100 ? "total ok" : "total"}>
+            {total === 100 ? "100%" : total > 100 ? `Sobra ${total - 100}%` : `Falta ${100 - total}%`}
+          </span>
         </div>
       </div>
 

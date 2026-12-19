@@ -814,6 +814,41 @@
   font-weight: 650;
 }
 
+.proy .person .ph .pct-edit {
+  background: #f6f6f8;
+  border-radius: 12px;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+  display: inline-flex;
+}
+
+.proy .person .ph .pct-edit:focus-within {
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.proy .person .ph .pct-edit input {
+  width: 34px;
+  font: inherit;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.proy .person .ph .pct-edit input:focus {
+  outline: none;
+}
+
+.proy .person .ph .pct-edit span {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
 .proy .person .ph .amt {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
