@@ -10,6 +10,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { Tabbar, Topbar, type AppTab } from "@/components/chrome";
 import ProyectosStrip from "@/components/proyectos-strip";
+import Saldo from "@/components/saldo";
 import ChainStrip from "@/components/chain";
 import AgentView from "@/components/agent";
 import Enviar from "@/components/enviar";
@@ -38,6 +39,8 @@ export default function Shell() {
       <Topbar />
 
       <main className="main">
+        {tab === "inicio" ? <Saldo /> : null}
+        {tab === "inicio" ? <ProyectosStrip /> : null}
         {tab === "inicio" ? (
           <div className="blocks">
             <button className="block" onClick={() => setTab("enviar")}>
@@ -70,7 +73,6 @@ export default function Shell() {
             </button>
           </div>
         ) : null}
-        {tab === "inicio" ? <ProyectosStrip /> : null}
         {tab === "inicio" ? <ChainStrip /> : null}
 
         {tab === "enviar" ? <Enviar onFollow={follow} /> : null}

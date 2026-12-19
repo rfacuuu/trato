@@ -187,9 +187,94 @@ function ProyectosStrip() {
         ]
     });
 }
-// MERGED MODULE: [project]/src/components/chain.tsx [app-client] (ecmascript)
+// MERGED MODULE: [project]/src/components/saldo.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__2 = __TURBOPACK__imported__module__43476__;
+"use client";
+;
+/**
+ * Saldo a cobrar del Inicio. Sale de los mismos proyectos de la lista, sin números inventados:
+ * de cada proyecto se toma la parte del usuario en el reparto y se separa lo que ya está
+ * cobrado por el cliente (violeta, cobrable) de lo que todavía está en camino (lavado).
+ *
+ * Identidad Coyuyo: total $1.200,00, parte 40% = $480,00. El proyecto lleva cobrado $480,00
+ * (una entrega de tres), así que de su parte hay $192,00 cobrados y $288,00 pendientes.
+ * Landing SaltaDev y Marca Cardones no tienen reparto en el diseño, por eso quedan afuera.
+ */ const PROYECTOS = [
+    {
+        nombre: "Identidad Coyuyo",
+        total: 1200,
+        parte: 0.4,
+        cobrado: 480
+    }
+];
+const fmt = (n)=>"$" + n.toLocaleString("es-AR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+function Saldo() {
+    const parte = PROYECTOS.reduce((acc, p)=>acc + p.total * p.parte, 0);
+    const cobrable = PROYECTOS.reduce((acc, p)=>acc + p.cobrado * p.parte, 0);
+    const enCamino = parte - cobrable;
+    const pct = parte > 0 ? Math.round(cobrable / parte * 100) : 0;
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("section", {
+        className: "saldo",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+                className: "saldo-top",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
+                        className: "saldo-label",
+                        children: "A cobrar"
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
+                        className: "saldo-total",
+                        children: fmt(parte)
+                    })
+                ]
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
+                className: "saldo-bar",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("i", {
+                    className: "on",
+                    style: {
+                        width: `${pct}%`
+                    }
+                })
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+                className: "saldo-legend",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("i", {
+                                className: "dot on"
+                            }),
+                            "Cobrable ",
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("b", {
+                                children: fmt(cobrable)
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("i", {
+                                className: "dot off"
+                            }),
+                            "En camino ",
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("b", {
+                                children: fmt(enCamino)
+                            })
+                        ]
+                    })
+                ]
+            })
+        ]
+    });
+}
+// MERGED MODULE: [project]/src/components/chain.tsx [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__43476__3 = __TURBOPACK__imported__module__43476__;
 /** The one line of live state that is worth keeping on screen: the demo delivery, read from the chain. */ var __TURBOPACK__imported__module__70793__ = __turbopack_context__.i(70793);
 var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__43974__ = __turbopack_context__.i(43974);
@@ -206,33 +291,33 @@ function ChainStrip() {
         (0, __TURBOPACK__imported__module__15284__["L"])(1).then(setDelivery).catch(()=>setDelivery(null));
     }, []);
     if (!delivery) return null;
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("a", {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("a", {
         className: "chain",
         href: __TURBOPACK__imported__module__15284__["_"],
         target: "_blank",
         rel: "noopener",
         children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("span", {
                 className: "chain-id",
                 children: [
                     "Entrega #",
                     delivery.id
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("span", {
                 className: "chain-amount",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])(__TURBOPACK__imported__module__43974__["H"], {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])(__TURBOPACK__imported__module__43974__["H"], {
                         size: 15
                     }),
                     delivery.price_usdc
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
                 className: delivery.status === "Closed" ? "chain-state ok" : "chain-state",
                 children: delivery.status
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])(__TURBOPACK__imported__module__70793__["f"], {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])(__TURBOPACK__imported__module__70793__["f"], {
                 size: 14
             })
         ]
@@ -240,7 +325,7 @@ function ChainStrip() {
 }
 // MERGED MODULE: [project]/src/components/agent.tsx [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__43476__3 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__43476__4 = __TURBOPACK__imported__module__43476__;
 /** Agent mode: the chat where OpenUI draws each answer as it streams. */ var __TURBOPACK__imported__module__50765__ = __turbopack_context__.i(50765);
 var __TURBOPACK__imported__module__78291__ = __turbopack_context__.i(78291);
 var __TURBOPACK__imported__module__71645__2 = __TURBOPACK__imported__module__71645__;
@@ -415,48 +500,48 @@ function AgentView({ pending, onConsumed }) {
     }, [
         input
     ]);
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("div", {
         className: "agent",
         children: [
-            turns.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
+            turns.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("div", {
                 className: "starters",
-                children: __TURBOPACK__imported__module__80246__["P"].map((screen)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("button", {
+                children: __TURBOPACK__imported__module__80246__["P"].map((screen)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("button", {
                         className: "starter",
                         onClick: ()=>void send(screen.prompt),
                         children: screen.prompt
                     }, screen.id))
-            }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
+            }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("div", {
                 className: "transcript",
                 children: [
-                    turns.map((turn)=>turn.role === "user" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
+                    turns.map((turn)=>turn.role === "user" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("div", {
                             className: "turn-user",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
+                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("div", {
                                 className: "bubble",
                                 children: turn.content
                             })
-                        }, turn.id) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
+                        }, turn.id) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("div", {
                             className: "turn-agent",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("div", {
                                     className: "who",
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("span", {
                                             className: streamingId === turn.id ? "dot pulse" : "dot"
                                         }),
                                         streamingId === turn.id ? "generando" : "trato"
                                     ]
                                 }),
-                                turn.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
+                                turn.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("div", {
                                     className: "t-error",
                                     children: [
                                         turn.error,
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("span", {
                                             className: "mono",
                                             children: "pantalla de ejemplo; revisá la key del modelo"
                                         })
                                     ]
                                 }) : null,
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])(__TURBOPACK__imported__module__50765__["V"], {
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(__TURBOPACK__imported__module__50765__["V"], {
                                     response: turn.content,
                                     library: __TURBOPACK__imported__module__2567__["f"],
                                     isStreaming: streamingId === turn.id,
@@ -464,16 +549,16 @@ function AgentView({ pending, onConsumed }) {
                                 })
                             ]
                         }, turn.id)),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("div", {
                         ref: endRef,
                         className: "end-spacer"
                     })
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("div", {
                 className: "composer",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("textarea", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("textarea", {
                         ref: areaRef,
                         rows: 1,
                         value: input,
@@ -486,18 +571,18 @@ function AgentView({ pending, onConsumed }) {
                             }
                         }
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("button", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("button", {
                         className: "send",
                         disabled: busy || !input.trim(),
                         onClick: ()=>void send(input),
                         "aria-label": "Enviar",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])(__TURBOPACK__imported__module__78291__["f"], {
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(__TURBOPACK__imported__module__78291__["f"], {
                             size: 20
                         })
                     })
                 ]
             }),
-            toast ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
+            toast ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("div", {
                 className: "toast",
                 children: toast
             }) : null
@@ -506,7 +591,7 @@ function AgentView({ pending, onConsumed }) {
 }
 // MERGED MODULE: [project]/src/components/enviar.tsx [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__43476__4 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__43476__5 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__78291__1 = __TURBOPACK__imported__module__78291__;
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/close.js [app-client] (ecmascript)
 ;
@@ -581,7 +666,7 @@ const __TURBOPACK__default__export__2 = Plus;
 var __TURBOPACK__imported__module__71645__3 = __TURBOPACK__imported__module__71645__;
 // MERGED MODULE: [project]/src/components/sheet-view.tsx [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__43476__5 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__43476__6 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__50765__1 = __TURBOPACK__imported__module__50765__;
 var __TURBOPACK__imported__module__71645__4 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__2567__1 = __TURBOPACK__imported__module__2567__;
@@ -623,27 +708,27 @@ function SheetView({ content, streaming, error, onFollow }) {
     }, [
         onFollow
     ]);
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("div", {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
         className: "sheet-slot",
         ref: slotRef,
         children: [
-            error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("div", {
+            error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
                 className: "t-error",
                 children: [
                     error,
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("span", {
                         className: "mono",
                         children: "pantalla de ejemplo; revisá la key del modelo"
                     })
                 ]
             }) : null,
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])(__TURBOPACK__imported__module__50765__1["V"], {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(__TURBOPACK__imported__module__50765__1["V"], {
                 response: content,
                 library: __TURBOPACK__imported__module__2567__1["f"],
                 isStreaming: streaming,
                 onAction: onAction
             }),
-            toast ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("div", {
+            toast ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("div", {
                 className: "toast",
                 children: toast
             }) : null
@@ -785,41 +870,41 @@ function Enviar({ onFollow }) {
         const split = parts.map((part, index)=>`${part.wallet.trim() || `Colaborador ${index + 1}`} ${part.pct}%`).join(", ");
         void drawer.run(`Armá el trato: ${work.trim()} por ${price} USDC. Reparto: ${split}. Todavía no está en cadena.`);
     }
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("div", {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("div", {
         className: "panel",
         children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("label", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("label", {
                 className: "field",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("span", {
                         children: "Trabajo"
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("input", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("input", {
                         value: work,
                         onChange: (event)=>setWork(event.target.value),
                         placeholder: "Identidad visual · Café La Casona"
                     })
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("label", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("label", {
                 className: "field",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("span", {
                         children: "Precio"
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("div", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("div", {
                         className: "field-row",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("input", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("input", {
                                 inputMode: "decimal",
                                 value: price,
                                 onChange: (event)=>setPrice(event.target.value.replace(/[^0-9.]/g, "")),
                                 placeholder: "800"
                             }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("span", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("span", {
                                 className: "unit",
                                 children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(__TURBOPACK__imported__module__43974__1["H"], {
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])(__TURBOPACK__imported__module__43974__1["H"], {
                                         size: 16
                                     }),
                                     "USDC"
@@ -829,16 +914,16 @@ function Enviar({ onFollow }) {
                     })
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("div", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("div", {
                 className: "field",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("span", {
                         children: "Reparto"
                     }),
-                    parts.map((part, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("div", {
+                    parts.map((part, index)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("div", {
                             className: "part",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("input", {
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("input", {
                                     className: "mono",
                                     value: part.wallet,
                                     onChange: (event)=>update(index, {
@@ -847,7 +932,7 @@ function Enviar({ onFollow }) {
                                     placeholder: "G…",
                                     spellCheck: false
                                 }),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("input", {
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("input", {
                                     className: "pct",
                                     inputMode: "numeric",
                                     value: part.pct,
@@ -855,24 +940,24 @@ function Enviar({ onFollow }) {
                                             pct: event.target.value.replace(/[^0-9]/g, "").slice(0, 3)
                                         })
                                 }),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("span", {
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("span", {
                                     className: "pct-sign",
                                     children: "%"
                                 }),
-                                parts.length > 1 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("button", {
+                                parts.length > 1 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])("button", {
                                     className: "icon-btn",
                                     onClick: ()=>setParts((current)=>current.filter((_, at)=>at !== index)),
                                     "aria-label": "Sacar",
-                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(Close, {
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])(Close, {
                                         size: 16
                                     })
                                 }) : null
                             ]
                         }, index)),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("div", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("div", {
                         className: "parts-foot",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("button", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("button", {
                                 className: "link-btn",
                                 onClick: ()=>setParts((current)=>[
                                             ...current,
@@ -882,13 +967,13 @@ function Enviar({ onFollow }) {
                                             }
                                         ]),
                                 children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(Plus, {
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])(Plus, {
                                         size: 16
                                     }),
                                     "Sumar"
                                 ]
                             }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("span", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("span", {
                                 className: total === 100 ? "total ok" : "total",
                                 children: [
                                     total,
@@ -899,18 +984,18 @@ function Enviar({ onFollow }) {
                     })
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("button", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsxs"])("button", {
                 className: "primary-btn",
                 disabled: !ready,
                 onClick: build,
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(__TURBOPACK__imported__module__78291__1["f"], {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])(__TURBOPACK__imported__module__78291__1["f"], {
                         size: 18
                     }),
                     "Armar el trato"
                 ]
             }),
-            drawer.content || drawer.streaming || drawer.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(SheetView, {
+            drawer.content || drawer.streaming || drawer.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__5["jsx"])(SheetView, {
                 content: drawer.content,
                 streaming: drawer.streaming,
                 error: drawer.error,
@@ -921,7 +1006,7 @@ function Enviar({ onFollow }) {
 }
 // MERGED MODULE: [project]/src/components/recibir.tsx [app-client] (ecmascript)
 ;
-var __TURBOPACK__imported__module__43476__6 = __TURBOPACK__imported__module__43476__;
+var __TURBOPACK__imported__module__43476__7 = __TURBOPACK__imported__module__43476__;
 /** Recibir: the collaborator side. Put your Stellar address and read what the contract says is yours. */ var __TURBOPACK__imported__module__69552__ = __turbopack_context__.i(69552);
 var __TURBOPACK__imported__module__71645__5 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__43974__2 = __TURBOPACK__imported__module__43974__;
@@ -952,29 +1037,29 @@ function Recibir({ onFollow }) {
         }
         void drawer.run(`Mi wallet es ${wallet.trim()}. ¿Qué parte me toca de la entrega 1 y ya la cobré?`);
     }
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
         className: "panel",
         children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(ChainStrip, {}),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("label", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(ChainStrip, {}),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("label", {
                 className: "field",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
                         children: "Tu dirección de Stellar"
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("div", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("div", {
                         className: "field-row",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("input", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("input", {
                                 className: "mono",
                                 value: wallet,
                                 onChange: (event)=>setWallet(event.target.value),
                                 placeholder: "G…",
                                 spellCheck: false
                             }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])("span", {
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])("span", {
                                 className: "unit",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(__TURBOPACK__imported__module__43974__2["_"], {
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(__TURBOPACK__imported__module__43974__2["_"], {
                                     size: 16
                                 })
                             })
@@ -982,18 +1067,18 @@ function Recibir({ onFollow }) {
                     })
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsxs"])("button", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsxs"])("button", {
                 className: "primary-btn",
                 disabled: !ready,
                 onClick: read,
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(__TURBOPACK__imported__module__69552__["f"], {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(__TURBOPACK__imported__module__69552__["f"], {
                         size: 18
                     }),
                     "Ver mi parte"
                 ]
             }),
-            drawer.content || drawer.streaming || drawer.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__6["jsx"])(SheetView, {
+            drawer.content || drawer.streaming || drawer.error ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__7["jsx"])(SheetView, {
                 content: drawer.content,
                 streaming: drawer.streaming,
                 error: drawer.error,
@@ -1004,6 +1089,7 @@ function Recibir({ onFollow }) {
 }
 var __TURBOPACK__imported__module__43974__3 = __TURBOPACK__imported__module__43974__;
 "use client";
+;
 ;
 ;
 ;
@@ -1033,6 +1119,8 @@ function Shell() {
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("main", {
                 className: "main",
                 children: [
+                    tab === "inicio" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Saldo, {}) : null,
+                    tab === "inicio" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ProyectosStrip, {}) : null,
                     tab === "inicio" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
                         className: "blocks",
                         children: [
@@ -1103,7 +1191,6 @@ function Shell() {
                             })
                         ]
                     }) : null,
-                    tab === "inicio" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ProyectosStrip, {}) : null,
                     tab === "inicio" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ChainStrip, {}) : null,
                     tab === "enviar" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Enviar, {
                         onFollow: follow

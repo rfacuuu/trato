@@ -748,6 +748,87 @@ a.tab.on {
   color: var(--accent);
 }
 
+.saldo {
+  background: var(--card);
+  border-radius: 22px;
+  flex-direction: column;
+  gap: 11px;
+  padding: 16px 18px 15px;
+  display: flex;
+  box-shadow: 0 1px 2px #1011140a, 0 12px 30px #1011140f;
+}
+
+.saldo-top {
+  flex-direction: column;
+  gap: 3px;
+  display: flex;
+}
+
+.saldo-label {
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.saldo-total {
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+  font-size: 34px;
+  font-weight: 650;
+  line-height: 1.05;
+}
+
+.saldo-bar {
+  background: var(--accent-soft);
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.saldo-bar .on {
+  background: var(--accent);
+  border-radius: 999px;
+  height: 100%;
+  display: block;
+}
+
+.saldo-legend {
+  color: var(--muted);
+  align-items: center;
+  gap: 16px;
+  font-size: 12.5px;
+  display: flex;
+}
+
+.saldo-legend span {
+  align-items: center;
+  gap: 6px;
+  display: flex;
+}
+
+.saldo-legend b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.saldo-legend .dot {
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  display: block;
+}
+
+.saldo-legend .dot.on {
+  background: var(--accent);
+}
+
+.saldo-legend .dot.off {
+  background: var(--accent-soft);
+}
+
 .sheet-backdrop {
   z-index: 60;
   background: #10111447;

@@ -452,6 +452,26 @@ a.tab.on { color: var(--accent); }
 }
 .pstrip .chip.ok { background: var(--accent-soft); color: var(--accent); }
 
+
+/* ---------- saldo a cobrar del Inicio ---------- */
+
+.saldo {
+  background: var(--card); border-radius: 22px; padding: 16px 18px 15px;
+  box-shadow: 0 1px 2px rgba(16, 17, 20, 0.04), 0 12px 30px rgba(16, 17, 20, 0.06);
+  display: flex; flex-direction: column; gap: 11px;
+}
+.saldo-top { display: flex; flex-direction: column; gap: 3px; }
+.saldo-label { font-size: 10.5px; letter-spacing: 0.11em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.saldo-total { font-size: 34px; line-height: 1.05; font-weight: 650; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.saldo-bar { height: 8px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+.saldo-bar .on { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.saldo-legend { display: flex; align-items: center; gap: 16px; font-size: 12.5px; color: var(--muted); }
+.saldo-legend span { display: flex; align-items: center; gap: 6px; }
+.saldo-legend b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+.saldo-legend .dot { width: 8px; height: 8px; border-radius: 50%; display: block; }
+.saldo-legend .dot.on { background: var(--accent); }
+.saldo-legend .dot.off { background: var(--accent-soft); }
+
 /* ---------- account sheet ---------- */
 
 .sheet-backdrop {
