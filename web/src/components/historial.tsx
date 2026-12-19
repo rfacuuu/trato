@@ -7,8 +7,7 @@
 
 import { useEffect, useState } from "react";
 
-import { EXPLORER_CONTRACT, readActividad, type Actividad } from "@/lib/trato";
-import { useDemo } from "@/lib/demo-store";
+import { EXPLORER_CONTRACT, TOKEN_SYMBOL, readActividad, type Actividad } from "@/lib/trato";
 
 const ETIQUETA: Record<Actividad["tipo"], string> = {
   creada: "Entrega creada",
@@ -21,15 +20,14 @@ const ETIQUETA: Record<Actividad["tipo"], string> = {
 export const EXPLORER_TX = "https://stellar.expert/explorer/testnet/tx/";
 
 export default function Historial() {
-  const { proyectos } = useDemo();
   const [filas, setFilas] = useState<Actividad[] | null>(null);
+  const [error, setError] = useState(false);
   const [verTodo, setVerTodo] = useState(false);
 
   useEffect(() => {
-    const nombres = proyectos.map((proyecto) => proyecto.nombre).concat(["Identidad Coyuyo", "Landing SaltaDev"]);
-    readActividad(10, Array.from(new Set(nombres)))
+    readActividad(10, ["Identidad Coyuyo", "Landing SaltaDev"])
       .then(setFilas)
-      .catch(() => setFilas([]));
+      .catch(() => { setError(true); setFilas([]); });
   }, []);
 
   const visibles = (filas ?? []).slice(0, 3);
@@ -60,8 +58,8 @@ export default function Historial() {
           <div className="hist-card">
             <div className="hist-row">
               <div className="hist-main">
-                <span className="hist-nm">Todavía no hay movimientos</span>
-                <span className="hist-sub">Cuando el contrato registre algo, aparece acá.</span>
+                <span className="hist-nm">{error ? "No pude leer el historial en Stellar testnet" : "No hay movimientos recientes"}</span>
+                <span className="hist-sub">{error ? "Volvé a abrir la pantalla para reintentar." : "El historial usa la ventana reciente del nodo de testnet."}</span>
               </div>
             </div>
           </div>
@@ -85,7 +83,7 @@ export default function Historial() {
                     {fila.hash.slice(0, 8)}…
                   </span>
                 </div>
-                <span className="hist-amt">{fila.monto !== "0,00" ? "$" + fila.monto : ""}</span>
+                <span className="hist-amt">{fila.monto !== "0,00" ? `${fila.monto} ${TOKEN_SYMBOL}` : ""}</span>
               </a>
             ))}
           </div>
@@ -119,7 +117,7 @@ export default function Historial() {
                       {fila.hash.slice(0, 8)}…
                     </span>
                   </div>
-                  <span className="hist-amt">{fila.monto !== "0,00" ? "$" + fila.monto : ""}</span>
+                  <span className="hist-amt">{fila.monto !== "0,00" ? `${fila.monto} ${TOKEN_SYMBOL}` : ""}</span>
                 </a>
               ))}
             </div>

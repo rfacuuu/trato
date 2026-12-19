@@ -19,7 +19,9 @@ import SplitBar, { rampa, textoSobre } from "@/components/split-bar";
 import { SheetView, useDrawer } from "@/components/sheet-view";
 import { UsdcMark } from "@/components/marks";
 import { hasProxy, storedKey } from "@/lib/demo";
-import { plataUSDC } from "@/lib/demo-store";
+import { TOKEN_SYMBOL } from "@/lib/trato";
+
+const showAmount = (n: number) => `${n.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${TOKEN_SYMBOL}`;
 import { draftProgram } from "@/lib/compose";
 
 type Part = { nombre: string; pct: string; inv?: Invitacion; creando?: boolean; error?: string; cambio?: boolean };
@@ -164,7 +166,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
       const inv = await crearInvitacion({
         trabajo: work.trim() || "un trato",
         precio: price || "0",
-        moneda: "USDC",
+        moneda: TOKEN_SYMBOL,
         creador: "Facundo",
         persona: { nombre: part.nombre.trim(), pct: Number(part.pct) || 0 },
       });
@@ -209,7 +211,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
       .map((part, index) => `${part.nombre.trim() || `Colaborador ${index + 1}`} ${part.pct}% (${part.inv?.direccion ?? "sin dirección"})`)
       .join(", ");
     void drawer.run(
-      `Armá el trato: ${work.trim()} por ${price} USDC. Reparto: ${split}. Todavía no está en cadena.`,
+      `Armá el trato: ${work.trim()} por ${price} ${TOKEN_SYMBOL}. Reparto: ${split}. Todavía no está en cadena.`,
     );
   }
 
@@ -224,7 +226,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
       </label>
 
       <label className="field">
-        <span>Precio en USDC</span>
+        <span>Precio en {TOKEN_SYMBOL} de prueba</span>
         <div className="field-row">
           <input
             inputMode="decimal"
@@ -234,7 +236,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
           />
           <span className="unit">
             <UsdcMark size={16} />
-            USDC
+            {TOKEN_SYMBOL}
           </span>
         </div>
       </label>
@@ -248,7 +250,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
             <div className="rep-asig">asignado</div>
             <div className="rep-t2">
               {Number(price) > 0
-                ? `${plataUSDC(Number(price))} · ${parts.length} pers.`
+                ? `${showAmount(Number(price))} · ${parts.length} pers.`
                 : `entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`}
             </div>
           </div>
@@ -293,7 +295,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
                   </div>
                   <div className="rep-rol">
                     {index === 0 ? "Admin" : "Colaborador"} ·{" "}
-                    {plataUSDC(((Number(price) || 0) * (Number(part.pct) || 0)) / 100)}
+                    {showAmount(((Number(price) || 0) * (Number(part.pct) || 0)) / 100)}
                   </div>
                 </div>
                 <label className="rep-campo">

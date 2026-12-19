@@ -5,6 +5,7 @@
  * el borrador que armó el agente o la entrega que leyó del contrato.
  */
 
+import { TOKEN_SYMBOL } from "@/lib/trato";
 import { EXPLORER_CONTRACT, type DeliveryView } from "@/lib/trato";
 import type { Borrador } from "@/lib/agent/tools";
 
@@ -24,7 +25,7 @@ export function programaBorrador(borrador: Borrador, dicho: string): string {
   const partes = borrador.partes;
   const lineas = [
     `root = Sheet("${limpio(borrador.titulo, 70)}", [money, split, facts, note, acts], "Borrador, todavía no está en cadena", "borrador")`,
-    `money = Money("Precio", "${borrador.precio_usdc} USDC", "${partes.length} ${partes.length === 1 ? "persona" : "personas"} en el reparto")`,
+    `money = Money("Precio", "${borrador.precio_usdc} ${TOKEN_SYMBOL}", "${partes.length} ${partes.length === 1 ? "persona" : "personas"} en el reparto")`,
     `split = Split("Cómo se reparte", [${partes.map((_, indice) => `s${indice + 1}`).join(", ")}])`,
     ...partes.map(
       (parte, indice) => `s${indice + 1} = Share("${limpio(parte.nombre, 28)}", "${parte.pct}%", "${parte.monto_usdc}")`,
@@ -67,7 +68,7 @@ export function programaEntrega(
     : "el cliente todavía no pagó";
   const lineas = [
     `root = Sheet("Entrega #${entrega.id} · ${limpio(titulo, 60)}", [money, split, facts, note, acts], "Creada en el contrato · Stellar testnet", "creada")`,
-    `money = Money("${etiquetaMoneda}", "${entrega.price_usdc} USDC", "${notaMoneda}")`,
+    `money = Money("${etiquetaMoneda}", "${entrega.price_usdc} ${TOKEN_SYMBOL}", "${notaMoneda}")`,
     `split = Split("Cómo se reparte", [${partes.map((_, indice) => `s${indice + 1}`).join(", ")}])`,
     ...partes.map((parte, indice) => {
       const nombre = nombres[parte.collaborator] ?? `${parte.collaborator.slice(0, 6)}…${parte.collaborator.slice(-4)}`;

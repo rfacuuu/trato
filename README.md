@@ -4,7 +4,9 @@ Escrow for creative work on Stellar.
 
 A studio or a freelancer publishes a delivery with a price and a split between the people who did the work. The client pays in USDC and the money sits in a Soroban contract until the work is delivered: each collaborator claims their share, the owner closes the delivery, and the whole history stays public on chain.
 
-Live on Stellar testnet: **`CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV`**
+App web y Worker en Stellar testnet: **`CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E`**, activo **TST de prueba**.
+
+La tabla histórica conserva el despliegue original y sus transacciones (USDC de prueba).
 Demo page: **https://rfacuuu.github.io/trato/**
 Demo video, 90 seconds with voice: **https://rfacuuu.github.io/trato/trato-demo-voz.mp4**
 

@@ -1,3 +1,6 @@
+import testnet from "../../web/src/lib/testnet.json" with { type: "json" };
+import { DeliveryError, submitDelivery } from "./delivery.js";
+
 /**
  * trato-gateway: a thin proxy in front of the models the Trato app uses.
  *
@@ -53,7 +56,7 @@ const MAX_REQUESTS_PER_WINDOW = 20;
 // La red no se puede confundir: la firma se calcula sobre el network id de testnet, así que una
 // transacción de mainnet no valida en ningún lado.
 
-const TRATO_CONTRACT = "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E";
+const TRATO_CONTRACT = testnet.contractId;
 const STELLAR_TESTNET = "Test SDF Network ; September 2015";
 const MAX_XDR_BYTES = 16 * 1024;
 const MAX_SIGNED_PER_DAY = 25;
@@ -653,6 +656,35 @@ async function firmarTransaccion(request, env, origin, allowed) {
   });
 }
 
+async function transactDelivery(request, env, origin, allowed) {
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  if (limited(ip)) return fail(429, "too many requests, wait a minute", origin, allowed);
+  const cuenta = await cuentaDeLaSesion(request, env);
+  if (cuenta !== "mia" && cuenta !== "demo") return fail(401, "Entrá a Trato para firmar.", origin, allowed);
+  if (cuenta === "demo" && !(await juradoActivo(env))) return fail(403, "La cuenta de jurado está cerrada.", origin, allowed);
+  let input;
+  try {
+    const raw = await request.text();
+    if (raw.length > 4096) return fail(413, "Solicitud demasiado larga.", origin, allowed);
+    input = JSON.parse(raw);
+  } catch { return fail(400, "Solicitud inválida.", origin, allowed); }
+
+  const hoy = new Date().toISOString().slice(0, 10);
+  if (firmadas.dia !== hoy) firmadas = { dia: hoy, cuantas: 0 };
+  if (firmadas.cuantas >= MAX_SIGNED_PER_DAY) return fail(429, "Límite diario de firmas alcanzado.", origin, allowed);
+  firmadas.cuantas += 1;
+  try {
+    return jsonDe(await submitDelivery(input, env[CUENTAS[cuenta]], testnet.accounts[cuenta]), origin, allowed);
+  } catch (error) {
+    if (!(error instanceof DeliveryError) || !error.hash) firmadas.cuantas -= 1;
+    if (!(error instanceof DeliveryError)) return fail(502, "No pude consultar Stellar testnet.", origin, allowed);
+    return new Response(JSON.stringify({ error: { message: error.message }, hash: error.hash }), {
+      status: error.status,
+      headers: { ...cors(origin, allowed), "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
+  }
+}
+
 /** Per-isolate counters: a best-effort limit, not a global quota. */
 const hits = new Map();
 
@@ -724,6 +756,7 @@ export default {
     if (ruta === "/admin/jurado") {
       return request.method === "GET" ? estadoJurado(request, env, origin, allowed) : cambiarJurado(request, env, origin, allowed);
     }
+    if (ruta === "/delivery/transaction") return transactDelivery(request, env, origin, allowed);
     if (ruta === "/sign") return firmarTransaccion(request, env, origin, allowed);
     if (!provider) return fail(404, "unknown route", origin, allowed);
 

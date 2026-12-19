@@ -176,7 +176,7 @@
       <h2>Entrega <span id="id" class="mono">#1</span></h2>
       <div class="status" id="status">leyendo&hellip;</div>
     </div>
-    <div class="price" id="price">&mdash;<small>USDC</small></div>
+    <div class="price" id="price">&mdash;<small>TST</small></div>
     <div class="facts">
       <div class="fact"><span class="k">Pag&oacute;</span><span class="v" id="paid-line">&mdash;</span></div>
       <div class="fact"><span class="k">Cobraron</span><span class="v" id="claimed-line">&mdash;</span></div>
@@ -284,11 +284,11 @@
 <script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@14.6.1/dist/stellar-sdk.min.js"></script>
 <script>
   // Everything below is a read-only call against Stellar testnet.
-  const CONTRACT_ID = "CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV";
+  const CONTRACT_ID = "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E";
   const DELIVERY_ID = 1;
   const RPC_URL = "https://soroban-testnet.stellar.org";
   // Any existing account works as the simulation source; nothing is signed.
-  const SOURCE = "GA5FZOIFXWIQJXAZBVHPJGQEZNXEQWIW6DB632RLAMPTBFV3Q6PWOLO3";
+  const SOURCE = "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI";
   const EXPLORER = "https://stellar.expert/explorer/testnet/contract/";
 
   const $ = (id) => document.getElementById(id);
@@ -332,11 +332,11 @@
     $("id").textContent = "#" + d.id;
     $("status").textContent = STATUS_LABEL[d.status] || d.status;
     $("status").className = "status " + d.status;
-    $("price").innerHTML = amount(total) + "<small>USDC</small>";
+    $("price").innerHTML = amount(total) + "<small>TST</small>";
 
     $("paid-line").textContent = d.payer ? "el cliente" : "todav\u00eda no";
     $("claimed-line").textContent = claimedCount
-      ? claimedCount + (claimedCount === 1 ? " persona \u00b7 " : " personas \u00b7 ") + amount(paidOut) + " USDC"
+      ? claimedCount + (claimedCount === 1 ? " persona \u00b7 " : " personas \u00b7 ") + amount(paidOut) + " TST"
       : "todav\u00eda nadie";
     $("progress-bar").style.width = (claimedBps / 100) + "%";
 

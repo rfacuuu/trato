@@ -1,5 +1,9 @@
 {
   "name": "trato-gateway",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": { "test": "node --test delivery.test.mjs" },
+  "dependencies": {
+    "@stellar/stellar-sdk": "14.6.1"
+  }
 }

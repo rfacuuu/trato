@@ -1,216 +1,252 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Tabbar, Topbar } from "@/components/chrome";
+import Login from "@/components/login";
+import { CUENTAS, useCuenta, type Cuenta } from "@/lib/accounts";
+import { CONTRACT_ID, EXPLORER_CONTRACT, TOKEN_SYMBOL, readClaimed, readDelivery, readOwnerDeliveries, type DeliveryView } from "@/lib/trato";
+import { TransactionError, confirmDelivery, runDeliveryAction, transactionLink, type DeliveryAction } from "@/lib/delivery-actions";
 import "./proyectos.css";
-import Sprite from "@/components/proyectos/Sprite";
-import S01 from "@/components/proyectos/S01";
-import S03 from "@/components/proyectos/S03";
-import S04 from "@/components/proyectos/S04";
-import S05 from "@/components/proyectos/S05";
-import S06 from "@/components/proyectos/S06";
-import S07 from "@/components/proyectos/S07";
-import S10 from "@/components/proyectos/S10";
-import S11 from "@/components/proyectos/S11";
-import S12 from "@/components/proyectos/S12";
-import S13 from "@/components/proyectos/S13";
-import S14 from "@/components/proyectos/S14";
-import S15 from "@/components/proyectos/S15";
-import S16 from "@/components/proyectos/S16";
-import S18 from "@/components/proyectos/S18";
-import S19 from "@/components/proyectos/S19";
-import S20 from "@/components/proyectos/S20";
-import S21 from "@/components/proyectos/S21";
-import S22 from "@/components/proyectos/S22";
-import S23 from "@/components/proyectos/S23";
-import S24 from "@/components/proyectos/S24";
-import S25 from "@/components/proyectos/S25";
-import S26 from "@/components/proyectos/S26";
 
-type Screen =
-  | "lista" | "reparto" | "repartoColab" | "pedirCambio" | "pedidos" | "crear"
-  | "colab" | "marcar" | "revision" | "aprobado" | "adminRevision" | "rechazar"
-  | "adminProyecto" | "rechazado" | "cobrado" | "nuevaEntrega" | "cerrar"
-  | "invitacion" | "sinPagar" | "errorCobrar" | "sinConexion" | "cancelado";
+const states: Record<string, string> = { Created: "Esperando depósito", Paid: "Depositada", Closed: "Cerrada", Refunded: "Reembolsada" };
+const name = (d: DeliveryView) => d.metadata_text || `Entrega #${d.id}`;
+const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-5)}`;
+const decimalPercent = (value: string) => /^\d{1,3}(?:[.,]\d{1,2})?$/.test(value) ? Math.round(Number(value.replace(",", ".")) * 100) : 0;
+const description = (error: unknown) => error instanceof Error ? error.message : "Ocurrió un error.";
+type Review = { delivered: string[]; approved: boolean };
+const noReview: Review = { delivered: [], approved: false };
+const reviewKey = (id: number) => `trato.proyectos.review.${CONTRACT_ID}.${id}`;
+function readReview(id: number): Review {
+  try { return JSON.parse(localStorage.getItem(reviewKey(id)) ?? "null") ?? noReview; }
+  catch { return noReview; }
+}
 
-const BACK: Partial<Record<Screen, Screen>> = {
-  crear: "lista", pedidos: "lista", adminProyecto: "lista", invitacion: "adminProyecto",
-  reparto: "adminProyecto", nuevaEntrega: "adminProyecto", cerrar: "adminProyecto",
-  adminRevision: "adminProyecto", rechazar: "adminRevision", sinConexion: "adminProyecto",
-  colab: "invitacion", repartoColab: "colab", pedirCambio: "repartoColab", marcar: "colab",
-  revision: "colab", aprobado: "colab", rechazado: "colab", cobrado: "aprobado",
-  sinPagar: "colab", errorCobrar: "aprobado", cancelado: "lista",
-};
+function ProjectCard({ d, onClick }: { d: DeliveryView; onClick: () => void }) {
+  return <button className="pcard project-row" onClick={onClick}>
+    <div className="head"><div className="txt"><div className="nm">{name(d)}</div><div className="who">#{d.id} · {d.splits.length} en el reparto</div></div>
+      <span className={d.status === "Paid" ? "chip ok" : "chip"}>{states[d.status] ?? d.status}</span></div>
+    <div className="fig"><span className="big">{d.paid_out_usdc} {TOKEN_SYMBOL}</span><span className="of">de {d.price_usdc}</span></div>
+    <div className="bar"><i style={{ width: `${d.claimed_pct}%` }} /></div>
+  </button>;
+}
 
-const BORDES: [string, Screen][] = [
-  ["Sin pagar", "sinPagar"],
-  ["Error al cobrar", "errorCobrar"],
-  ["Sin conexión", "sinConexion"],
-  ["Reembolso", "cancelado"],
-];
+function NewDelivery({ account, busy, cancel, create }: { account: Cuenta; busy: boolean; cancel: () => void; create: (input: DeliveryAction) => void }) {
+  const other = CUENTAS.find((a) => a.id !== account.id)!;
+  const [title, setTitle] = useState("");
+  const [price, setPrice] = useState("");
+  const [splits, setSplits] = useState([{ address: account.direccion, pct: "60" }, { address: "", pct: "40" }]);
+  const [validation, setValidation] = useState("");
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    const next = splits.map((s) => ({ address: s.address.trim().toUpperCase(), bps: decimalPercent(s.pct) }));
+    if (new TextEncoder().encode(title.trim()).length > 32) return setValidation("El título no puede superar 32 bytes.");
+    if (next.some((s) => !/^G[A-Z2-7]{55}$/.test(s.address) || s.bps <= 0) || new Set(next.map((s) => s.address)).size !== next.length || next.reduce((n, s) => n + s.bps, 0) !== 10_000) {
+      return setValidation("Ingresá cuentas de Stellar distintas y porcentajes positivos que sumen 100%.");
+    }
+    setValidation("");
+    create({ action: "create_delivery", title: title.trim(), price: price.trim(), splits: next });
+  }
+  return <form className="pcard project-forms" onSubmit={submit}>
+    <h2 className="nm">Nueva entrega</h2>
+    <label className="field"><span>Nombre de la entrega</span><input required maxLength={32} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
+    <label className="field"><span>Precio en {TOKEN_SYMBOL} de prueba</span><input required inputMode="decimal" placeholder="0,01" value={price} onChange={(e) => setPrice(e.target.value)} /></label>
+    {splits.map((s, i) => <div className="project-split-fields" key={i}>
+      <label className="field"><span>Cuenta {i + 1}</span><input required className="mono" value={s.address} placeholder="Dirección de Stellar" onChange={(e) => setSplits((all) => all.map((x, j) => j === i ? { ...x, address: e.target.value } : x))} /></label>
+      <label className="field"><span>Porcentaje</span><input required inputMode="decimal" value={s.pct} onChange={(e) => setSplits((all) => all.map((x, j) => j === i ? { ...x, pct: e.target.value } : x))} /></label>
+    </div>)}
+    <div className="project-links">
+      <button type="button" className="link" disabled={busy || splits.length > 9} onClick={() => setSplits([...splits, { address: "", pct: "" }])}>Agregar parte</button>
+      <button type="button" className="link" disabled={busy || splits.length < 2} onClick={() => setSplits(splits.slice(0, -1))}>Quitar última</button>
+      {splits.length === 2 && !splits[1].address && <button type="button" className="link" disabled={busy} onClick={() => setSplits([splits[0], { ...splits[1], address: other.direccion }])}>Usar {other.nombre} para la otra parte</button>}
+    </div>
+    {validation && <p role="alert" className="login-error">{validation}</p>}
+    <button type="submit" className="primary-btn" disabled={busy}>Crear en Stellar testnet</button>
+    <button type="button" className="link" disabled={busy} onClick={cancel}>Cancelar</button>
+  </form>;
+}
 
-const POR_PARAM: Record<string, Screen> = {
-  lista: "lista", reparto: "reparto", "reparto-colaborador": "repartoColab",
-  "pedir-cambio": "pedirCambio", pedidos: "pedidos", crear: "crear", colab: "colab",
-  marcar: "marcar", revision: "revision", aprobado: "aprobado",
-  "admin-revision": "adminRevision", rechazar: "rechazar", "admin-proyecto": "adminProyecto",
-  rechazado: "rechazado", cobrado: "cobrado", "nueva-entrega": "nuevaEntrega",
-  cerrar: "cerrar", invitacion: "invitacion", "sin-pagar": "sinPagar",
-  "error-cobrar": "errorCobrar", "sin-conexion": "sinConexion", cancelado: "cancelado",
-};
-
-export default function Proyectos() {
-  const [screen, setScreen] = useState<Screen>("lista");
-  const [menu, setMenu] = useState(false);
+function ProjectWorkspace({ account }: { account: Cuenta }) {
+  const [rows, setRows] = useState<DeliveryView[]>([]);
+  const [listing, setListing] = useState(true);
+  const [listError, setListError] = useState("");
+  const [selected, setSelected] = useState<number | null>(null);
+  const [detail, setDetail] = useState<DeliveryView | null>(null);
+  const [detailError, setDetailError] = useState("");
+  const [claimed, setClaimed] = useState<boolean | null>(null);
+  const [deliveryId, setDeliveryId] = useState("");
+  const [create, setCreate] = useState(false);
+  const [review, setReview] = useState<Review>(noReview);
+  const [reviewMessage, setReviewMessage] = useState("");
+  const [confirmation, setConfirmation] = useState<DeliveryAction | null>(null);
+  const [version, setVersion] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const lock = useRef(false);
+  const [tx, setTx] = useState<{ text: string; hash?: string; uncertain?: boolean; error?: boolean } | null>(null);
+  const pendingAction = useRef<DeliveryAction | null>(null);
 
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search).get("pantalla");
-    if (p && POR_PARAM[p]) setScreen(POR_PARAM[p]);
+    const value = Number(new URLSearchParams(location.search).get("entrega"));
+    if (Number.isSafeInteger(value) && value > 0) setSelected(value);
   }, []);
-  const go = (next: Screen) => setScreen(next);
 
-  function handleClick(event: React.MouseEvent<HTMLDivElement>) {
-    const el = event.target as HTMLElement;
-    const clickable = el.closest("a,button");
-    const label = clickable?.textContent?.trim() ?? "";
-    // sin acentos: "Sí," y "Si," tienen que caer en la misma regla
-    const plano = label.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    if (clickable?.tagName === "A") event.preventDefault();
+  useEffect(() => {
+    let current = true;
+    setListing(true);
+    setListError("");
+    (async () => {
+      const owners = await Promise.allSettled(CUENTAS.map((a) => readOwnerDeliveries(a.direccion)));
+      const ids = [...new Set(owners.flatMap((result) => result.status === "fulfilled" ? result.value : []))].sort((a, b) => b - a);
+      const batch: PromiseSettledResult<DeliveryView>[] = [];
+      for (let i = 0; i < ids.length && current; i += 8) batch.push(...await Promise.allSettled(ids.slice(i, i + 8).map(readDelivery)));
+      if (!current) return;
+      setRows(batch.flatMap((r) => r.status === "fulfilled" ? [r.value] : []).filter((d) => d.owner === account.direccion || d.payer === account.direccion || d.splits.some((s) => s.collaborator === account.direccion)));
+      setListing(false);
+      if (owners.some((r) => r.status === "rejected") || batch.some((r) => r.status === "rejected")) setListError("No pude leer parte de la lista de Stellar. Podés actualizar o abrir una entrega por número.");
+    })();
+    return () => { current = false; };
+  }, [account.direccion, version]);
 
-    if (el.closest(".iconbtn.plain")) {
-      const back = BACK[screen];
-      if (back) go(back);
-      return;
-    }
+  useEffect(() => {
+    let current = true;
+    setDetail(null);
+    setClaimed(null);
+    setDetailError("");
+    setReviewMessage("");
+    if (!selected) return;
+    setReview(readReview(selected));
+    readDelivery(selected).then(async(d) => {
+      if (!current) return;
+      setDetail(d);
+      if (d.status === "Paid" && d.splits.some((s) => s.collaborator === account.direccion)) {
+        try {
+          const has = await readClaimed(d.id, account.direccion);
+          if (current) setClaimed(has);
+        } catch {
+          if (current) setDetailError("No pude comprobar si tu parte ya fue cobrada. Actualizá antes de cobrar.");
+        }
+      }
+    }).catch(() => { if (current) setDetailError("No pude leer esa entrega en Stellar testnet. Revisá el número o actualizá."); });
+    return () => { current = false; };
+  }, [selected, version, account.direccion]);
 
-    if (screen === "lista") {
-      const destino = el.closest<HTMLElement>("[data-go]")?.dataset.go as Screen | undefined;
-      if (destino) return go(destino);
-      return;
+  function show(id: number | null) {
+    setSelected(id);
+    setConfirmation(null);
+    setCreate(false);
+    const url = new URL(location.href);
+    if (id) url.searchParams.set("entrega", String(id));
+    else url.searchParams.delete("entrega");
+    history.replaceState(null, "", url);
+  }
+  function changeReview(value: Review) {
+    if (!detail) return;
+    try {
+      localStorage.setItem(reviewKey(detail.id), JSON.stringify(value));
+      setReview(value);
+      setReviewMessage(value.approved ? "Aprobación guardada en este navegador." : "Entrega marcada en este navegador.");
+    } catch {
+      setReviewMessage("El navegador no permitió guardar el cambio.");
     }
-    if (screen === "adminProyecto") {
-      if (/revisar/i.test(label)) return go("adminRevision");
-      if (/invitar/i.test(label)) return go("invitacion");
-      if (/^reparto$/i.test(label)) return go("reparto");
-      if (/sumar entrega/i.test(label)) return go("nuevaEntrega");
-      if (/cerrar proyecto/i.test(label)) return go("cerrar");
-      if (/estados/i.test(label)) return setMenu(true);
-      return;
-    }
-    if (screen === "repartoColab" && /pedir/i.test(label)) return go("pedirCambio");
-    if (screen === "pedirCambio") {
-      if (/enviar pedido/i.test(label)) return go("pedidos");
-      if (/cancelar/i.test(label)) return go("repartoColab");
-      return;
-    }
-    if (screen === "pedidos" && /aceptar|rechazar/i.test(label)) return go("adminProyecto");
-    if (screen === "crear" && /crear proyecto/i.test(label)) return go("adminProyecto");
-    if (screen === "invitacion") {
-      if (/aceptar/i.test(label)) return go("colab");
-      if (/pedir/i.test(label)) return go("pedirCambio");
-      return;
-    }
-    if (screen === "colab") {
-      if (/ver reparto/i.test(label)) return go("repartoColab");
-      if (/marcar entregada/i.test(label)) return go("marcar");
-      return;
-    }
-    if (screen === "marcar") {
-      if (/cancelar/i.test(label)) return go("colab");
-      if (/marcar como entregada/i.test(label)) return go("revision");
-      return;
-    }
-    if (screen === "adminRevision") {
-      if (/aprobar/i.test(label)) return go("aprobado");
-      if (/rechazar/i.test(label)) return go("rechazar");
-      return;
-    }
-    if (screen === "rechazar") {
-      if (/rechazar entrega/i.test(label)) return go("rechazado");
-      if (/cancelar/i.test(label)) return go("adminRevision");
-      return;
-    }
-    if (screen === "rechazado" && /entregar de nuevo/i.test(label)) return go("marcar");
-    if (screen === "aprobado" && /cobrar/i.test(label)) return go("cobrado");
-    if (screen === "cobrado" && /marcar entregada/i.test(label)) return go("marcar");
-    if (screen === "nuevaEntrega" && /crear entrega/i.test(label)) return go("adminProyecto");
-    if (screen === "cerrar" && /^si, cerrar/i.test(plano)) return go("lista");
-    if (screen === "sinPagar" && /marcar entregada/i.test(label)) return go("marcar");
-    if (screen === "errorCobrar") {
-      if (/reintentar/i.test(label)) return go("cobrado");
-      if (/actualizar/i.test(label)) return go("adminProyecto");
-      return;
-    }
-    if (screen === "sinConexion" && /reintentar/i.test(label)) return go("adminProyecto");
+  }
+  function complete(hash: string, value: unknown, action: DeliveryAction | null) {
+    setTx({ text: "Confirmada en Stellar testnet.", hash });
+    setVersion((v) => v + 1);
+    if (action?.action === "create_delivery" && Number.isSafeInteger(Number(value)) && Number(value) > 0) show(Number(value));
+  }
+  async function run(action: DeliveryAction) {
+    if (lock.current) return;
+    lock.current = true;
+    pendingAction.current = action;
+    setBusy(true);
+    setConfirmation(null);
+    setTx({ text: "Preparando la transacción en testnet…" });
+    try {
+      const result = await runDeliveryAction(action, (hash) => setTx({ text: "Recibida. Esperando confirmación de Stellar testnet…", hash }));
+      complete(result.hash, result.value, action);
+    } catch (error) {
+      const extra = error instanceof TransactionError ? error : null;
+      setTx({ text: description(error), hash: extra?.hash, uncertain: extra?.uncertain, error: true });
+      setVersion((v) => v + 1);
+    } finally { lock.current = false; setBusy(false); }
+  }
+  async function verify(hash: string) {
+    if (lock.current) return;
+    lock.current = true;
+    setBusy(true);
+    try {
+      const result = await confirmDelivery(hash);
+      complete(result.hash, result.value, pendingAction.current);
+    } catch (error) {
+      setTx({ text: description(error), hash, uncertain: error instanceof TransactionError && error.uncertain, error: true });
+    } finally { lock.current = false; setBusy(false); }
   }
 
-  // Las tarjetas de la lista se abren también con Enter y espacio: son botones de verdad, no divs.
-  function handleKey(event: React.KeyboardEvent<HTMLDivElement>) {
-    if (event.key !== "Enter" && event.key !== " " && event.key !== "Spacebar") return;
-    const el = event.target as HTMLElement;
-    if (el.closest("button, a, input, textarea")) return;
-    const destino = el.closest<HTMLElement>("[data-go]")?.dataset.go as Screen | undefined;
-    if (!destino) return;
-    event.preventDefault();
-    go(destino);
-  }
+  const final = (d: DeliveryView) => d.status === "Closed" || d.status === "Refunded";
+  const owner = detail?.owner === account.direccion;
+  const share = detail?.splits.find((s) => s.collaborator === account.direccion);
+  const stopped = busy || Boolean(tx?.uncertain);
+  const transaction = (action: "pay" | "claim" | "close") => {
+    if (!detail || stopped) return;
+    setConfirmation(action === "pay" ? { action, id: detail.id, expectedPrice: detail.price_raw } : { action, id: detail.id });
+  };
+  return <div className="main project-live">
+    <header><span className="label">Stellar testnet · {TOKEN_SYMBOL} de prueba</span><h1 className="screen-title">Proyectos</h1><p className="screen-sub">{account.nombre} · {short(account.direccion)}</p></header>
+    {tx && <div className="pcard project-result" role={tx.error ? "alert" : "status"}>{tx.text}
+      {tx.hash && <a className="link" href={transactionLink(tx.hash)} target="_blank" rel="noreferrer">Ver transacción · {short(tx.hash)}</a>}
+      {tx.hash && tx.uncertain && <button className="link" disabled={busy} onClick={() => void verify(tx.hash!)}>Consultar confirmación</button>}
+      {!tx.hash && tx.uncertain && <button className="link" disabled={busy} onClick={() => { setVersion((v) => v + 1); setTx(null); }}>Actualizar datos en Stellar</button>}
+    </div>}
+    {create ? <NewDelivery account={account} busy={stopped} cancel={() => setCreate(false)} create={(input) => void run(input)} /> : selected ? <>
+      <div className="project-links"><button type="button" className="link" disabled={busy} onClick={() => show(null)}>‹ Todos los proyectos</button><button className="link" type="button" disabled={busy} onClick={() => setVersion((v) => v + 1)}>Actualizar</button></div>
+      {detailError && <p className="login-error" role="alert">{detailError}</p>}
+      {!detail && !detailError && <p role="status">Leyendo la entrega #{selected}…</p>}
+      {detail && <>
+        <article className="pcard"><div className="head"><div className="txt"><h2 className="nm">{name(detail)}</h2><div className="who">Entrega #{detail.id} · {owner ? "Administrás el trato" : share ? "Estás en el reparto" : "Vista del trato"}</div></div><span className="chip">{states[detail.status] ?? detail.status}</span></div>
+          <div className="fig"><strong className="big">{detail.price_usdc} {TOKEN_SYMBOL}</strong></div>
+          <p className="of">Cobrado: {detail.paid_out_usdc} {TOKEN_SYMBOL} · {detail.claimed_count} de {detail.splits.length} cuentas</p>
+          <div className="bar"><i style={{ width: `${detail.claimed_pct}%` }} /></div>
+          <ul className="project-split-list">{detail.splits.map((s) => <li key={s.collaborator}><span className="mono" title={s.collaborator}>{s.collaborator === account.direccion ? "Vos" : short(s.collaborator)}</span><span>{s.pct}%</span><strong>{s.amount_usdc} {TOKEN_SYMBOL}</strong></li>)}</ul>
+          {detail.payer && <p className="of">Depositó: {detail.payer === account.direccion ? "vos" : short(detail.payer)}</p>}
+          {detail.status === "Created" && <button type="button" className="primary-btn" disabled={stopped} onClick={() => transaction("pay")}>{owner ? "Depositar con mi cuenta" : `Depositar ${detail.price_usdc} ${TOKEN_SYMBOL}`}</button>}
+          {detail.status === "Created" && owner && <p className="of">Podés depositar vos o pasarle el enlace a quien vaya a pagar.</p>}
+          {detail.status === "Paid" && share && claimed === false && <button type="button" className="primary-btn" disabled={stopped} onClick={() => transaction("claim")}>Cobrar mi parte</button>}
+          {detail.status === "Paid" && share && claimed === true && <p className="of">Tu parte ya fue cobrada.</p>}
+          {detail.status === "Paid" && share && claimed === null && !detailError && <p className="of">Consultando tu cobro…</p>}
+          {detail.status === "Paid" && owner && detail.claimed_bps === 10000 && <button type="button" className="primary-btn" disabled={stopped} onClick={() => transaction("close")}>Cerrar entrega</button>}
+          <a className="link" href={EXPLORER_CONTRACT} target="_blank" rel="noreferrer">Ver contrato en el explorador</a>
+        </article>
+        {confirmation && <div className="pcard project-result" aria-label="Confirmar operación"><strong>{confirmation.action === "pay" ? `¿Depositar ${detail.price_usdc} ${TOKEN_SYMBOL}?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"}</strong><p>Se firma con {account.nombre} en testnet. No usa dinero real.</p>{confirmation.action === "pay" && owner && <p>El depósito sale de la misma cuenta que creó la entrega.</p>}<div className="project-links"><button className="primary-btn" type="button" disabled={stopped} onClick={() => void run(confirmation)}>Confirmar</button><button className="link" type="button" onClick={() => setConfirmation(null)}>Cancelar</button></div></div>}
+        {(owner || share) && <article className="pcard">
+          <h2 className="nm">Entrega del trabajo · registro local</h2>
+          <p className="of">Esto se guarda solo en este navegador. No se comparte ni cambia el contrato. El depósito habilita el cobro sin esperar esta aprobación.</p>
+          {share && !review.delivered.includes(account.direccion) && !final(detail) && <button className="link" type="button" onClick={() => changeReview({ delivered: [...review.delivered, account.direccion], approved: false })}>Marcar como entregada</button>}
+          {review.delivered.length > 0 && <p className="of">{review.delivered.length} {review.delivered.length === 1 ? "parte marcada" : "partes marcadas"} como entregada{review.delivered.length === 1 ? "" : "s"} en este navegador.</p>}
+          {owner && review.delivered.length > 0 && !review.approved && !final(detail) && <button className="link" type="button" onClick={() => changeReview({ ...review, approved: true })}>Aprobar en este navegador</button>}
+          {review.approved && <p className="of">Aprobada en este navegador.</p>}
+          {reviewMessage && <p role="status" className="of">{reviewMessage}</p>}
+        </article>}
+      </>}
+    </> : <>
+      <div className="project-links"><button className="primary-btn" type="button" disabled={stopped} onClick={() => setCreate(true)}>Nueva entrega</button><button className="link" type="button" disabled={busy} onClick={() => setVersion((v) => v + 1)}>Actualizar</button></div>
+      <form className="pcard project-find" onSubmit={(e) => { e.preventDefault(); const id = Number(deliveryId); if (Number.isSafeInteger(id) && id > 0) show(id); }}><label className="field"><span>Número de entrega</span><input type="number" required min={1} step={1} value={deliveryId} onChange={(e) => setDeliveryId(e.target.value)} placeholder="Ej. 17" /></label><button type="submit" className="link" disabled={busy}>Abrir entrega</button></form>
+      {listing && <p role="status">Leyendo proyectos en Stellar testnet…</p>}
+      {listError && <p className="login-error" role="alert">{listError}</p>}
+      {!listing && !listError && !rows.length && <p className="screen-sub">Todavía no aparecen entregas para tu cuenta. Podés abrir una por número.</p>}
+      {([
+        ["En el reparto", rows.filter((d) => !final(d) && d.owner !== account.direccion && d.splits.some((s) => s.collaborator === account.direccion))],
+        ["Administro los pagos", rows.filter((d) => !final(d) && d.owner === account.direccion)],
+        ["Depósitos que hice", rows.filter((d) => !final(d) && d.payer === account.direccion && d.owner !== account.direccion && !d.splits.some((s) => s.collaborator === account.direccion))],
+        ["Cerradas o reembolsadas", rows.filter(final)],
+      ] as const).map(([heading, group]) => group.length > 0 && <section key={heading} className="project-group"><h2 className="label">{heading}</h2>{group.map((d) => <ProjectCard key={d.id} d={d} onClick={() => show(d.id)} />)}</section>)}
+    </>}
+  </div>;
+}
 
-  return (
-    <div className="app grad-page">
-      <Topbar />
-      <main className="main">
-        <div className={"proy" + (screen === "lista" ? " sin-topbar" : "")} onClick={handleClick} onKeyDown={handleKey}>
-          <Sprite />
-          <div className="proy-stage">
-        {screen === "lista" && <S01 />}
-        {screen === "reparto" && <S03 />}
-        {screen === "repartoColab" && <S04 />}
-        {screen === "pedirCambio" && <S05 />}
-        {screen === "pedidos" && <S06 />}
-        {screen === "crear" && <S07 />}
-        {screen === "colab" && <S10 />}
-        {screen === "marcar" && <S11 />}
-        {screen === "revision" && <S12 />}
-        {screen === "aprobado" && <S13 />}
-        {screen === "adminRevision" && <S14 />}
-        {screen === "rechazar" && <S15 />}
-        {screen === "adminProyecto" && <S16 />}
-        {screen === "rechazado" && <S18 />}
-        {screen === "cobrado" && <S19 />}
-        {screen === "nuevaEntrega" && <S20 />}
-        {screen === "cerrar" && <S21 onClosed={() => go("lista")} />}
-        {screen === "invitacion" && <S22 />}
-        {screen === "sinPagar" && <S23 />}
-        {screen === "errorCobrar" && <S24 />}
-        {screen === "sinConexion" && <S25 />}
-        {screen === "cancelado" && <S26 />}
-          </div>
-        </div>
-      </main>
-      <Tabbar active="proyectos" />
-      {menu && (
-        <div
-          onClick={(e) => { if (e.target === e.currentTarget) setMenu(false); }}
-          style={{ position: "fixed", inset: 0, background: "rgba(16,17,20,.28)", display: "flex", alignItems: "flex-end", zIndex: 60 }}
-        >
-          <div style={{ background: "#fff", width: "100%", maxWidth: 430, margin: "0 auto", borderRadius: "22px 22px 0 0", padding: "12px 14px 20px", boxShadow: "0 -8px 30px rgba(16,17,20,.18)" }}>
-            <div style={{ width: 38, height: 4, borderRadius: 2, background: "#d3d3da", margin: "0 auto 14px" }} />
-            <div style={{ fontSize: 11.5, fontWeight: 700, color: "#6e7079", letterSpacing: ".07em", textTransform: "uppercase", padding: "0 6px 6px" }}>
-              Estados de borde
-            </div>
-            {BORDES.map(([texto, destino]) => (
-              <button
-                key={destino}
-                onClick={() => { setMenu(false); go(destino); }}
-                style={{ display: "flex", alignItems: "center", width: "100%", gap: 10, padding: "14px 6px", border: 0, borderTop: "1px solid #ececf1", background: "transparent", fontSize: 15, fontWeight: 550, color: "#101114", textAlign: "left", cursor: "pointer" }}
-              >
-                <span style={{ flex: 1 }}>{texto}</span>
-                <svg viewBox="0 0 24 24" style={{ width: 18, height: 18, color: "#6e7079", flex: "none" }}><use href="#i-caret-right" /></svg>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
+export default function Proyectos() {
+  const account = useCuenta();
+  const [login, setLogin] = useState(false);
+  return <div className="app grad-page project-container"><Topbar /><main className="main"><div className="proy">
+    {account ? <ProjectWorkspace key={account.id} account={account} /> : <div className="main project-live"><h1 className="screen-title">Proyectos</h1><p className="screen-sub">Entrá para ver tus entregas y firmar en Stellar testnet.</p><button className="primary-btn" type="button" onClick={() => setLogin(true)}>Entrar a Trato</button><Link href="/" className="link">Volver a Inicio</Link></div>}
+  </div></main><Tabbar active="proyectos" />{login && !account && <Login onPick={() => setLogin(false)} />}</div>;
 }

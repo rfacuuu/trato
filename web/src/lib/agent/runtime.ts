@@ -9,6 +9,7 @@
  * lib/agent/tools.ts y el modelo entra por el proxy del Worker, así que el sitio sigue siendo estático.
  */
 
+import { TOKEN_SYMBOL } from "@/lib/trato";
 import { estadoEntrega, ejecutarHerramienta, estadoVacio, type Borrador, type EstadoAgente } from "@/lib/agent/tools";
 import { programaBorrador, programaCharla, programaEntrega } from "@/lib/agent/program";
 import { sistema } from "@/lib/agent/prompt";
@@ -94,7 +95,7 @@ function etiqueta(nombre: string, args: Record<string, unknown>, estado: EstadoA
     case "armar_borrador": {
       const partes = estado.borrador?.partes ?? [];
       const reparto = partes.map((parte) => `${parte.pct}%`).join(" / ");
-      const precio = estado.borrador ? `${estado.borrador.precio_usdc} USDC` : String(args.precio_usdc ?? "");
+      const precio = estado.borrador ? `${estado.borrador.precio_usdc} ${TOKEN_SYMBOL}` : String(args.precio_usdc ?? "");
       return { label: "Armando el reparto", detail: [precio, reparto].filter(Boolean).join(" · ") };
     }
     case "recordar_cuenta":
@@ -123,7 +124,7 @@ function resumenEstado(estado: EstadoAgente) {
     borrador: estado.borrador
       ? {
           titulo: estado.borrador.titulo,
-          precio: `${estado.borrador.precio_usdc} USDC`,
+          precio: `${estado.borrador.precio_usdc} ${TOKEN_SYMBOL}`,
           partes: estado.borrador.partes.map((parte) => ({ nombre: parte.nombre, pct: `${parte.pct}%`, cuenta: parte.cuenta })),
           faltan_cuentas: estado.borrador.faltan,
         }

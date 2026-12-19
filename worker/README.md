@@ -61,3 +61,19 @@ Sin esa clave responde 401 y no firma nada. La clave:
 - se escribe una sola vez, desde el panel de perfil, y se puede borrar desde ahí mismo.
 
 Si el secreto no está cargado, `/sign` responde 503 para esa cuenta en vez de firmar sin control.
+
+## Operaciones de Proyectos (`POST /delivery/transaction`)
+
+La sesión decide la cuenta. Proyectos envía una acción tipada (`create_delivery`, `pay`, `claim` o
+`close`), nunca un XDR. El Worker construye la única operación, la prepara por RPC, firma con el
+binding existente de esa cuenta y envía a Stellar testnet. `pay` exige el precio bruto mostrado al
+confirmar; ni el pagador ni el colaborador pueden elegirse en el payload. La app espera la
+confirmación de la red y muestra el hash, sin actualizar el estado de la entrega por adelantado.
+
+El contrato no conoce los botones de entrega y aprobación editorial: son registros locales en ese
+navegador. `pay` habilita `claim` inmediatamente; `close` requiere que todos hayan cobrado.
+
+**Antes de publicar:** ejecutar `npm ci`, `npm test` y `npx wrangler deploy --dry-run` en `worker`;
+verificar que `DEMO` apunta al KV existente `trato-demo-flag` y conservar variables y secretos
+actuales. El configurador canónico de la app y este Worker es `web/src/lib/testnet.json`. Usa
+`TST` de prueba. No confundirlo con los ejemplos históricos hechos con USDC de prueba.

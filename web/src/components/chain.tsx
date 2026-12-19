@@ -8,7 +8,7 @@
 
 import { useEffect, useState } from "react";
 
-import { EXPLORER_CONTRACT, readDelivery, type DeliveryView } from "@/lib/trato";
+import { EXPLORER_CONTRACT, TOKEN_SYMBOL, readDelivery, type DeliveryView } from "@/lib/trato";
 
 const ESTADO: Record<string, string> = {
   Created: "Esperando pago",
@@ -27,7 +27,7 @@ export default function ChainStrip() {
   if (!delivery) return null;
 
   // price_usdc ya viene con el formato de acá (1.200,00): no hay que retocarlo.
-  const monto = `${delivery.price_usdc} USDC`;
+  const monto = `${delivery.price_usdc} ${TOKEN_SYMBOL}`;
   const estado = ESTADO[delivery.status] ?? delivery.status;
 
   return (

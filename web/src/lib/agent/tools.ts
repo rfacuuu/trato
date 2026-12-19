@@ -11,10 +11,9 @@
 import * as StellarSdk from "@stellar/stellar-sdk";
 import { Client } from "@stellar/stellar-sdk/contract";
 
-import { CONTRACT_ID, readActividad, readDelivery, readToken, type DeliveryView } from "@/lib/trato";
+import { CONTRACT_ID, RPC_URL, TOKEN_SYMBOL, readActividad, readDelivery, readToken, type DeliveryView } from "@/lib/trato";
 import { cuentaDeLaSesion, firmarEnElWorker, sobreFirmado } from "@/lib/agent/account";
 
-const RPC_URL = "https://soroban-testnet.stellar.org";
 const DECIMALES = 10_000_000n;
 const BPS = 10_000;
 const CONTACTOS = "trato.agent.contacts";
@@ -76,7 +75,7 @@ export function aUsdc(stroops: bigint): string {
 }
 
 function textoUsdc(stroops: bigint): string {
-  return `${aUsdc(stroops)} USDC`;
+  return `${aUsdc(stroops)} ${TOKEN_SYMBOL}`;
 }
 
 // ---------- contactos ----------
@@ -126,7 +125,7 @@ export function armarBorrador(args: ArgsBorrador): Borrador {
   if (!brief) throw new Error("Falta el brief: contá qué trabajo se hizo.");
 
   const precioUsdc = String(args.precio_usdc ?? "").trim();
-  if (!precioUsdc) throw new Error("Falta el precio en USDC.");
+  if (!precioUsdc) throw new Error("Falta el precio en el token de prueba.");
   const stroops = aStroops(precioUsdc);
 
   const crudas = Array.isArray(args.partes) ? args.partes : [];
@@ -219,7 +218,13 @@ export function bytesDelTitulo(titulo: string): Uint8Array {
     .replace(/[^\p{L}\p{N} .,'&()\-/]/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
-  const crudo = new TextEncoder().encode(limpio);
+  const encoder = new TextEncoder();
+  let seguro = "";
+  for (const char of limpio) {
+    if (encoder.encode(seguro + char).length > 32) break;
+    seguro += char;
+  }
+  const crudo = encoder.encode(seguro);
   const bytes = new Uint8Array(32);
   bytes.set(crudo.slice(0, 32));
   return bytes;
@@ -280,7 +285,7 @@ export async function crearEntrega(borrador: Borrador): Promise<EntregaCreada> {
       throw new Error("La cuenta que firma no tiene saldo para la comisión de red. Probá de nuevo en un minuto.");
     }
     if (/timeout|timed out|ECONN|fetch failed|network/i.test(mensaje)) {
-      throw new Error("No pude hablar con la red en ese momento. La entrega no se creó.");
+      throw new Error("No pude hablar con la red en ese momento. Revisá el historial antes de volver a enviar.");
     }
     throw error;
   }
@@ -293,7 +298,7 @@ export async function crearEntrega(borrador: Borrador): Promise<EntregaCreada> {
 
   const resultado = enviada.result as unknown;
   let id = 0;
-  if (resultado && typeof resultado === "object") {
+  if (resultado != null) {
     const caja = resultado as { value?: unknown; constructor?: { name?: string } };
     const valor = caja.constructor?.name === "Ok" ? caja.value : resultado;
     id = Number(valor);
@@ -309,11 +314,11 @@ export async function leerContrato(): Promise<{
   moneda: string;
   entregas: Array<{ id: number; proyecto: string; estado: string; monto: string }>;
 }> {
-  let moneda = "USDC";
+  let moneda = TOKEN_SYMBOL;
   try {
-    moneda = (await readToken()).symbol || "USDC";
+    moneda = (await readToken()).symbol || TOKEN_SYMBOL;
   } catch {
-    /* si la cadena no responde queda USDC, que es la del despliegue */
+    /* si la cadena no responde queda el símbolo de la configuración de testnet */
   }
   let entregas: Array<{ id: number; proyecto: string; estado: string; monto: string }> = [];
   try {
@@ -321,7 +326,7 @@ export async function leerContrato(): Promise<{
     const vistos = new Set<number>();
     entregas = actividad
       .filter((fila) => (vistos.has(fila.entrega) ? false : vistos.add(fila.entrega)))
-      .map((fila) => ({ id: fila.entrega, proyecto: fila.proyecto, estado: fila.tipo, monto: `${fila.monto} USDC` }));
+      .map((fila) => ({ id: fila.entrega, proyecto: fila.proyecto, estado: fila.tipo, monto: `${fila.monto} ${TOKEN_SYMBOL}` }));
   } catch {
     /* el historial es opcional para responder */
   }
@@ -339,7 +344,7 @@ export type ResultadoHerramienta = { ok: boolean; datos?: unknown; error?: strin
 function resumenBorrador(borrador: Borrador) {
   return {
     titulo: borrador.titulo,
-    precio: `${borrador.precio_usdc} USDC`,
+    precio: `${borrador.precio_usdc} ${TOKEN_SYMBOL}`,
     partes: borrador.partes.map((parte) => ({
       nombre: parte.nombre,
       pct: `${parte.pct}%`,
@@ -406,9 +411,9 @@ export async function ejecutarHerramienta(
             id: vista.id,
             titulo: vista.metadata_text || null,
             estado: vista.status,
-            precio: `${vista.price_usdc} USDC`,
+            precio: `${vista.price_usdc} ${TOKEN_SYMBOL}`,
             cobrado: `${vista.claimed_pct}%`,
-            partes: vista.splits.map((parte) => ({ cuenta: parte.collaborator, pct: `${parte.pct}%`, monto: `${parte.amount_usdc} USDC` })),
+            partes: vista.splits.map((parte) => ({ cuenta: parte.collaborator, pct: `${parte.pct}%`, monto: `${parte.amount_usdc} ${TOKEN_SYMBOL}` })),
           },
         };
       }

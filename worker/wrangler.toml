@@ -1,7 +1,15 @@
 name = "trato-gateway"
 main = "src/index.js"
 compatibility_date = "2026-12-18"
+compatibility_flags = ["nodejs_compat"]
 workers_dev = true
+keep_vars = true
+
+# Binding existente en producción. No crees otro namespace: acá viven el
+# acceso de jurado y las invitaciones que ya fueron compartidas.
+[[kv_namespaces]]
+binding = "DEMO"
+id = "9237154866114f6488a73b2a3d5c5902"
 
 # Who may call the proxy. Only the Trato demo and local dev.
 [vars]

@@ -4,7 +4,7 @@ An escrow for creative work on Stellar, with OpenUI as its interface. You descri
 
 Built for **Burn The Chat** (OpenUI buildathon, Dec 2026), on top of the [Trato contract](https://github.com/rfacuuu/trato) that already runs on Stellar testnet.
 
-- Live contract: [`CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV`](https://stellar.expert/explorer/testnet/contract/CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV)
+- Live app contract (TST de prueba): [`CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E`](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E)
 - Demo page of the contract: https://rfacuuu.github.io/trato/
 
 ## What OpenUI does here

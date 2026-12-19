@@ -1,11 +1,11 @@
 import * as StellarSdk from "@stellar/stellar-sdk";
 
-export const CONTRACT_ID =
-  process.env.TRATO_CONTRACT_ID ?? "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E";
+import testnet from "./testnet.json";
 
-const RPC_URL = process.env.STELLAR_RPC_URL ?? "https://soroban-testnet.stellar.org";
-// Any existing account works as the simulation source: nothing is signed.
-const READ_SOURCE = "GA5FZOIFXWIQJXAZBVHPJGQEZNXEQWIW6DB632RLAMPTBFV3Q6PWOLO3";
+export const CONTRACT_ID = testnet.contractId;
+export const RPC_URL = testnet.rpcUrl;
+export const TOKEN_SYMBOL = testnet.tokenSymbol;
+const READ_SOURCE = testnet.readSource;
 
 export const EXPLORER_CONTRACT = `https://stellar.expert/explorer/testnet/contract/${CONTRACT_ID}`;
 
@@ -21,6 +21,7 @@ export type DeliveryView = {
   status: string;
   contract: string;
   price_usdc: string;
+  price_raw: string;
   paid_out_usdc: string;
   claimed_bps: number;
   claimed_pct: number;
@@ -37,8 +38,10 @@ export type DeliveryView = {
 };
 
 function usdc(stroops: bigint | string | number): string {
-  const value = Number(stroops) / 1e7;
-  return value.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const value = BigInt(stroops);
+  const whole = (value / 10_000_000n).toLocaleString("es-AR");
+  const frac = (value % 10_000_000n).toString().padStart(7, "0").replace(/0+$/, "").padEnd(2, "0");
+  return `${whole},${frac}`;
 }
 
 function iso(seconds: bigint | string | number | null | undefined): string | null {
@@ -182,7 +185,7 @@ export async function readActividad(limite = 12, nombres: string[] = []): Promis
   const res = await rpc("getEvents", {
     startLedger: desde,
     filters: [{ type: "contract", contractIds: [CONTRACT_ID] }],
-    limit: 60,
+    pagination: { limit: 200 },
   });
 
   // El nombre del proyecto viaja en los 32 bytes de metadata: lo leemos tal cual. Para entregas
@@ -214,15 +217,14 @@ export async function readActividad(limite = 12, nombres: string[] = []): Promis
         proyectos.set(entrega, "");
       }
     }
-    // Al historial solo entran entregas con nombre: las de prueba viejas no tienen y no se muestran.
-    if (!proyectos.get(entrega)) continue;
+
     const datos = (decodifica(evento.value) ?? {}) as Record<string, unknown>;
     const bruto = (datos.price ?? datos.amount ?? 0) as bigint;
     const quien = String(datos.owner ?? datos.payer ?? datos.collaborator ?? "");
     filas.push({
       tipo,
       entrega,
-      proyecto: proyectos.get(entrega) ?? "",
+      proyecto: proyectos.get(entrega) || "",
       monto: usdc(bruto),
       quien: corta(quien),
       hash: String(evento.txHash ?? ""),
@@ -260,6 +262,7 @@ export async function readDelivery(id = 1): Promise<DeliveryView> {
     status,
     contract: CONTRACT_ID,
     price_usdc: usdc(price),
+    price_raw: price.toString(),
     paid_out_usdc: usdc(String(raw.paid_out ?? 0)),
     claimed_bps: claimedBps,
     claimed_pct: Math.round(claimedBps / 100),
@@ -278,4 +281,31 @@ export async function readDelivery(id = 1): Promise<DeliveryView> {
     metadata_hash: hex(raw.metadata_hash),
     metadata_text: textoDeBytes(raw.metadata_hash),
   };
+}
+
+/** Del índice persistente, sin depender de la retención de eventos de RPC. */
+export async function readOwnerDeliveries(owner: string): Promise<number[]> {
+  const tx = new StellarSdk.TransactionBuilder(new StellarSdk.Account(READ_SOURCE, "0"), {
+    fee: StellarSdk.BASE_FEE, networkPassphrase: StellarSdk.Networks.TESTNET,
+  }).addOperation(new StellarSdk.Contract(CONTRACT_ID).call("list_by", new StellarSdk.Address(owner).toScVal()))
+    .setTimeout(30).build();
+  const sim = await new StellarSdk.rpc.Server(RPC_URL).simulateTransaction(tx);
+  if (!StellarSdk.rpc.Api.isSimulationSuccess(sim) || !sim.result) throw new Error("No pude leer la lista en Stellar testnet.");
+  return (StellarSdk.scValToNative(sim.result.retval) as bigint[]).map(Number).filter(Number.isSafeInteger);
+}
+
+/** Estado del cobro de una cuenta concreta. `claimed_count` no identifica quién cobró. */
+export async function readClaimed(id: number, address: string): Promise<boolean> {
+  const server = new StellarSdk.rpc.Server(RPC_URL);
+  const { xdr } = StellarSdk;
+  const key = xdr.LedgerKey.contractData(new xdr.LedgerKeyContractData({
+    contract: new StellarSdk.Address(CONTRACT_ID).toScAddress(),
+    key: xdr.ScVal.scvVec([
+      xdr.ScVal.scvSymbol("Claimed"),
+      StellarSdk.nativeToScVal(BigInt(id), { type: "u64" }),
+      new StellarSdk.Address(address).toScVal(),
+    ]),
+    durability: xdr.ContractDataDurability.persistent(),
+  }));
+  return (await server.getLedgerEntries(key)).entries.length > 0;
 }

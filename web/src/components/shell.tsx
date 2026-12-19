@@ -78,7 +78,7 @@ export default function Shell() {
         {tab === "inicio" ? <Historial /> : null}
 
         {tab === "enviar" ? <Enviar onFollow={follow} /> : null}
-        {tab === "recibir" ? <Recibir onFollow={follow} /> : null}
+        {tab === "recibir" ? <Recibir /> : null}
         {tab === "agente" ? <AgentView pending={pending} onConsumed={() => setPending(null)} /> : null}
       </main>
 

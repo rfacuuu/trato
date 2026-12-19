@@ -52,6 +52,8 @@ Las dos instancias se desplegaron desde una cuenta de testnet nueva fondeada con
 
 ## Direcciones y transacciones (testnet)
 
+**App web y gateway actuales:** `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E`; token TST, SAC `CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI`. El despliegue y las transacciones de la tabla son históricos y pertenecen al contrato original, no a la app actual.
+
 | Qué | Valor |
 | --- | --- |
 | Contrato Trato | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |

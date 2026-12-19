@@ -1,68 +1,48 @@
 "use client";
 
-/** Recibir: the collaborator side. Put your Stellar address and read what the contract says is yours. */
+import Link from "next/link";
+import { useState } from "react";
+import { StrKey } from "@stellar/stellar-sdk";
+import { useCuenta } from "@/lib/accounts";
+import { TOKEN_SYMBOL, readClaimed, readDelivery, type DeliveryView } from "@/lib/trato";
 
-import { ArrowDown } from "@wonder-design/icons-react";
-import { useEffect, useState } from "react";
-
-import ChainStrip from "@/components/chain";
-import { StellarMark } from "@/components/marks";
-import { SheetView, useDrawer } from "@/components/sheet-view";
-import { hasProxy, storedKey } from "@/lib/demo";
-import { claimProgram } from "@/lib/compose";
-import { readDelivery, type DeliveryView } from "@/lib/trato";
-
-export default function Recibir({ onFollow }: { onFollow: (question: string) => void }) {
+export default function Recibir() {
+  const cuenta = useCuenta();
   const [wallet, setWallet] = useState("");
-  const [delivery, setDelivery] = useState<DeliveryView | null>(null);
-  const drawer = useDrawer();
-  const ready = wallet.trim().length >= 6 && !drawer.streaming;
-
-  useEffect(() => {
-    readDelivery(1).then(setDelivery).catch(() => setDelivery(null));
-  }, []);
-
-  function read() {
-    if (!hasProxy() && !storedKey() && delivery) {
-      void drawer.show(claimProgram(delivery, wallet));
+  const [id, setId] = useState("");
+  const [result, setResult] = useState<{ view: DeliveryView; address: string; claimed: boolean } | null>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const address = wallet.trim().toUpperCase() || cuenta?.direccion || "";
+  async function read() {
+    setResult(null);
+    setError("");
+    if (!StrKey.isValidEd25519PublicKey(address) || !Number.isSafeInteger(Number(id)) || Number(id) < 1) {
+      setError("Ingresá un número de entrega y una dirección válida de Stellar.");
       return;
     }
-    void drawer.run(
-      `Mi wallet es ${wallet.trim()}. ¿Qué parte me toca de la entrega #${delivery?.id ?? 1} y ya la cobré?`,
-    );
+    setBusy(true);
+    try {
+      const view = await readDelivery(Number(id));
+      const claimed = view.status === "Closed" || (view.status === "Paid" && view.splits.some((s) => s.collaborator === address) && await readClaimed(view.id, address));
+      setResult({ view, address, claimed });
+    } catch { setError("No pude consultar esa entrega en Stellar testnet."); }
+    finally { setBusy(false); }
   }
-
-  return (
-    <div className="panel">
-      <h1 className="screen-title">Recibir</h1>
-      <p className="screen-sub">Ponés tu dirección y el contrato te dice qué parte de la entrega es tuya y si ya la cobraste.</p>
-
-      <ChainStrip />
-
-      <label className="field">
-        <span>Tu dirección de Stellar</span>
-        <div className="field-row">
-          <input
-            className="mono"
-            value={wallet}
-            onChange={(event) => setWallet(event.target.value)}
-            placeholder="Pegá tu dirección"
-            spellCheck={false}
-          />
-          <span className="unit">
-            <StellarMark size={16} />
-          </span>
-        </div>
-      </label>
-
-      <button className="primary-btn" disabled={!ready} onClick={read}>
-        <ArrowDown size={18} />
-        Ver mi parte
-      </button>
-
-      {drawer.content || drawer.streaming || drawer.error ? (
-        <SheetView content={drawer.content} streaming={drawer.streaming} error={drawer.error} onFollow={onFollow} />
-      ) : null}
-    </div>
-  );
+  const mine = result?.view.splits.find((s) => s.collaborator === result.address);
+  return <div className="panel">
+    <h1 className="screen-title">Recibir</h1>
+    <p className="screen-sub">Consultá lo que te corresponde en Stellar testnet.</p>
+    <form onSubmit={(e) => { e.preventDefault(); void read(); }}>
+      <label className="field"><span>Número de entrega</span><input value={id} onChange={(e) => { setId(e.target.value); setResult(null); }} type="number" min={1} step={1} required disabled={busy} /></label>
+      <label className="field"><span>Dirección de Stellar</span><input className="mono" value={wallet} onChange={(e) => { setWallet(e.target.value); setResult(null); }} placeholder={cuenta?.direccion ?? "Pegá tu dirección"} spellCheck={false} disabled={busy} /></label>
+      <button className="primary-btn" disabled={busy} type="submit">{busy ? "Consultando…" : "Ver mi parte"}</button>
+    </form>
+    {error && <p className="login-error" role="alert">{error}</p>}
+    {result && <section className="field" aria-live="polite">
+      <strong>{result.view.metadata_text || `Entrega #${result.view.id}`}</strong>
+      {mine ? <><span>{mine.pct}% · {mine.amount_usdc} {TOKEN_SYMBOL} de prueba</span><span>{result.claimed ? "Tu parte ya fue cobrada." : result.view.status === "Paid" ? "El depósito está confirmado." : result.view.status === "Refunded" ? "El depósito fue devuelto." : "Todavía no hay depósito."}</span></> : <span>Esa cuenta no está en el reparto.</span>}
+      <Link className="link" href={`/proyectos/?entrega=${result.view.id}`}>{mine && !result.claimed && result.view.status === "Paid" && cuenta?.direccion === result.address ? "Ir a cobrar" : "Abrir entrega"}</Link>
+    </section>}
+  </div>;
 }

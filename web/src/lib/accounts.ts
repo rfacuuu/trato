@@ -7,6 +7,7 @@
  */
 
 import { useEffect, useState } from "react";
+import testnet from "@/lib/testnet.json";
 
 export type CuentaId = "demo" | "mia";
 
@@ -28,13 +29,13 @@ export const CUENTAS: Cuenta[] = [
     id: "demo",
     nombre: "Cuenta demo",
     detalle: "Para jurados · ya fondeada en testnet",
-    direccion: "GCOOYPF6UOJVGCKTPJCGMUGZ7RZEMXI2ZKG7ZUB4NRQFQDWAAXZEH572",
+    direccion: testnet.accounts.demo,
   },
   {
     id: "mia",
     nombre: "Mi cuenta",
     detalle: "La que uso para probar los tratos",
-    direccion: "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI",
+    direccion: testnet.accounts.mia,
   },
 ];
 
