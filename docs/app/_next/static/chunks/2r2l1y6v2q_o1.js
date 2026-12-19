@@ -13877,6 +13877,42 @@ function Enviar({ onFollow }) {
     ]);
     const [aviso, setAviso] = (0, __TURBOPACK__imported__module__71645__6["useState"])(null);
     const drawer = useDrawer();
+    // El reparto sobrevive a cambiar de pantalla o recargar: los links ya emitidos no se pierden.
+    (0, __TURBOPACK__imported__module__71645__6["useEffect"])(()=>{
+        try {
+            const crudo = window.localStorage.getItem("trato:enviar");
+            if (!crudo) return;
+            const datos = JSON.parse(crudo);
+            if (datos.work) setWork(datos.work);
+            if (datos.price) setPrice(datos.price);
+            if (Array.isArray(datos.parts) && datos.parts.length) {
+                setParts(datos.parts.map((part)=>({
+                        nombre: part.nombre ?? "",
+                        pct: part.pct ?? "",
+                        inv: part.inv
+                    })));
+            }
+        } catch  {
+        /* si el navegador no deja leer, arranca vacío */ }
+    }, []);
+    (0, __TURBOPACK__imported__module__71645__6["useEffect"])(()=>{
+        try {
+            window.localStorage.setItem("trato:enviar", JSON.stringify({
+                work,
+                price,
+                parts: parts.map(({ nombre, pct, inv })=>({
+                        nombre,
+                        pct,
+                        inv
+                    }))
+            }));
+        } catch  {
+        /* sin almacenamiento, se pierde al recargar */ }
+    }, [
+        work,
+        price,
+        parts
+    ]);
     const idsPendientes = parts.map((part)=>part.inv).filter((inv)=>!!inv && inv.estado !== "aprobada").map((inv)=>inv.id).join(",");
     // La persona invitada carga su dirección desde su propio link: acá hay que enterarse sola.
     (0, __TURBOPACK__imported__module__71645__6["useEffect"])(()=>{

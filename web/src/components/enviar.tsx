@@ -24,6 +24,33 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
   const [aviso, setAviso] = useState<string | null>(null);
   const drawer = useDrawer();
 
+  // El reparto sobrevive a cambiar de pantalla o recargar: los links ya emitidos no se pierden.
+  useEffect(() => {
+    try {
+      const crudo = window.localStorage.getItem("trato:enviar");
+      if (!crudo) return;
+      const datos = JSON.parse(crudo) as { work?: string; price?: string; parts?: Part[] };
+      if (datos.work) setWork(datos.work);
+      if (datos.price) setPrice(datos.price);
+      if (Array.isArray(datos.parts) && datos.parts.length) {
+        setParts(datos.parts.map((part) => ({ nombre: part.nombre ?? "", pct: part.pct ?? "", inv: part.inv })));
+      }
+    } catch {
+      /* si el navegador no deja leer, arranca vacío */
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        "trato:enviar",
+        JSON.stringify({ work, price, parts: parts.map(({ nombre, pct, inv }) => ({ nombre, pct, inv })) }),
+      );
+    } catch {
+      /* sin almacenamiento, se pierde al recargar */
+    }
+  }, [work, price, parts]);
+
   const idsPendientes = parts
     .map((part) => part.inv)
     .filter((inv): inv is Invitacion => !!inv && inv.estado !== "aprobada")
