@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Tabbar, Topbar, type AppTab } from "@/components/chrome";
 import ProyectosStrip from "@/components/proyectos-strip";
 import Saldo from "@/components/saldo";
+import Historial from "@/components/historial";
 import ChainStrip from "@/components/chain";
 import AgentView from "@/components/agent";
 import Enviar from "@/components/enviar";
@@ -36,10 +37,15 @@ export default function Shell() {
 
   return (
     <div className="app">
-      <Topbar />
+      {tab === "inicio" ? null : <Topbar />}
 
       <main className="main">
-        {tab === "inicio" ? <Saldo /> : null}
+        {tab === "inicio" ? (
+          <section className="hero">
+            <Topbar hero />
+            <Saldo hero />
+          </section>
+        ) : null}
         {tab === "inicio" ? <ProyectosStrip /> : null}
         {tab === "inicio" ? (
           <div className="blocks">
@@ -74,6 +80,7 @@ export default function Shell() {
           </div>
         ) : null}
         {tab === "inicio" ? <ChainStrip /> : null}
+        {tab === "inicio" ? <Historial /> : null}
 
         {tab === "enviar" ? <Enviar onFollow={follow} /> : null}
         {tab === "recibir" ? <Recibir onFollow={follow} /> : null}

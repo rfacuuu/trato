@@ -17,14 +17,14 @@ const PROYECTOS = [
 const fmt = (n: number) =>
   "$" + n.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export default function Saldo() {
+export default function Saldo({ hero = false }: { hero?: boolean }) {
   const parte = PROYECTOS.reduce((acc, p) => acc + p.total * p.parte, 0);
   const cobrable = PROYECTOS.reduce((acc, p) => acc + p.cobrado * p.parte, 0);
   const enCamino = parte - cobrable;
   const pct = parte > 0 ? Math.round((cobrable / parte) * 100) : 0;
 
   return (
-    <section className="saldo">
+    <section className={hero ? "saldo hero-saldo" : "saldo"}>
       <div className="saldo-top">
         <span className="saldo-label">A cobrar</span>
         <span className="saldo-total">{fmt(parte)}</span>

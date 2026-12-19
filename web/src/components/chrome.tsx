@@ -7,7 +7,7 @@
 
 import { Account, Agent, ArrowDown, ArrowUp, Folder, Grid } from "@wonder-design/icons-react";
 import Link from "next/link";
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 
 import AccountSheet from "@/components/account";
 
@@ -21,16 +21,35 @@ const TABS: Array<{ id: AppTab; label: string; Icon: typeof Grid }> = [
   { id: "agente", label: "Agente", Icon: Agent },
 ];
 
-export function Topbar() {
+export function Topbar({ hero = false }: { hero?: boolean }) {
   const [account, setAccount] = useState(false);
+  const [saludo, setSaludo] = useState("Buen día");
+
+  useEffect(() => {
+    const h = new Date().getHours();
+    setSaludo(h < 6 ? "Buenas noches" : h < 13 ? "Buen día" : h < 20 ? "Buenas tardes" : "Buenas noches");
+  }, []);
+
   return (
     <>
-      <header className="topbar">
-        <span className="brand">Trato</span>
-        <button className="avatar" onClick={() => setAccount(true)} aria-label="Cuenta">
-          <Account size={20} />
-        </button>
-      </header>
+      {hero ? (
+        <header className="topbar hero-top">
+          <button className="avatar hero-av" onClick={() => setAccount(true)} aria-label="Cuenta">
+            FR
+          </button>
+          <div className="hero-greet">
+            <span className="hero-hi">{saludo}</span>
+            <span className="hero-name">Facundo</span>
+          </div>
+        </header>
+      ) : (
+        <header className="topbar">
+          <span className="brand">Trato</span>
+          <button className="avatar" onClick={() => setAccount(true)} aria-label="Cuenta">
+            <Account size={20} />
+          </button>
+        </header>
+      )}
       {account ? <AccountSheet onClose={() => setAccount(false)} /> : null}
     </>
   );

@@ -1600,11 +1600,39 @@ const TABS = [
         Icon: Agent
     }
 ];
-function Topbar() {
+function Topbar({ hero = false }) {
     const [account, setAccount] = (0, __TURBOPACK__imported__module__71645__1["useState"])(false);
+    const [saludo, setSaludo] = (0, __TURBOPACK__imported__module__71645__1["useState"])("Buen día");
+    (0, __TURBOPACK__imported__module__71645__1["useEffect"])(()=>{
+        const h = new Date().getHours();
+        setSaludo(h < 6 ? "Buenas noches" : h < 13 ? "Buen día" : h < 20 ? "Buenas tardes" : "Buenas noches");
+    }, []);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])(__TURBOPACK__imported__module__43476__["Fragment"], {
         children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
+            hero ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
+                className: "topbar hero-top",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                        className: "avatar hero-av",
+                        onClick: ()=>setAccount(true),
+                        "aria-label": "Cuenta",
+                        children: "FR"
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                        className: "hero-greet",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                className: "hero-hi",
+                                children: saludo
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                className: "hero-name",
+                                children: "Facundo"
+                            })
+                        ]
+                    })
+                ]
+            }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
                 className: "topbar",
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {

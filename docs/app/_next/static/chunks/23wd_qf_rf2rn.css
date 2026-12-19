@@ -95,8 +95,9 @@ body {
 
 .blocks {
   flex-direction: column;
-  flex: 1;
+  flex: none;
   gap: 12px;
+  height: 560px;
   display: flex;
 }
 
@@ -827,6 +828,166 @@ a.tab.on {
 
 .saldo-legend .dot.off {
   background: var(--accent-soft);
+}
+
+.hero {
+  background: linear-gradient(#634ec1 0%, #6653c4 34%, #7f6ccd 58%, #a99be0 76%, #d5cfee 90%, #f5f5f7 100%);
+  flex-direction: column;
+  gap: 16px;
+  margin: -10px -10px 0;
+  padding: 8px 16px 62px;
+  display: flex;
+}
+
+.hero .topbar {
+  gap: 10px;
+  padding: 4px 0 0;
+}
+
+.hero-av {
+  color: #fff;
+  letter-spacing: .01em;
+  background: #ffffff38;
+  width: 42px;
+  height: 42px;
+  margin-left: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px #ffffff47;
+}
+
+.hero-greet {
+  flex-direction: column;
+  line-height: 1.2;
+  display: flex;
+}
+
+.hero-hi {
+  color: #ffffffc7;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.hero-name {
+  letter-spacing: -.02em;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.saldo.hero-saldo {
+  box-shadow: none;
+  background: none;
+  border-radius: 0;
+  gap: 10px;
+  padding: 0;
+}
+
+.hero-saldo .saldo-label {
+  color: #ffffffbf;
+}
+
+.hero-saldo .saldo-total {
+  color: #fff;
+  letter-spacing: -.045em;
+  font-size: 46px;
+  line-height: 1;
+}
+
+.hero-saldo .saldo-bar {
+  background: #ffffff47;
+  height: 6px;
+}
+
+.hero-saldo .saldo-bar .on {
+  background: #fff;
+}
+
+.hero-saldo .saldo-legend {
+  color: #ffffffd1;
+  font-size: 12.5px;
+}
+
+.hero-saldo .saldo-legend b {
+  color: #fff;
+}
+
+.hero-saldo .dot.on {
+  background: #fff;
+}
+
+.hero-saldo .dot.off {
+  background: #ffffff73;
+}
+
+.historial {
+  margin-top: 18px;
+}
+
+.hist-head {
+  align-items: center;
+  gap: 8px;
+  padding: 0 6px 8px;
+  display: flex;
+}
+
+.hist-label {
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex: 1;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.hist-link {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hist-card {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 2px 16px;
+  box-shadow: 0 1px 2px #1011140a, 0 12px 30px #1011140f;
+}
+
+.hist-row {
+  border-top: 1px solid var(--line);
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  display: flex;
+}
+
+.hist-row:first-child {
+  border-top: 0;
+}
+
+.hist-main {
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  display: flex;
+}
+
+.hist-nm {
+  letter-spacing: -.02em;
+  font-size: 14.5px;
+  font-weight: 650;
+}
+
+.hist-sub {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hist-amt {
+  font-variant-numeric: tabular-nums;
+  font-size: 14.5px;
+  font-weight: 650;
 }
 
 .sheet-backdrop {
