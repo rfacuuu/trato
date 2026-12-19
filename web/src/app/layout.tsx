@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 // The fonts live in /public/fonts. Under a base path (GitHub Pages) the URL needs that prefix,
 // so the @font-face rules are written here instead of in globals.css.
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const buildId = process.env.NEXT_PUBLIC_BUILD_ID ?? "dev";
 
 const fonts = `
 @font-face {
@@ -21,11 +22,49 @@ const fonts = `
 }
 `;
 
+const versionCheck = `
+(function () {
+  var BUILD = "__BUILD__";
+  var VURL = "__BASE__/version.json";
+  try {
+    var here = new URL(location.href);
+    if (here.searchParams.get("v") === BUILD) {
+      here.searchParams.delete("v");
+      history.replaceState(null, "", here.pathname + here.search + here.hash);
+    }
+  } catch (e) {}
+  function check() {
+    fetch(VURL + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.build || d.build === BUILD) return;
+        var last = 0;
+        try { last = Number(sessionStorage.getItem("trato-reload")) || 0; } catch (e) {}
+        if (Date.now() - last < 8000) return;
+        try { sessionStorage.setItem("trato-reload", String(Date.now())); } catch (e) {}
+        var next = new URL(location.href);
+        next.searchParams.set("v", d.build);
+        location.replace(next.toString());
+      })
+      .catch(function () {});
+  }
+  check();
+  setInterval(check, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+  window.addEventListener("focus", check);
+})();
+`.replace("__BUILD__", buildId).replace("__BASE__", base);
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-build={buildId}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: fonts }} />
+        <script
+          // Si el version.json publicado no coincide con el build que está corriendo, recarga
+          // con un parámetro que saltea el cache de Pages y limpia la URL después.
+          dangerouslySetInnerHTML={{ __html: versionCheck }}
+        />
       </head>
       <body>{children}</body>
     </html>
