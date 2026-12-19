@@ -248,7 +248,7 @@ export default function Enviar({ onFollow }: { onFollow: (question: string) => v
             <div className="rep-asig">asignado</div>
             <div className="rep-t2">
               {Number(price) > 0
-                ? `${plataUSDC(Number(price))} · ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`
+                ? `${plataUSDC(Number(price))} · ${parts.length} pers.`
                 : `entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`}
             </div>
           </div>

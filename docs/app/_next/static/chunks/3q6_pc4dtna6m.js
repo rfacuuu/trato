@@ -14250,7 +14250,7 @@ function Enviar({ onFollow }) {
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__8["jsx"])("div", {
                                         className: "rep-t2",
-                                        children: Number(price) > 0 ? `${(0, __TURBOPACK__imported__module__52700__2["B"])(Number(price))} · ${parts.length} ${parts.length === 1 ? "persona" : "personas"}` : `entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`
+                                        children: Number(price) > 0 ? `${(0, __TURBOPACK__imported__module__52700__2["B"])(Number(price))} · ${parts.length} pers.` : `entre ${parts.length} ${parts.length === 1 ? "persona" : "personas"}`
                                     })
                                 ]
                             }),
