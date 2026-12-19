@@ -2,4 +2,4 @@
 :HL["/trato/redesign/_next/static/chunks/15sl6sqxi7x_h.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"proyectos","h":96,"c":"$Q2"}]]
-0:{"b":"u0VfJM3NJgSpY5Jtw4IWG","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"MPkWdg2Dn7wPn3Xn_ctln","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
