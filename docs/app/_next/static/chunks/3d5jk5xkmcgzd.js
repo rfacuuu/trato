@@ -358,7 +358,11 @@ function Historial() {
 // MERGED MODULE: [project]/src/components/chain.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__4 = __TURBOPACK__imported__module__43476__;
-/** The one line of live state that is worth keeping on screen: the demo delivery, read from the chain. */ var __TURBOPACK__imported__module__70793__ = __turbopack_context__.i(70793);
+/**
+ * La única línea de estado en vivo del Inicio: una entrega leída del contrato en testnet.
+ * No es un proyecto de la lista, es la entrega de prueba del contrato; el texto lo dice y el
+ * link lleva al explorer, no a otra pantalla de la app.
+ */ var __TURBOPACK__imported__module__70793__ = __turbopack_context__.i(70793);
 var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__43974__ = __turbopack_context__.i(43974);
 var __TURBOPACK__imported__module__15284__ = __turbopack_context__.i(15284);
@@ -368,40 +372,65 @@ var __TURBOPACK__imported__module__15284__ = __turbopack_context__.i(15284);
 ;
 ;
 ;
+const ESTADO = {
+    Created: "Esperando el pago",
+    Paid: "Pagada",
+    Closed: "Cerrada",
+    Refunded: "Devuelta"
+};
 function ChainStrip() {
     const [delivery, setDelivery] = (0, __TURBOPACK__imported__module__71645__1["useState"])(null);
+    const [moneda, setMoneda] = (0, __TURBOPACK__imported__module__71645__1["useState"])("USDC");
     (0, __TURBOPACK__imported__module__71645__1["useEffect"])(()=>{
         (0, __TURBOPACK__imported__module__15284__["L"])(1).then(setDelivery).catch(()=>setDelivery(null));
+        (0, __TURBOPACK__imported__module__15284__["$"])().then((info)=>{
+            if (info.symbol) setMoneda(info.symbol);
+        }).catch(()=>{
+        /* si la cadena no responde queda la del despliegue */ });
     }, []);
     if (!delivery) return null;
+    const monto = delivery.price_usdc.replace(".", ",");
+    const estado = ESTADO[delivery.status] ?? delivery.status;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("a", {
         className: "chain",
         href: __TURBOPACK__imported__module__15284__["_"],
         target: "_blank",
         rel: "noopener",
+        title: "Abre el contrato en el explorer de Stellar",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("span", {
-                className: "chain-id",
+                className: "chain-row",
                 children: [
-                    "Entrega #",
-                    delivery.id
-                ]
-            }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("span", {
-                className: "chain-amount",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(__TURBOPACK__imported__module__43974__["H"], {
-                        size: 15
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("span", {
+                        className: "chain-id",
+                        children: [
+                            "Entrega #",
+                            delivery.id
+                        ]
                     }),
-                    delivery.price_usdc
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsxs"])("span", {
+                        className: "chain-amount",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(__TURBOPACK__imported__module__43974__["H"], {
+                                size: 15
+                            }),
+                            monto,
+                            " ",
+                            moneda
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("span", {
+                        className: delivery.status === "Closed" ? "chain-state ok" : "chain-state",
+                        children: estado
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(__TURBOPACK__imported__module__70793__["f"], {
+                        size: 14
+                    })
                 ]
             }),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])("span", {
-                className: delivery.status === "Closed" ? "chain-state ok" : "chain-state",
-                children: delivery.status
-            }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__4["jsx"])(__TURBOPACK__imported__module__70793__["f"], {
-                size: 14
+                className: "chain-note",
+                children: "Del contrato de prueba en Stellar testnet · se abre en el explorer"
             })
         ]
     });
