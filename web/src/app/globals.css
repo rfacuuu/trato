@@ -1274,3 +1274,59 @@ a.tab.on { color: var(--accent); }
 
 .login-cuentas { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
 .login-cuentas > span { font-size: 12px; color: var(--muted); text-align: center; }
+
+/* ---------- Inicio: el degradado baja más de la mitad ----------
+   El saludo, el saldo y las dos acciones quedan sobre el violeta; el resto de la página sigue
+   en claro. Es el mismo degradado del hero, ahora pintado por la página para que llegue más abajo. */
+.app.inicio::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: min(60vh, 520px);
+  background: linear-gradient(180deg, #634ec1 0%, #6653c4 34%, #7f6ccd 58%, #a99be0 76%, #d5cfee 90%, #f5f5f7 100%);
+  pointer-events: none;
+}
+.app.inicio > *:not(.tabbar) { position: relative; z-index: 1; }
+.app.inicio .hero { background: none; }
+
+/* Iconos de las dos acciones del Inicio. */
+.accion-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--wash);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Mientras la cadena responde ----------
+   La forma de lo que va a venir, en vez de un texto que dice que está leyendo. */
+@keyframes sk-brillo {
+  0% { background-position: -220px 0; }
+  100% { background-position: 220px 0; }
+}
+.sk {
+  display: block;
+  border-radius: 8px;
+  background: #ececef linear-gradient(90deg, #ececef 0%, #f7f7f9 42%, #ececef 84%);
+  background-size: 420px 100%;
+  animation: sk-brillo 1.15s linear infinite;
+}
+.sk-line { height: 11px; width: 70%; }
+.sk-short { height: 9px; width: 38%; margin-top: 8px; }
+.sk-av { width: 26px; height: 26px; border-radius: 999px; flex: none; }
+.sk-amt { width: 52px; height: 12px; flex: none; }
+.sk-grupo { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.sk-fila { display: flex; align-items: center; gap: 12px; padding: 11px 2px; }
+.sk-saldo { width: 176px; height: 40px; border-radius: 10px; }
+/* Sobre el violeta del Inicio, el brillo va en blanco. */
+.hero .sk {
+  background: rgba(255, 255, 255, 0.26) linear-gradient(90deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.46) 42%, rgba(255, 255, 255, 0.18) 84%);
+  background-size: 420px 100%;
+}
+.sk-card { display: flex; flex-direction: column; gap: 12px; padding: 14px 14px 16px; }
+.sk-bar { height: 6px; width: 100%; border-radius: 999px; }

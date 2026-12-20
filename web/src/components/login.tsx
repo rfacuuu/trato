@@ -124,7 +124,7 @@ export default function Login({ onPick }: { onPick: (sesion: Sesion) => void }) 
             {jurado ? "Abriendo…" : "Cuenta de jurados"}
           </button>
         </div>}
-        <p className="login-pie">Nada de esto toca mainnet: es plata de prueba.</p>
+        <p className="login-pie">Es plata de prueba: nada de esto es dinero real.</p>
       </div>
     </div>
     </Portal>

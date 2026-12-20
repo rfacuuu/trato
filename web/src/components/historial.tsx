@@ -47,18 +47,23 @@ export default function Historial() {
         </div>
 
         {filas === null ? (
-          <div className="hist-card">
-            <div className="hist-row">
-              <div className="hist-main">
-                <span className="hist-sub">Leyendo la cadena…</span>
+          <div className="hist-card" role="status" aria-label="Leyendo el historial">
+            {[0, 1, 2].map((i) => (
+              <div className="sk-fila" key={i}>
+                <span className="sk sk-av" />
+                <span className="sk-grupo">
+                  <span className="sk sk-line" style={{ width: i === 1 ? "52%" : "72%" }} />
+                  <span className="sk sk-short" />
+                </span>
+                <span className="sk sk-amt" />
               </div>
-            </div>
+            ))}
           </div>
         ) : filas.length === 0 ? (
           <div className="hist-card">
             <div className="hist-row">
               <div className="hist-main">
-                <span className="hist-nm">{error ? "No pude leer el historial en Stellar testnet" : "No hay movimientos recientes"}</span>
+                <span className="hist-nm">{error ? "No pude leer el historial" : "No hay movimientos recientes"}</span>
                 <span className="hist-sub">{error ? "Volvé a abrir la pantalla para reintentar." : "El historial usa la ventana reciente del nodo de testnet."}</span>
               </div>
             </div>

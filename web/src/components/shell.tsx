@@ -17,6 +17,7 @@ import AgentView from "@/components/agent";
 import Enviar from "@/components/enviar";
 import Recibir from "@/components/recibir";
 import { cuentaActual, sesion, type Sesion } from "@/lib/accounts";
+import { EnviarIcon, RecibirIcon } from "@/components/marks";
 
 
 export default function Shell() {
@@ -46,7 +47,7 @@ export default function Shell() {
   }, []);
 
   return (
-    <div className={"app" + (tab === "inicio" ? "" : " grad-page")}>
+    <div className={"app" + (tab === "inicio" ? " inicio" : " grad-page")}>
       {tab === "inicio" ? null : <Topbar />}
 
       <main className="main">
@@ -59,6 +60,7 @@ export default function Shell() {
         {tab === "inicio" ? (
           <div className="acciones">
             <button className="accion" onClick={() => setTab("enviar")}>
+              <span className="accion-icon"><EnviarIcon size={21} /></span>
               <span className="accion-txt">
                 <span className="accion-titulo">Enviar</span>
                 <span className="accion-sub">Crear el trato y repartir el pago</span>
@@ -66,6 +68,7 @@ export default function Shell() {
               <ChevronRight size={18} className="accion-go" />
             </button>
             <button className="accion" onClick={() => setTab("recibir")}>
+              <span className="accion-icon"><RecibirIcon size={21} /></span>
               <span className="accion-txt">
                 <span className="accion-titulo">Recibir</span>
                 <span className="accion-sub">Cobrar tu parte</span>

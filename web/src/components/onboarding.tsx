@@ -56,7 +56,6 @@ export default function Onboarding({ onDone, actual }: { onDone: () => void; act
         <button type="button" className="rol-skip" onClick={onDone}>
           Ahora no
         </button>
-        <p className="login-pie">No cambia permisos: la cuenta y el worker deciden quién firma qué.</p>
       </div>
     </div>
     </Portal>

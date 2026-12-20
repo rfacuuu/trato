@@ -19,7 +19,7 @@ import {
 } from "@/lib/trato";
 import { TransactionError, confirmDelivery, runDeliveryAction, transactionLink, type DeliveryAction } from "@/lib/delivery-actions";
 import { aNumero, pesos, useDolar } from "@/lib/rates";
-import { NOMBRE_ROL, useRol } from "@/lib/roles";
+import { NOMBRE_ROL, leerRol, useRol } from "@/lib/roles";
 import { cobrarEnLote } from "@/lib/lote";
 import "./proyectos.css";
 
@@ -224,7 +224,8 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       guardarLista(account.direccion, filas);
       // El tour del jurado se abre solo la primera vez, sobre una entrega pendiente: los pasos
       // hablan del contrato y del reparto, y eso se ve en la ficha.
-      if (!tourVisto() && !new URLSearchParams(location.search).get("entrega")) {
+      // El tour no se abre encima del onboarding: primero se elige el rol, después el recorrido.
+      if (!tourVisto() && leerRol() !== null && !new URLSearchParams(location.search).get("entrega")) {
         const pendiente = filas.find((d) => d.status === "Created");
         if (pendiente) {
           show(pendiente.id);
@@ -453,7 +454,20 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       </div>
       {cobrables.length > 0 && <p className="of">Tenés {cobrables.length} {cobrables.length === 1 ? "cobro pendiente" : "cobros pendientes"}: se firman de a uno, en orden.</p>}
       <form ref={findRef} className="pcard project-find" onSubmit={(e) => { e.preventDefault(); const id = Number(deliveryId); if (Number.isSafeInteger(id) && id > 0) show(id); }}><label className="field"><span>Número de entrega</span><input type="number" required min={1} step={1} value={deliveryId} onChange={(e) => setDeliveryId(e.target.value)} placeholder="Ej. 17" /></label><button type="submit" className="link" disabled={busy}>Abrir entrega</button></form>
-      {listing && <p role="status">Leyendo proyectos en Stellar testnet…</p>}
+      {listing && (
+        <div className="pcard" role="status" aria-label="Leyendo proyectos">
+          {[0, 1, 2].map((i) => (
+            <div className="sk-fila" key={i}>
+              <span className="sk sk-av" />
+              <span className="sk-grupo">
+                <span className="sk sk-line" style={{ width: i === 1 ? "46%" : "66%" }} />
+                <span className="sk sk-short" />
+              </span>
+              <span className="sk sk-amt" />
+            </div>
+          ))}
+        </div>
+      )}
       {refrescando && <p className="of" role="status">Actualizando desde Stellar…</p>}
       {listError && <p className="login-error" role="alert">{listError}</p>}
       {!listing && !listError && !rows.length && <p className="screen-sub">Todavía no aparecen entregas para tu cuenta. Podés abrir una por número.</p>}

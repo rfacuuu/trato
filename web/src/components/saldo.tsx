@@ -21,15 +21,15 @@ export default function Saldo({ hero = false }: { hero?: boolean }) {
   const { monto, estado } = useSaldo(cuenta?.direccion);
   const animado = useCountUp(monto ?? 0);
 
-  const valor =
-    estado === "error" ? "sin datos" : monto === null ? "—" : fmt(animado);
+  const cargando = estado !== "error" && monto === null;
+  const valor = estado === "error" ? "sin datos" : fmt(animado);
 
   return (
     <section className={hero ? "saldo hero-saldo" : "saldo"}>
       <div className="saldo-top">
         <span className="saldo-label">Saldo en la cuenta</span>
         <span className="saldo-total">
-          ${valor}
+          {cargando ? <span className="sk sk-saldo" aria-label="Leyendo el saldo" /> : `$${valor}`}
         </span>
       </div>
       <div className="saldo-legend">
