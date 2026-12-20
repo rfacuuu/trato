@@ -190,7 +190,7 @@ function Login({ onPick }) {
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
                         className: "login-pie",
-                        children: "Nada de esto toca mainnet: es plata de prueba."
+                        children: "Es plata de prueba: nada de esto es dinero real."
                     })
                 ]
             })
@@ -256,6 +256,59 @@ function GithubMark({ size = 20 }) {
         alt: "GitHub"
     });
 }
+function EnviarIcon({ size = 23 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("svg", {
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.8,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M3.6 12h5.6"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M9.2 12L14.4 7h2.2"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M14.4 4.4l2.6 2.6-2.6 2.6"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M9.2 12l5.2 5h2.2"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M14.4 14.4l2.6 2.6-2.6 2.6"
+            })
+        ]
+    });
+}
+function RecibirIcon({ size = 23 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("svg", {
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.8,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("circle", {
+                cx: "12",
+                cy: "12",
+                r: "7.4"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M8.7 12.2l2.3 2.3 4.3-4.6"
+            })
+        ]
+    });
+}
 __turbopack_context__.s([
     "H",
     0,
@@ -263,9 +316,15 @@ __turbopack_context__.s([
     "N",
     0,
     TratoLockup,
+    "Q",
+    0,
+    EnviarIcon,
     "_",
     0,
     StellarMark,
+    "c",
+    0,
+    RecibirIcon,
     "q",
     0,
     GithubMark
@@ -453,104 +512,140 @@ __turbopack_context__.s([
     0,
     useCuenta
 ]);
-}),77167,((__turbopack_context__) => {
+}),71081,((__turbopack_context__) => {
 
 
-/**
- * El precio en pesos, al lado del precio en el token.
- *
- * La app es estática, así que la cotización la sirve el worker (`/rates`, cacheada diez minutos
- * contra dolarapi.com). Si el worker no contesta, se usa la última que quedó en esta pestaña y se
- * dice que es vieja: el número en token siempre está, el de pesos es una referencia.
- */ var __TURBOPACK__imported__module__71645__ = __turbopack_context__.i(71645);
+/** Invitaciones al reparto: el que arma el trato no pega direcciones, cada persona pone la suya. */ var __TURBOPACK__imported__module__1502__ = __turbopack_context__.i(1502);
 "use client";
 ;
 const PROXY = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
-const CLAVE = "trato.dolar.v1";
-const TTL = 10 * 60 * 1000;
-function leerCache() {
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    try {
-        const crudo = window.sessionStorage.getItem(CLAVE);
-        if (!crudo) return null;
-        const datos = JSON.parse(crudo);
-        return Number.isFinite(datos?.ars) && datos.ars > 0 ? datos : null;
-    } catch  {
-        return null;
+const base = ()=>PROXY.replace(/\/+$/, "");
+function token() {
+    const actual = (0, __TURBOPACK__imported__module__1502__["d"])();
+    if (!actual) throw new Error("Se cerró la sesión. Volvé a entrar.");
+    return actual.token;
+}
+async function crearInvitacion(datos) {
+    const r = await fetch(`${base()}/invite`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token()}`
+        },
+        body: JSON.stringify(datos)
+    });
+    const cuerpo = await r.json().catch(()=>({}));
+    if (!r.ok || !cuerpo.id) throw new Error(cuerpo.error?.message ?? "No pude crear la invitación.");
+    return cuerpo;
+}
+async function leerInvitacion(id) {
+    const r = await fetch(`${base()}/invite?id=${encodeURIComponent(id)}`);
+    if (!r.ok) return null;
+    return await r.json().catch(()=>null);
+}
+async function cargarDireccion(id, direccion) {
+    const r = await fetch(`${base()}/invite/address`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            id,
+            direccion
+        })
+    });
+    const cuerpo = await r.json().catch(()=>({}));
+    if (!r.ok) throw new Error(cuerpo.error?.message ?? "No pude guardar la dirección.");
+    return cuerpo;
+}
+async function aprobarInvitacion(id, aprobada = true) {
+    const r = await fetch(`${base()}/invite/approve`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token()}`
+        },
+        body: JSON.stringify({
+            id,
+            aprobada
+        })
+    });
+    const cuerpo = await r.json().catch(()=>({}));
+    if (!r.ok) throw new Error(cuerpo.error?.message ?? "No pude aprobarla.");
+    return cuerpo;
+}
+async function actualizarInvitacion(id, datos) {
+    const r = await fetch(`${base()}/invite/update`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token()}`
+        },
+        body: JSON.stringify({
+            id,
+            ...datos
+        })
+    });
+    const cuerpo = await r.json().catch(()=>({}));
+    if (!r.ok) throw new Error(cuerpo.error?.message ?? "No pude actualizar la invitación.");
+    return cuerpo;
+}
+async function anularInvitacion(id) {
+    const r = await fetch(`${base()}/invite/void`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token()}`
+        },
+        body: JSON.stringify({
+            id
+        })
+    });
+    if (!r.ok) {
+        const cuerpo = await r.json().catch(()=>({}));
+        throw new Error(cuerpo.error?.message ?? "No pude anular el link.");
     }
 }
-function guardarCache(dolar) {
-    try {
-        window.sessionStorage.setItem(CLAVE, JSON.stringify(dolar));
-    } catch  {
-    /* sin storage la cotización se vuelve a pedir: no rompe nada */ }
-}
-function useDolar() {
-    const [dolar, setDolar] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
-    const [estado, setEstado] = (0, __TURBOPACK__imported__module__71645__["useState"])("cargando");
-    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
-        const cache = leerCache();
-        if (cache) {
-            setDolar(cache);
-            setEstado("listo");
-            if (Date.now() - cache.at < TTL) return;
+async function estadosInvitaciones(ids) {
+    if (!ids.length) return [];
+    const r = await fetch(`${base()}/invites?ids=${encodeURIComponent(ids.join(","))}`, {
+        headers: {
+            Authorization: `Bearer ${token()}`
         }
-        let vivo = true;
-        (async ()=>{
-            try {
-                const r = await fetch(`${PROXY.replace(/\/+$/, "")}/rates`, {
-                    signal: AbortSignal.timeout(7000)
-                });
-                if (!r.ok) throw new Error(String(r.status));
-                const datos = await r.json();
-                if (!Number.isFinite(datos.ars) || Number(datos.ars) <= 0) throw new Error("sin cotización");
-                const fresco = {
-                    ars: Number(datos.ars),
-                    fuente: datos.fuente ?? "dólar blue",
-                    at: Date.now(),
-                    vieja: Boolean(datos.vieja)
-                };
-                guardarCache(fresco);
-                if (vivo) {
-                    setDolar(fresco);
-                    setEstado("listo");
-                }
-            } catch  {
-                if (vivo && !cache) setEstado("sin dato");
-            }
-        })();
-        return ()=>{
-            vivo = false;
-        };
-    }, []);
-    return {
-        dolar,
-        estado
-    };
-}
-function aNumero(texto) {
-    const limpio = String(texto).trim().replace(/\./g, "").replace(",", ".");
-    const n = Number(limpio);
-    return Number.isFinite(n) ? n : 0;
-}
-function pesos(monto, ars) {
-    const valor = monto * ars;
-    return valor.toLocaleString("es-AR", {
-        minimumFractionDigits: 0,
-        maximumFractionDigits: valor >= 1000 ? 0 : 2
     });
+    if (!r.ok) return [];
+    const cuerpo = await r.json().catch(()=>({}));
+    return cuerpo.invitaciones ?? [];
+}
+function linkWhatsapp(link, nombre, trabajo, pct) {
+    const texto = `Hola ${nombre}, te sumé al reparto de "${trabajo}" (${pct}%). Entrá a este link y poné tu dirección de Stellar: ${link}`;
+    return `https://wa.me/?text=${encodeURIComponent(texto)}`;
 }
 __turbopack_context__.s([
-    "S",
+    "$",
     0,
-    useDolar,
-    "r",
+    leerInvitacion,
+    "A",
     0,
-    aNumero,
-    "s",
+    linkWhatsapp,
+    "B",
     0,
-    pesos
+    crearInvitacion,
+    "L",
+    0,
+    anularInvitacion,
+    "Y",
+    0,
+    estadosInvitaciones,
+    "_",
+    0,
+    actualizarInvitacion,
+    "b",
+    0,
+    cargarDireccion,
+    "q",
+    0,
+    aprobarInvitacion
 ]);
 })]})(),64705,((__turbopack_context__, module, exports) => {
 

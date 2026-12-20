@@ -19,7 +19,7 @@ split = Split("Reparto", [s1, s2])
 s1 = Share("Diseñadora", "60%", "90.00 USDC")
 s2 = Share("Ilustradora", "40%", "60.00 USDC")
 facts = Facts("En cadena", [f1, f2, f3, f4])
-f1 = Row("Estado", "Closed", "10000 de 10000 bps cobrados")
+f1 = Row("Estado", "Closed", "100% cobrado")
 f2 = Row("Owner", "GA5FZOIFXWIQJXAZBVHPJGQEZNXEQWIW6DB632RLAMPTBFV3Q6PWOLO3")
 f3 = Row("Pagó", "GD2W5EX5RI573NY3WJBDMEMZU7K3VHIYZVR3UE3WOOIQTDADUPHSKGCB")
 f4 = Row("Metadata hash", "6a1646a8ba008057e107afd84fa2d1d6fb1c97d3dda60ae3cab3dac34cd5af98")
@@ -161,6 +161,59 @@ function GithubMark({ size = 20 }) {
         alt: "GitHub"
     });
 }
+function EnviarIcon({ size = 23 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("svg", {
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.8,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M3.6 12h5.6"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M9.2 12L14.4 7h2.2"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M14.4 4.4l2.6 2.6-2.6 2.6"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M9.2 12l5.2 5h2.2"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M14.4 14.4l2.6 2.6-2.6 2.6"
+            })
+        ]
+    });
+}
+function RecibirIcon({ size = 23 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("svg", {
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.8,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("circle", {
+                cx: "12",
+                cy: "12",
+                r: "7.4"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M8.7 12.2l2.3 2.3 4.3-4.6"
+            })
+        ]
+    });
+}
 __turbopack_context__.s([
     "H",
     0,
@@ -168,9 +221,15 @@ __turbopack_context__.s([
     "N",
     0,
     TratoLockup,
+    "Q",
+    0,
+    EnviarIcon,
     "_",
     0,
     StellarMark,
+    "c",
+    0,
+    RecibirIcon,
     "q",
     0,
     GithubMark

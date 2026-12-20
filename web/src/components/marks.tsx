@@ -51,13 +51,12 @@ export function EnviarIcon({ size = 23 }: { size?: number }) {
   );
 }
 
-/** Recibir: la plata entra y queda guardada. */
+/** Recibir: la plata ya está en tu cuenta. El aro con la tilde, elegido por Facu el 20/12. */
 export function RecibirIcon({ size = 23 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 3.6v8.6" />
-      <path d="M8.4 8.8L12 12.4l3.6-3.6" />
-      <path d="M4.8 13.4v3.6a2.2 2.2 0 0 0 2.2 2.2h10a2.2 2.2 0 0 0 2.2-2.2v-3.6" />
+      <circle cx="12" cy="12" r="7.4" />
+      <path d="M8.7 12.2l2.3 2.3 4.3-4.6" />
     </svg>
   );
 }

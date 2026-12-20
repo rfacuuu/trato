@@ -143,10 +143,6 @@ function Onboarding({ onDone, actual }) {
                         className: "rol-skip",
                         onClick: onDone,
                         children: "Ahora no"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("p", {
-                        className: "login-pie",
-                        children: "No cambia permisos: la cuenta y el worker deciden quién firma qué."
                     })
                 ]
             })
@@ -1006,7 +1002,8 @@ function ProjectWorkspace({ account }) {
             guardarLista(account.direccion, filas);
             // El tour del jurado se abre solo la primera vez, sobre una entrega pendiente: los pasos
             // hablan del contrato y del reparto, y eso se ve en la ficha.
-            if (!tourVisto() && !new URLSearchParams(location.search).get("entrega")) {
+            // El tour no se abre encima del onboarding: primero se elige el rol, después el recorrido.
+            if (!tourVisto() && leerRol() !== null && !new URLSearchParams(location.search).get("entrega")) {
                 const pendiente = filas.find((d)=>d.status === "Created");
                 if (pendiente) {
                     show(pendiente.id);
@@ -1773,9 +1770,39 @@ function ProjectWorkspace({ account }) {
                             })
                         ]
                     }),
-                    listing && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
+                    listing && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+                        className: "pcard",
                         role: "status",
-                        children: "Leyendo proyectos en Stellar testnet…"
+                        "aria-label": "Leyendo proyectos",
+                        children: [
+                            0,
+                            1,
+                            2
+                        ].map((i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                                className: "sk-fila",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                        className: "sk sk-av"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
+                                        className: "sk-grupo",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                                className: "sk sk-line",
+                                                style: {
+                                                    width: i === 1 ? "46%" : "66%"
+                                                }
+                                            }),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                                className: "sk sk-short"
+                                            })
+                                        ]
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                        className: "sk sk-amt"
+                                    })
+                                ]
+                            }, i))
                     }),
                     refrescando && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
                         className: "of",

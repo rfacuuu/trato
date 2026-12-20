@@ -327,6 +327,59 @@ function GithubMark({ size = 20 }) {
         alt: "GitHub"
     });
 }
+function EnviarIcon({ size = 23 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("svg", {
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.8,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M3.6 12h5.6"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M9.2 12L14.4 7h2.2"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M14.4 4.4l2.6 2.6-2.6 2.6"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M9.2 12l5.2 5h2.2"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M14.4 14.4l2.6 2.6-2.6 2.6"
+            })
+        ]
+    });
+}
+function RecibirIcon({ size = 23 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("svg", {
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.8,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": "true",
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("circle", {
+                cx: "12",
+                cy: "12",
+                r: "7.4"
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                d: "M8.7 12.2l2.3 2.3 4.3-4.6"
+            })
+        ]
+    });
+}
 __turbopack_context__.s([
     "H",
     0,
@@ -334,9 +387,15 @@ __turbopack_context__.s([
     "N",
     0,
     TratoLockup,
+    "Q",
+    0,
+    EnviarIcon,
     "_",
     0,
     StellarMark,
+    "c",
+    0,
+    RecibirIcon,
     "q",
     0,
     GithubMark

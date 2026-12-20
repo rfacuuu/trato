@@ -11835,9 +11835,36 @@ function ProyectosStrip() {
                             })
                         ]
                     }, d.id))
+            }) : current ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("p", {
+                className: "screen-sub",
+                children: current.unavailable ? "No pude leer tus proyectos. Probá de nuevo en un rato." : "Todavía no creaste entregas."
+            }) : account ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
+                className: "strip",
+                role: "status",
+                "aria-label": "Leyendo tus proyectos",
+                children: [
+                    0,
+                    1
+                ].map((i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                        className: "mini-card sk-card",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                className: "sk sk-line",
+                                style: {
+                                    width: i === 0 ? "58%" : "44%"
+                                }
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                className: "sk sk-amt"
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                className: "sk sk-bar"
+                            })
+                        ]
+                    }, i))
             }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("p", {
                 className: "screen-sub",
-                children: current?.unavailable ? "No pude consultar tus entregas en testnet." : current ? "Todavía no creaste entregas." : account ? "Leyendo tus entregas en Stellar testnet…" : "Entrá para consultar tus entregas."
+                children: "Entrá para consultar tus entregas."
             })
         ]
     });
@@ -11895,7 +11922,8 @@ function Saldo({ hero = false }) {
     const cuenta = (0, __TURBOPACK__imported__module__1502__1["z"])();
     const { monto, estado } = (0, __TURBOPACK__imported__module__81266__["f"])(cuenta?.direccion);
     const animado = useCountUp(monto ?? 0);
-    const valor = estado === "error" ? "sin datos" : monto === null ? "—" : fmt(animado);
+    const cargando = estado !== "error" && monto === null;
+    const valor = estado === "error" ? "sin datos" : fmt(animado);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("section", {
         className: hero ? "saldo hero-saldo" : "saldo",
         children: [
@@ -11906,12 +11934,12 @@ function Saldo({ hero = false }) {
                         className: "saldo-label",
                         children: "Saldo en la cuenta"
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
                         className: "saldo-total",
-                        children: [
-                            "$",
-                            valor
-                        ]
+                        children: cargando ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
+                            className: "sk sk-saldo",
+                            "aria-label": "Leyendo el saldo"
+                        }) : `$${valor}`
                     })
                 ]
             }),
@@ -11997,16 +12025,37 @@ function Historial() {
                     }),
                     filas === null ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
                         className: "hist-card",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
-                            className: "hist-row",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
-                                className: "hist-main",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
-                                    className: "hist-sub",
-                                    children: "Leyendo la cadena…"
-                                })
-                            })
-                        })
+                        role: "status",
+                        "aria-label": "Leyendo el historial",
+                        children: [
+                            0,
+                            1,
+                            2
+                        ].map((i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("div", {
+                                className: "sk-fila",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                        className: "sk sk-av"
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsxs"])("span", {
+                                        className: "sk-grupo",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                                className: "sk sk-line",
+                                                style: {
+                                                    width: i === 1 ? "52%" : "72%"
+                                                }
+                                            }),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                                className: "sk sk-short"
+                                            })
+                                        ]
+                                    }),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
+                                        className: "sk sk-amt"
+                                    })
+                                ]
+                            }, i))
                     }) : filas.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
                         className: "hist-card",
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("div", {
@@ -12016,7 +12065,7 @@ function Historial() {
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
                                         className: "hist-nm",
-                                        children: error ? "No pude leer el historial en Stellar testnet" : "No hay movimientos recientes"
+                                        children: error ? "No pude leer el historial" : "No hay movimientos recientes"
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
                                         className: "hist-sub",
@@ -15015,7 +15064,9 @@ function Recibir() {
     });
 }
 var __TURBOPACK__imported__module__1502__5 = __TURBOPACK__imported__module__1502__;
+var __TURBOPACK__imported__module__43974__1 = __TURBOPACK__imported__module__43974__;
 "use client";
+;
 ;
 ;
 ;
@@ -15051,7 +15102,7 @@ function Shell() {
         setTab("agente");
     }, []);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
-        className: "app" + (tab === "inicio" ? "" : " grad-page"),
+        className: "app" + (tab === "inicio" ? " inicio" : " grad-page"),
         children: [
             tab === "inicio" ? null : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__73761__["d"], {}),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("main", {
@@ -15075,6 +15126,12 @@ function Shell() {
                                 className: "accion",
                                 onClick: ()=>setTab("enviar"),
                                 children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                        className: "accion-icon",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__1["Q"], {
+                                            size: 21
+                                        })
+                                    }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
                                         className: "accion-txt",
                                         children: [
@@ -15098,6 +15155,12 @@ function Shell() {
                                 className: "accion",
                                 onClick: ()=>setTab("recibir"),
                                 children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                        className: "accion-icon",
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__43974__1["c"], {
+                                            size: 21
+                                        })
+                                    }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
                                         className: "accion-txt",
                                         children: [
