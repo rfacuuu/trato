@@ -1350,36 +1350,15 @@ a.tab.on { color: var(--accent); }
   to { transform: translateX(230%); }
 }
 
-/* Bloque de carga: barras en violeta translúcido, la banda de luz cruzando y el destello arriba
-   a la derecha. Es la referencia del 20/12, con los colores de la app. */
+/* Bloque de carga: barras en violeta y la banda de luz cruzando, más marcada que antes.
+   Sin destellos: el brillo va en el violeta de la app, no en blanco. */
 .bloque-cargando { position: relative; overflow: hidden; }
 .bloque-cargando .sk {
-  background: rgba(99, 78, 193, 0.1) linear-gradient(90deg, rgba(99, 78, 193, 0.08) 0%, rgba(255, 255, 255, 0.9) 42%, rgba(99, 78, 193, 0.08) 84%);
+  background: rgba(99, 78, 193, 0.16) linear-gradient(90deg, rgba(99, 78, 193, 0.12) 0%, rgba(99, 78, 193, 0.3) 42%, rgba(99, 78, 193, 0.12) 84%);
   background-size: 420px 100%;
 }
-.bloque-cargando::before {
-  content: "";
-  position: absolute;
-  top: -34px;
-  right: -34px;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(99, 78, 193, 0.16) 0%, rgba(99, 78, 193, 0) 70%);
-  pointer-events: none;
-}
-.bloque-cargando .destello {
-  position: absolute;
-  top: 0;
-  right: 2px;
-  line-height: 0;
-  filter: drop-shadow(0 0 6px rgba(99, 78, 193, 0.5)) drop-shadow(0 0 16px rgba(167, 139, 250, 0.7));
-  animation: destello 1.5s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes destello {
-  0%, 100% { opacity: 0.55; transform: scale(0.92); }
-  50% { opacity: 1; transform: scale(1.05); }
+.bloque-cargando.barriendo::after {
+  background: linear-gradient(100deg, rgba(99, 78, 193, 0) 0%, rgba(99, 78, 193, 0.34) 50%, rgba(99, 78, 193, 0) 100%);
 }
 
 /* Ajustes dentro de la hoja de la cuenta: la cotización del dólar que usan las tarjetas. */

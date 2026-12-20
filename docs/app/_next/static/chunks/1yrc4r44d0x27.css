@@ -2888,41 +2888,11 @@ a.tab.on {
 }
 
 .bloque-cargando .sk {
-  background: #634ec11a linear-gradient(90deg, #634ec114 0%, #ffffffe6 42%, #634ec114 84%) 0 0 / 420px 100%;
+  background: #634ec129 linear-gradient(90deg, #634ec11f 0%, #634ec14d 42%, #634ec11f 84%) 0 0 / 420px 100%;
 }
 
-.bloque-cargando:before {
-  content: "";
-  pointer-events: none;
-  background: radial-gradient(circle, #634ec129 0%, #634ec100 70%);
-  border-radius: 50%;
-  width: 140px;
-  height: 140px;
-  position: absolute;
-  top: -34px;
-  right: -34px;
-}
-
-.bloque-cargando .destello {
-  filter: drop-shadow(0 0 6px #634ec180) drop-shadow(0 0 16px #a78bfab3);
-  pointer-events: none;
-  line-height: 0;
-  animation: 1.5s ease-in-out infinite destello;
-  position: absolute;
-  top: 0;
-  right: 2px;
-}
-
-@keyframes destello {
-  0%, 100% {
-    opacity: .55;
-    transform: scale(.92);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
+.bloque-cargando.barriendo:after {
+  background: linear-gradient(100deg, #634ec100 0%, #634ec157 50%, #634ec100 100%);
 }
 
 .ajustes {

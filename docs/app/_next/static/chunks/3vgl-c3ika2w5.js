@@ -543,64 +543,38 @@ function readReview(id) {
     }
 }
 /** El bloque mientras lee o actualiza: barras redondeadas en el lugar del contenido, la banda de luz
- *  cruzando y el destello en la esquina. Es la referencia que pasó Facu, en violeta y blanco. */ function BarrasCargando({ etiqueta, filas = 3 }) {
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+ *  cruzando. Violeta de la app, marcado, sin salirse de la paleta. */ function BarrasCargando({ etiqueta, filas = 3 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
         className: "pcard bloque-cargando barriendo",
         role: "status",
         "aria-label": etiqueta,
-        children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                className: "destello",
-                "aria-hidden": "true",
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("svg", {
-                    width: "46",
-                    height: "46",
-                    viewBox: "0 0 24 24",
-                    fill: "none",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
-                            d: "M10.4 2.6c.55 3.3 1.75 5 4.95 5.9-3.2.9-4.4 2.6-4.95 5.9-.55-3.3-1.75-5-4.95-5.9 3.2-.9 4.4-2.6 4.95-5.9z",
-                            fill: "#fff",
-                            stroke: "rgba(99,78,193,.45)",
-                            strokeWidth: ".5"
-                        }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
-                            d: "M17.9 13.3c.32 1.85 1 2.8 2.8 3.3-1.8.5-2.48 1.45-2.8 3.3-.32-1.85-1-2.8-2.8-3.3 1.8-.5 2.48-1.45 2.8-3.3z",
-                            fill: "#fff",
-                            stroke: "rgba(99,78,193,.4)",
-                            strokeWidth: ".45"
-                        })
-                    ]
-                })
-            }),
-            Array.from({
-                length: filas
-            }).map((_, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
-                    className: "sk-fila",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                            className: "sk sk-av"
-                        }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
-                            className: "sk-grupo",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                    className: "sk sk-line",
-                                    style: {
-                                        width: i === 1 ? "44%" : "68%"
-                                    }
-                                }),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                    className: "sk sk-short"
-                                })
-                            ]
-                        }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                            className: "sk sk-amt"
-                        })
-                    ]
-                }, i))
-        ]
+        children: Array.from({
+            length: filas
+        }).map((_, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                className: "sk-fila",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                        className: "sk sk-av"
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
+                        className: "sk-grupo",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                className: "sk sk-line",
+                                style: {
+                                    width: i === 1 ? "44%" : "68%"
+                                }
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                className: "sk sk-short"
+                            })
+                        ]
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                        className: "sk sk-amt"
+                    })
+                ]
+            }, i))
     });
 }
 /** El monto grande del detalle: se toca y pasa de dólares a pesos, como en las tarjetas. */ function MontoFlip({ usdc, ars }) {
