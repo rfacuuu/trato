@@ -173,7 +173,7 @@
     try {
       log(`${etiqueta}: simulating…`);
       const cuenta = await server.getAccount(wallet.address);
-      let tx = new S.TransactionBuilder(cuenta, { fee: "20000000", networkPassphrase: PASS })
+      let tx = new S.TransactionBuilder(cuenta, { fee: "1000000", networkPassphrase: PASS })
         .addOperation(contract.call(fn, ...args)).setTimeout(180).build();
       const preparada = await server.prepareTransaction(tx);
       const firmada = await firmar(preparada.toXDR());
