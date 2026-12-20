@@ -53,6 +53,10 @@ fn two_splits(env: &Env, a: &Address, b: &Address) -> Vec<Split> {
     splits
 }
 
+fn deadline(env: &Env, seconds: u64) -> u64 {
+    env.ledger().timestamp() + seconds
+}
+
 fn hash(env: &Env, seed: u8) -> BytesN<32> {
     BytesN::from_array(env, &[seed; 32])
 }
@@ -68,7 +72,7 @@ fn create_and_read_a_delivery() {
 
     let id = s
         .contract
-        .create_delivery(&s.owner, &500_000_000, &splits, &hash(&s.env, 7));
+        .create_delivery(&s.owner, &500_000_000, &splits, &hash(&s.env, 7), &deadline(&s.env, 30 * 86_400));
 
     assert_eq!(id, 1);
     let d = s.contract.get_delivery(&id);
@@ -88,9 +92,9 @@ fn list_by_is_per_owner_and_ordered() {
     let other = Address::generate(&s.env);
     let splits = two_splits(&s.env, &s.designer, &s.illustrator);
 
-    let a = s.contract.create_delivery(&s.owner, &100, &splits, &hash(&s.env, 1));
-    let b = s.contract.create_delivery(&s.owner, &200, &splits, &hash(&s.env, 2));
-    let c = s.contract.create_delivery(&other, &300, &splits, &hash(&s.env, 3));
+    let a = s.contract.create_delivery(&s.owner, &100, &splits, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400));
+    let b = s.contract.create_delivery(&s.owner, &200, &splits, &hash(&s.env, 2), &deadline(&s.env, 30 * 86_400));
+    let c = s.contract.create_delivery(&other, &300, &splits, &hash(&s.env, 3), &deadline(&s.env, 30 * 86_400));
 
     assert_eq!(s.contract.list_by(&s.owner), Vec::from_array(&s.env, [a, b]));
     assert_eq!(s.contract.list_by(&other), Vec::from_array(&s.env, [c]));
@@ -103,18 +107,18 @@ fn rejects_bad_prices_and_bad_splits() {
 
     let splits = two_splits(&s.env, &s.designer, &s.illustrator);
     assert_eq!(
-        s.contract.try_create_delivery(&s.owner, &0, &splits, &hash(&s.env, 1)),
+        s.contract.try_create_delivery(&s.owner, &0, &splits, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400)),
         Err(Ok(Error::InvalidPrice))
     );
     assert_eq!(
-        s.contract.try_create_delivery(&s.owner, &-5, &splits, &hash(&s.env, 1)),
+        s.contract.try_create_delivery(&s.owner, &-5, &splits, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400)),
         Err(Ok(Error::InvalidPrice))
     );
 
     let mut short = Vec::new(&s.env);
     short.push_back(Split { collaborator: s.designer.clone(), bps: 6_000 });
     assert_eq!(
-        s.contract.try_create_delivery(&s.owner, &100, &short, &hash(&s.env, 1)),
+        s.contract.try_create_delivery(&s.owner, &100, &short, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400)),
         Err(Ok(Error::InvalidSplits))
     );
 
@@ -122,7 +126,7 @@ fn rejects_bad_prices_and_bad_splits() {
     over.push_back(Split { collaborator: s.designer.clone(), bps: 6_000 });
     over.push_back(Split { collaborator: s.illustrator.clone(), bps: 5_000 });
     assert_eq!(
-        s.contract.try_create_delivery(&s.owner, &100, &over, &hash(&s.env, 1)),
+        s.contract.try_create_delivery(&s.owner, &100, &over, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400)),
         Err(Ok(Error::InvalidSplits))
     );
 
@@ -130,7 +134,7 @@ fn rejects_bad_prices_and_bad_splits() {
     zero.push_back(Split { collaborator: s.designer.clone(), bps: 0 });
     zero.push_back(Split { collaborator: s.illustrator.clone(), bps: 10_000 });
     assert_eq!(
-        s.contract.try_create_delivery(&s.owner, &100, &zero, &hash(&s.env, 1)),
+        s.contract.try_create_delivery(&s.owner, &100, &zero, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400)),
         Err(Ok(Error::InvalidSplits))
     );
 
@@ -138,7 +142,7 @@ fn rejects_bad_prices_and_bad_splits() {
     dup.push_back(Split { collaborator: s.designer.clone(), bps: 5_000 });
     dup.push_back(Split { collaborator: s.designer.clone(), bps: 5_000 });
     assert_eq!(
-        s.contract.try_create_delivery(&s.owner, &100, &dup, &hash(&s.env, 1)),
+        s.contract.try_create_delivery(&s.owner, &100, &dup, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400)),
         Err(Ok(Error::DuplicateCollaborator))
     );
 }
@@ -147,7 +151,7 @@ fn rejects_bad_prices_and_bad_splits() {
 fn splits_can_change_only_before_the_first_payment() {
     let s = setup();
     let splits = two_splits(&s.env, &s.designer, &s.illustrator);
-    let id = s.contract.create_delivery(&s.owner, &1_000, &splits, &hash(&s.env, 1));
+    let id = s.contract.create_delivery(&s.owner, &1_000, &splits, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400));
 
     let mut swapped = Vec::new(&s.env);
     swapped.push_back(Split { collaborator: s.designer.clone(), bps: 10_000 });
@@ -165,7 +169,7 @@ fn splits_can_change_only_before_the_first_payment() {
 fn paying_moves_usdc_into_the_contract() {
     let s = setup();
     let splits = two_splits(&s.env, &s.designer, &s.illustrator);
-    let id = s.contract.create_delivery(&s.owner, &400_000_000, &splits, &hash(&s.env, 1));
+    let id = s.contract.create_delivery(&s.owner, &400_000_000, &splits, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400));
 
     let client_before = balance(&s, &s.client);
     s.contract.pay(&id, &s.client);
@@ -188,7 +192,7 @@ fn collaborators_claim_their_share_and_the_owner_closes() {
     let s = setup();
     let price: i128 = 400_000_000;
     let splits = two_splits(&s.env, &s.designer, &s.illustrator);
-    let id = s.contract.create_delivery(&s.owner, &price, &splits, &hash(&s.env, 1));
+    let id = s.contract.create_delivery(&s.owner, &price, &splits, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400));
     s.contract.pay(&id, &s.client);
 
     let designer_share = s.contract.claim(&id, &s.designer);
@@ -220,7 +224,7 @@ fn collaborators_claim_their_share_and_the_owner_closes() {
 fn a_collaborator_cannot_claim_twice_or_claim_if_unknown() {
     let s = setup();
     let splits = two_splits(&s.env, &s.designer, &s.illustrator);
-    let id = s.contract.create_delivery(&s.owner, &1_000, &splits, &hash(&s.env, 1));
+    let id = s.contract.create_delivery(&s.owner, &1_000, &splits, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400));
 
     // Not paid yet.
     assert_eq!(
@@ -249,7 +253,7 @@ fn odd_amounts_leave_no_dust_in_the_contract() {
     let mut splits = Vec::new(&s.env);
     splits.push_back(Split { collaborator: s.designer.clone(), bps: 3_333 });
     splits.push_back(Split { collaborator: s.illustrator.clone(), bps: 6_667 });
-    let id = s.contract.create_delivery(&s.owner, &price, &splits, &hash(&s.env, 1));
+    let id = s.contract.create_delivery(&s.owner, &price, &splits, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400));
     s.contract.pay(&id, &s.client);
 
     let a = s.contract.claim(&id, &s.designer);
@@ -262,7 +266,7 @@ fn odd_amounts_leave_no_dust_in_the_contract() {
 fn refund_returns_the_money_only_while_nothing_was_paid_out() {
     let s = setup();
     let splits = two_splits(&s.env, &s.designer, &s.illustrator);
-    let id = s.contract.create_delivery(&s.owner, &250_000_000, &splits, &hash(&s.env, 1));
+    let id = s.contract.create_delivery(&s.owner, &250_000_000, &splits, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400));
 
     // Unpaid: nothing to refund.
     assert_eq!(
@@ -285,7 +289,7 @@ fn refund_returns_the_money_only_while_nothing_was_paid_out() {
 fn refund_is_blocked_after_a_collaborator_claimed() {
     let s = setup();
     let splits = two_splits(&s.env, &s.designer, &s.illustrator);
-    let id = s.contract.create_delivery(&s.owner, &1_000_000, &splits, &hash(&s.env, 1));
+    let id = s.contract.create_delivery(&s.owner, &1_000_000, &splits, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400));
     s.contract.pay(&id, &s.client);
     s.contract.claim(&id, &s.designer);
 
@@ -315,6 +319,73 @@ fn owner_must_authorize() {
     splits.push_back(Split { collaborator: designer, bps: 10_000 });
 
     // No mock_all_auths: the owner never authorized, so this must fail.
-    let res = contract.try_create_delivery(&owner, &100, &splits, &hash(&env, 1));
+    let res = contract.try_create_delivery(&owner, &100, &splits, &hash(&env, 1), &deadline(&env, 30 * 86_400));
     assert!(res.is_err());
+}
+
+#[test]
+fn expire_is_blocked_before_the_deadline() {
+    let s = setup();
+    let splits = two_splits(&s.env, &s.designer, &s.illustrator);
+    let id = s.contract.create_delivery(&s.owner, &400_000_000, &splits, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400));
+    s.contract.pay(&id, &s.client);
+    s.contract.claim(&id, &s.designer);
+
+    let d = s.contract.get_delivery(&id);
+    assert_eq!(d.expires_at, d.paid_at + 30 * 86_400);
+
+    // One second before the deadline the money is still locked.
+    s.env.ledger().set_timestamp(d.expires_at - 1);
+    assert_eq!(s.contract.try_expire(&id), Err(Ok(Error::NotExpired)));
+
+    // A delivery nobody paid cannot expire either.
+    let other = s.contract.create_delivery(&s.owner, &1_000_000, &splits, &hash(&s.env, 2), &deadline(&s.env, 30 * 86_400));
+    assert_eq!(s.contract.try_expire(&other), Err(Ok(Error::InvalidStatus)));
+}
+
+#[test]
+fn expire_returns_the_unclaimed_balance_to_the_client() {
+    let s = setup();
+    let price: i128 = 400_000_000;
+    let splits = two_splits(&s.env, &s.designer, &s.illustrator);
+    let id = s.contract.create_delivery(&s.owner, &price, &splits, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400));
+
+    let before = balance(&s, &s.client);
+    s.contract.pay(&id, &s.client);
+    assert_eq!(balance(&s, &s.client), before - price);
+
+    // Only the designer shows up: 60% goes out and the illustrator never claims.
+    s.contract.claim(&id, &s.designer);
+    assert_eq!(balance(&s, &s.contract.address), 160_000_000);
+
+    let d = s.contract.get_delivery(&id);
+    s.env.ledger().set_timestamp(d.expires_at + 1);
+
+    let returned = s.contract.expire(&id);
+    assert_eq!(returned, 160_000_000);
+    assert_eq!(balance(&s, &s.client), before - 240_000_000);
+    assert_eq!(balance(&s, &s.contract.address), 0);
+
+    let after = s.contract.get_delivery(&id);
+    assert_eq!(after.status, Status::Expired);
+    assert_eq!(after.paid_out, price);
+    assert_eq!(after.claimed_bps, 6_000);
+}
+
+#[test]
+fn expire_cannot_take_a_fully_claimed_delivery() {
+    let s = setup();
+    let splits = two_splits(&s.env, &s.designer, &s.illustrator);
+    let id = s.contract.create_delivery(&s.owner, &1_000_000, &splits, &hash(&s.env, 1), &deadline(&s.env, 30 * 86_400));
+    s.contract.pay(&id, &s.client);
+    s.contract.claim(&id, &s.designer);
+    s.contract.claim(&id, &s.illustrator);
+
+    let d = s.contract.get_delivery(&id);
+    s.env.ledger().set_timestamp(d.expires_at + 1);
+
+    // Everything was paid out: the owner closes, expire has nothing to return.
+    assert_eq!(s.contract.try_expire(&id), Err(Ok(Error::NothingToRefund)));
+    s.contract.close(&id);
+    assert_eq!(s.contract.get_delivery(&id).status, Status::Closed);
 }
