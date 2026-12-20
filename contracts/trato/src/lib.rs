@@ -13,6 +13,10 @@ use soroban_sdk::{
 /// Basis points denominator: splits must add up to this.
 pub const BPS_DENOMINATOR: u32 = 10_000;
 
+/// A delivery needs at least a minute of payment window, and no more than a year.
+pub const EXPIRY_MIN_SECONDS: u64 = 60;
+pub const EXPIRY_MAX_SECONDS: u64 = 365 * 24 * 60 * 60;
+
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum Status {
@@ -24,6 +28,8 @@ pub enum Status {
     Closed,
     /// Owner returned the money to the client before anyone claimed.
     Refunded,
+    /// The payment window ran out: the unclaimed balance went back to the client.
+    Expired,
 }
 
 #[contracttype]
@@ -48,6 +54,7 @@ pub struct Delivery {
     pub paid_out: i128,
     pub created_at: u64,
     pub paid_at: u64,
+    pub expires_at: u64,
     pub closed_at: u64,
 }
 
@@ -75,6 +82,9 @@ pub enum Error {
     NotFullyClaimed = 9,
     NothingToRefund = 10,
     NotOwner = 11,
+    NotExpired = 12,
+    InvalidExpiry = 13,
+    PaymentWindowClosed = 14,
 }
 
 #[contractevent]
@@ -120,6 +130,15 @@ pub struct Closed {
     pub id: u64,
 }
 
+#[contractevent]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Expired {
+    #[topic]
+    pub id: u64,
+    pub payer: Address,
+    pub amount: i128,
+}
+
 #[contract]
 pub struct Trato;
 
@@ -141,12 +160,17 @@ impl Trato {
         price: i128,
         splits: Vec<Split>,
         metadata_hash: BytesN<32>,
+        expires_at: u64,
     ) -> Result<u64, Error> {
         owner.require_auth();
         if price <= 0 {
             return Err(Error::InvalidPrice);
         }
         validate_splits(&splits)?;
+        let now = env.ledger().timestamp();
+        if expires_at < now + EXPIRY_MIN_SECONDS || expires_at > now + EXPIRY_MAX_SECONDS {
+            return Err(Error::InvalidExpiry);
+        }
 
         let id: u64 = env.storage().instance().get(&DataKey::NextId).unwrap_or(1);
         env.storage().instance().set(&DataKey::NextId, &(id + 1));
@@ -164,6 +188,7 @@ impl Trato {
             paid_out: 0,
             created_at: env.ledger().timestamp(),
             paid_at: 0,
+            expires_at,
             closed_at: 0,
         };
         env.storage().persistent().set(&DataKey::Delivery(id), &delivery);
@@ -206,6 +231,9 @@ impl Trato {
         payer.require_auth();
         if delivery.status != Status::Created {
             return Err(Error::InvalidStatus);
+        }
+        if env.ledger().timestamp() >= delivery.expires_at {
+            return Err(Error::PaymentWindowClosed);
         }
 
         let token = token_client(&env);
@@ -322,6 +350,44 @@ impl Trato {
         env.storage().persistent().set(&DataKey::Delivery(id), &delivery);
         Closed { id }.publish(&env);
         Ok(())
+    }
+
+    /// Close a delivery whose window ran out and send the unclaimed balance
+    /// back to the client. Only the owner can call it, only while the delivery
+    /// is Paid, and only after `expires_at`.
+    ///
+    /// Without this, one collaborator who never claims would leave the rest of
+    /// the money locked forever: `refund` needs nobody to have claimed and
+    /// `close` needs everyone to have claimed.
+    pub fn expire(env: Env, id: u64) -> Result<i128, Error> {
+        let mut delivery = load(&env, id)?;
+        delivery.owner.require_auth();
+        if delivery.status != Status::Paid {
+            return Err(Error::InvalidStatus);
+        }
+        if env.ledger().timestamp() < delivery.expires_at {
+            return Err(Error::NotExpired);
+        }
+        let payer = delivery.payer.clone().ok_or(Error::InvalidStatus)?;
+        let remaining = delivery.price - delivery.paid_out;
+        if remaining <= 0 {
+            return Err(Error::NothingToRefund);
+        }
+
+        delivery.status = Status::Expired;
+        delivery.paid_out = delivery.price;
+        delivery.closed_at = env.ledger().timestamp();
+        env.storage().persistent().set(&DataKey::Delivery(id), &delivery);
+
+        token_client(&env).transfer(&env.current_contract_address(), &payer, &remaining);
+
+        Expired {
+            id,
+            payer,
+            amount: remaining,
+        }
+        .publish(&env);
+        Ok(remaining)
     }
 
     pub fn get_delivery(env: Env, id: u64) -> Result<Delivery, Error> {
