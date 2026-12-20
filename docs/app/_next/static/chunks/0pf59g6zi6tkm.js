@@ -1781,6 +1781,14 @@ __turbopack_context__.s([
 ;
 ;
 const REPO = "https://github.com/rfacuuu/trato";
+const PERFIL_NOMBRE = "Facundo";
+const PERFIL_COMPLETO = "Facundo Romero";
+/** Las iniciales salen del nombre de la persona, nunca del nombre de la cuenta ("Cuenta demo" daba CU). */ function inicialesDe(nombreCompleto) {
+    const partes = nombreCompleto.trim().split(/\s+/).filter(Boolean);
+    if (partes.length === 0) return "··";
+    if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+    return (partes[0][0] + partes[1][0]).toUpperCase();
+}
 function Account1({ onClose }) {
     const proxy = hasProxy();
     const cuenta = (0, __TURBOPACK__imported__module__1502__["z"])();
@@ -1942,7 +1950,7 @@ function Account1({ onClose }) {
                                     src: foto,
                                     alt: "Foto de perfil"
                                 }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                                    children: cuenta ? cuenta.nombre.slice(0, 2).toUpperCase() : "··"
+                                    children: inicialesDe(PERFIL_COMPLETO)
                                 }),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
                                     className: "perfil-camara",
@@ -1969,7 +1977,7 @@ function Account1({ onClose }) {
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
                             className: "perfil-nombre",
-                            children: "Facundo"
+                            children: PERFIL_NOMBRE
                         }),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("button", {
                             className: "perfil-dir mono",

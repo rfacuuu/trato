@@ -18,6 +18,17 @@ import { guardarCotizacion, useCotizacion } from "@/lib/rates";
 
 const REPO = "https://github.com/rfacuuu/trato";
 
+const PERFIL_NOMBRE = "Facundo";
+const PERFIL_COMPLETO = "Facundo Romero";
+
+/** Las iniciales salen del nombre de la persona, nunca del nombre de la cuenta ("Cuenta demo" daba CU). */
+function inicialesDe(nombreCompleto: string): string {
+  const partes = nombreCompleto.trim().split(/\s+/).filter(Boolean);
+  if (partes.length === 0) return "··";
+  if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+  return (partes[0][0] + partes[1][0]).toUpperCase();
+}
+
 export default function Account({ onClose }: { onClose: () => void }) {
   const proxy = hasProxy();
   const cuenta = useCuenta();
@@ -153,7 +164,7 @@ export default function Account({ onClose }: { onClose: () => void }) {
         <div className="perfil-top">
           <div className="perfil-grad" />
           <button className="perfil-avatar" onClick={() => fotoInput.current?.click()} aria-label="Cambiar la foto del perfil">
-            {foto ? <img src={foto} alt="Foto de perfil" /> : <span>{cuenta ? cuenta.nombre.slice(0, 2).toUpperCase() : "··"}</span>}
+            {foto ? <img src={foto} alt="Foto de perfil" /> : <span>{inicialesDe(PERFIL_COMPLETO)}</span>}
             <span className="perfil-camara" aria-hidden="true">＋</span>
           </button>
           <input ref={fotoInput} type="file" accept="image/*" hidden
@@ -161,7 +172,7 @@ export default function Account({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="perfil-id">
-          <div className="perfil-nombre">Facundo</div>
+          <div className="perfil-nombre">{PERFIL_NOMBRE}</div>
           <button className="perfil-dir mono" onClick={() => void navigator.clipboard.writeText(cuenta?.direccion ?? "")}>
             {cuenta ? `${cuenta.nombre} · ${cuenta.direccion.slice(0, 6)}…${cuenta.direccion.slice(-6)}` : "sin cuenta"}
             <Copy size={13} />
