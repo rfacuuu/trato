@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trato · mainnet</title>
+  <meta name="description" content="Trato on Stellar mainnet: connect a wallet and call the five contract functions from the browser.">
+  <style>
+    :root { --violet:#634ec1; --ink:#101114; --muted:#6b6f76; --wash:#f4f2fd; --line:#e6e4ee; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#fbfbfd; color:var(--ink); font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    main { max-width:760px; margin:0 auto; padding:28px 20px 64px; }
+    h1 { font-size:28px; letter-spacing:-.02em; margin:0 0 6px; }
+    p.sub { color:var(--muted); margin:0 0 22px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:18px; margin-bottom:16px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    button { font:inherit; font-weight:650; border-radius:999px; border:1px solid var(--line); background:#fff; padding:10px 16px; cursor:pointer; }
+    button.primary { background:var(--violet); border-color:var(--violet); color:#fff; }
+    button:disabled { opacity:.45; cursor:not-allowed; }
+    code, .mono { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; }
+    .muted { color:var(--muted); font-size:13px; }
+    input { font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:12px; width:100%; }
+    .fn { display:flex; gap:10px; align-items:center; justify-content:space-between; padding:12px 0; border-top:1px solid var(--line); }
+    .fn:first-of-type { border-top:0; }
+    .fn b { font-size:15px; }
+    .fn .muted { max-width:420px; }
+    #log { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; white-space:pre-wrap; word-break:break-all; background:#0d0e12; color:#d9dbe3; border-radius:14px; padding:14px; min-height:80px; }
+    a { color:var(--violet); }
+    .pill { display:inline-block; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--wash); color:var(--violet); }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@14.6.1/dist/stellar-sdk.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@albedo-link/intent/lib/albedo.intent.js"></script>
+</head>
+<body>
+<main>
+  <h1>Trato on mainnet</h1>
+  <p class="sub">The same contract as the app, on Stellar mainnet. Connect a wallet and call the five functions the app uses: create, pay, claim, close and refund.</p>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <span class="pill" id="network">mainnet</span>
+        <div class="muted" style="margin-top:8px">Contract <span class="mono" id="contract">CDRLNAL3LHJJ5T7ZGIVZBODQ5GCDDCZP6RGHEZAGKAFNKLE5INLGX6B5</span></div>
+        <div class="muted">Account <span class="mono" id="account">not connected</span></div>
+      </div>
+      <div class="row">
+        <button class="primary" id="connect-freighter" type="button">Freighter</button>
+        <button id="connect-albedo" type="button">Albedo</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <input id="test-key" type="password" placeholder="Demo only: paste a secret key to sign here (never stored)" autocomplete="off" spellcheck="false">
+      <button id="connect-test" type="button">Use this key</button>
+    </div>
+    <p class="muted" style="margin:10px 0 0">The key field exists for the demo recording. It stays in this tab's memory, is never sent anywhere and is not saved. With a real wallet, use Freighter or Albedo.</p>
+  </div>
+
+  <div class="card">
+    <div class="fn">
+      <div><b>1 · create_delivery</b><div class="muted">Creates a delivery with a price, a split and an expiry.</div></div>
+      <button id="fn-create" type="button" disabled>Create</button>
+    </div>
+    <div class="fn">
+      <div><b>2 · pay</b><div class="muted">The client deposits the price into the contract.</div></div>
+      <button id="fn-pay" type="button" disabled>Pay</button>
+    </div>
+    <div class="fn">
+      <div><b>3 · claim</b><div class="muted">A collaborator takes their share of a paid delivery.</div></div>
+      <button id="fn-claim" type="button" disabled>Claim</button>
+    </div>
+    <div class="fn">
+      <div><b>4 · close</b><div class="muted">Closes a delivery once 100% of the split was claimed.</div></div>
+      <button id="fn-close" type="button" disabled>Close</button>
+    </div>
+    <div class="fn">
+      <div><b>5 · refund</b><div class="muted">Returns the money to the client before anyone claims.</div></div>
+      <button id="fn-refund" type="button" disabled>Refund</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between; margin-bottom:10px">
+      <b>Deliveries</b>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
+    <div id="list" class="muted">Connect a wallet to read the deliveries.</div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content:space-between; margin-bottom:10px"><b>Log</b><button id="clear" type="button">Clear</button></div>
+    <div id="log"></div>
+  </div>
+</main>
+<script>
+(function () {
+  const S = window.StellarSdk;
+  const RPC = "https://mainnet.sorobanrpc.com";
+  const PASS = S.Networks.PUBLIC;
+  const CONTRACT_ID = "CDRLNAL3LHJJ5T7ZGIVZBODQ5GCDDCZP6RGHEZAGKAFNKLE5INLGX6B5";
+  const server = new S.rpc.Server(RPC);
+  const contract = new S.Contract(CONTRACT_ID);
+  const PRICE = 10000000n; // 1.0000000 TRATO
+
+  let wallet = { kind: null, address: null, keypair: null };
+  let ultimaEntrega = null;
+
+  const $ = (id) => document.getElementById(id);
+  const log = (texto) => {
+    const t = new Date().toLocaleTimeString();
+    $("log").textContent = `[${t}] ${texto}\n` + $("log").textContent;
+  };
+  const explorerTx = (hash) => `https://stellar.expert/explorer/public/tx/${hash}`;
+  const explorerContract = (id) => `https://stellar.expert/explorer/public/contract/${id}`;
+
+  function pintarCuenta() {
+    $("account").textContent = wallet.address || "not connected";
+    const listo = Boolean(wallet.address);
+    ["fn-create", "fn-pay", "fn-claim", "fn-close", "fn-refund"].forEach((id) => { $(id).disabled = !listo; });
+    if (listo) void refrescar();
+  }
+
+  async function conectarFreighter() {
+    const api = window.freighterApi || window.freighter;
+    if (!api) { log("Freighter is not installed in this browser."); return; }
+    await api.requestAccess();
+    const address = await api.getAddress();
+    wallet = { kind: "freighter", address, keypair: null };
+    log("Connected with Freighter: " + address);
+    pintarCuenta();
+  }
+
+  async function conectarAlbedo() {
+    if (!window.albedo) { log("Albedo did not load."); return; }
+    const res = await window.albedo.publicKey({});
+    wallet = { kind: "albedo", address: res.pubkey, keypair: null };
+    log("Connected with Albedo: " + res.pubkey);
+    pintarCuenta();
+  }
+
+  function conectarClave() {
+    const secreto = $("test-key").value.trim();
+    if (!secreto) { log("Paste a key first."); return; }
+    try {
+      const kp = S.Keypair.fromSecret(secreto);
+      wallet = { kind: "key", address: kp.publicKey(), keypair: kp };
+      $("test-key").value = "";
+      log("Signing in this tab with " + kp.publicKey());
+      pintarCuenta();
+    } catch (e) {
+      log("That does not look like a valid secret key.");
+    }
+  }
+
+  async function firmar(xdr) {
+    if (wallet.kind === "key") {
+      const tx = S.TransactionBuilder.fromXDR(xdr, PASS);
+      tx.sign(wallet.keypair);
+      return tx.toXDR();
+    }
+    if (wallet.kind === "freighter") {
+      const api = window.freighterApi || window.freighter;
+      const res = await api.signTransaction(xdr, { networkPassphrase: PASS });
+      return typeof res === "string" ? res : res.signedTxXdr;
+    }
+    if (wallet.kind === "albedo") {
+      const res = await window.albedo.tx({ xdr, network: "public", submit: false });
+      return res.signed_envelope_xdr || res.xdr;
+    }
+    throw new Error("No wallet connected.");
+  }
+
+  async function invocar(fn, args, etiqueta) {
+    try {
+      log(`${etiqueta}: simulating…`);
+      const cuenta = await server.getAccount(wallet.address);
+      let tx = new S.TransactionBuilder(cuenta, { fee: "20000000", networkPassphrase: PASS })
+        .addOperation(contract.call(fn, ...args)).setTimeout(180).build();
+      const preparada = await server.prepareTransaction(tx);
+      const firmada = await firmar(preparada.toXDR());
+      const enviada = await server.sendTransaction(S.TransactionBuilder.fromXDR(firmada, PASS));
+      if (enviada.status === "ERROR") { log(`${etiqueta}: the network rejected it.`); return null; }
+      log(`${etiqueta}: sent ${enviada.hash}`);
+      let estado = await server.getTransaction(enviada.hash);
+      for (let i = 0; i < 30 && estado.status === "NOT_FOUND"; i += 1) {
+        await new Promise((r) => setTimeout(r, 2000));
+        estado = await server.getTransaction(enviada.hash);
+      }
+      if (estado.status !== "SUCCESS") { log(`${etiqueta}: ${estado.status}`); return null; }
+      log(`${etiqueta}: confirmed · ${explorerTx(enviada.hash)}`);
+      return { hash: enviada.hash, retval: estado.returnValue };
+    } catch (e) {
+      log(`${etiqueta}: ${e && e.message ? e.message : e}`);
+      return null;
+    }
+  }
+
+  const direccion = () => new S.Address(wallet.address).toScVal();
+  const u64 = (n) => S.nativeToScVal(BigInt(n), { type: "u64" });
+  const splits = (lista) => S.xdr.ScVal.scvVec(lista.map(([addr, bps]) => S.xdr.ScVal.scvMap([
+    new S.xdr.ScMapEntry({ key: S.xdr.ScVal.scvSymbol("bps"), val: S.nativeToScVal(bps, { type: "u32" }) }),
+    new S.xdr.ScMapEntry({ key: S.xdr.ScVal.scvSymbol("collaborator"), val: new S.Address(addr).toScVal() }),
+  ])));
+  const hash32 = (texto) => {
+    const b = new Uint8Array(32);
+    const bytes = new TextEncoder().encode(texto);
+    b.set(bytes.slice(0, 32));
+    return S.xdr.ScVal.scvBytes(b);
+  };
+  const vence = () => u64(Math.floor(Date.now() / 1000) + 30 * 24 * 3600);
+
+  async function crear() {
+    const r = await invocar("create_delivery",
+      [direccion(), S.nativeToScVal(PRICE, { type: "i128" }), splits([[wallet.address, 10000]]), hash32("Mainnet demo"), vence()],
+      "create_delivery");
+    if (r && r.retval) {
+      ultimaEntrega = Number(S.scValToNative(r.retval));
+      log("Delivery #" + ultimaEntrega + " created.");
+      void refrescar();
+    }
+  }
+
+  async function pagar() {
+    const id = ultimaEntrega;
+    if (!id) { log("Create a delivery first."); return; }
+    await invocar("pay", [u64(id), direccion()], `pay #${id}`);
+    void refrescar();
+  }
+
+  async function cobrar() {
+    const id = ultimaEntrega;
+    if (!id) { log("Create a delivery first."); return; }
+    await invocar("claim", [u64(id), direccion()], `claim #${id}`);
+    void refrescar();
+  }
+
+  async function cerrar() {
+    const id = ultimaEntrega;
+    if (!id) { log("Create a delivery first."); return; }
+    await invocar("close", [u64(id)], `close #${id}`);
+    void refrescar();
+  }
+
+  async function devolver() {
+    const id = ultimaEntrega;
+    if (!id) { log("Create a delivery first."); return; }
+    await invocar("refund", [u64(id)], `refund #${id}`);
+    void refrescar();
+  }
+
+  async function refrescar() {
+    if (!wallet.address) return;
+    try {
+      const cuenta = await server.getAccount(wallet.address);
+      const tx = new S.TransactionBuilder(cuenta, { fee: "1000000", networkPassphrase: PASS })
+        .addOperation(contract.call("list_by", direccion())).setTimeout(30).build();
+      const sim = await server.simulateTransaction(tx);
+      if (!S.rpc.Api.isSimulationSuccess(sim) || !sim.result) { $("list").textContent = "Could not read the list."; return; }
+      const ids = (S.scValToNative(sim.result.retval) || []).map(Number);
+      if (!ids.length) { $("list").textContent = "No deliveries yet."; return; }
+      const filas = [];
+      for (const id of ids.slice(-6).reverse()) {
+        const tx2 = new S.TransactionBuilder(cuenta, { fee: "1000000", networkPassphrase: PASS })
+          .addOperation(contract.call("get_delivery", u64(id))).setTimeout(30).build();
+        const sim2 = await server.simulateTransaction(tx2);
+        if (S.rpc.Api.isSimulationSuccess(sim2) && sim2.result) {
+          const d = S.scValToNative(sim2.result.retval);
+          const estado = Array.isArray(d.status) ? d.status[0] : d.status;
+          filas.push(`<div style="padding:8px 0;border-top:1px solid var(--line)"><b>#${id}</b> · ${estado} · ${Number(d.price) / 1e7} TRATO · ${d.claimed_bps} bps claimed · <a href="${explorerContract(CONTRACT_ID)}" target="_blank" rel="noreferrer">contract</a></div>`);
+        }
+      }
+      $("list").innerHTML = filas.join("") || "No deliveries yet.";
+    } catch (e) {
+      $("list").textContent = "Could not read the deliveries.";
+    }
+  }
+
+  $("connect-freighter").addEventListener("click", () => void conectarFreighter());
+  $("connect-albedo").addEventListener("click", () => void conectarAlbedo());
+  $("connect-test").addEventListener("click", conectarClave);
+  $("fn-create").addEventListener("click", () => void crear());
+  $("fn-pay").addEventListener("click", () => void pagar());
+  $("fn-claim").addEventListener("click", () => void cobrar());
+  $("fn-close").addEventListener("click", () => void cerrar());
+  $("fn-refund").addEventListener("click", () => void devolver());
+  $("refresh").addEventListener("click", () => void refrescar());
+  $("clear").addEventListener("click", () => { $("log").textContent = ""; });
+  log("Contract " + CONTRACT_ID + " on mainnet.");
+})();
+</script>
+</body>
+</html>
