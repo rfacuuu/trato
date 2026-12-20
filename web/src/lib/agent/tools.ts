@@ -293,7 +293,7 @@ export async function crearEntrega(borrador: Borrador): Promise<EntregaCreada> {
   const estado = enviada.getTransactionResponse?.status;
   const hash = String(enviada.sendTransactionResponse?.hash ?? "");
   if (estado !== "SUCCESS") {
-    throw new Error(`La transacción no confirmó (${estado ?? "sin estado"}).${hash ? ` https://stellar.expert/explorer/testnet/tx/${hash}` : ""}`);
+    throw new Error(`La transacción no confirmó (${estado ?? "sin estado"}).`);
   }
 
   const resultado = enviada.result as unknown;

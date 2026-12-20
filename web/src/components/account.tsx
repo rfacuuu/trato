@@ -132,14 +132,6 @@ export default function Account({ onClose }: { onClose: () => void }) {
           </span>
         </div>
 
-        <div className="sheet-row">
-          <span className="sheet-k">Red</span>
-          <span className="sheet-v row-mark">
-            <StellarMark size={16} />
-            Stellar testnet
-          </span>
-        </div>
-
         {sesionActual?.cuenta === "mia" ? (
           <div className="jurado-toggle">
             <span className="jurado-txt">

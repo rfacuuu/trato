@@ -372,7 +372,7 @@ async function confirmDelivery(hash) {
                 hash,
                 value: tx.returnValue ? __TURBOPACK__imported__module__13172__["scValToNative"](tx.returnValue) : undefined
             };
-            if (tx.status === "FAILED") throw new TransactionError("La transacción falló en Stellar testnet.", hash);
+            if (tx.status === "FAILED") throw new TransactionError("La transacción falló.", hash);
         } catch (error) {
             if (error instanceof TransactionError) throw error;
         }
@@ -658,7 +658,7 @@ function ReputacionCard({ address, ars }) {
             !rep && !error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
                 className: "of",
                 role: "status",
-                children: "Leyendo Stellar testnet…"
+                children: "Leyendo…"
             }),
             rep && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])(__TURBOPACK__imported__module__43476__["Fragment"], {
                 children: [
@@ -925,7 +925,7 @@ function NewDelivery({ account, busy, cancel, create }) {
                 type: "submit",
                 className: "primary-btn",
                 disabled: busy,
-                children: "Crear en Stellar testnet"
+                children: "Crear la entrega"
             }),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
                 type: "button",
@@ -1050,7 +1050,7 @@ function ProjectWorkspace({ account }) {
                 }
             }
         }).catch(()=>{
-            if (current) setDetailError("No pude leer esa entrega en Stellar testnet. Revisá el número o actualizá.");
+            if (current) setDetailError("No pude leer esa entrega. Revisá el número o actualizá.");
         });
         return ()=>{
             current = false;
@@ -1081,7 +1081,7 @@ function ProjectWorkspace({ account }) {
     }
     function complete(hash, value, action) {
         setTx({
-            text: "Confirmada en Stellar testnet.",
+            text: "Confirmada.",
             hash
         });
         setVersion((v)=>v + 1);
@@ -1094,11 +1094,11 @@ function ProjectWorkspace({ account }) {
         setBusy(true);
         setConfirmation(null);
         setTx({
-            text: "Preparando la transacción en testnet…"
+            text: "Preparando la transacción…"
         });
         try {
             const result = await runDeliveryAction(action, (hash)=>setTx({
-                    text: "Recibida. Esperando confirmación de Stellar testnet…",
+                    text: "Recibida. Esperando la confirmación…",
                     hash
                 }));
             complete(result.hash, result.value, action);
@@ -1244,10 +1244,6 @@ function ProjectWorkspace({ account }) {
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                        className: "label",
-                        children: "Stellar testnet"
-                    }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("h1", {
                         className: "screen-title",
                         children: "Proyectos"
@@ -1311,7 +1307,7 @@ function ProjectWorkspace({ account }) {
                             setVersion((v)=>v + 1);
                             setTx(null);
                         },
-                        children: "Actualizar datos en Stellar"
+                        children: "Actualizar datos"
                     })
                 ]
             }),
@@ -1581,7 +1577,7 @@ function ProjectWorkspace({ account }) {
                                         children: [
                                             "Se firma con ",
                                             account.nombre,
-                                            " en testnet. No usa dinero real."
+                                            ". No usa dinero real."
                                         ]
                                     }),
                                     confirmation.action === "pay" && owner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
@@ -1804,11 +1800,6 @@ function ProjectWorkspace({ account }) {
                                 ]
                             }, i))
                     }),
-                    refrescando && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
-                        className: "of",
-                        role: "status",
-                        children: "Actualizando desde Stellar…"
-                    }),
                     listError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
                         className: "login-error",
                         role: "alert",
@@ -1818,20 +1809,25 @@ function ProjectWorkspace({ account }) {
                         className: "screen-sub",
                         children: "Todavía no aparecen entregas para tu cuenta. Podés abrir una por número."
                     }),
-                    gruposOrdenados.map(([heading, group])=>group.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("section", {
-                            className: "project-group",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("h2", {
-                                    className: "label",
-                                    children: heading
-                                }),
-                                group.map((d)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ProjectCard, {
-                                        d: d,
-                                        ars: dolar?.ars,
-                                        onClick: ()=>show(d.id)
-                                    }, d.id))
-                            ]
-                        }, heading))
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+                        className: refrescando ? "project-lista barriendo" : "project-lista",
+                        role: "status",
+                        "aria-label": refrescando ? "Actualizando" : undefined,
+                        children: gruposOrdenados.map(([heading, group])=>group.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("section", {
+                                className: "project-group",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("h2", {
+                                        className: "label",
+                                        children: heading
+                                    }),
+                                    group.map((d)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ProjectCard, {
+                                            d: d,
+                                            ars: dolar?.ars,
+                                            onClick: ()=>show(d.id)
+                                        }, d.id))
+                                ]
+                            }, heading))
+                    })
                 ]
             }),
             onboarding && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Onboarding, {
@@ -1869,7 +1865,7 @@ function Proyectos() {
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
                                 className: "screen-sub",
-                                children: "Entrá para ver tus entregas y firmar en Stellar testnet."
+                                children: "Entrá para ver tus entregas y firmar."
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
                                 className: "primary-btn",

@@ -33682,7 +33682,7 @@ call = Call("create_delivery", "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAO
 acts = Actions([b1, b2])
 b1 = Button("Ajustar el reparto", @ToAssistant("Quiero cambiar el reparto"), "secondary")
 b2 = Button("Abrir el contrato", @OpenUrl("https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E"), "ghost")`;
-const liveExample = `root = Sheet("Entrega #1", [money, split, facts, note], "Leída en vivo del contrato de Trato en testnet", "Closed")
+const liveExample = `root = Sheet("Entrega #1", [money, split, facts, note], "Leída en vivo del contrato de Trato", "Closed")
 money = Money("En custodia", "150.00 USDC", "cobrado entero, 2 personas")
 split = Split("Reparto", [s1, s2])
 s1 = Share("Diseñadora", "60%", "90.00 USDC")

@@ -2850,3 +2850,34 @@ a.tab.on {
   height: 6px;
 }
 
+.project-lista {
+  position: relative;
+}
+
+.barriendo {
+  position: relative;
+  overflow: hidden;
+}
+
+.barriendo:after {
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(100deg, #fff0 0%, #ffffffb8 50%, #fff0 100%);
+  width: 55%;
+  animation: 1.1s linear infinite barrido;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+
+@keyframes barrido {
+  from {
+    transform: translateX(-115%);
+  }
+
+  to {
+    transform: translateX(230%);
+  }
+}
+

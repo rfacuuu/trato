@@ -48,7 +48,7 @@ function ReputacionPage() {
         try {
             setRep(await (0, __TURBOPACK__imported__module__15284__["$"])(limpia));
         } catch  {
-            setError("No pude leer esa cuenta en Stellar testnet. Probá de nuevo.");
+            setError("No pude leer esa cuenta. Probá de nuevo.");
             setRep(null);
         } finally{
             setLeyendo(false);
@@ -71,10 +71,6 @@ function ReputacionPage() {
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("header", {
                                 children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                        className: "label",
-                                        children: "Stellar testnet"
-                                    }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("h1", {
                                         className: "screen-title",
                                         children: "Reputación"

@@ -26,13 +26,13 @@ export default function Recibir() {
       const view = await readDelivery(Number(id));
       const claimed = view.status === "Closed" || (view.status === "Paid" && view.splits.some((s) => s.collaborator === address) && await readClaimed(view.id, address));
       setResult({ view, address, claimed });
-    } catch { setError("No pude consultar esa entrega en Stellar testnet."); }
+    } catch { setError("No pude consultar esa entrega."); }
     finally { setBusy(false); }
   }
   const mine = result?.view.splits.find((s) => s.collaborator === result.address);
   return <div className="panel">
     <h1 className="screen-title">Recibir</h1>
-    <p className="screen-sub">Consultá lo que te corresponde en Stellar testnet.</p>
+    <p className="screen-sub">Consultá lo que te corresponde.</p>
     <form onSubmit={(e) => { e.preventDefault(); void read(); }}>
       <label className="field"><span>Número de entrega</span><input value={id} onChange={(e) => { setId(e.target.value); setResult(null); }} type="number" min={1} step={1} required disabled={busy} /></label>
       <label className="field"><span>Dirección de Stellar</span><input className="mono" value={wallet} onChange={(e) => { setWallet(e.target.value); setResult(null); }} placeholder={cuenta?.direccion ?? "Pegá tu dirección"} spellCheck={false} disabled={busy} /></label>

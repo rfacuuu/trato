@@ -39,7 +39,6 @@ export default function Saldo({ hero = false }: { hero?: boolean }) {
             {cuenta ? `${cuenta.nombre} · ${corta(cuenta.direccion)}` : "sin cuenta"}
           </span>
         </span>
-        <span className="saldo-red">Stellar testnet</span>
       </div>
     </section>
   );

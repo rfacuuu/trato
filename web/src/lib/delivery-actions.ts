@@ -62,7 +62,7 @@ export async function confirmDelivery(hash: string) {
     try {
       const tx = await rpc.getTransaction(hash);
       if (tx.status === "SUCCESS") return { hash, value: tx.returnValue ? S.scValToNative(tx.returnValue) : undefined };
-      if (tx.status === "FAILED") throw new TransactionError("La transacción falló en Stellar testnet.", hash);
+      if (tx.status === "FAILED") throw new TransactionError("La transacción falló.", hash);
     } catch (error) {
       if (error instanceof TransactionError) throw error;
     }

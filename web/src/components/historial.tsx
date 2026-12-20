@@ -64,7 +64,7 @@ export default function Historial() {
             <div className="hist-row">
               <div className="hist-main">
                 <span className="hist-nm">{error ? "No pude leer el historial" : "No hay movimientos recientes"}</span>
-                <span className="hist-sub">{error ? "Volvé a abrir la pantalla para reintentar." : "El historial usa la ventana reciente del nodo de testnet."}</span>
+                <span className="hist-sub">{error ? "Volvé a abrir la pantalla para reintentar." : "Todavía no hay operaciones en el contrato."}</span>
               </div>
             </div>
           </div>

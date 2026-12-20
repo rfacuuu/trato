@@ -43,7 +43,7 @@ export default function ChainStrip() {
         <span className="chain-amount">{monto}</span>
         <span className={delivery.status === "Closed" ? "chain-state ok" : "chain-state"}>{estado}</span>
       </span>
-      <span className="chain-note">Del contrato de prueba en Stellar testnet · se abre en el explorer</span>
+      <span className="chain-note">Del contrato · se abre en el explorador</span>
     </a>
   );
 }

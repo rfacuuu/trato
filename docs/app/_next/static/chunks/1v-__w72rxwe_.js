@@ -11943,25 +11943,19 @@ function Saldo({ hero = false }) {
                     })
                 ]
             }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
                 className: "saldo-legend",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("i", {
-                                className: "dot on"
-                            }),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
-                                className: "saldo-cuenta",
-                                children: cuenta ? `${cuenta.nombre} · ${corta(cuenta.direccion)}` : "sin cuenta"
-                            })
-                        ]
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
-                        className: "saldo-red",
-                        children: "Stellar testnet"
-                    })
-                ]
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("i", {
+                            className: "dot on"
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("span", {
+                            className: "saldo-cuenta",
+                            children: cuenta ? `${cuenta.nombre} · ${corta(cuenta.direccion)}` : "sin cuenta"
+                        })
+                    ]
+                })
             })
         ]
     });
@@ -12069,7 +12063,7 @@ function Historial() {
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__3["jsx"])("span", {
                                         className: "hist-sub",
-                                        children: error ? "Volvé a abrir la pantalla para reintentar." : "El historial usa la ventana reciente del nodo de testnet."
+                                        children: error ? "Volvé a abrir la pantalla para reintentar." : "Todavía no hay operaciones en el contrato."
                                     })
                                 ]
                             })
@@ -13012,7 +13006,7 @@ async function crearEntrega(borrador) {
     const estado = enviada.getTransactionResponse?.status;
     const hash = String(enviada.sendTransactionResponse?.hash ?? "");
     if (estado !== "SUCCESS") {
-        throw new Error(`La transacción no confirmó (${estado ?? "sin estado"}).${hash ? ` https://stellar.expert/explorer/testnet/tx/${hash}` : ""}`);
+        throw new Error(`La transacción no confirmó (${estado ?? "sin estado"}).`);
     }
     const resultado = enviada.result;
     let id = 0;
@@ -13205,7 +13199,7 @@ function programaBorrador(borrador, dicho) {
         `facts = Facts("Detalles", [f1, f2, f3])`,
         `f1 = Row("Cliente", "${limpio(borrador.cliente ?? "sin cliente todavía", 40)}")`,
         `f2 = Row("Entrega", "${limpio(borrador.vence ?? "sin fecha", 20)}")`,
-        `f3 = Row("Red", "Stellar testnet", "se firma con tu cuenta")`
+        `f3 = Row("Firma", "tu cuenta", "la entrega se crea con tu cuenta")`
     ];
     if (borrador.faltan.length) {
         lineas.push(`note = Note("Falta la cuenta para cobrar de ${limpio(borrador.faltan.join(" y "), 60)}. Pasámela y la creo.", "warn")`);
@@ -13224,7 +13218,7 @@ function programaEntrega(entrega, tx, dicho, nombres = {}, tituloDeRespaldo = ""
     const etiquetaMoneda = cobrado ? "En custodia" : "Precio";
     const notaMoneda = cobrado ? `${entrega.claimed_pct}% cobrado entre ${partes.length} cuentas` : "el cliente todavía no pagó";
     const lineas = [
-        `root = Sheet("Entrega #${entrega.id} · ${limpio(titulo, 60)}", [money, split, facts, note, acts], "Creada en el contrato · Stellar testnet", "creada")`,
+        `root = Sheet("Entrega #${entrega.id} · ${limpio(titulo, 60)}", [money, split, facts, note, acts], "Creada en el contrato", "creada")`,
         `money = Money("${etiquetaMoneda}", "${entrega.price_usdc} ${__TURBOPACK__imported__module__15284__5["n"]}", "${notaMoneda}")`,
         `split = Split("Cómo se reparte", [${partes.map((_, indice)=>`s${indice + 1}`).join(", ")}])`,
         ...partes.map((parte, indice)=>{
@@ -13265,7 +13259,7 @@ var __TURBOPACK__imported__module__15284__6 = __TURBOPACK__imported__module__152
 function sistema(hoy = new Date().toISOString().slice(0, 10)) {
     return `Sos el agente de Trato, la app donde alguien que hizo un trabajo creativo arma el trato con su cliente y con quien trabajó, y cobra por el contrato.
 
-Contrato de Trato en Stellar testnet: ${__TURBOPACK__imported__module__15284__6["z"]}
+Contrato de Trato (red de prueba): ${__TURBOPACK__imported__module__15284__6["z"]}
 Hoy es ${hoy}.
 
 ## Cómo hablás
@@ -13295,7 +13289,8 @@ Una herramienta por respuesta. Después de cada herramienta te llega su resultad
 4. Cuando la creaste, contás en una frase qué quedó en el contrato y con qué número, y ofrecés ver el estado. Los montos y el estado que contás son los que devolvió la herramienta, no los que calculaste vos.
 5. Si te preguntan por una entrega, la leés del contrato antes de contestar.
 6. Si algo falla, decís qué falló en una frase y qué se puede hacer.
-7. No repitas una herramienta si el resultado no cambió: si ya armaste el borrador, no lo armes de nuevo con los mismos datos.`;
+7. No repitas una herramienta si el resultado no cambió: si ya armaste el borrador, no lo armes de nuevo con los mismos datos.
+8. No nombres la red ni la palabra testnet salvo que te pregunten: para la persona es simplemente el contrato de Trato.`;
 }
 "use client";
 ;
@@ -14332,7 +14327,7 @@ function draftProgram(input) {
 function claimProgram(delivery, wallet) {
     const mine = delivery.splits.find((split)=>split.collaborator.toUpperCase() === wallet.trim().toUpperCase());
     const lines = [
-        `root = Sheet("Entrega #${delivery.id}", [money, split, facts, note], "Leída del contrato en Stellar testnet", "${delivery.status}")`,
+        `root = Sheet("Entrega #${delivery.id}", [money, split, facts, note], "Leída del contrato", "${delivery.status}")`,
         `money = Money("En custodia", "${delivery.price_usdc} USDC", "${delivery.claimed_pct}% cobrado entre ${delivery.splits.length} cuentas")`,
         `split = Split("Reparto", [${delivery.splits.map((_, index)=>`s${index + 1}`).join(", ")}])`,
         ...delivery.splits.map((split, index)=>`s${index + 1} = Share("${short(split.collaborator)}", "${split.pct}%", "${split.amount_usdc} USDC")`),
@@ -14955,7 +14950,7 @@ function Recibir() {
                 claimed
             });
         } catch  {
-            setError("No pude consultar esa entrega en Stellar testnet.");
+            setError("No pude consultar esa entrega.");
         } finally{
             setBusy(false);
         }
@@ -14970,7 +14965,7 @@ function Recibir() {
             }),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("p", {
                 className: "screen-sub",
-                children: "Consultá lo que te corresponde en Stellar testnet."
+                children: "Consultá lo que te corresponde."
             }),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsxs"])("form", {
                 onSubmit: (e)=>{

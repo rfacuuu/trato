@@ -110,7 +110,7 @@ function ReputacionCard({ address, ars }: { address: string; ars?: number }) {
     <div className="head"><div className="txt"><h2 className="nm">Reputación del que arma el trato</h2>
       <div className="who">Leída de la cadena, sin login. Se puede compartir con el cliente.</div></div></div>
     {error && <p className="login-error" role="alert">{error}</p>}
-    {!rep && !error && <p className="of" role="status">Leyendo Stellar testnet…</p>}
+    {!rep && !error && <p className="of" role="status">Leyendo…</p>}
     {rep && <>
       <div className="rep-grid">
         <div className="rep-cell"><div className="n">{rep.cerradas}</div><div className="k">cerradas</div></div>
@@ -159,7 +159,7 @@ function NewDelivery({ account, busy, cancel, create }: { account: Cuenta; busy:
       {splits.length === 2 && !splits[1].address && <button type="button" className="link" disabled={busy} onClick={() => setSplits([splits[0], { ...splits[1], address: other.direccion }])}>Usar {other.nombre} para la otra parte</button>}
     </div>
     {validation && <p role="alert" className="login-error">{validation}</p>}
-    <button type="submit" className="primary-btn" disabled={busy}>Crear en Stellar testnet</button>
+    <button type="submit" className="primary-btn" disabled={busy}>Crear la entrega</button>
     <button type="button" className="link" disabled={busy} onClick={cancel}>Cancelar</button>
   </form>;
 }
@@ -264,7 +264,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
           if (current) setDetailError("No pude comprobar si tu parte ya fue cobrada. Actualizá antes de cobrar.");
         }
       }
-    }).catch(() => { if (current) setDetailError("No pude leer esa entrega en Stellar testnet. Revisá el número o actualizá."); });
+    }).catch(() => { if (current) setDetailError("No pude leer esa entrega. Revisá el número o actualizá."); });
     return () => { current = false; };
   }, [selected, version, account.direccion]);
 
@@ -288,7 +288,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
     }
   }
   function complete(hash: string, value: unknown, action: DeliveryAction | null) {
-    setTx({ text: "Confirmada en Stellar testnet.", hash });
+    setTx({ text: "Confirmada.", hash });
     setVersion((v) => v + 1);
     if (action?.action === "create_delivery" && Number.isSafeInteger(Number(value)) && Number(value) > 0) show(Number(value));
   }
@@ -298,9 +298,9 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
     pendingAction.current = action;
     setBusy(true);
     setConfirmation(null);
-    setTx({ text: "Preparando la transacción en testnet…" });
+    setTx({ text: "Preparando la transacción…" });
     try {
-      const result = await runDeliveryAction(action, (hash) => setTx({ text: "Recibida. Esperando confirmación de Stellar testnet…", hash }));
+      const result = await runDeliveryAction(action, (hash) => setTx({ text: "Recibida. Esperando la confirmación…", hash }));
       complete(result.hash, result.value, action);
     } catch (error) {
       const extra = error instanceof TransactionError ? error : null;
@@ -387,7 +387,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
   const gruposOrdenados = [...grupos].sort((a, b) => orden.indexOf(a[0]) - orden.indexOf(b[0]));
 
   return <div className="main project-live">
-    <header><span className="label">Stellar testnet</span><h1 className="screen-title">Proyectos</h1>
+    <header><h1 className="screen-title">Proyectos</h1>
       <p className="screen-sub">{account.nombre} · {short(account.direccion)}{rol ? ` · ${NOMBRE_ROL[rol]}` : ""}</p>
       <div className="project-links rol-links">
         <button type="button" className="link rol-link" onClick={() => setOnboarding(true)}>Cambiar rol</button>
@@ -397,7 +397,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
     {tx && <div className="pcard project-result" role={tx.error ? "alert" : "status"}>{tx.text}
       {tx.hash && <a className="link" href={transactionLink(tx.hash)} target="_blank" rel="noreferrer">Ver transacción · {short(tx.hash)}</a>}
       {tx.hash && tx.uncertain && <button className="link" disabled={busy} onClick={() => void verify(tx.hash!)}>Consultar confirmación</button>}
-      {!tx.hash && tx.uncertain && <button className="link" disabled={busy} onClick={() => { setVersion((v) => v + 1); setTx(null); }}>Actualizar datos en Stellar</button>}
+      {!tx.hash && tx.uncertain && <button className="link" disabled={busy} onClick={() => { setVersion((v) => v + 1); setTx(null); }}>Actualizar datos</button>}
     </div>}
     {lote && <div className="pcard lote" role="status"><strong>Cobrando {lote.hecho} de {lote.total}</strong>
       <div className="bar"><i style={{ width: `${lote.total ? Math.round((lote.hecho / lote.total) * 100) : 0}%` }} /></div>
@@ -431,7 +431,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
             <a className="link" href={EXPLORER_CONTRACT} target="_blank" rel="noreferrer">Ver contrato en el explorador</a>
           </details>
         </article>
-        {confirmation && <div className="pcard project-result" aria-label="Confirmar operación"><strong>{confirmation.action === "pay" ? `¿Depositar $${detail.price_usdc}?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"}</strong><p>Se firma con {account.nombre} en testnet. No usa dinero real.</p>{confirmation.action === "pay" && owner && <p>El depósito sale de la misma cuenta que creó la entrega.</p>}<div className="project-links"><button className="primary-btn" type="button" disabled={stopped} onClick={() => void run(confirmation)}>Confirmar</button><button className="link" type="button" onClick={() => setConfirmation(null)}>Cancelar</button></div></div>}
+        {confirmation && <div className="pcard project-result" aria-label="Confirmar operación"><strong>{confirmation.action === "pay" ? `¿Depositar $${detail.price_usdc}?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"}</strong><p>Se firma con {account.nombre}. No usa dinero real.</p>{confirmation.action === "pay" && owner && <p>El depósito sale de la misma cuenta que creó la entrega.</p>}<div className="project-links"><button className="primary-btn" type="button" disabled={stopped} onClick={() => void run(confirmation)}>Confirmar</button><button className="link" type="button" onClick={() => setConfirmation(null)}>Cancelar</button></div></div>}
         {(owner || share) && <ReputacionCard address={detail.owner} ars={dolar?.ars} />}
         {(owner || share) && <article className="pcard" data-tour="registro">
           <h2 className="nm">Entrega del trabajo · registro local</h2>
@@ -468,10 +468,12 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
           ))}
         </div>
       )}
-      {refrescando && <p className="of" role="status">Actualizando desde Stellar…</p>}
       {listError && <p className="login-error" role="alert">{listError}</p>}
       {!listing && !listError && !rows.length && <p className="screen-sub">Todavía no aparecen entregas para tu cuenta. Podés abrir una por número.</p>}
-      {gruposOrdenados.map(([heading, group]) => group.length > 0 && <section key={heading} className="project-group"><h2 className="label">{heading}</h2>{group.map((d) => <ProjectCard key={d.id} d={d} ars={dolar?.ars} onClick={() => show(d.id)} />)}</section>)}
+      {/* Mientras actualiza, la lista se barre con una banda de luz en vez de un texto que avisa. */}
+      <div className={refrescando ? "project-lista barriendo" : "project-lista"} role="status" aria-label={refrescando ? "Actualizando" : undefined}>
+        {gruposOrdenados.map(([heading, group]) => group.length > 0 && <section key={heading} className="project-group"><h2 className="label">{heading}</h2>{group.map((d) => <ProjectCard key={d.id} d={d} ars={dolar?.ars} onClick={() => show(d.id)} />)}</section>)}
+      </div>
     </>}
     {onboarding && <Onboarding actual={rol} onDone={() => setOnboarding(false)} />}
     {tour && <Tour pasos={PASOS_TOUR} onDone={() => { setTour(false); }} />}
@@ -482,6 +484,6 @@ export default function Proyectos() {
   const account = useCuenta();
   const [login, setLogin] = useState(false);
   return <div className="app grad-page project-container"><Topbar /><main className="main"><div className="proy">
-    {account ? <ProjectWorkspace key={account.id} account={account} /> : <div className="main project-live"><h1 className="screen-title">Proyectos</h1><p className="screen-sub">Entrá para ver tus entregas y firmar en Stellar testnet.</p><button className="primary-btn" type="button" onClick={() => setLogin(true)}>Entrar a Trato</button><Link href="/" className="link">Volver a Inicio</Link></div>}
+    {account ? <ProjectWorkspace key={account.id} account={account} /> : <div className="main project-live"><h1 className="screen-title">Proyectos</h1><p className="screen-sub">Entrá para ver tus entregas y firmar.</p><button className="primary-btn" type="button" onClick={() => setLogin(true)}>Entrar a Trato</button><Link href="/" className="link">Volver a Inicio</Link></div>}
   </div></main><Tabbar active="proyectos" />{login && !account && <Login onPick={() => setLogin(false)} />}</div>;
 }

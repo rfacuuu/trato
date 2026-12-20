@@ -46,7 +46,7 @@ export default function ReputacionPage() {
     try {
       setRep(await readReputacion(limpia));
     } catch {
-      setError("No pude leer esa cuenta en Stellar testnet. Probá de nuevo.");
+      setError("No pude leer esa cuenta. Probá de nuevo.");
       setRep(null);
     } finally {
       setLeyendo(false);
@@ -65,7 +65,7 @@ export default function ReputacionPage() {
         <div className="proy">
           <div className="main project-live">
             <header>
-              <span className="label">Stellar testnet</span>
+              
               <h1 className="screen-title">Reputación</h1>
               <p className="screen-sub">Lo que dejó una cuenta en el contrato: entregas, cierres y plata cobrada.</p>
             </header>

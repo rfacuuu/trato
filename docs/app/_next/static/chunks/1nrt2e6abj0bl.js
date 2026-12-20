@@ -1799,24 +1799,6 @@ function Account1({ onClose }) {
                         })
                     ]
                 }),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-                    className: "sheet-row",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                            className: "sheet-k",
-                            children: "Red"
-                        }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
-                            className: "sheet-v row-mark",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__43974__["_"], {
-                                    size: 16
-                                }),
-                                "Stellar testnet"
-                            ]
-                        })
-                    ]
-                }),
                 sesionActual?.cuenta === "mia" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
                     className: "jurado-toggle",
                     children: [
@@ -2190,7 +2172,7 @@ module.exports = [
             "testnet",
             "closed"
         ],
-        "program": "root = Sheet(\"Entrega #1\", [money, split, facts, note, acts], \"En vivo · Stellar testnet\", \"Closed\")\nmoney = Money(\"Pagado\", \"150.00 USDC\", \"100% cobrado · 2 colaboradores\")\nsplit = Split(\"Reparto\", [s1, s2])\ns1 = Share(\"GCQGAB…VVXY57\", \"60%\", \"90.00 USDC\")\ns2 = Share(\"GCSOEM…53G4Q7\", \"40%\", \"60.00 USDC\")\nfacts = Facts(\"En cadena\", [f1, f2, f3, f4, f5])\nf1 = Row(\"Estado\", \"Closed\", \"10000 de 10000 bps cobrados\")\nf2 = Row(\"Pagó\", \"GD2W5E…HSKGCB\", \"2026-12-16 20:50:29 UTC\")\nf3 = Row(\"Creada\", \"2026-12-16 20:50:24 UTC\")\nf4 = Row(\"Cerrada\", \"2026-12-16 20:50:44 UTC\")\nf5 = Row(\"Dueño\", \"Facundo Romero\", \"GA5FZO…PWOLO3\")\nnote = Note(\"La entrega ya fue pagada y ambos colaboradores cobraron su parte. No queda saldo pendiente en el contrato.\", \"ok\")\nacts = Actions([b1, b2])\nb1 = Button(\"Abrir el contrato\", @OpenUrl(\"https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E\"), \"primary\")\nb2 = Button(\"Copiar contrato\", @Copy(\"CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E\"), \"secondary\")"
+        "program": "root = Sheet(\"Entrega #1\", [money, split, facts, note, acts], \"En vivo\", \"Closed\")\nmoney = Money(\"Pagado\", \"150.00 USDC\", \"100% cobrado · 2 colaboradores\")\nsplit = Split(\"Reparto\", [s1, s2])\ns1 = Share(\"GCQGAB…VVXY57\", \"60%\", \"90.00 USDC\")\ns2 = Share(\"GCSOEM…53G4Q7\", \"40%\", \"60.00 USDC\")\nfacts = Facts(\"En cadena\", [f1, f2, f3, f4, f5])\nf1 = Row(\"Estado\", \"Closed\", \"10000 de 10000 bps cobrados\")\nf2 = Row(\"Pagó\", \"GD2W5E…HSKGCB\", \"2026-12-16 20:50:29 UTC\")\nf3 = Row(\"Creada\", \"2026-12-16 20:50:24 UTC\")\nf4 = Row(\"Cerrada\", \"2026-12-16 20:50:44 UTC\")\nf5 = Row(\"Dueño\", \"Facundo Romero\", \"GA5FZO…PWOLO3\")\nnote = Note(\"La entrega ya fue pagada y ambos colaboradores cobraron su parte. No queda saldo pendiente en el contrato.\", \"ok\")\nacts = Actions([b1, b2])\nb1 = Button(\"Abrir el contrato\", @OpenUrl(\"https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E\"), \"primary\")\nb2 = Button(\"Copiar contrato\", @Copy(\"CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E\"), \"secondary\")"
     },
     {
         "id": "draft",
@@ -2205,7 +2187,7 @@ module.exports = [
             "ilustradora",
             "logo"
         ],
-        "program": "root = Sheet(\"Identidad visual · Café La Casona\", [money, split, terms, call, acts], \"Borrador del trato, todavía no está en cadena\", \"draft\")\nmoney = Money(\"Precio\", \"800.00 USDC\", \"2 personas en el reparto\")\nsplit = Split(\"Cómo se reparte\", [s1, s2])\ns1 = Share(\"Vos (Facundo Romero)\", \"60%\", \"480.00 USDC\")\ns2 = Share(\"Ilustradora\", \"40%\", \"320.00 USDC\")\nterms = Facts(\"Términos\", [t1, t2, t3])\nt1 = Row(\"Entrega\", \"2026-12-20\", \"Hoy es 2026-12-17\")\nt2 = Row(\"Trabajo\", \"Identidad visual para Café La Casona\")\nt3 = Row(\"Red\", \"Stellar testnet\", \"USDC (demo asset, 7 decimals)\")\ncall = Call(\"create_delivery\", \"CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E\", [\"price: 8000000000\", \"splits: 6000 / 4000\"])\nacts = Actions([b1, b2])\nb1 = Button(\"Ajustar el reparto\", @ToAssistant(\"Quiero cambiar el reparto de este trato\"), \"secondary\")\nb2 = Button(\"Abrir el contrato\", @OpenUrl(\"https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E\"), \"ghost\")"
+        "program": "root = Sheet(\"Identidad visual · Café La Casona\", [money, split, terms, call, acts], \"Borrador del trato, todavía no está en cadena\", \"draft\")\nmoney = Money(\"Precio\", \"800.00 USDC\", \"2 personas en el reparto\")\nsplit = Split(\"Cómo se reparte\", [s1, s2])\ns1 = Share(\"Vos (Facundo Romero)\", \"60%\", \"480.00 USDC\")\ns2 = Share(\"Ilustradora\", \"40%\", \"320.00 USDC\")\nterms = Facts(\"Términos\", [t1, t2, t3])\nt1 = Row(\"Entrega\", \"2026-12-20\", \"Hoy es 2026-12-17\")\nt2 = Row(\"Trabajo\", \"Identidad visual para Café La Casona\")\nt3 = Row(\"Red\", \"el contrato\", \"USDC (demo asset, 7 decimals)\")\ncall = Call(\"create_delivery\", \"CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E\", [\"price: 8000000000\", \"splits: 6000 / 4000\"])\nacts = Actions([b1, b2])\nb1 = Button(\"Ajustar el reparto\", @ToAssistant(\"Quiero cambiar el reparto de este trato\"), \"secondary\")\nb2 = Button(\"Abrir el contrato\", @OpenUrl(\"https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E\"), \"ghost\")"
     },
     {
         "id": "split",
@@ -2220,7 +2202,7 @@ module.exports = [
             "sumo",
             "alcance"
         ],
-        "program": "root = Sheet(\"Nuevo acuerdo · +3 piezas\", [money, split, facts, call, acts], \"Borrador, todavía no está en cadena\", \"draft\")\nmoney = Money(\"Precio\", \"1200.00 USDC\", \"2 personas en el reparto\")\nsplit = Split(\"Reparto\", [s1, s2])\ns1 = Share(\"GCQGAB…VVXY57\", \"60%\", \"720.00 USDC\")\ns2 = Share(\"GCSOEM…53G4Q7\", \"40%\", \"480.00 USDC\")\nfacts = Facts(\"Detalles\", [f1, f2, f3])\nf1 = Row(\"Brief\", \"Tres piezas más sumadas al trabajo\")\nf2 = Row(\"Fecha\", \"2026-12-17\", \"Hoy, sin fecha de entrega definida\")\nf3 = Row(\"Red\", \"Stellar testnet\", \"USDC (7 decimales)\")\ncall = Call(\"create_delivery\", \"CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E\", [\"price: 12000000000\", \"splits: 6000 / 4000\"])\nacts = Actions([b1, b2])\nb1 = Button(\"Ajustar el reparto\", @ToAssistant(\"Quiero cambiar los porcentajes del reparto\"), \"secondary\")\nb2 = Button(\"Abrir el contrato\", @OpenUrl(\"https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E\"), \"ghost\")"
+        "program": "root = Sheet(\"Nuevo acuerdo · +3 piezas\", [money, split, facts, call, acts], \"Borrador, todavía no está en cadena\", \"draft\")\nmoney = Money(\"Precio\", \"1200.00 USDC\", \"2 personas en el reparto\")\nsplit = Split(\"Reparto\", [s1, s2])\ns1 = Share(\"GCQGAB…VVXY57\", \"60%\", \"720.00 USDC\")\ns2 = Share(\"GCSOEM…53G4Q7\", \"40%\", \"480.00 USDC\")\nfacts = Facts(\"Detalles\", [f1, f2, f3])\nf1 = Row(\"Brief\", \"Tres piezas más sumadas al trabajo\")\nf2 = Row(\"Fecha\", \"2026-12-17\", \"Hoy, sin fecha de entrega definida\")\nf3 = Row(\"Red\", \"el contrato\", \"USDC (7 decimales)\")\ncall = Call(\"create_delivery\", \"CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E\", [\"price: 12000000000\", \"splits: 6000 / 4000\"])\nacts = Actions([b1, b2])\nb1 = Button(\"Ajustar el reparto\", @ToAssistant(\"Quiero cambiar los porcentajes del reparto\"), \"secondary\")\nb2 = Button(\"Abrir el contrato\", @OpenUrl(\"https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E\"), \"ghost\")"
     },
     {
         "id": "who",

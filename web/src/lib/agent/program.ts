@@ -33,7 +33,7 @@ export function programaBorrador(borrador: Borrador, dicho: string): string {
     `facts = Facts("Detalles", [f1, f2, f3])`,
     `f1 = Row("Cliente", "${limpio(borrador.cliente ?? "sin cliente todavía", 40)}")`,
     `f2 = Row("Entrega", "${limpio(borrador.vence ?? "sin fecha", 20)}")`,
-    `f3 = Row("Red", "Stellar testnet", "se firma con tu cuenta")`,
+    `f3 = Row("Firma", "tu cuenta", "la entrega se crea con tu cuenta")`,
   ];
   if (borrador.faltan.length) {
     lineas.push(
@@ -67,7 +67,7 @@ export function programaEntrega(
     ? `${entrega.claimed_pct}% cobrado entre ${partes.length} cuentas`
     : "el cliente todavía no pagó";
   const lineas = [
-    `root = Sheet("Entrega #${entrega.id} · ${limpio(titulo, 60)}", [money, split, facts, note, acts], "Creada en el contrato · Stellar testnet", "creada")`,
+    `root = Sheet("Entrega #${entrega.id} · ${limpio(titulo, 60)}", [money, split, facts, note, acts], "Creada en el contrato", "creada")`,
     `money = Money("${etiquetaMoneda}", "${entrega.price_usdc} ${TOKEN_SYMBOL}", "${notaMoneda}")`,
     `split = Split("Cómo se reparte", [${partes.map((_, indice) => `s${indice + 1}`).join(", ")}])`,
     ...partes.map((parte, indice) => {

@@ -13,7 +13,7 @@ var __TURBOPACK__imported__module__2567__ = __turbopack_context__.i(2567);
 ;
 ;
 ;
-const live = `root = Sheet("Entrega #1", [money, split, facts, note, acts], "Leída en vivo del contrato de Trato en testnet", "Closed")
+const live = `root = Sheet("Entrega #1", [money, split, facts, note, acts], "Leída en vivo del contrato de Trato", "Closed")
 money = Money("En custodia", "150.00 USDC", "cobrado entero, 2 personas")
 split = Split("Reparto", [s1, s2])
 s1 = Share("Diseñadora", "60%", "90.00 USDC")
@@ -37,7 +37,7 @@ t1 = Row("Entrega", "2026-12-20", "Fecha del brief")
 t2 = Row("Brief", "Logo, paleta y tres piezas para redes")
 call = Call("create_delivery", "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E", ["price: 8000000000", "splits: 6000 / 4000", "metadata_hash: 6a1646a8ba008057e107afd84fa2d1d6fb1c97d3dda60ae3cab3dac34cd5af98"])
 acts = Actions([b1, b2])
-b1 = Button("Crear el trato", @ToAssistant("Creá el trato en testnet"), "primary")
+b1 = Button("Crear el trato", @ToAssistant("Creá el trato"), "primary")
 b2 = Button("Cambiar el reparto", @ToAssistant("Quiero cambiar el reparto"), "secondary")`;
 function Preview() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {

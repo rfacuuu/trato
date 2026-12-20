@@ -54,7 +54,7 @@ export function draftProgram(input: { work: string; price: string; parts: Part[]
 export function claimProgram(delivery: DeliveryView, wallet: string): string {
   const mine = delivery.splits.find((split) => split.collaborator.toUpperCase() === wallet.trim().toUpperCase());
   const lines = [
-    `root = Sheet("Entrega #${delivery.id}", [money, split, facts, note], "Leída del contrato en Stellar testnet", "${delivery.status}")`,
+    `root = Sheet("Entrega #${delivery.id}", [money, split, facts, note], "Leída del contrato", "${delivery.status}")`,
     `money = Money("En custodia", "${delivery.price_usdc} USDC", "${delivery.claimed_pct}% cobrado entre ${delivery.splits.length} cuentas")`,
     `split = Split("Reparto", [${delivery.splits.map((_, index) => `s${index + 1}`).join(", ")}])`,
     ...delivery.splits.map(
