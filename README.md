@@ -149,6 +149,45 @@ stellar contract invoke --id $CONTRACT --source --network testnet -- \
 
 `examples/delivery-metadata.json` es el documento cuyo SHA-256 es el `metadata_hash` de la demo.
 
+## Herramientas de Stellar que usamos
+
+Trato corre en Stellar testnet. Estas son las piezas del ecosistema que están en uso hoy, con las direcciones reales.
+
+| Herramienta | Dónde vive | Para qué la usamos |
+| --- | --- | --- |
+| **Soroban** (contrato inteligente) | `contracts/trato`, Rust con `soroban-sdk` 30 | Todo el trato: precio, reparto en puntos básicos, depósito del cliente, cobro de cada socio, cierre y devolución. |
+| **Stellar Asset Contract (SAC)** | el token `TST` de la demo | El contrato no lleva saldos propios: llama `transfer` SEP-41 sobre el SAC del activo. Cambiar de moneda es cambiar la dirección que recibe el constructor. |
+| **Soroban RPC** | `https://soroban-testnet.stellar.org` | Leer `get_delivery` y `list_by`, simular, preparar y enviar cada transacción, y armar el historial con `getEvents`. Lo usan el navegador y el worker. |
+| **Stellar SDK para JavaScript** (`@stellar/stellar-sdk` 14.6.1) | `web/` y `worker/` | `Contract`, `TransactionBuilder`, `simulateTransaction`, `prepareTransaction`, `sendTransaction` y `Keypair`. |
+| **Horizon** | `https://horizon-testnet.stellar.org` | Solo para cuentas clásicas: leer el saldo de una dirección y mandar las operaciones que crean y emiten el activo de prueba. |
+| **Wallets: Freighter, xBull y Albedo** | `docs/contract.html` | Conectar la wallet, mostrar dirección y saldo, y firmar de verdad desde el navegador: Freighter con `signTransaction`, xBull con `signXDR`, Albedo con el intent `tx`. |
+| **Stellar CLI 30 o más nuevo** | build y despliegue | `stellar contract build`, `deploy` e `invoke`, y `stellar keys generate --fund` para las identidades de testnet. |
+| **Friendbot** | cuentas de prueba | Fondea cada cuenta descartable de testnet. |
+| **Stellar Expert** | links del README y de la app | Verificación pública: cualquiera abre el contrato o una transacción y comprueba que pasó. |
+| **GitHub Actions** | `.github/workflows/ci.yml` | `cargo test --workspace` (15 tests del contrato de tratos y 6 de la bóveda) en cada push y en cada pull request. |
+
+### Direcciones reales (testnet)
+
+| Qué | Dirección |
+| --- | --- |
+| Contrato de Trato, activo (el que usa la demo) | `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` |
+| Trato, primer despliegue (la corrida completa en USDC de prueba) | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |
+| Token de la demo, TST (el SAC del activo) | `CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI` |
+| USDC de prueba, SAC (histórico) | `CABWITPA3NBVCW3W4DRM3FS2F5FC44RX6VOHDVSYIOUYD6PSBDHSODPO` |
+| USDC de prueba, activo | `USDC:GBQA64BSBG6BJPKKZ7LLDS6264ZGNRZQ2R2AFBTILPV5TQ5JQ5S7AOCQ` |
+| La Bóveda (reto express del 17/12) | `CCU5XT5NMF4DVZNEXTN4SH37EHOMGOFHXOGOGDH4OKCM7W7CWV5EOWHC` |
+| RPC | `https://soroban-testnet.stellar.org` |
+
+La app de la demo firma con las cuentas de prueba desde el worker, así el jurado entra sin wallet. La wallet real se usa en `contract.html`, que lee la cadena y firma el `claim` de la Bóveda.
+
+### Lo que no usamos, y por qué
+
+Anchors y SEP-24/SEP-31 (rampa a pesos), Stellar Disbursement Platform y mainnet quedan afuera: todo corre en testnet con un token de prueba y sin auditoría.
+
+### In English
+
+**Stellar tools used:** a Soroban smart contract (Rust, `soroban-sdk` 30) at `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E`; the Stellar Asset Contract of the demo token (`CA3H7CUK…W6QI`), called through the SEP-41 `transfer` interface; Soroban RPC (`soroban-testnet.stellar.org`) from the browser and from a Cloudflare Worker, both with `@stellar/stellar-sdk` 14.6.1; Horizon testnet for classic account and asset operations; Freighter, xBull and Albedo wallets in `contract.html` for real browser signing; Stellar CLI 30+ for build, deploy and invoke; Friendbot for test accounts; Stellar Expert for public verification; and GitHub Actions for the test suite on every push.
+
 ## Decisiones de diseño
 
 - **El token es fijo por despliegue.** `create_delivery` no recibe token: se fija una vez en el constructor y todas las entregas de ese despliegue liquidan en el mismo activo. La llamada queda corta y la contabilidad del contrato, simple.
