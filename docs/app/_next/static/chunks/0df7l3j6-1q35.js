@@ -1005,6 +1005,9 @@ function ProjectWorkspace({ account }) {
     const [tour, setTour] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
     const [rows, setRows] = (0, __TURBOPACK__imported__module__71645__["useState"])([]);
     const [listing, setListing] = (0, __TURBOPACK__imported__module__71645__["useState"])(true);
+    const [grupoActivo, setGrupoActivo] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
+    const pillsRef = (0, __TURBOPACK__imported__module__71645__["useRef"])(null);
+    const [hayMasPills, setHayMasPills] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
     const [refrescando, setRefrescando] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
     const [listError, setListError] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
     const [selected, setSelected] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
@@ -1300,6 +1303,22 @@ function ProjectWorkspace({ account }) {
     const gruposOrdenados = [
         ...grupos
     ].sort((a, b)=>orden.indexOf(a[0]) - orden.indexOf(b[0]));
+    const gruposConItems = gruposOrdenados.filter(([, g])=>g.length > 0);
+    const pillActiva = gruposConItems.some(([h])=>h === grupoActivo) ? grupoActivo : gruposConItems[0]?.[0] ?? null;
+    // Aviso de que hay más pills: se muestra la sombra del borde mientras quede scroll a la derecha.
+    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
+        const medir = ()=>{
+            const el = pillsRef.current;
+            if (!el) return;
+            setHayMasPills(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+        };
+        medir();
+        window.addEventListener("resize", medir);
+        return ()=>window.removeEventListener("resize", medir);
+    }, [
+        gruposConItems.length,
+        listing
+    ]);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
         className: "main project-live",
         children: [
@@ -1829,22 +1848,47 @@ function ProjectWorkspace({ account }) {
                     refrescando ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(BarrasCargando, {
                         etiqueta: "Actualizando",
                         filas: 2
-                    }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
-                        className: "project-lista",
-                        children: gruposOrdenados.map(([heading, group])=>group.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("section", {
-                                className: "project-group",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("h2", {
-                                        className: "label",
-                                        children: heading
-                                    }),
-                                    group.map((d)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ProjectCard, {
-                                            d: d,
-                                            ars: ars,
-                                            onClick: ()=>show(d.id)
-                                        }, d.id))
-                                ]
-                            }, heading))
+                    }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])(__TURBOPACK__imported__module__43476__["Fragment"], {
+                        children: [
+                            gruposConItems.length > 1 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+                                className: hayMasPills ? "grupo-pills-wrap hay-mas" : "grupo-pills-wrap",
+                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+                                    className: "grupo-pills",
+                                    role: "tablist",
+                                    "aria-label": "Grupos de proyectos",
+                                    ref: pillsRef,
+                                    onScroll: ()=>{
+                                        const el = pillsRef.current;
+                                        if (el) setHayMasPills(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+                                    },
+                                    children: gruposConItems.map(([heading, group])=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("button", {
+                                            type: "button",
+                                            role: "tab",
+                                            "aria-selected": heading === pillActiva,
+                                            className: heading === pillActiva ? "grupo-pill on" : "grupo-pill",
+                                            onClick: ()=>setGrupoActivo(heading),
+                                            children: [
+                                                heading,
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                                    className: "n",
+                                                    children: group.length
+                                                })
+                                            ]
+                                        }, heading))
+                                })
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+                                className: "project-lista",
+                                children: gruposConItems.filter(([h])=>h === pillActiva).map(([heading, group])=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("section", {
+                                        className: "project-group",
+                                        children: group.map((d)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ProjectCard, {
+                                                d: d,
+                                                ars: ars,
+                                                onClick: ()=>show(d.id)
+                                            }, d.id))
+                                    }, heading))
+                            })
+                        ]
                     })
                 ]
             }),

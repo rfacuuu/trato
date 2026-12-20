@@ -212,6 +212,9 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
   const [tour, setTour] = useState(false);
   const [rows, setRows] = useState<DeliveryView[]>([]);
   const [listing, setListing] = useState(true);
+  const [grupoActivo, setGrupoActivo] = useState<string | null>(null);
+  const pillsRef = useRef<HTMLDivElement | null>(null);
+  const [hayMasPills, setHayMasPills] = useState(false);
   const [refrescando, setRefrescando] = useState(false);
   const [listError, setListError] = useState("");
   const [selected, setSelected] = useState<number | null>(null);
@@ -427,6 +430,21 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
     : ["Administro los pagos", "En el reparto", "Depósitos que hice", "Cerradas o reembolsadas"];
   const gruposOrdenados = [...grupos].sort((a, b) => orden.indexOf(a[0]) - orden.indexOf(b[0]));
 
+  const gruposConItems = gruposOrdenados.filter(([, g]) => g.length > 0);
+  const pillActiva = gruposConItems.some(([h]) => h === grupoActivo) ? grupoActivo : gruposConItems[0]?.[0] ?? null;
+
+  // Aviso de que hay más pills: se muestra la sombra del borde mientras quede scroll a la derecha.
+  useEffect(() => {
+    const medir = () => {
+      const el = pillsRef.current;
+      if (!el) return;
+      setHayMasPills(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    };
+    medir();
+    window.addEventListener("resize", medir);
+    return () => window.removeEventListener("resize", medir);
+  }, [gruposConItems.length, listing]);
+
   return <div className="main project-live">
     <header><h1 className="screen-title">Proyectos</h1>
       <p className="screen-sub">{account.nombre} · {short(account.direccion)}{rol ? ` · ${NOMBRE_ROL[rol]}` : ""}</p>
@@ -500,9 +518,25 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       {refrescando ? (
         <BarrasCargando etiqueta="Actualizando" filas={2} />
       ) : (
-        <div className="project-lista">
-          {gruposOrdenados.map(([heading, group]) => group.length > 0 && <section key={heading} className="project-group"><h2 className="label">{heading}</h2>{group.map((d) => <ProjectCard key={d.id} d={d} ars={ars} onClick={() => show(d.id)} />)}</section>)}
-        </div>
+        <>
+          {gruposConItems.length > 1 && <div className={hayMasPills ? "grupo-pills-wrap hay-mas" : "grupo-pills-wrap"}>
+            <div className="grupo-pills" role="tablist" aria-label="Grupos de proyectos" ref={pillsRef} onScroll={() => {
+              const el = pillsRef.current;
+              if (el) setHayMasPills(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+            }}>
+              {gruposConItems.map(([heading, group]) => (
+                <button key={heading} type="button" role="tab" aria-selected={heading === pillActiva}
+                  className={heading === pillActiva ? "grupo-pill on" : "grupo-pill"}
+                  onClick={() => setGrupoActivo(heading)}>
+                  {heading}<span className="n">{group.length}</span>
+                </button>
+              ))}
+            </div>
+          </div>}
+          <div className="project-lista">
+            {gruposConItems.filter(([h]) => h === pillActiva).map(([heading, group]) => <section key={heading} className="project-group">{group.map((d) => <ProjectCard key={d.id} d={d} ars={ars} onClick={() => show(d.id)} />)}</section>)}
+          </div>
+        </>
       )}
     </>}
     {onboarding && <Onboarding actual={rol} onDone={() => setOnboarding(false)} />}

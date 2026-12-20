@@ -485,6 +485,37 @@
 .tour-siguiente { display: inline-flex; align-items: center; height: var(--btn-2); background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 0 16px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .proy .rol-links { margin-top: 2px; gap: 16px; }
 
+/* Grupos de Proyectos como pills arriba: se ve un grupo por vez y las pills se scrollean
+   de costado cuando no entran. La que está activa va llena en violeta. */
+.grupo-pills-wrap { position: relative; margin: 2px 0 12px; }
+.grupo-pills {
+  display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden;
+  padding: 2px 2px 4px; scrollbar-width: none; scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+}
+.grupo-pills::-webkit-scrollbar { display: none; }
+.grupo-pills-wrap.hay-mas::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 4px; width: 42px;
+  background: linear-gradient(90deg, rgba(245, 245, 247, 0), #f5f5f7 78%);
+  pointer-events: none;
+}
+.grupo-pill {
+  display: inline-flex; align-items: center; gap: 7px; flex: none;
+  height: 38px; padding: 0 14px; border: 0; border-radius: 999px;
+  background: #fff; color: #4f3fa8; font: inherit; font-size: 13.5px; font-weight: 650;
+  letter-spacing: -0.01em; cursor: pointer; scroll-snap-align: start;
+  box-shadow: 0 1px 2px rgba(16, 17, 20, 0.06);
+  -webkit-tap-highlight-color: transparent;
+}
+.grupo-pill .n {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+  background: #efe9fd; color: #4f3fa8; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.grupo-pill.on { background: var(--accent); color: #fff; box-shadow: 0 6px 16px rgba(99, 78, 193, 0.28); }
+.grupo-pill.on .n { background: rgba(255, 255, 255, 0.24); color: #fff; }
+.grupo-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 /* El monto de la tarjeta se toca y pasa de dólares a pesos. La moneda va al lado, sin otra línea. */
 .proy .pcard .fig .monto {
   display: inline-flex; align-items: baseline; gap: 6px; padding: 0; border: 0; background: none;
