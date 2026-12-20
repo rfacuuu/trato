@@ -16,7 +16,7 @@ The contract is the same Rust source as the testnet deployment, built from
 
 The page [`docs/mainnet.html`](mainnet.html) (live at
 <https://rfacuuu.github.io/trato/mainnet.html>) is a standalone frontend for this deployment. It
-connects a wallet (Freighter, Albedo, or a key pasted into the demo field) and calls the five
+connects a wallet (Freighter or Albedo; signing always happens in the wallet, the page never asks for a secret key) and calls the five
 functions straight from the browser with `stellar-sdk` against `mainnet.sorobanrpc.com`. The
 buttons below are the ones that were pressed for this run, and the hashes are the receipts.
 

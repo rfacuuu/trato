@@ -48,11 +48,7 @@
         <button id="connect-albedo" type="button">Albedo</button>
       </div>
     </div>
-    <div class="row" style="margin-top:14px">
-      <input id="test-key" type="password" placeholder="Demo only: paste a secret key to sign here (never stored)" autocomplete="off" spellcheck="false">
-      <button id="connect-test" type="button">Use this key</button>
-    </div>
-    <p class="muted" style="margin:10px 0 0">The key field exists for the demo recording. It stays in this tab's memory, is never sent anywhere and is not saved. With a real wallet, use Freighter or Albedo.</p>
+    <p class="muted" style="margin:14px 0 0">Signing happens in your wallet. This page never asks for a secret key and never sees one.</p>
   </div>
 
   <div class="card">
@@ -101,7 +97,7 @@
   const contract = new S.Contract(CONTRACT_ID);
   const PRICE = 10000000n; // 1.0000000 TRATO
 
-  let wallet = { kind: null, address: null, keypair: null };
+  let wallet = { kind: null, address: null };
   let ultimaEntrega = null;
 
   const $ = (id) => document.getElementById(id);
@@ -124,7 +120,7 @@
     if (!api) { log("Freighter is not installed in this browser."); return; }
     await api.requestAccess();
     const address = await api.getAddress();
-    wallet = { kind: "freighter", address, keypair: null };
+    wallet = { kind: "freighter", address };
     log("Connected with Freighter: " + address);
     pintarCuenta();
   }
@@ -132,31 +128,12 @@
   async function conectarAlbedo() {
     if (!window.albedo) { log("Albedo did not load."); return; }
     const res = await window.albedo.publicKey({});
-    wallet = { kind: "albedo", address: res.pubkey, keypair: null };
+    wallet = { kind: "albedo", address: res.pubkey };
     log("Connected with Albedo: " + res.pubkey);
     pintarCuenta();
   }
 
-  function conectarClave() {
-    const secreto = $("test-key").value.trim();
-    if (!secreto) { log("Paste a key first."); return; }
-    try {
-      const kp = S.Keypair.fromSecret(secreto);
-      wallet = { kind: "key", address: kp.publicKey(), keypair: kp };
-      $("test-key").value = "";
-      log("Signing in this tab with " + kp.publicKey());
-      pintarCuenta();
-    } catch (e) {
-      log("That does not look like a valid secret key.");
-    }
-  }
-
   async function firmar(xdr) {
-    if (wallet.kind === "key") {
-      const tx = S.TransactionBuilder.fromXDR(xdr, PASS);
-      tx.sign(wallet.keypair);
-      return tx.toXDR();
-    }
     if (wallet.kind === "freighter") {
       const api = window.freighterApi || window.freighter;
       const res = await api.signTransaction(xdr, { networkPassphrase: PASS });
@@ -276,7 +253,6 @@
 
   $("connect-freighter").addEventListener("click", () => void conectarFreighter());
   $("connect-albedo").addEventListener("click", () => void conectarAlbedo());
-  $("connect-test").addEventListener("click", conectarClave);
   $("fn-create").addEventListener("click", () => void crear());
   $("fn-pay").addEventListener("click", () => void pagar());
   $("fn-claim").addEventListener("click", () => void cobrar());
