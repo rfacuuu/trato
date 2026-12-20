@@ -49,3 +49,26 @@ export function useRol(): [Rol | null | undefined, (rol: Rol | null) => void] {
 }
 
 export const NOMBRE_ROL: Record<Rol, string> = { cliente: "Cliente", equipo: "Equipo" };
+
+/**
+ * Si ya se preguntó el rol, aunque la persona haya dicho "Ahora no". Sin esto la pregunta volvía a
+ * aparecer cada vez que se entra a la app desde otra pantalla.
+ */
+const CLAVE_PREGUNTADO = "trato.rol.preguntado";
+
+export function rolPreguntado(): boolean {
+  if (typeof window === "undefined") return true;
+  try {
+    return window.localStorage.getItem(CLAVE_PREGUNTADO) === "1";
+  } catch {
+    return true;
+  }
+}
+
+export function marcarRolPreguntado(): void {
+  try {
+    window.localStorage.setItem(CLAVE_PREGUNTADO, "1");
+  } catch {
+    /* sin storage se vuelve a preguntar la próxima vez */
+  }
+}

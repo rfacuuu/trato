@@ -105,7 +105,13 @@ export default function Tour({ pasos, onDone }: { pasos: PasoTour[]; onDone: () 
 
   return (
     <Portal>
-      <div className="tour" role="dialog" aria-modal="true" aria-label={`Paso ${paso + 1} de ${pasos.length}`}>
+      <div
+        className="tour"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Paso ${paso + 1} de ${pasos.length}`}
+        onClick={(e) => { if (e.target === e.currentTarget) cerrar(); }}
+      >
         {rect ? (
           <div
             className="tour-foco"
@@ -118,7 +124,7 @@ export default function Tour({ pasos, onDone }: { pasos: PasoTour[]; onDone: () 
             }}
           />
         ) : (
-          <div className="tour-velo" />
+          <div className="tour-velo" onClick={cerrar} />
         )}
         <div className="tour-globo" style={estiloGlobo}>
           <span className="tour-paso">

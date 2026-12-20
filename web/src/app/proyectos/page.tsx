@@ -6,6 +6,7 @@ import { Tabbar, Topbar } from "@/components/chrome";
 import Login from "@/components/login";
 import Onboarding from "@/components/onboarding";
 import Tour, { marcarTourVisto, olvidarTour, tourVisto, type PasoTour } from "@/components/tour";
+import RolGate from "@/components/rol-gate";
 import { CUENTAS, useCuenta, type Cuenta } from "@/lib/accounts";
 import {
   CONTRACT_ID,
@@ -19,7 +20,7 @@ import {
 } from "@/lib/trato";
 import { TransactionError, confirmDelivery, runDeliveryAction, transactionLink, type DeliveryAction } from "@/lib/delivery-actions";
 import { aNumero, pesos, useCotizacion } from "@/lib/rates";
-import { NOMBRE_ROL, leerRol, useRol } from "@/lib/roles";
+import { NOMBRE_ROL, useRol } from "@/lib/roles";
 import { cobrarEnLote } from "@/lib/lote";
 import "./proyectos.css";
 
@@ -209,6 +210,8 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
   const { ars } = useCotizacion();
   const [onboarding, setOnboarding] = useState(false);
   const [tour, setTour] = useState(false);
+  // La entrega pendiente sobre la que se abre el recorrido del jurado, si corresponde abrirlo.
+  const [tourPendiente, setTourPendiente] = useState<number | null>(null);
   const [rows, setRows] = useState<DeliveryView[]>([]);
   const [listing, setListing] = useState(true);
   const [grupoActivo, setGrupoActivo] = useState<string | null>(null);
@@ -234,8 +237,6 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
   const findRef = useRef<HTMLFormElement>(null);
   const [tx, setTx] = useState<{ text: string; hash?: string; uncertain?: boolean; error?: boolean } | null>(null);
   const pendingAction = useRef<DeliveryAction | null>(null);
-
-  useEffect(() => { if (rol === null) setOnboarding(true); }, [rol]);
 
   useEffect(() => {
     const value = Number(new URLSearchParams(location.search).get("entrega"));
@@ -265,14 +266,14 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       setListing(false);
       setRefrescando(false);
       guardarLista(account.direccion, filas);
-      // El tour del jurado se abre solo la primera vez, sobre una entrega pendiente: los pasos
-      // hablan del contrato y del reparto, y eso se ve en la ficha.
-      // El tour no se abre encima del onboarding: primero se elige el rol, después el recorrido.
-      if (!tourVisto() && leerRol() !== null && !new URLSearchParams(location.search).get("entrega")) {
+      // El recorrido del jurado se abre solo la primera vez, sobre una entrega pendiente: los pasos
+      // hablan del contrato y del reparto, y eso se ve en la ficha. Acá solo se anota cuál es la
+      // entrega; el efecto de abajo espera a que el rol esté elegido para no abrirse encima.
+      if (!tourVisto() && !new URLSearchParams(location.search).get("entrega")) {
         const pendiente = filas.find((d) => d.status === "Created");
         if (pendiente) {
           show(pendiente.id);
-          window.setTimeout(() => setTour(true), 700);
+          setTourPendiente(pendiente.id);
         }
       }
       if (owners.some((r) => r.status === "rejected") || batch.some((r) => r.status === "rejected")) setListError("No pude leer parte de la lista. Podés actualizar o abrir una entrega por número.");
@@ -286,6 +287,17 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
     })();
     return () => { current = false; };
   }, [account.direccion, version]);
+
+  // El recorrido espera a que haya rol elegido y a que el onboarding esté cerrado: así también se
+  // abre cuando el rol se elige en esta misma pantalla, no solo cuando ya venía guardado.
+  useEffect(() => {
+    if (tourPendiente === null) return;
+    if (rol === undefined || rol === null) return;
+    if (onboarding || tour) return;
+    if (tourVisto()) return;
+    const id = window.setTimeout(() => setTour(true), 700);
+    return () => window.clearTimeout(id);
+  }, [tourPendiente, rol, onboarding, tour]);
 
   useEffect(() => {
     let current = true;
@@ -538,7 +550,8 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
         </>
       )}
     </>}
-    {onboarding && <Onboarding actual={rol} onDone={() => setOnboarding(false)} />}
+    <RolGate />
+    {onboarding && <Onboarding actual={rol ?? null} onDone={() => setOnboarding(false)} />}
     {tour && <Tour pasos={PASOS_TOUR} onDone={() => { setTour(false); }} />}
   </div>;
 }

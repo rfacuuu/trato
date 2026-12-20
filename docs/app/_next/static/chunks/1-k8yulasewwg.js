@@ -11870,6 +11870,7 @@ function ProyectosStrip() {
     });
 }
 var __TURBOPACK__imported__module__71922__ = __turbopack_context__.i(71922);
+var __TURBOPACK__imported__module__68576__ = __turbopack_context__.i(68576);
 // MERGED MODULE: [project]/src/components/saldo.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__2 = __TURBOPACK__imported__module__43476__;
@@ -15074,6 +15075,7 @@ var __TURBOPACK__imported__module__43974__1 = __TURBOPACK__imported__module__439
 ;
 ;
 ;
+;
 function Shell() {
     const [tab, setTab] = (0, __TURBOPACK__imported__module__71645__["useState"])("inicio");
     // La cuenta se elige una vez y queda en el navegador; sin cuenta, la app no arranca.
@@ -15195,7 +15197,8 @@ function Shell() {
             }),
             montado && !cuenta ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__71922__["f"], {
                 onPick: setCuenta
-            }) : null
+            }) : null,
+            montado && cuenta ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__68576__["f"], {}) : null
         ]
     });
 }

@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Tabbar, Topbar, type AppTab } from "@/components/chrome";
 import ProyectosStrip from "@/components/proyectos-strip";
 import Login from "@/components/login";
+import RolGate from "@/components/rol-gate";
 import Saldo from "@/components/saldo";
 import Historial from "@/components/historial";
 import AgentView from "@/components/agent";
@@ -88,6 +89,7 @@ export default function Shell() {
       <Tabbar active={tab} onSelect={setTab} />
 
       {montado && !cuenta ? <Login onPick={setCuenta} /> : null}
+      {montado && cuenta ? <RolGate /> : null}
     </div>
   );
 }

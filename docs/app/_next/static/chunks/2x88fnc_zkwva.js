@@ -8,188 +8,48 @@ var __TURBOPACK__imported__module__22016__ = __turbopack_context__.i(22016);
 var __TURBOPACK__imported__module__71645__ = __turbopack_context__.i(71645);
 var __TURBOPACK__imported__module__73761__ = __turbopack_context__.i(73761);
 var __TURBOPACK__imported__module__71922__ = __turbopack_context__.i(71922);
-// MERGED MODULE: [project]/src/components/onboarding.tsx [app-client] (ecmascript)
+var __TURBOPACK__imported__module__93237__ = __turbopack_context__.i(93237);
+// MERGED MODULE: [project]/src/components/tour.tsx [app-client] (ecmascript)
 ;
 var __TURBOPACK__imported__module__43476__1 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__3258__ = __turbopack_context__.i(3258);
-// MERGED MODULE: [project]/src/lib/roles.ts [app-client] (ecmascript)
-;
-var __TURBOPACK__imported__module__71645__2 = __TURBOPACK__imported__module__71645__;
-"use client";
-;
-const CLAVE = "trato.rol";
-const EVENTO = "trato-rol";
-function leerRol() {
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    try {
-        const valor = window.localStorage.getItem(CLAVE);
-        return valor === "cliente" || valor === "equipo" ? valor : null;
-    } catch  {
-        return null;
-    }
-}
-function guardarRol(rol) {
-    try {
-        if (rol) window.localStorage.setItem(CLAVE, rol);
-        else window.localStorage.removeItem(CLAVE);
-    } catch  {
-    /* sin storage se vuelve a preguntar la próxima vez */ }
-    window.dispatchEvent(new Event(EVENTO));
-}
-function useRol() {
-    const [rol, setRol] = (0, __TURBOPACK__imported__module__71645__2["useState"])(undefined);
-    (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
-        setRol(leerRol());
-        const cambia = ()=>setRol(leerRol());
-        window.addEventListener(EVENTO, cambia);
-        return ()=>window.removeEventListener(EVENTO, cambia);
-    }, []);
-    return [
-        rol,
-        (nuevo)=>guardarRol(nuevo)
-    ];
-}
-const NOMBRE_ROL = {
-    cliente: "Cliente",
-    equipo: "Equipo"
-};
 "use client";
 ;
 ;
 ;
-;
-const OPCIONES = [
-    {
-        rol: "cliente",
-        titulo: "Soy cliente",
-        detalle: "Tengo que pagar una entrega y ver la constancia."
-    },
-    {
-        rol: "equipo",
-        titulo: "Soy del equipo",
-        detalle: "Armo la entrega, reparto el pago y cobro mi parte."
-    }
-];
-function Onboarding({ onDone, actual }) {
-    const [error, setError] = (0, __TURBOPACK__imported__module__71645__1["useState"])("");
-    function elegir(rol) {
-        try {
-            guardarRol(rol);
-            onDone();
-        } catch  {
-            setError("El navegador no dejó guardar la elección.");
-        }
-    }
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__3258__["f"], {
-        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
-            className: "sheet-backdrop login-velo",
-            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-                className: "sheet login",
-                role: "dialog",
-                "aria-modal": "true",
-                "aria-label": "Cómo vas a usar Trato",
-                children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
-                        className: "sheet-grab"
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
-                        className: "login-head",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
-                                    className: "profile-name",
-                                    children: "¿Cómo vas a usar Trato?"
-                                }),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
-                                    className: "profile-sub",
-                                    children: "Elegí una y la app habla en tu idioma. Se cambia después."
-                                })
-                            ]
-                        })
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
-                        className: "rol-pick",
-                        children: OPCIONES.map((opcion)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("button", {
-                                type: "button",
-                                className: `rol-card${actual === opcion.rol ? " on" : ""}`,
-                                onClick: ()=>elegir(opcion.rol),
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                                        className: `rol-dot ${opcion.rol}`,
-                                        "aria-hidden": "true"
-                                    }),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("b", {
-                                                children: opcion.titulo
-                                            }),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                                                className: "rol-sub",
-                                                children: opcion.detalle
-                                            })
-                                        ]
-                                    })
-                                ]
-                            }, opcion.rol))
-                    }),
-                    error && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("p", {
-                        className: "login-error",
-                        children: error
-                    }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
-                        type: "button",
-                        className: "rol-skip",
-                        onClick: onDone,
-                        children: "Ahora no"
-                    })
-                ]
-            })
-        })
-    });
-}
-// MERGED MODULE: [project]/src/components/tour.tsx [app-client] (ecmascript)
-;
-var __TURBOPACK__imported__module__43476__2 = __TURBOPACK__imported__module__43476__;
-var __TURBOPACK__imported__module__71645__3 = __TURBOPACK__imported__module__71645__;
-var __TURBOPACK__imported__module__3258__1 = __TURBOPACK__imported__module__3258__;
-"use client";
-;
-;
-;
-const CLAVE1 = "trato.tour.v1";
+const CLAVE = "trato.tour.v1";
 function tourVisto() {
     try {
-        return localStorage.getItem(CLAVE1) === "1";
+        return localStorage.getItem(CLAVE) === "1";
     } catch  {
         return true;
     }
 }
 function marcarTourVisto() {
     try {
-        localStorage.setItem(CLAVE1, "1");
+        localStorage.setItem(CLAVE, "1");
     } catch  {
     /* sin storage se vuelve a mostrar la próxima vez */ }
 }
 function olvidarTour() {
     try {
-        localStorage.removeItem(CLAVE1);
+        localStorage.removeItem(CLAVE);
     } catch  {
     /* idem */ }
 }
 function Tour({ pasos, onDone }) {
-    const [paso, setPaso] = (0, __TURBOPACK__imported__module__71645__3["useState"])(0);
-    const [rect, setRect] = (0, __TURBOPACK__imported__module__71645__3["useState"])(null);
+    const [paso, setPaso] = (0, __TURBOPACK__imported__module__71645__1["useState"])(0);
+    const [rect, setRect] = (0, __TURBOPACK__imported__module__71645__1["useState"])(null);
     const actual = pasos[paso];
-    const medir = (0, __TURBOPACK__imported__module__71645__3["useCallback"])(()=>{
+    const medir = (0, __TURBOPACK__imported__module__71645__1["useCallback"])(()=>{
         if (!actual) return;
         const el = document.querySelector(actual.selector);
         setRect(el ? el.getBoundingClientRect() : null);
     }, [
         actual
     ]);
-    (0, __TURBOPACK__imported__module__71645__3["useLayoutEffect"])(()=>{
+    (0, __TURBOPACK__imported__module__71645__1["useLayoutEffect"])(()=>{
         if (!actual) return;
         const el = document.querySelector(actual.selector);
         el?.scrollIntoView({
@@ -209,7 +69,7 @@ function Tour({ pasos, onDone }) {
         actual,
         medir
     ]);
-    (0, __TURBOPACK__imported__module__71645__3["useEffect"])(()=>{
+    (0, __TURBOPACK__imported__module__71645__1["useEffect"])(()=>{
         function tecla(e) {
             if (e.key === "Escape") {
                 marcarTourVisto();
@@ -248,14 +108,17 @@ function Tour({ pasos, onDone }) {
         width: ancho,
         transform: "translate(-50%, -50%)"
     };
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])(__TURBOPACK__imported__module__3258__1["f"], {
-        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__3258__["f"], {
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
             className: "tour",
             role: "dialog",
             "aria-modal": "true",
             "aria-label": `Paso ${paso + 1} de ${pasos.length}`,
+            onClick: (e)=>{
+                if (e.target === e.currentTarget) cerrar();
+            },
             children: [
-                rect ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
+                rect ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
                     className: "tour-foco",
                     style: {
                         top: rect.top - 6,
@@ -264,14 +127,15 @@ function Tour({ pasos, onDone }) {
                         height: rect.height + 12,
                         borderRadius: 22
                     }
-                }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("div", {
-                    className: "tour-velo"
+                }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
+                    className: "tour-velo",
+                    onClick: cerrar
                 }),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
                     className: "tour-globo",
                     style: estiloGlobo,
                     children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("span", {
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
                             className: "tour-paso",
                             children: [
                                 "Paso ",
@@ -280,24 +144,24 @@ function Tour({ pasos, onDone }) {
                                 pasos.length
                             ]
                         }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("h2", {
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("h2", {
                             className: "tour-titulo",
                             children: actual.titulo
                         }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("p", {
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("p", {
                             className: "tour-texto",
                             children: actual.texto
                         }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsxs"])("div", {
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
                             className: "tour-acciones",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("button", {
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
                                     type: "button",
                                     className: "tour-saltear",
                                     onClick: cerrar,
                                     children: "Saltear"
                                 }),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__2["jsx"])("button", {
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
                                     type: "button",
                                     className: "tour-siguiente",
                                     onClick: siguiente,
@@ -311,6 +175,7 @@ function Tour({ pasos, onDone }) {
         })
     });
 }
+var __TURBOPACK__imported__module__68576__ = __turbopack_context__.i(68576);
 var __TURBOPACK__imported__module__1502__ = __turbopack_context__.i(1502);
 var __TURBOPACK__imported__module__15284__ = __turbopack_context__.i(15284);
 // MERGED MODULE: [project]/src/lib/delivery-actions.ts [app-client] (ecmascript)
@@ -414,6 +279,7 @@ async function runDeliveryAction(action, onSubmitted) {
     throw new TransactionError("El servidor no devolvió un hash. Revisá el historial antes de volver a enviar.", undefined, true);
 }
 var __TURBOPACK__imported__module__77167__ = __turbopack_context__.i(77167);
+var __TURBOPACK__imported__module__89601__ = __turbopack_context__.i(89601);
 // MERGED MODULE: [project]/src/lib/lote.ts [app-client] (ecmascript)
 ;
 async function cobrarEnLote(ids, ejecutar, opciones = {}) {
@@ -456,6 +322,7 @@ async function cobrarEnLote(ids, ejecutar, opciones = {}) {
     return resultados;
 }
 "use client";
+;
 ;
 ;
 ;
@@ -994,10 +861,12 @@ function NewDelivery({ account, busy, cancel, create }) {
     });
 }
 function ProjectWorkspace({ account }) {
-    const [rol, setRol] = useRol();
+    const [rol, setRol] = (0, __TURBOPACK__imported__module__89601__["p"])();
     const { ars } = (0, __TURBOPACK__imported__module__77167__["I"])();
     const [onboarding, setOnboarding] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
     const [tour, setTour] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
+    // La entrega pendiente sobre la que se abre el recorrido del jurado, si corresponde abrirlo.
+    const [tourPendiente, setTourPendiente] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
     const [rows, setRows] = (0, __TURBOPACK__imported__module__71645__["useState"])([]);
     const [listing, setListing] = (0, __TURBOPACK__imported__module__71645__["useState"])(true);
     const [grupoActivo, setGrupoActivo] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
@@ -1023,11 +892,6 @@ function ProjectWorkspace({ account }) {
     const findRef = (0, __TURBOPACK__imported__module__71645__["useRef"])(null);
     const [tx, setTx] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
     const pendingAction = (0, __TURBOPACK__imported__module__71645__["useRef"])(null);
-    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
-        if (rol === null) setOnboarding(true);
-    }, [
-        rol
-    ]);
     (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
         const value = Number(new URLSearchParams(location.search).get("entrega"));
         if (Number.isSafeInteger(value) && value > 0) setSelected(value);
@@ -1059,14 +923,14 @@ function ProjectWorkspace({ account }) {
             setListing(false);
             setRefrescando(false);
             guardarLista(account.direccion, filas);
-            // El tour del jurado se abre solo la primera vez, sobre una entrega pendiente: los pasos
-            // hablan del contrato y del reparto, y eso se ve en la ficha.
-            // El tour no se abre encima del onboarding: primero se elige el rol, después el recorrido.
-            if (!tourVisto() && leerRol() !== null && !new URLSearchParams(location.search).get("entrega")) {
+            // El recorrido del jurado se abre solo la primera vez, sobre una entrega pendiente: los pasos
+            // hablan del contrato y del reparto, y eso se ve en la ficha. Acá solo se anota cuál es la
+            // entrega; el efecto de abajo espera a que el rol esté elegido para no abrirse encima.
+            if (!tourVisto() && !new URLSearchParams(location.search).get("entrega")) {
                 const pendiente = filas.find((d)=>d.status === "Created");
                 if (pendiente) {
                     show(pendiente.id);
-                    window.setTimeout(()=>setTour(true), 700);
+                    setTourPendiente(pendiente.id);
                 }
             }
             if (owners.some((r)=>r.status === "rejected") || batch.some((r)=>r.status === "rejected")) setListError("No pude leer parte de la lista. Podés actualizar o abrir una entrega por número.");
@@ -1087,6 +951,21 @@ function ProjectWorkspace({ account }) {
     }, [
         account.direccion,
         version
+    ]);
+    // El recorrido espera a que haya rol elegido y a que el onboarding esté cerrado: así también se
+    // abre cuando el rol se elige en esta misma pantalla, no solo cuando ya venía guardado.
+    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
+        if (tourPendiente === null) return;
+        if (rol === undefined || rol === null) return;
+        if (onboarding || tour) return;
+        if (tourVisto()) return;
+        const id = window.setTimeout(()=>setTour(true), 700);
+        return ()=>window.clearTimeout(id);
+    }, [
+        tourPendiente,
+        rol,
+        onboarding,
+        tour
     ]);
     (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
         let current = true;
@@ -1329,7 +1208,7 @@ function ProjectWorkspace({ account }) {
                             account.nombre,
                             " · ",
                             short(account.direccion),
-                            rol ? ` · ${NOMBRE_ROL[rol]}` : ""
+                            rol ? ` · ${__TURBOPACK__imported__module__89601__["v"][rol]}` : ""
                         ]
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
@@ -1887,8 +1766,9 @@ function ProjectWorkspace({ account }) {
                     })
                 ]
             }),
-            onboarding && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Onboarding, {
-                actual: rol,
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__68576__["f"], {}),
+            onboarding && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__93237__["f"], {
+                actual: rol ?? null,
                 onDone: ()=>setOnboarding(false)
             }),
             tour && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(Tour, {
