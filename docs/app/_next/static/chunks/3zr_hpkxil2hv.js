@@ -587,9 +587,9 @@ function readReview(id) {
         onClick: ()=>setEnPesos((v)=>!v),
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("strong", {
-                className: "big",
+                className: enPesos ? "big entra-ars" : "big entra-usd",
                 children: enPesos ? `$ ${(0, __TURBOPACK__imported__module__77167__["s"])((0, __TURBOPACK__imported__module__77167__["r"])(usdc), ars)}` : `$${usdc}`
-            }),
+            }, enPesos ? "ars" : "usd"),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                 className: "moneda",
                 children: enPesos ? "ARS" : "USD"
@@ -654,9 +654,9 @@ function ProjectCard({ d, ars, onClick }) {
                         },
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                className: "big",
+                                className: enPesos ? "big entra-ars" : "big entra-usd",
                                 children: enPesos ? `$ ${(0, __TURBOPACK__imported__module__77167__["s"])((0, __TURBOPACK__imported__module__77167__["r"])(d.paid_out_usdc), ars)}` : `$${d.paid_out_usdc}`
-                            }),
+                            }, enPesos ? "ars" : "usd"),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                                 className: "moneda",
                                 children: enPesos ? "ARS" : "USD"

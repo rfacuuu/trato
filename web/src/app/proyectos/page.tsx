@@ -110,7 +110,7 @@ function MontoFlip({ usdc, ars }: { usdc: string; ars: number }) {
   return <button type="button" className="monto" aria-pressed={enPesos}
     aria-label={enPesos ? "Ver el monto en dólares" : "Ver el monto en pesos"}
     onClick={() => setEnPesos((v) => !v)}>
-    <strong className="big">{enPesos ? `$ ${pesos(aNumero(usdc), ars)}` : `$${usdc}`}</strong>
+    <strong key={enPesos ? "ars" : "usd"} className={enPesos ? "big entra-ars" : "big entra-usd"}>{enPesos ? `$ ${pesos(aNumero(usdc), ars)}` : `$${usdc}`}</strong>
     <span className="moneda">{enPesos ? "ARS" : "USD"}</span>
   </button>;
 }
@@ -127,7 +127,7 @@ function ProjectCard({ d, ars, onClick }: { d: DeliveryView; ars: number; onClic
       <button type="button" className="monto" aria-pressed={enPesos}
         aria-label={enPesos ? "Ver el monto en dólares" : "Ver el monto en pesos"}
         onClick={(e) => { e.stopPropagation(); setEnPesos((v) => !v); }}>
-        <span className="big">{enPesos ? `$ ${pesos(aNumero(d.paid_out_usdc), ars)}` : `$${d.paid_out_usdc}`}</span>
+        <span key={enPesos ? "ars" : "usd"} className={enPesos ? "big entra-ars" : "big entra-usd"}>{enPesos ? `$ ${pesos(aNumero(d.paid_out_usdc), ars)}` : `$${d.paid_out_usdc}`}</span>
         <span className="moneda">{enPesos ? "ARS" : "USD"}</span>
       </button>
       <span className="of">de {enPesos ? `$ ${pesos(aNumero(d.price_usdc), ars)}` : `$${d.price_usdc}`}</span>

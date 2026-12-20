@@ -518,13 +518,27 @@
 
 /* El monto de la tarjeta se toca y pasa de dólares a pesos. La moneda va al lado, sin otra línea. */
 .proy .pcard .fig .monto {
-  display: inline-flex; align-items: baseline; gap: 6px; padding: 0; border: 0; background: none;
+  display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none;
   font: inherit; color: inherit; cursor: pointer; border-radius: 10px;
   -webkit-tap-highlight-color: transparent;
 }
 .proy .pcard .fig .monto:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .proy .pcard .fig .moneda {
   font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted);
-  border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px;
+  border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px; line-height: 1.35;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
 }
 .proy .pcard .fig .monto[aria-pressed="true"] .moneda { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-soft); }
+
+/* El cambio de moneda entra y sale en el sentido del cambio: corto, sin rebote. */
+.proy .monto .big { display: inline-block; }
+.proy .monto .big.entra-ars { animation: monto-ars 0.2s ease-out; }
+.proy .monto .big.entra-usd { animation: monto-usd 0.2s ease-out; }
+@keyframes monto-ars {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes monto-usd {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: none; }
+}

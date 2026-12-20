@@ -2367,7 +2367,7 @@
   background: none;
   border: 0;
   border-radius: 10px;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
   padding: 0;
   display: inline-flex;
@@ -2386,11 +2386,49 @@
   padding: 2px 6px;
   font-size: 10.5px;
   font-weight: 700;
+  line-height: 1.35;
+  transition: color .18s, background-color .18s, border-color .18s;
 }
 
 .proy .pcard .fig .monto[aria-pressed="true"] .moneda {
   color: var(--accent);
   border-color: var(--accent-soft);
   background: var(--accent-soft);
+}
+
+.proy .monto .big {
+  display: inline-block;
+}
+
+.proy .monto .big.entra-ars {
+  animation: .2s ease-out monto-ars;
+}
+
+.proy .monto .big.entra-usd {
+  animation: .2s ease-out monto-usd;
+}
+
+@keyframes monto-ars {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes monto-usd {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
