@@ -12,6 +12,12 @@
 
 ![La demo leyendo la entrega #1 del contrato de Trato en Stellar testnet](docs/screenshot.png)
 
+## Hacia dónde va
+
+Trato no es una herramienta para gente que ya sabe de cripto. La idea es llevar la blockchain al público masivo: que un estudio chico o un freelancer cobre en dólares y reparta el trabajo sin tener que aprender qué es una wallet, un gas fee o un explorador. La cadena tiene que estar, pero abajo: se ve cuando alguien la quiere ver, no en la puerta de entrada.
+
+El otro paso es Android. No un dashboard con veinte widgets: una app que se sienta un producto terminado, con pocas cosas y bien hechas, que alguien pueda abrir, cobrar y cerrar sin manual. La medida de si algo entra es esa: si suma a esa sensación de producto, entra; si es una pantalla más para mostrar que el sistema puede hacer algo, no.
+
 ## Qué es
 
 Un estudio o un freelancer publica una entrega con un precio y un reparto entre los que hicieron el trabajo. El cliente paga en USDC y la plata queda en un contrato de Soroban hasta que la entrega se hace: cada socio reclama su parte, el dueño cierra la entrega y todo el historial queda público en la cadena.
