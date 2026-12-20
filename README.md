@@ -1,110 +1,110 @@
-**Acceso para jurados:** https://rfacuuu.github.io/trato/app/proyectos/ — se habilita el 20/12 a las 10:00 en el selector de cuentas de la entrada. Adentro hay tres tratos ya armados en Stellar testnet: uno esperando depósito, uno depositado y uno listo para cobrar y cerrar.
+**Jury access:** https://rfacuuu.github.io/trato/app/proyectos/ — opens on 20/12 at 10:00 (Argentina time) in the account picker on the entry screen. Inside there are three deals already set up on Stellar testnet: one waiting for a deposit, one deposited, and one ready to claim and close.
 
 # Trato
 
-**El cliente paga en USDC y la plata queda en un contrato hasta que la entrega se hace. El reparto entre los socios queda en la cadena.**
+**The client pays in USDC and the money stays in a contract until the work is delivered. The split between collaborators lives on chain.**
 
 [![CI](https://github.com/rfacuuu/trato/actions/workflows/ci.yml/badge.svg)](https://github.com/rfacuuu/trato/actions/workflows/ci.yml)
 ![Stellar testnet](https://img.shields.io/badge/Stellar-testnet-7d00ff?logo=stellar&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-[Probar la demo](https://rfacuuu.github.io/trato/app/proyectos/) · [Video de 90 s](https://rfacuuu.github.io/trato/trato-demo-voz.mp4) · [Contrato activo](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E) · [La Bóveda](docs/BOVEDA.md) · [Estado del build](STATUS.md)
+[Try the demo](https://rfacuuu.github.io/trato/app/proyectos/) · [90-second video](https://rfacuuu.github.io/trato/trato-demo-voz.mp4) · [Live contract](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E) · [The Vault](docs/BOVEDA.md) · [Build status](STATUS.md)
 
-![La demo leyendo la entrega #1 del contrato de Trato en Stellar testnet](docs/screenshot.png)
+![The demo reading delivery #1 from the Trato contract on Stellar testnet](docs/screenshot.png)
 
-## Hacia dónde va
+## Where this is going
 
-Trato no es una herramienta para gente que ya sabe de cripto. La idea es llevar la blockchain al público masivo: que un estudio chico o un freelancer cobre en dólares y reparta el trabajo sin tener que aprender qué es una wallet, un gas fee o un explorador. La cadena tiene que estar, pero abajo: se ve cuando alguien la quiere ver, no en la puerta de entrada.
+Trato is not a tool for people who already know crypto. The point is to bring the blockchain to a mainstream audience: a small studio or a freelancer should be able to get paid in dollars and split the work without having to learn what a wallet, a gas fee or a block explorer is. The chain has to be there, but underneath: you see it when you want to see it, not at the front door.
 
-El otro paso es Android. No un dashboard con veinte widgets: una app que se sienta un producto terminado, con pocas cosas y bien hechas, que alguien pueda abrir, cobrar y cerrar sin manual. La medida de si algo entra es esa: si suma a esa sensación de producto, entra; si es una pantalla más para mostrar que el sistema puede hacer algo, no.
+The next step is Android. Not a dashboard with twenty widgets: an app that feels like a finished product, with few things done well, that someone can open, get paid and close without a manual. That is the test for anything new: if it adds to that feeling of a finished product, it goes in; if it is one more screen to show the system can do something, it does not.
 
-## Qué es
+## What it is
 
-Un estudio o un freelancer publica una entrega con un precio y un reparto entre los que hicieron el trabajo. El cliente paga en USDC y la plata queda en un contrato de Soroban hasta que la entrega se hace: cada socio reclama su parte, el dueño cierra la entrega y todo el historial queda público en la cadena.
+A studio or a freelancer publishes a delivery with a price and a split between the people who did the work. The client pays in USDC and the money stays in a Soroban contract until the work is delivered: each collaborator claims their share, the owner closes the delivery, and the whole history stays public on chain.
 
-Es para estudios chicos y freelancers que cobran en dólares y reparten el trabajo entre dos o tres personas. El cliente se lleva un comprobante que puede verificar, los socios cobran sin tener que confiar en el que juntó la plata, y la entrega deja un registro público de que se pagó: lo que debería ser una factura.
+It is for small studios and freelancers who get paid in dollars and split the work between two or three people. The client walks away with a receipt they can verify, collaborators get paid without having to trust whoever collected the money, and the delivery leaves a public record that it was paid: what an invoice should be.
 
-El cliente no necesita una wallet con saldo: firma un solo `pay` y el contrato hace el resto.
+The client does not need a funded wallet: they sign a single `pay` and the contract does the rest.
 
-## Cómo funciona
+## How it works
 
-| Estado | Cómo se llega | Qué significa |
+| State | How you get there | What it means |
 | --- | --- | --- |
-| `Created` | `create_delivery` | Precio, reparto y hash de los términos quedan fijados. Nadie pagó todavía. |
-| `Paid` | `pay` | El USDC del cliente está en el contrato. Los socios ya pueden reclamar. |
-| `Closed` | `close` | Se reclamaron los 10.000 puntos básicos y se pagó todo. |
-| `Refunded` | `refund` | El dueño devolvió la plata antes de que nadie reclamara. |
+| `Created` | `create_delivery` | Price, split and the hash of the terms are fixed. Nobody has paid yet. |
+| `Paid` | `pay` | The client's USDC is in the contract. Collaborators can claim now. |
+| `Closed` | `close` | All 10,000 basis points were claimed and everyone was paid. |
+| `Refunded` | `refund` | The owner returned the money before anyone claimed. |
 
-El camino feliz: el dueño crea la entrega, el cliente paga, cada socio reclama su parte y el dueño la cierra. Cada paso es una transacción firmada, así que cliente, dueño y socios tienen prueba de lo que pasó sin preguntarle a nadie.
+The happy path: the owner creates the delivery, the client pays, each collaborator claims their share and the owner closes it. Every step is a signed transaction, so client, owner and collaborators have proof of what happened without asking anyone.
 
 ```mermaid
 sequenceDiagram
-    participant D as Dueño
-    participant C as Cliente
-    participant T as Contrato
-    participant S as Socio
+    participant D as Owner
+    participant C as Client
+    participant T as Contract
+    participant S as Collaborator
     D->>T: create_delivery(price, splits, hash)
     C->>T: pay(id)
-    Note over T: El USDC queda retenido
+    Note over T: The USDC is held
     S->>T: claim(id)
-    T-->>S: su parte, en puntos básicos
-    D->>T: close(id) con el 100% reclamado
-    opt Antes del primer claim
+    T-->>S: their share, in basis points
+    D->>T: close(id) with 100% claimed
+    opt Before the first claim
         D->>T: refund(id)
-        T-->>C: vuelve el USDC
+        T-->>C: the USDC goes back
     end
 ```
 
-## Qué se lanza el 20/12
+## What ships on 20/12
 
-Para Ship It Argentina (BAF × Stellar):
+For Ship It Argentina (BAF × Stellar):
 
-- La demo con wallet: crear una entrega, pagar en USDC y que cada socio reclame su parte en testnet, firmando desde el navegador.
-- La pantalla de la entrega leída en vivo del contrato, sin backend.
-- El video de 90 segundos con el cobro completo.
-- Queda afuera: mainnet y auditoría. Todo corre en testnet con un token de prueba.
+- The demo with a wallet: create a delivery, pay in USDC and have each collaborator claim their share on testnet, signing from the browser.
+- The delivery screen read live from the contract, with no backend.
+- The 90-second video with the full payout.
+- Out of scope: mainnet and an audit. Everything runs on testnet with a test token.
 
-Hoy hay dos caminos: la app (`/app/`) firma de verdad en testnet con las cuentas del demo, que firma el gateway; y `contract.html` lee la cadena y conecta la wallet (Freighter, xBull, Albedo) para mostrar dirección y saldo y preparar la llamada exacta, sin firmar. La pantalla de la Bóveda sí firma su `claim`.
+There are two paths today: the app (`/app/`) signs for real on testnet with the demo accounts, which the gateway signs for; and `contract.html` reads the chain and connects the wallet (Freighter, xBull, Albedo) to show address and balance and prepare the exact call, without signing. The Vault screen does sign its `claim`.
 
-## Probalo
+## Try it
 
-- **Demo:** https://rfacuuu.github.io/trato/ — se recorre sin wallet.
-- **La app:** https://rfacuuu.github.io/trato/app/proyectos/ — entrar, crear una entrega, pagar y cobrar; cada paso es una transacción firmada en testnet.
-- **Reputación de una cuenta, sin login:** https://rfacuuu.github.io/trato/app/reputacion/?cuenta=GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI
-- **Video (90 s, con voz):** https://rfacuuu.github.io/trato/trato-demo-voz.mp4
-- **Contrato activo en testnet:** [`CDVMCCOV…LR44E`](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E). La entrega #1 se corrió de punta a punta: crear → pagar → dos claims → cerrar (transacciones abajo).
-- **La Bóveda**, el reto express del 17/12: [docs/BOVEDA.md](docs/BOVEDA.md)
+- **Demo:** https://rfacuuu.github.io/trato/ — you can walk through it without a wallet.
+- **The app:** https://rfacuuu.github.io/trato/app/proyectos/ — sign in, create a delivery, pay and get paid; every step is a signed transaction on testnet.
+- **An account's reputation, without signing in:** https://rfacuuu.github.io/trato/app/reputacion/?cuenta=GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI
+- **Video (90 s, with voice):** https://rfacuuu.github.io/trato/trato-demo-voz.mp4
+- **Live contract on testnet:** [`CDVMCCOV…LR44E`](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E). Delivery #1 ran end to end: create → pay → two claims → close (transactions below).
+- **The Vault**, the 17/12 express challenge: [docs/BOVEDA.md](docs/BOVEDA.md)
 
-## El contrato
+## The contract
 
-Todas las funciones viven en `contracts/trato/src/lib.rs`.
+Every function lives in `contracts/trato/src/lib.rs`.
 
-| Función | Quién firma | Qué hace |
+| Function | Who signs | What it does |
 | --- | --- | --- |
-| `__constructor(token)` | deployer | Guarda el token SEP-41 que usan todas las entregas de este despliegue. |
-| `create_delivery(owner, price, splits, metadata_hash) -> u64` | dueño | Crea una entrega y devuelve su id. Los `splits` tienen que sumar 10.000 bps. |
-| `set_splits(id, splits)` | dueño | Reemplaza el reparto mientras nadie pagó. |
-| `pay(id, payer)` | cliente | Mueve `price` del cliente al contrato con `transfer` SEP-41. |
-| `claim(id, collaborator) -> i128` | socio | Le paga su parte a un socio y devuelve el monto. |
-| `refund(id)` | dueño | Devuelve la plata al cliente mientras no se le haya pagado a nadie. |
-| `close(id)` | dueño | Cierra la entrega cuando se reclamaron los 10.000 bps. |
-| `get_delivery(id) -> Delivery` | cualquiera | Estado completo de una entrega. |
-| `list_by(owner) -> Vec<u64>` | cualquiera | Ids de las entregas de un dueño, de la más vieja a la más nueva. |
+| `__constructor(token)` | deployer | Stores the SEP-41 token used by every delivery in this deployment. |
+| `create_delivery(owner, price, splits, metadata_hash) -> u64` | owner | Creates a delivery and returns its id. `splits` must add up to 10,000 bps. |
+| `set_splits(id, splits)` | owner | Replaces the split while nobody has paid. |
+| `pay(id, payer)` | client | Moves `price` from the client to the contract with a SEP-41 `transfer`. |
+| `claim(id, collaborator) -> i128` | collaborator | Pays a collaborator their share and returns the amount. |
+| `refund(id)` | owner | Returns the money to the client as long as nobody has been paid. |
+| `close(id)` | owner | Closes the delivery once all 10,000 bps were claimed. |
+| `get_delivery(id) -> Delivery` | anyone | Full state of a delivery. |
+| `list_by(owner) -> Vec<u64>` | anyone | Delivery ids for an owner, oldest first. |
 
-Una `Delivery` guarda el dueño, el precio, el reparto, el hash de los términos, el estado, el cliente, los bps reclamados, cuántos socios cobraron, cuánto se pagó y las tres fechas.
+A `Delivery` stores the owner, the price, the split, the hash of the terms, the status, the client, the claimed bps, how many collaborators were paid, how much was paid out, and the three dates.
 
-## Contratos desplegados (testnet)
+## Deployed contracts (testnet)
 
-| Contrato | Dirección | Estado |
+| Contract | Address | Status |
 | --- | --- | --- |
-| Trato | `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` | **Activo.** Es el que lee y usa la demo. Token TST de prueba. |
-| Trato, despliegue 1 | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` | Histórico: la corrida de punta a punta en USDC de prueba. |
-| USDC del demo (SAC) | `CABWITPA3NBVCW3W4DRM3FS2F5FC44RX6VOHDVSYIOUYD6PSBDHSODPO` | Histórico, del despliegue 1. |
-| Asset | `USDC:GBQA64BSBG6BJPKKZ7LLDS6264ZGNRZQ2R2AFBTILPV5TQ5JQ5S7AOCQ` | Histórico, del despliegue 1. |
+| Trato | `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` | **Live.** This is the one the demo reads and uses. Test TST token. |
+| Trato, deployment 1 | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` | Historical: the end-to-end run with test USDC. |
+| Demo USDC (SAC) | `CABWITPA3NBVCW3W4DRM3FS2F5FC44RX6VOHDVSYIOUYD6PSBDHSODPO` | Historical, from deployment 1. |
+| Asset | `USDC:GBQA64BSBG6BJPKKZ7LLDS6264ZGNRZQ2R2AFBTILPV5TQ5JQ5S7AOCQ` | Historical, from deployment 1. |
 
-Transacciones del despliegue 1:
+Deployment 1 transactions:
 
-| Paso | Transacción |
+| Step | Transaction |
 | --- | --- |
 | Deploy | [`6f7a359c…99432`](https://stellar.expert/explorer/testnet/tx/6f7a359c1785ec962824054afab75ff29c9f8053fdfc864dc1145763c2d99432) |
 | `create_delivery` | [`5ee6fc86…885854`](https://stellar.expert/explorer/testnet/tx/5ee6fc8609401e762ed00fa5934877408985ee3df2b80a72932bafc64b885854) |
@@ -113,11 +113,11 @@ Transacciones del despliegue 1:
 | `claim` (40%) | [`49de4239…aadec47`](https://stellar.expert/explorer/testnet/tx/49de42397c7b9f13f456714ed02a07e910f55a42ebefcf761ad450d44aadec47) |
 | `close` | [`738b4516…047a4db`](https://stellar.expert/explorer/testnet/tx/738b4516a21e0d3bbf5e2e3be7e9a7043f835b8d3fd7713108e21f263047a4db) |
 
-El token es un USDC de prueba emitido para esta demo. Cualquier token SEP-41 sirve: la dirección es un argumento del constructor.
+The token is a test USDC issued for this demo. Any SEP-41 token works: the address is a constructor argument.
 
-## Correr en local
+## Run it locally
 
-Requisitos: Rust estable con el target `wasm32v1-none` y Stellar CLI 30 o más nuevo.
+Requirements: stable Rust with the `wasm32v1-none` target, and Stellar CLI 30 or newer.
 
 ```bash
 rustup target add wasm32v1-none
@@ -125,10 +125,10 @@ stellar contract build
 cargo test
 ```
 
-Desplegá tu propia copia y corré una entrega de punta a punta:
+Deploy your own copy and run a delivery end to end:
 
 ```bash
-# una identidad de testnet descartable, fondeada por friendbot
+# a throwaway testnet identity, funded by friendbot
 stellar keys generate me --network testnet --fund
 
 CONTRACT=$(stellar contract deploy \
@@ -147,88 +147,84 @@ stellar contract invoke --id $CONTRACT --source --network testnet -- \
  pay --id 1 --payer $(stellar keys address client)
 ```
 
-`examples/delivery-metadata.json` es el documento cuyo SHA-256 es el `metadata_hash` de la demo.
+`examples/delivery-metadata.json` is the document whose SHA-256 is the demo's `metadata_hash`.
 
-## Herramientas de Stellar que usamos
+## Stellar tools we use
 
-Trato corre en Stellar testnet. Estas son las piezas del ecosistema que están en uso hoy, con las direcciones reales.
+Trato runs on Stellar testnet. These are the pieces of the ecosystem in use today, with the real addresses.
 
-| Herramienta | Dónde vive | Para qué la usamos |
+| Tool | Where it lives | What we use it for |
 | --- | --- | --- |
-| **Soroban** (contrato inteligente) | `contracts/trato`, Rust con `soroban-sdk` 30 | Todo el trato: precio, reparto en puntos básicos, depósito del cliente, cobro de cada socio, cierre y devolución. |
-| **Stellar Asset Contract (SAC)** | el token `TST` de la demo | El contrato no lleva saldos propios: llama `transfer` SEP-41 sobre el SAC del activo. Cambiar de moneda es cambiar la dirección que recibe el constructor. |
-| **Soroban RPC** | `https://soroban-testnet.stellar.org` | Leer `get_delivery` y `list_by`, simular, preparar y enviar cada transacción, y armar el historial con `getEvents`. Lo usan el navegador y el worker. |
-| **Stellar SDK para JavaScript** (`@stellar/stellar-sdk` 14.6.1) | `web/` y `worker/` | `Contract`, `TransactionBuilder`, `simulateTransaction`, `prepareTransaction`, `sendTransaction` y `Keypair`. |
-| **Horizon** | `https://horizon-testnet.stellar.org` | Solo para cuentas clásicas: leer el saldo de una dirección y mandar las operaciones que crean y emiten el activo de prueba. |
-| **Wallets: Freighter, xBull y Albedo** | `docs/contract.html` | Conectar la wallet, mostrar dirección y saldo, y firmar de verdad desde el navegador: Freighter con `signTransaction`, xBull con `signXDR`, Albedo con el intent `tx`. |
-| **Stellar CLI 30 o más nuevo** | build y despliegue | `stellar contract build`, `deploy` e `invoke`, y `stellar keys generate --fund` para las identidades de testnet. |
-| **Friendbot** | cuentas de prueba | Fondea cada cuenta descartable de testnet. |
-| **Stellar Expert** | links del README y de la app | Verificación pública: cualquiera abre el contrato o una transacción y comprueba que pasó. |
-| **GitHub Actions** | `.github/workflows/ci.yml` | `cargo test --workspace` (15 tests del contrato de tratos y 6 de la bóveda) en cada push y en cada pull request. |
+| **Soroban** (smart contract) | `contracts/trato`, Rust with `soroban-sdk` 30 | The whole deal: price, split in basis points, client deposit, each collaborator's claim, close and refund. |
+| **Stellar Asset Contract (SAC)** | the demo's `TST` token | The contract holds no balances of its own: it calls SEP-41 `transfer` on the asset's SAC. Changing currency means changing the address the constructor receives. |
+| **Soroban RPC** | `https://soroban-testnet.stellar.org` | Reading `get_delivery` and `list_by`, simulating, preparing and submitting every transaction, and building the history with `getEvents`. Used by the browser and by the worker. |
+| **Stellar SDK for JavaScript** (`@stellar/stellar-sdk` 14.6.1) | `web/` and `worker/` | `Contract`, `TransactionBuilder`, `simulateTransaction`, `prepareTransaction`, `sendTransaction` and `Keypair`. |
+| **Horizon** | `https://horizon-testnet.stellar.org` | Classic accounts only: reading an address's balance and submitting the operations that create and issue the test asset. |
+| **Wallets: Freighter, xBull and Albedo** | `docs/contract.html` | Connecting the wallet, showing address and balance, and signing for real from the browser: Freighter with `signTransaction`, xBull with `signXDR`, Albedo with the `tx` intent. |
+| **Stellar CLI 30 or newer** | build and deploy | `stellar contract build`, `deploy` and `invoke`, plus `stellar keys generate --fund` for testnet identities. |
+| **Friendbot** | test accounts | Funds every throwaway testnet account. |
+| **Stellar Expert** | README and app links | Public verification: anyone can open the contract or a transaction and check that it happened. |
+| **GitHub Actions** | `.github/workflows/ci.yml` | `cargo test --workspace` (15 tests for the deals contract and 6 for the vault) on every push and every pull request. |
 
-### Direcciones reales (testnet)
+### Real addresses (testnet)
 
-| Qué | Dirección |
+| What | Address |
 | --- | --- |
-| Contrato de Trato, activo (el que usa la demo) | `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` |
-| Trato, primer despliegue (la corrida completa en USDC de prueba) | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |
-| Token de la demo, TST (el SAC del activo) | `CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI` |
-| USDC de prueba, SAC (histórico) | `CABWITPA3NBVCW3W4DRM3FS2F5FC44RX6VOHDVSYIOUYD6PSBDHSODPO` |
-| USDC de prueba, activo | `USDC:GBQA64BSBG6BJPKKZ7LLDS6264ZGNRZQ2R2AFBTILPV5TQ5JQ5S7AOCQ` |
-| La Bóveda (reto express del 17/12) | `CCU5XT5NMF4DVZNEXTN4SH37EHOMGOFHXOGOGDH4OKCM7W7CWV5EOWHC` |
+| Trato contract, live (the one the demo uses) | `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` |
+| Trato, first deployment (the full run with test USDC) | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |
+| Demo token, TST (the asset's SAC) | `CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI` |
+| Test USDC, SAC (historical) | `CABWITPA3NBVCW3W4DRM3FS2F5FC44RX6VOHDVSYIOUYD6PSBDHSODPO` |
+| Test USDC, asset | `USDC:GBQA64BSBG6BJPKKZ7LLDS6264ZGNRZQ2R2AFBTILPV5TQ5JQ5S7AOCQ` |
+| The Vault (17/12 express challenge) | `CCU5XT5NMF4DVZNEXTN4SH37EHOMGOFHXOGOGDH4OKCM7W7CWV5EOWHC` |
 | RPC | `https://soroban-testnet.stellar.org` |
 
-La app de la demo firma con las cuentas de prueba desde el worker, así el jurado entra sin wallet. La wallet real se usa en `contract.html`, que lee la cadena y firma el `claim` de la Bóveda.
+The demo app signs with the test accounts from the worker, so a jury member gets in without a wallet. The real wallet is used in `contract.html`, which reads the chain and signs the Vault's `claim`.
 
-### Lo que no usamos, y por qué
+### What we do not use, and why
 
-Anchors y SEP-24/SEP-31 (rampa a pesos), Stellar Disbursement Platform y mainnet quedan afuera: todo corre en testnet con un token de prueba y sin auditoría.
+Anchors and SEP-24/SEP-31 (fiat on and off ramps), the Stellar Disbursement Platform and mainnet are out of scope: everything runs on testnet with a test token and without an audit.
 
-### In English
+## Design decisions
 
-**Stellar tools used:** a Soroban smart contract (Rust, `soroban-sdk` 30) at `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E`; the Stellar Asset Contract of the demo token (`CA3H7CUK…W6QI`), called through the SEP-41 `transfer` interface; Soroban RPC (`soroban-testnet.stellar.org`) from the browser and from a Cloudflare Worker, both with `@stellar/stellar-sdk` 14.6.1; Horizon testnet for classic account and asset operations; Freighter, xBull and Albedo wallets in `contract.html` for real browser signing; Stellar CLI 30+ for build, deploy and invoke; Friendbot for test accounts; Stellar Expert for public verification; and GitHub Actions for the test suite on every push.
+- **The token is fixed per deployment.** `create_delivery` does not take a token: it is set once in the constructor and every delivery in that deployment settles in the same asset. The call stays short and the contract's accounting stays simple.
+- **The split is basis points that add up to 10,000.** Integers, no floating point anywhere near money, and because the sum is checked, a delivery that cannot be paid in full cannot be created.
+- **Claims are pull.** The contract never loops over collaborators to push money at them: each one claims their share, so a delivery with a collaborator who never shows up still closes for the rest.
+- **The last one takes the rounding.** Integer division can leave a stray stroop; the last claim transfers whatever balance is left, so a closed delivery holds nothing.
+- **`refund` only before the first claim.** Once a collaborator has been paid, the owner cannot pull the money out: a partial refund would need another function and another set of books.
+- **The brief is a 32-byte hash.** The contract stores a hash, not a document, so the terms can live anywhere (a PDF, a commit, a Notion page) and anyone can check that the hash matches.
 
-## Decisiones de diseño
+## Status and limits
 
-- **El token es fijo por despliegue.** `create_delivery` no recibe token: se fija una vez en el constructor y todas las entregas de ese despliegue liquidan en el mismo activo. La llamada queda corta y la contabilidad del contrato, simple.
-- **El reparto son puntos básicos que suman 10.000.** Enteros, sin coma flotante en plata, y con el chequeo de suma una entrega que no se puede pagar entera no se puede crear.
-- **El cobro es pull.** El contrato nunca recorre a los socios para empujarles plata: cada uno reclama su parte, así una entrega con un socio que no aparece igual se cierra para el resto.
-- **El último se lleva el redondeo.** La división entera puede dejar un stroop suelto; el último claim transfiere el saldo que queda, así una entrega cerrada no deja nada adentro.
-- **`refund` solo antes del primer claim.** Una vez que un socio cobró, el dueño no puede sacar la plata: una devolución parcial necesitaría otra función y otra contabilidad.
-- **El brief es un hash de 32 bytes.** El contrato guarda un hash y no un documento, así los términos pueden vivir en cualquier lado (un PDF, un commit, una página de Notion) y cualquiera puede verificar que el hash coincide.
+- Testnet, test token, no real money. Not audited.
+- 15 tests for the deals contract and 6 for the vault (`cargo test`), and CI on every push to `main`.
+- The app reads the chain and builds the calls; signing from the app happens today with the demo accounts through the worker.
+- `STATUS.md` has the detail of what is done and what is missing, including the OpenClaw integration.
 
-## Estado y límites
+## The app: you describe the deal and the screen draws itself
 
-- Testnet, token de prueba, sin plata real. No auditado.
-- 12 tests del contrato y 6 de la bóveda (`cargo test`), y CI en cada push a `main`.
-- La demo lee la cadena y arma las llamadas; firmar desde la app es el paso del 20/12.
-- `STATUS.md` tiene el detalle de lo hecho y lo que falta, incluida la integración con OpenClaw.
+At **https://rfacuuu.github.io/trato/app/** the deal is not filled into a form: you tell it in words and the model answers with the screen. Price, split with each person's bar, terms, and the block with the exact contract call (`create_delivery` with stroops and basis points already converted).
 
-## La app: describís el trato y la pantalla se dibuja
+It is built with **OpenUI**: the model does not write paragraphs, it writes OpenUI Lang, and a library of eleven components of our own (`Sheet`, `Money`, `Split`, `Share`, `Facts`, `Row`, `Steps`, `Call`, `Note`, `Actions`, `Button`) draws it as it arrives.
 
-En **https://rfacuuu.github.io/trato/app/** el trato no se carga en un formulario: se cuenta con palabras y el modelo responde con la pantalla. Precio, reparto con la barra de cada uno, términos y el bloque con la llamada exacta al contrato (`create_delivery` con los stroops y los puntos básicos ya convertidos).
-
-Está construida con **OpenUI**: el modelo no escribe párrafos, escribe OpenUI Lang, y una librería de once componentes propios (`Sheet`, `Money`, `Split`, `Share`, `Facts`, `Row`, `Steps`, `Call`, `Note`, `Actions`, `Button`) la dibuja a medida que llega.
-
-- **Las pantallas se generan en vivo.** Escribís el trato, la app le pide la pantalla a OpenUI Gateway y el renderer la arma mientras el modelo la escribe.
-- **Los datos de la entrega no los inventa el modelo.** La app lee `get_delivery(1)` del contrato desde el navegador por Soroban RPC y le pasa ese JSON al modelo, que solo puede usar esos valores.
-- **La key no está en la página.** Entre la app y Gateway hay un Worker de Cloudflare (`worker/`, desplegado en https://trato-gateway.facundoromero.workers.dev) que guarda la key como secret, solo acepta pedidos desde `rfacuuu.github.io` y limita tamaño, modelo y frecuencia.
-- **Sin proxy también anda:** si la página se compila sin `NEXT_PUBLIC_GATEWAY_PROXY`, el botón *modelo* acepta una key propia que queda en ese navegador, y como último recurso caen las pantallas ya escritas de `web/src/lib/screens.json`, para que la demo nunca quede en blanco.
+- **Screens are generated live.** You write the deal, the app asks OpenUI Gateway for the screen and the renderer builds it while the model is still writing.
+- **The model does not invent delivery data.** The app reads `get_delivery(1)` from the contract in the browser over Soroban RPC and passes that JSON to the model, which can only use those values.
+- **The key is not in the page.** Between the app and Gateway there is a Cloudflare Worker (`worker/`, deployed at https://trato-gateway.facundoromero.workers.dev) that keeps the key as a secret, only accepts requests from `rfacuuu.github.io`, and limits size, model and rate.
+- **It also works without the proxy:** if the page is built without `NEXT_PUBLIC_GATEWAY_PROXY`, the *model* button accepts your own key that stays in that browser, and as a last resort it falls back to the pre-written screens in `web/src/lib/screens.json`, so the demo never goes blank.
 
 ```bash
 cd web
 npm install
 NEXT_PUBLIC_BASE_PATH= npm run dev # http://localhost:3000
 NEXT_PUBLIC_BASE_PATH=/trato/app npm run build
-cp -r out/. ../docs/app/ # publicar en GitHub Pages
+cp -r out/. ../docs/app/ # publish to GitHub Pages
 ```
 
-`/preview` muestra la librería de componentes renderizada desde OpenUI Lang escrito a mano, sin modelo en el medio.
+`/preview` shows the component library rendered from hand-written OpenUI Lang, with no model in between.
 
-## API y webhooks para estudios
+## API and webhooks for studios
 
-El gateway expone la misma firma que usa la app, así un estudio puede crear entregas desde su
-sistema y recibir un aviso cuando el cliente deposita, cuando un socio cobra y cuando se cierra.
+The gateway exposes the same signature the app uses, so a studio can create deliveries from its own
+system and get a notification when the client deposits, when a collaborator claims and when the deal closes.
 
 ```bash
 TOKEN=$(curl -s -X POST https://trato-gateway.facundoromero.workers.dev/login \
@@ -244,48 +240,44 @@ curl -s -X POST https://trato-gateway.facundoromero.workers.dev/api/webhooks \
   -d '{"url":"https://estudio.example/trato"}'
 ```
 
-Cada aviso lleva `X-Trato-Signature: sha256=<hmac del cuerpo>` para que el estudio compruebe que
-sale de acá. La referencia completa (cuerpos, errores, límites y firma) está en
-[`docs/API.md`](docs/API.md), y el resumen para agentes en [`docs/llms.txt`](docs/llms.txt) y
+Every notification carries `X-Trato-Signature: sha256=<hmac of the body>` so the studio can check it
+came from here. The full reference (bodies, errors, limits and signature) is in
+[`docs/API.md`](docs/API.md), and the summary for agents in [`docs/llms.txt`](docs/llms.txt) and
 [`AGENTS.md`](AGENTS.md).
 
-## En la app
+## In the app
 
-- **Precio en pesos.** Cada monto en TST muestra al lado su equivalente en pesos con la cotización
-  del blue, que el worker cachea diez minutos (`GET /rates`). Si el proveedor no contesta, se dice
-  que la referencia quedó vieja en vez de inventar un número.
-- **Reputación portable.** La constancia de una cuenta (entregas cerradas, depósitos, clientes
-  distintos, total cobrado) se lee de la cadena y se comparte con un link: `/app/reputacion/?cuenta=G…`.
-  No hay índice nuestro en el medio.
-- **Cobro en lote.** Si hay varias entregas depositadas con una parte sin cobrar, "Cobrar todo" las
-  firma en orden. Es una firma por entrega porque el contrato paga de a una cuenta; la secuencia
-  saltea lo ya cobrado y se corta si la red no confirma.
-- **Idempotencia.** La app manda una `Idempotency-Key` por intención y el worker guarda el hash que
-  ya salió: un reintento devuelve la misma transacción en vez de firmar otra. Antes de firmar se
-  mira el estado real de la entrega, así un segundo depósito o un segundo cobro se explican en
-  castellano en vez de fallar en el contrato.
-- **Onboarding por rol.** Al entrar, la app pregunta si sos cliente o del equipo: cambia el
-  vocabulario y el orden de Proyectos. No cambia permisos. Lo técnico (contrato, hash) queda en
-  "Opciones técnicas".
+- **Prices in pesos.** Every TST amount shows its peso equivalent next to it, using the blue rate the
+  worker caches for ten minutes (`GET /rates`). If the provider does not answer, the app says the
+  reference is stale instead of making up a number.
+- **Portable reputation.** An account's record (closed deliveries, deposits, distinct clients, total
+  paid out) is read from the chain and shared with a link: `/app/reputacion/?cuenta=G…`. There is no
+  index of ours in between.
+- **Batch claims.** If several deposited deliveries have a share still unclaimed, "Cobrar todo" signs
+  them in order. It is one signature per delivery because the contract pays one account at a time; the
+  sequence skips what was already claimed and stops if the network does not confirm.
+- **Idempotency.** The app sends one `Idempotency-Key` per intent and the worker stores the hash that
+  already went out: a retry returns the same transaction instead of signing another one. Before
+  signing it checks the delivery's real state, so a second deposit or a second claim is explained in
+  plain language instead of failing in the contract.
+- **Role onboarding.** On the way in, the app asks whether you are the client or on the team: that
+  changes the vocabulary and the order of Projects. It does not change permissions. Technical detail
+  (contract, hash) stays under "Technical options".
 
-## Lo que le falta al verificador de evidencia
+## What the evidence checker still needs
 
-El verificador (recalcular el hash de un archivo entregado y compararlo con el de la cadena) todavía
-no se puede cerrar: el contrato tiene **un solo** campo de 32 bytes (`metadata_hash`) y la app lo usa
-para el nombre de la entrega. Para comparar un archivo hace falta un segundo campo en el contrato,
-o resignar el nombre on-chain. Queda para después del submit: es un contrato nuevo.
+The checker (recomputing the hash of a delivered file and comparing it with the one on chain) cannot
+be closed yet: the contract has **one** 32-byte field (`metadata_hash`) and the app uses it for the
+delivery's name. Comparing a file needs a second field in the contract, or giving up the name on
+chain. It is left for after the submit: it is a new contract.
 
 ## Stack
 
-- **Contrato:** Rust y Soroban, con Stellar CLI 30+.
-- **Web:** Next.js exportado a GitHub Pages; las pantallas se dibujan con OpenUI y once componentes propios.
-- **Worker:** Cloudflare, guarda la key del modelo.
-- **Agentes:** integración con OpenClaw (skill, servidor MCP de 6 herramientas y consola) en `openclaw/`, rama `feat/openclaw-agent`.
+- **Contract:** Rust and Soroban, with Stellar CLI 30+.
+- **Web:** Next.js exported to GitHub Pages; screens are drawn with OpenUI and eleven components of our own.
+- **Worker:** Cloudflare, keeps the model key.
+- **Agents:** OpenClaw integration (skill, 6-tool MCP server and console) in `openclaw/`, branch `feat/openclaw-agent`.
 
-## Licencia
+## License
 
 MIT.
-
-## In English
-
-Trato is escrow for creative work on Stellar. A studio publishes a delivery with a price and a split; the client pays USDC into a Soroban contract; each collaborator claims their share and the owner closes it. Everything runs on testnet with a test token and is not audited. Live demo, contract IDs and transactions are linked above.
