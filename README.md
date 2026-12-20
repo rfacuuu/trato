@@ -5,7 +5,7 @@
 **The client pays in USDC and the money stays in a contract until the work is delivered. The split between collaborators lives on chain.**
 
 [![CI](https://github.com/rfacuuu/trato/actions/workflows/ci.yml/badge.svg)](https://github.com/rfacuuu/trato/actions/workflows/ci.yml)
-![Stellar testnet](https://img.shields.io/badge/Stellar-testnet-7d00ff?logo=stellar&logoColor=white)
+![Stellar testnet + mainnet](https://img.shields.io/badge/Stellar-testnet_%2B_mainnet-7d00ff?logo=stellar&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
 [Try the demo](https://rfacuuu.github.io/trato/app/proyectos/) · [90-second video](https://rfacuuu.github.io/trato/trato-demo-voz.mp4) · [Live contract](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E) · [The Vault](docs/BOVEDA.md) · [Build status](STATUS.md)
@@ -62,7 +62,7 @@ For Ship It Argentina (BAF × Stellar):
 - The demo with a wallet: create a delivery, pay in USDC and have each collaborator claim their share on testnet, signing from the browser.
 - The delivery screen read live from the contract, with no backend.
 - The 90-second video with the full payout.
-- Out of scope: mainnet and an audit. Everything runs on testnet with a test token.
+- Out of scope: an audit. The app and the jury demo run on testnet with a test token, and the main contract is also deployed on mainnet with the five functions called from a browser page. Both are documented in [docs/mainnet-deploy.md](docs/mainnet-deploy.md).
 
 There are two paths today: the app (`/app/`) signs for real on testnet with the demo accounts, which the gateway signs for; and `contract.html` reads the chain and connects the wallet (Freighter, xBull, Albedo) to show address and balance and prepare the exact call, without signing. The Vault screen does sign its `claim`.
 
@@ -115,6 +115,21 @@ Deployment 1 transactions:
 
 The token is a test USDC issued for this demo. Any SEP-41 token works: the address is a constructor argument.
 
+## Mainnet deployment
+
+The same contract source is also deployed on Stellar mainnet, and the five functions the app uses were called from a browser page against it.
+
+| Piece | Address |
+| --- | --- |
+| Trato contract | [`CDRLNAL3…X6B5`](https://stellar.expert/explorer/public/contract/CDRLNAL3LHJJ5T7ZGIVZBODQ5GCDDCZP6RGHEZAGKAFNKLE5INLGX6B5) |
+| TRATO issuer | [`GDZNWVMK…VGN2`](https://stellar.expert/explorer/public/account/GDZNWVMKPGWRSVYEF4K4PI3CFHXJAMSB6U4I5GFLVOSW4ALWO3YKVGN2) |
+| TRATO token contract (SAC) | [`CBHWWV5I…VRQN`](https://stellar.expert/explorer/public/contract/CBHWWV5IZEKC6XPPRXQRGJZW6B3FCM423DHYUWEI3VD35GZX27VQVRQN) |
+
+- The token is a demo token with no value. It is not USDC.
+- The page that connects a wallet and calls the five functions: <https://rfacuuu.github.io/trato/mainnet.html>
+- Every function, with the frontend component and its transaction: [docs/mainnet-deploy.md](docs/mainnet-deploy.md).
+- The Vault contract is testnet only: it is not part of the mainnet deployment.
+
 ## Run it locally
 
 Requirements: stable Rust with the `wasm32v1-none` target, and Stellar CLI 30 or newer.
@@ -151,7 +166,7 @@ stellar contract invoke --id $CONTRACT --source --network testnet -- \
 
 ## Stellar tools we use
 
-Trato runs on Stellar testnet. These are the pieces of the ecosystem in use today, with the real addresses.
+The demo runs on Stellar testnet, and the main contract is also deployed on mainnet (see [Mainnet deployment](#mainnet-deployment)). These are the pieces of the ecosystem in use today, with the real addresses.
 
 | Tool | Where it lives | What we use it for |
 | --- | --- | --- |
@@ -182,7 +197,7 @@ The demo app signs with the test accounts from the worker, so a jury member gets
 
 ### What we do not use, and why
 
-Anchors and SEP-24/SEP-31 (fiat on and off ramps), the Stellar Disbursement Platform and mainnet are out of scope: everything runs on testnet with a test token and without an audit.
+Anchors and SEP-24/SEP-31 (fiat on and off ramps) and the Stellar Disbursement Platform are out of scope. The demo runs on testnet with a test token; the main contract is also deployed on mainnet, described in [Mainnet deployment](#mainnet-deployment), and what is missing there is the audit.
 
 ## Design decisions
 
@@ -195,7 +210,7 @@ Anchors and SEP-24/SEP-31 (fiat on and off ramps), the Stellar Disbursement Plat
 
 ## Status and limits
 
-- Testnet, test token, no real money. Not audited.
+- The app and the jury demo run on testnet, with a test token and no real money. The mainnet deployment uses a demo token with no value. Not audited.
 - 15 tests for the deals contract and 6 for the vault (`cargo test`), and CI on every push to `main`.
 - The app reads the chain and builds the calls; signing from the app happens today with the demo accounts through the worker.
 - `STATUS.md` has the detail of what is done and what is missing, including the OpenClaw integration.
