@@ -36,7 +36,7 @@ export default function ChainStrip() {
       href={EXPLORER_CONTRACT}
       target="_blank"
       rel="noopener"
-      title="Abre el contrato en el explorer de Stellar"
+      title="Abre el contrato en el explorador"
     >
       <span className="chain-row">
         <span className="chain-id">Entrega #{delivery.id}</span>

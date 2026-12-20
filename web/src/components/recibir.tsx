@@ -18,7 +18,7 @@ export default function Recibir() {
     setResult(null);
     setError("");
     if (!StrKey.isValidEd25519PublicKey(address) || !Number.isSafeInteger(Number(id)) || Number(id) < 1) {
-      setError("Ingresá un número de entrega y una dirección válida de Stellar.");
+      setError("Ingresá un número de entrega y una dirección válida.");
       return;
     }
     setBusy(true);
@@ -35,7 +35,7 @@ export default function Recibir() {
     <p className="screen-sub">Consultá lo que te corresponde.</p>
     <form onSubmit={(e) => { e.preventDefault(); void read(); }}>
       <label className="field"><span>Número de entrega</span><input value={id} onChange={(e) => { setId(e.target.value); setResult(null); }} type="number" min={1} step={1} required disabled={busy} /></label>
-      <label className="field"><span>Dirección de Stellar</span><input className="mono" value={wallet} onChange={(e) => { setWallet(e.target.value); setResult(null); }} placeholder={cuenta?.direccion ?? "Pegá tu dirección"} spellCheck={false} disabled={busy} /></label>
+      <label className="field"><span>Dirección de cuenta</span><input className="mono" value={wallet} onChange={(e) => { setWallet(e.target.value); setResult(null); }} placeholder={cuenta?.direccion ?? "Pegá tu dirección"} spellCheck={false} disabled={busy} /></label>
       <button className="primary-btn" disabled={busy} type="submit">{busy ? "Consultando…" : "Ver mi parte"}</button>
     </form>
     {error && <p className="login-error" role="alert">{error}</p>}

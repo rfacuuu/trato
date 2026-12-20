@@ -14937,7 +14937,7 @@ function Recibir() {
         setResult(null);
         setError("");
         if (!__TURBOPACK__imported__module__13172__2["StrKey"].isValidEd25519PublicKey(address) || !Number.isSafeInteger(Number(id)) || Number(id) < 1) {
-            setError("Ingresá un número de entrega y una dirección válida de Stellar.");
+            setError("Ingresá un número de entrega y una dirección válida.");
             return;
         }
         setBusy(true);
@@ -14997,7 +14997,7 @@ function Recibir() {
                         className: "field",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("span", {
-                                children: "Dirección de Stellar"
+                                children: "Dirección de cuenta"
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__10["jsx"])("input", {
                                 className: "mono",

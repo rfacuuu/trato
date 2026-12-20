@@ -18,7 +18,7 @@ import {
   type Reputacion,
 } from "@/lib/trato";
 import { TransactionError, confirmDelivery, runDeliveryAction, transactionLink, type DeliveryAction } from "@/lib/delivery-actions";
-import { aNumero, pesos, useDolar } from "@/lib/rates";
+import { aNumero, pesos, useCotizacion } from "@/lib/rates";
 import { NOMBRE_ROL, leerRol, useRol } from "@/lib/roles";
 import { cobrarEnLote } from "@/lib/lote";
 import "./proyectos.css";
@@ -27,7 +27,7 @@ const PASOS_TOUR: PasoTour[] = [
   {
     selector: '[data-tour="precio"]',
     titulo: "La plata queda en el contrato",
-    texto: "El cliente deposita y la plata queda acá, en el contrato de Stellar, hasta que la entrega se hace. No pasa por la cuenta de nadie.",
+    texto: "El cliente deposita y la plata queda acá, en el contrato, hasta que la entrega se hace. No pasa por la cuenta de nadie.",
   },
   {
     selector: '[data-tour="reparto"]',
@@ -84,17 +84,65 @@ function readReview(id: number): Review {
   catch { return noReview; }
 }
 
-function ProjectCard({ d, ars, onClick }: { d: DeliveryView; ars?: number; onClick: () => void }) {
-  return <button className="pcard project-row" onClick={onClick}>
-    <div className="head"><div className="txt"><div className="nm">{name(d)}</div><div className="who">#{d.id} · {d.splits.length} en el reparto</div></div>
-      <span className={d.status === "Paid" ? "chip ok" : "chip"}>{states[d.status] ?? d.status}</span></div>
-    <div className="fig"><span className="big">${d.paid_out_usdc}</span><span className="of">de ${d.price_usdc}</span></div>
-    {ars ? <div className="ars">≈ $ {pesos(aNumero(d.price_usdc), ars)} ARS</div> : null}
-    <div className="bar"><i style={{ width: `${d.claimed_pct}%` }} /></div>
+
+/** El bloque mientras lee o actualiza: barras redondeadas en el lugar del contenido, la banda de luz
+ *  cruzando y el destello en la esquina. Es la referencia que pasó Facu, en violeta y blanco. */
+function BarrasCargando({ etiqueta, filas = 3 }: { etiqueta: string; filas?: number }) {
+  return (
+    <div className="pcard bloque-cargando barriendo" role="status" aria-label={etiqueta}>
+      <span className="destello" aria-hidden="true">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
+          <path d="M10.4 2.6c.55 3.3 1.75 5 4.95 5.9-3.2.9-4.4 2.6-4.95 5.9-.55-3.3-1.75-5-4.95-5.9 3.2-.9 4.4-2.6 4.95-5.9z" fill="#fff" stroke="rgba(99,78,193,.45)" strokeWidth=".5" />
+          <path d="M17.9 13.3c.32 1.85 1 2.8 2.8 3.3-1.8.5-2.48 1.45-2.8 3.3-.32-1.85-1-2.8-2.8-3.3 1.8-.5 2.48-1.45 2.8-3.3z" fill="#fff" stroke="rgba(99,78,193,.4)" strokeWidth=".45" />
+        </svg>
+      </span>
+      {Array.from({ length: filas }).map((_, i) => (
+        <div className="sk-fila" key={i}>
+          <span className="sk sk-av" />
+          <span className="sk-grupo">
+            <span className="sk sk-line" style={{ width: i === 1 ? "44%" : "68%" }} />
+            <span className="sk sk-short" />
+          </span>
+          <span className="sk sk-amt" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** El monto grande del detalle: se toca y pasa de dólares a pesos, como en las tarjetas. */
+function MontoFlip({ usdc, ars }: { usdc: string; ars: number }) {
+  const [enPesos, setEnPesos] = useState(false);
+  return <button type="button" className="monto" aria-pressed={enPesos}
+    aria-label={enPesos ? "Ver el monto en dólares" : "Ver el monto en pesos"}
+    onClick={() => setEnPesos((v) => !v)}>
+    <strong className="big">{enPesos ? `$ ${pesos(aNumero(usdc), ars)}` : `$${usdc}`}</strong>
+    <span className="moneda">{enPesos ? "ARS" : "USD"}</span>
   </button>;
 }
 
-function ReputacionCard({ address, ars }: { address: string; ars?: number }) {
+function ProjectCard({ d, ars, onClick }: { d: DeliveryView; ars: number; onClick: () => void }) {
+  // Tocar el monto lo pasa a pesos y lo vuelve a dólares. La moneda se dice al lado, sin otra línea.
+  const [enPesos, setEnPesos] = useState(false);
+  return <div className="pcard project-row" role="button" tabIndex={0}
+    onClick={onClick}
+    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } }}>
+    <div className="head"><div className="txt"><div className="nm">{name(d)}</div><div className="who">#{d.id} · {d.splits.length} en el reparto</div></div>
+      <span className={d.status === "Paid" ? "chip ok" : "chip"}>{states[d.status] ?? d.status}</span></div>
+    <div className="fig">
+      <button type="button" className="monto" aria-pressed={enPesos}
+        aria-label={enPesos ? "Ver el monto en dólares" : "Ver el monto en pesos"}
+        onClick={(e) => { e.stopPropagation(); setEnPesos((v) => !v); }}>
+        <span className="big">{enPesos ? `$ ${pesos(aNumero(d.paid_out_usdc), ars)}` : `$${d.paid_out_usdc}`}</span>
+        <span className="moneda">{enPesos ? "ARS" : "USD"}</span>
+      </button>
+      <span className="of">de {enPesos ? `$ ${pesos(aNumero(d.price_usdc), ars)}` : `$${d.price_usdc}`}</span>
+    </div>
+    <div className="bar"><i style={{ width: `${d.claimed_pct}%` }} /></div>
+  </div>;
+}
+
+function ReputacionCard({ address }: { address: string }) {
   const [rep, setRep] = useState<Reputacion | null>(null);
   const [error, setError] = useState("");
   useEffect(() => {
@@ -118,7 +166,6 @@ function ReputacionCard({ address, ars }: { address: string; ars?: number }) {
         <div className="rep-cell"><div className="n">{rep.clientes}</div><div className="k">clientes</div></div>
       </div>
       <div className="fig"><span className="big">${rep.cobrado_usdc}</span><span className="of">cobrados en total</span></div>
-      {ars && aNumero(rep.cobrado_usdc) > 0 ? <div className="ars">≈ $ {pesos(aNumero(rep.cobrado_usdc), ars)} ARS</div> : null}
       <p className="of">{rep.entregas} {rep.entregas === 1 ? "entrega creada" : "entregas creadas"}{rep.desde ? ` · desde ${rep.desde}` : ""}.</p>
     </>}
     <Link className="link" href={`/reputacion/?cuenta=${address}`}>Ver la constancia pública</Link>
@@ -127,7 +174,7 @@ function ReputacionCard({ address, ars }: { address: string; ars?: number }) {
 
 function NewDelivery({ account, busy, cancel, create }: { account: Cuenta; busy: boolean; cancel: () => void; create: (input: DeliveryAction) => void }) {
   const other = CUENTAS.find((a) => a.id !== account.id)!;
-  const { dolar } = useDolar();
+  const { ars } = useCotizacion();
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState("");
   const [splits, setSplits] = useState([{ address: account.direccion, pct: "60" }, { address: "", pct: "40" }]);
@@ -137,7 +184,7 @@ function NewDelivery({ account, busy, cancel, create }: { account: Cuenta; busy:
     const next = splits.map((s) => ({ address: s.address.trim().toUpperCase(), bps: decimalPercent(s.pct) }));
     if (new TextEncoder().encode(title.trim()).length > 32) return setValidation("El título no puede superar 32 bytes.");
     if (next.some((s) => !/^G[A-Z2-7]{55}$/.test(s.address) || s.bps <= 0) || new Set(next.map((s) => s.address)).size !== next.length || next.reduce((n, s) => n + s.bps, 0) !== 10_000) {
-      return setValidation("Ingresá cuentas de Stellar distintas y porcentajes positivos que sumen 100%.");
+      return setValidation("Ingresá cuentas distintas y porcentajes positivos que sumen 100%.");
     }
     setValidation("");
     create({ action: "create_delivery", title: title.trim(), price: price.trim(), splits: next });
@@ -147,10 +194,10 @@ function NewDelivery({ account, busy, cancel, create }: { account: Cuenta; busy:
     <h2 className="nm">Nueva entrega</h2>
     <label className="field"><span>Nombre de la entrega</span><input required maxLength={32} value={title} onChange={(e) => setTitle(e.target.value)} /></label>
     <label className="field"><span>Precio</span><input required inputMode="decimal" placeholder="0,01" value={price} onChange={(e) => setPrice(e.target.value)} />
-      {dolar && enPesos > 0 ? <span className="ars">≈ $ {pesos(enPesos, dolar.ars)} ARS · {dolar.fuente}</span> : null}
+      {enPesos > 0 ? <span className="ars">≈ $ {pesos(enPesos, ars)} ARS</span> : null}
     </label>
     {splits.map((s, i) => <div className="project-split-fields" key={i}>
-      <label className="field"><span>Cuenta {i + 1}</span><input required className="mono" value={s.address} placeholder="Dirección de Stellar" onChange={(e) => setSplits((all) => all.map((x, j) => j === i ? { ...x, address: e.target.value } : x))} /></label>
+      <label className="field"><span>Cuenta {i + 1}</span><input required className="mono" value={s.address} placeholder="Dirección de cuenta" onChange={(e) => setSplits((all) => all.map((x, j) => j === i ? { ...x, address: e.target.value } : x))} /></label>
       <label className="field"><span>Porcentaje</span><input required inputMode="decimal" value={s.pct} onChange={(e) => setSplits((all) => all.map((x, j) => j === i ? { ...x, pct: e.target.value } : x))} /></label>
     </div>)}
     <div className="project-links">
@@ -166,7 +213,7 @@ function NewDelivery({ account, busy, cancel, create }: { account: Cuenta; busy:
 
 function ProjectWorkspace({ account }: { account: Cuenta }) {
   const [rol, setRol] = useRol();
-  const { dolar } = useDolar();
+  const { ars } = useCotizacion();
   const [onboarding, setOnboarding] = useState(false);
   const [tour, setTour] = useState(false);
   const [rows, setRows] = useState<DeliveryView[]>([]);
@@ -232,7 +279,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
           window.setTimeout(() => setTour(true), 700);
         }
       }
-      if (owners.some((r) => r.status === "rejected") || batch.some((r) => r.status === "rejected")) setListError("No pude leer parte de la lista de Stellar. Podés actualizar o abrir una entrega por número.");
+      if (owners.some((r) => r.status === "rejected") || batch.some((r) => r.status === "rejected")) setListError("No pude leer parte de la lista. Podés actualizar o abrir una entrega por número.");
       // Lo que se puede cobrar de una: entregas depositadas donde esta cuenta está en el reparto y
       // todavía no cobró. Se pregunta a la cadena, no al navegador.
       const candidatas = filas.filter((d) => d.status === "Paid" && d.splits.some((s) => s.collaborator === account.direccion)).slice(0, 10);
@@ -409,8 +456,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       {!detail && !detailError && <p role="status">Leyendo la entrega #{selected}…</p>}
       {detail && <>
         <article className="pcard"><div className="head"><div className="txt"><h2 className="nm">{name(detail)}</h2><div className="who">{owner ? "Administrás el trato" : share ? "Estás en el reparto" : "Vista del trato"}</div></div><span className="chip">{states[detail.status] ?? detail.status}</span></div>
-          <div className="fig" data-tour="precio"><strong className="big">${detail.price_usdc}</strong></div>
-          {dolar ? <div className="ars">≈ $ {pesos(aNumero(detail.price_usdc), dolar.ars)} ARS · {dolar.fuente}</div> : null}
+          <div className="fig" data-tour="precio"><MontoFlip usdc={detail.price_usdc} ars={ars} /></div>
           <p className="of">Cobrado: ${detail.paid_out_usdc} · {detail.claimed_count} de {detail.splits.length} cuentas</p>
           <div className="bar"><i style={{ width: `${detail.claimed_pct}%` }} /></div>
           <ul className="project-split-list" data-tour="reparto">{detail.splits.map((s) => <li key={s.collaborator}><span className="mono" title={s.collaborator}>{s.collaborator === account.direccion ? "Vos" : short(s.collaborator)}</span><span>{s.pct}%</span><strong>${s.amount_usdc}</strong></li>)}</ul>
@@ -432,7 +478,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
           </details>
         </article>
         {confirmation && <div className="pcard project-result" aria-label="Confirmar operación"><strong>{confirmation.action === "pay" ? `¿Depositar $${detail.price_usdc}?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"}</strong><p>Se firma con {account.nombre}. No usa dinero real.</p>{confirmation.action === "pay" && owner && <p>El depósito sale de la misma cuenta que creó la entrega.</p>}<div className="project-links"><button className="primary-btn" type="button" disabled={stopped} onClick={() => void run(confirmation)}>Confirmar</button><button className="link" type="button" onClick={() => setConfirmation(null)}>Cancelar</button></div></div>}
-        {(owner || share) && <ReputacionCard address={detail.owner} ars={dolar?.ars} />}
+        {(owner || share) && <ReputacionCard address={detail.owner} />}
         {(owner || share) && <article className="pcard" data-tour="registro">
           <h2 className="nm">Entrega del trabajo · registro local</h2>
           <p className="of">Esto se guarda solo en este navegador. No se comparte ni cambia el contrato. El depósito habilita el cobro sin esperar esta aprobación.</p>
@@ -454,26 +500,16 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       </div>
       {cobrables.length > 0 && <p className="of">Tenés {cobrables.length} {cobrables.length === 1 ? "cobro pendiente" : "cobros pendientes"}: se firman de a uno, en orden.</p>}
       <form ref={findRef} className="pcard project-find" onSubmit={(e) => { e.preventDefault(); const id = Number(deliveryId); if (Number.isSafeInteger(id) && id > 0) show(id); }}><label className="field"><span>Número de entrega</span><input type="number" required min={1} step={1} value={deliveryId} onChange={(e) => setDeliveryId(e.target.value)} placeholder="Ej. 17" /></label><button type="submit" className="link" disabled={busy}>Abrir entrega</button></form>
-      {listing && (
-        <div className="pcard" role="status" aria-label="Leyendo proyectos">
-          {[0, 1, 2].map((i) => (
-            <div className="sk-fila" key={i}>
-              <span className="sk sk-av" />
-              <span className="sk-grupo">
-                <span className="sk sk-line" style={{ width: i === 1 ? "46%" : "66%" }} />
-                <span className="sk sk-short" />
-              </span>
-              <span className="sk sk-amt" />
-            </div>
-          ))}
-        </div>
-      )}
+      {listing && <BarrasCargando etiqueta="Leyendo proyectos" />}
       {listError && <p className="login-error" role="alert">{listError}</p>}
       {!listing && !listError && !rows.length && <p className="screen-sub">Todavía no aparecen entregas para tu cuenta. Podés abrir una por número.</p>}
-      {/* Mientras actualiza, la lista se barre con una banda de luz en vez de un texto que avisa. */}
-      <div className={refrescando ? "project-lista barriendo" : "project-lista"} role="status" aria-label={refrescando ? "Actualizando" : undefined}>
-        {gruposOrdenados.map(([heading, group]) => group.length > 0 && <section key={heading} className="project-group"><h2 className="label">{heading}</h2>{group.map((d) => <ProjectCard key={d.id} d={d} ars={dolar?.ars} onClick={() => show(d.id)} />)}</section>)}
-      </div>
+      {refrescando ? (
+        <BarrasCargando etiqueta="Actualizando" filas={2} />
+      ) : (
+        <div className="project-lista">
+          {gruposOrdenados.map(([heading, group]) => group.length > 0 && <section key={heading} className="project-group"><h2 className="label">{heading}</h2>{group.map((d) => <ProjectCard key={d.id} d={d} ars={ars} onClick={() => show(d.id)} />)}</section>)}
+        </div>
+      )}
     </>}
     {onboarding && <Onboarding actual={rol} onDone={() => setOnboarding(false)} />}
     {tour && <Tour pasos={PASOS_TOUR} onDone={() => { setTour(false); }} />}

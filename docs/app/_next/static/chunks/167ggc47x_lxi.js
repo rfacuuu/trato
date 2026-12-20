@@ -11,7 +11,9 @@ var __TURBOPACK__imported__module__71645__ = __turbopack_context__.i(71645);
 var __TURBOPACK__imported__module__73761__ = __turbopack_context__.i(73761);
 var __TURBOPACK__imported__module__77167__ = __turbopack_context__.i(77167);
 var __TURBOPACK__imported__module__15284__ = __turbopack_context__.i(15284);
+var __TURBOPACK__imported__module__1502__ = __turbopack_context__.i(1502);
 "use client";
+;
 ;
 ;
 ;
@@ -21,11 +23,18 @@ var __TURBOPACK__imported__module__15284__ = __turbopack_context__.i(15284);
 ;
 const corta = (a)=>`${a.slice(0, 6)}…${a.slice(-5)}`;
 function ReputacionPage() {
+    const propia = (0, __TURBOPACK__imported__module__1502__["z"])();
     const [cuenta, setCuenta] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
     const [buscada, setBuscada] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
     const [rep, setRep] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
     const [error, setError] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
     const [leyendo, setLeyendo] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
+    // La dirección propia va cargada: antes el campo quedaba vacío y el placeholder "G…" se leía como un corte.
+    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
+        if (propia?.direccion) setCuenta((valor)=>valor || propia.direccion);
+    }, [
+        propia?.direccion
+    ]);
     const { dolar } = (0, __TURBOPACK__imported__module__77167__["S"])();
     (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
         const valor = new URLSearchParams(location.search).get("cuenta") ?? "";
@@ -38,7 +47,7 @@ function ReputacionPage() {
     async function buscar(direccion) {
         const limpia = direccion.trim().toUpperCase();
         if (!/^G[A-Z2-7]{55}$/.test(limpia)) {
-            setError("Eso no parece una dirección de Stellar: empieza con G y tiene 56 caracteres.");
+            setError("Eso no parece una dirección de cuenta: empieza con G y tiene 56 caracteres.");
             setRep(null);
             return;
         }
@@ -89,13 +98,13 @@ function ReputacionPage() {
                                         className: "field",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                                children: "Dirección de Stellar"
+                                                children: "Dirección de cuenta"
                                             }),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("input", {
                                                 className: "mono",
                                                 value: cuenta,
                                                 onChange: (e)=>setCuenta(e.target.value),
-                                                placeholder: "G…",
+                                                placeholder: "Pegá la dirección de la cuenta",
                                                 autoCapitalize: "none",
                                                 autoCorrect: "off",
                                                 spellCheck: false
@@ -578,105 +587,6 @@ __turbopack_context__.s([
     "z",
     0,
     useCuenta
-]);
-}),77167,((__turbopack_context__) => {
-
-
-/**
- * El precio en pesos, al lado del precio en el token.
- *
- * La app es estática, así que la cotización la sirve el worker (`/rates`, cacheada diez minutos
- * contra dolarapi.com). Si el worker no contesta, se usa la última que quedó en esta pestaña y se
- * dice que es vieja: el número en token siempre está, el de pesos es una referencia.
- */ var __TURBOPACK__imported__module__71645__ = __turbopack_context__.i(71645);
-"use client";
-;
-const PROXY = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
-const CLAVE = "trato.dolar.v1";
-const TTL = 10 * 60 * 1000;
-function leerCache() {
-    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-    ;
-    try {
-        const crudo = window.sessionStorage.getItem(CLAVE);
-        if (!crudo) return null;
-        const datos = JSON.parse(crudo);
-        return Number.isFinite(datos?.ars) && datos.ars > 0 ? datos : null;
-    } catch  {
-        return null;
-    }
-}
-function guardarCache(dolar) {
-    try {
-        window.sessionStorage.setItem(CLAVE, JSON.stringify(dolar));
-    } catch  {
-    /* sin storage la cotización se vuelve a pedir: no rompe nada */ }
-}
-function useDolar() {
-    const [dolar, setDolar] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
-    const [estado, setEstado] = (0, __TURBOPACK__imported__module__71645__["useState"])("cargando");
-    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
-        const cache = leerCache();
-        if (cache) {
-            setDolar(cache);
-            setEstado("listo");
-            if (Date.now() - cache.at < TTL) return;
-        }
-        let vivo = true;
-        (async ()=>{
-            try {
-                const r = await fetch(`${PROXY.replace(/\/+$/, "")}/rates`, {
-                    signal: AbortSignal.timeout(7000)
-                });
-                if (!r.ok) throw new Error(String(r.status));
-                const datos = await r.json();
-                if (!Number.isFinite(datos.ars) || Number(datos.ars) <= 0) throw new Error("sin cotización");
-                const fresco = {
-                    ars: Number(datos.ars),
-                    fuente: datos.fuente ?? "dólar blue",
-                    at: Date.now(),
-                    vieja: Boolean(datos.vieja)
-                };
-                guardarCache(fresco);
-                if (vivo) {
-                    setDolar(fresco);
-                    setEstado("listo");
-                }
-            } catch  {
-                if (vivo && !cache) setEstado("sin dato");
-            }
-        })();
-        return ()=>{
-            vivo = false;
-        };
-    }, []);
-    return {
-        dolar,
-        estado
-    };
-}
-function aNumero(texto) {
-    const limpio = String(texto).trim().replace(/\./g, "").replace(",", ".");
-    const n = Number(limpio);
-    return Number.isFinite(n) ? n : 0;
-}
-function pesos(monto, ars) {
-    const valor = monto * ars;
-    return valor.toLocaleString("es-AR", {
-        minimumFractionDigits: 0,
-        maximumFractionDigits: valor >= 1000 ? 0 : 2
-    });
-}
-__turbopack_context__.s([
-    "S",
-    0,
-    useDolar,
-    "r",
-    0,
-    aNumero,
-    "s",
-    0,
-    pesos
 ]);
 })]})(),64705,((__turbopack_context__, module, exports) => {
 

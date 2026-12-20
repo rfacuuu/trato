@@ -12,16 +12,22 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Tabbar, Topbar } from "@/components/chrome";
 import { aNumero, pesos, useDolar } from "@/lib/rates";
 import { readReputacion, type Reputacion } from "@/lib/trato";
+import { useCuenta } from "@/lib/accounts";
 import "../proyectos/proyectos.css";
 
 const corta = (a: string) => `${a.slice(0, 6)}…${a.slice(-5)}`;
 
 export default function ReputacionPage() {
+  const propia = useCuenta();
   const [cuenta, setCuenta] = useState("");
   const [buscada, setBuscada] = useState("");
   const [rep, setRep] = useState<Reputacion | null>(null);
   const [error, setError] = useState("");
   const [leyendo, setLeyendo] = useState(false);
+  // La dirección propia va cargada: antes el campo quedaba vacío y el placeholder "G…" se leía como un corte.
+  useEffect(() => {
+    if (propia?.direccion) setCuenta((valor) => valor || propia.direccion);
+  }, [propia?.direccion]);
   const { dolar } = useDolar();
 
   useEffect(() => {
@@ -36,7 +42,7 @@ export default function ReputacionPage() {
   async function buscar(direccion: string) {
     const limpia = direccion.trim().toUpperCase();
     if (!/^G[A-Z2-7]{55}$/.test(limpia)) {
-      setError("Eso no parece una dirección de Stellar: empieza con G y tiene 56 caracteres.");
+      setError("Eso no parece una dirección de cuenta: empieza con G y tiene 56 caracteres.");
       setRep(null);
       return;
     }
@@ -71,12 +77,12 @@ export default function ReputacionPage() {
             </header>
             <form className="pcard project-find" onSubmit={enviar}>
               <label className="field">
-                <span>Dirección de Stellar</span>
+                <span>Dirección de cuenta</span>
                 <input
                   className="mono"
                   value={cuenta}
                   onChange={(e) => setCuenta(e.target.value)}
-                  placeholder="G…"
+                  placeholder="Pegá la dirección de la cuenta"
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}

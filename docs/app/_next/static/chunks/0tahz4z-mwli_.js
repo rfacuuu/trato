@@ -474,7 +474,7 @@ const PASOS_TOUR = [
     {
         selector: '[data-tour="precio"]',
         titulo: "La plata queda en el contrato",
-        texto: "El cliente deposita y la plata queda acá, en el contrato de Stellar, hasta que la entrega se hace. No pasa por la cuenta de nadie."
+        texto: "El cliente deposita y la plata queda acá, en el contrato, hasta que la entrega se hace. No pasa por la cuenta de nadie."
     },
     {
         selector: '[data-tour="reparto"]',
@@ -542,10 +542,101 @@ function readReview(id) {
         return noReview;
     }
 }
-function ProjectCard({ d, ars, onClick }) {
+/** El bloque mientras lee o actualiza: barras redondeadas en el lugar del contenido, la banda de luz
+ *  cruzando y el destello en la esquina. Es la referencia que pasó Facu, en violeta y blanco. */ function BarrasCargando({ etiqueta, filas = 3 }) {
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+        className: "pcard bloque-cargando barriendo",
+        role: "status",
+        "aria-label": etiqueta,
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                className: "destello",
+                "aria-hidden": "true",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("svg", {
+                    width: "46",
+                    height: "46",
+                    viewBox: "0 0 24 24",
+                    fill: "none",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                            d: "M10.4 2.6c.55 3.3 1.75 5 4.95 5.9-3.2.9-4.4 2.6-4.95 5.9-.55-3.3-1.75-5-4.95-5.9 3.2-.9 4.4-2.6 4.95-5.9z",
+                            fill: "#fff",
+                            stroke: "rgba(99,78,193,.45)",
+                            strokeWidth: ".5"
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("path", {
+                            d: "M17.9 13.3c.32 1.85 1 2.8 2.8 3.3-1.8.5-2.48 1.45-2.8 3.3-.32-1.85-1-2.8-2.8-3.3 1.8-.5 2.48-1.45 2.8-3.3z",
+                            fill: "#fff",
+                            stroke: "rgba(99,78,193,.4)",
+                            strokeWidth: ".45"
+                        })
+                    ]
+                })
+            }),
+            Array.from({
+                length: filas
+            }).map((_, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+                    className: "sk-fila",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                            className: "sk sk-av"
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
+                            className: "sk-grupo",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                    className: "sk sk-line",
+                                    style: {
+                                        width: i === 1 ? "44%" : "68%"
+                                    }
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                    className: "sk sk-short"
+                                })
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                            className: "sk sk-amt"
+                        })
+                    ]
+                }, i))
+        ]
+    });
+}
+/** El monto grande del detalle: se toca y pasa de dólares a pesos, como en las tarjetas. */ function MontoFlip({ usdc, ars }) {
+    const [enPesos, setEnPesos] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("button", {
+        type: "button",
+        className: "monto",
+        "aria-pressed": enPesos,
+        "aria-label": enPesos ? "Ver el monto en dólares" : "Ver el monto en pesos",
+        onClick: ()=>setEnPesos((v)=>!v),
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("strong", {
+                className: "big",
+                children: enPesos ? `$ ${(0, __TURBOPACK__imported__module__77167__["s"])((0, __TURBOPACK__imported__module__77167__["r"])(usdc), ars)}` : `$${usdc}`
+            }),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                className: "moneda",
+                children: enPesos ? "ARS" : "USD"
+            })
+        ]
+    });
+}
+function ProjectCard({ d, ars, onClick }) {
+    // Tocar el monto lo pasa a pesos y lo vuelve a dólares. La moneda se dice al lado, sin otra línea.
+    const [enPesos, setEnPesos] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
         className: "pcard project-row",
+        role: "button",
+        tabIndex: 0,
         onClick: onClick,
+        onKeyDown: (e)=>{
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onClick();
+            }
+        },
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
                 className: "head",
@@ -578,30 +669,35 @@ function ProjectCard({ d, ars, onClick }) {
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
                 className: "fig",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
-                        className: "big",
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("button", {
+                        type: "button",
+                        className: "monto",
+                        "aria-pressed": enPesos,
+                        "aria-label": enPesos ? "Ver el monto en dólares" : "Ver el monto en pesos",
+                        onClick: (e)=>{
+                            e.stopPropagation();
+                            setEnPesos((v)=>!v);
+                        },
                         children: [
-                            "$",
-                            d.paid_out_usdc
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                className: "big",
+                                children: enPesos ? `$ ${(0, __TURBOPACK__imported__module__77167__["s"])((0, __TURBOPACK__imported__module__77167__["r"])(d.paid_out_usdc), ars)}` : `$${d.paid_out_usdc}`
+                            }),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
+                                className: "moneda",
+                                children: enPesos ? "ARS" : "USD"
+                            })
                         ]
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
                         className: "of",
                         children: [
-                            "de $",
-                            d.price_usdc
+                            "de ",
+                            enPesos ? `$ ${(0, __TURBOPACK__imported__module__77167__["s"])((0, __TURBOPACK__imported__module__77167__["r"])(d.price_usdc), ars)}` : `$${d.price_usdc}`
                         ]
                     })
                 ]
             }),
-            ars ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
-                className: "ars",
-                children: [
-                    "≈ $ ",
-                    (0, __TURBOPACK__imported__module__77167__["s"])((0, __TURBOPACK__imported__module__77167__["r"])(d.price_usdc), ars),
-                    " ARS"
-                ]
-            }) : null,
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
                 className: "bar",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("i", {
@@ -613,7 +709,7 @@ function ProjectCard({ d, ars, onClick }) {
         ]
     });
 }
-function ReputacionCard({ address, ars }) {
+function ReputacionCard({ address }) {
     const [rep, setRep] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
     const [error, setError] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
     (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
@@ -722,14 +818,6 @@ function ReputacionCard({ address, ars }) {
                             })
                         ]
                     }),
-                    ars && (0, __TURBOPACK__imported__module__77167__["r"])(rep.cobrado_usdc) > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
-                        className: "ars",
-                        children: [
-                            "≈ $ ",
-                            (0, __TURBOPACK__imported__module__77167__["s"])((0, __TURBOPACK__imported__module__77167__["r"])(rep.cobrado_usdc), ars),
-                            " ARS"
-                        ]
-                    }) : null,
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("p", {
                         className: "of",
                         children: [
@@ -752,7 +840,7 @@ function ReputacionCard({ address, ars }) {
 }
 function NewDelivery({ account, busy, cancel, create }) {
     const other = __TURBOPACK__imported__module__1502__["H"].find((a)=>a.id !== account.id);
-    const { dolar } = (0, __TURBOPACK__imported__module__77167__["S"])();
+    const { ars } = (0, __TURBOPACK__imported__module__77167__["I"])();
     const [title, setTitle] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
     const [price, setPrice] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
     const [splits, setSplits] = (0, __TURBOPACK__imported__module__71645__["useState"])([
@@ -774,7 +862,7 @@ function NewDelivery({ account, busy, cancel, create }) {
             }));
         if (new TextEncoder().encode(title.trim()).length > 32) return setValidation("El título no puede superar 32 bytes.");
         if (next.some((s)=>!/^G[A-Z2-7]{55}$/.test(s.address) || s.bps <= 0) || new Set(next.map((s)=>s.address)).size !== next.length || next.reduce((n, s)=>n + s.bps, 0) !== 10_000) {
-            return setValidation("Ingresá cuentas de Stellar distintas y porcentajes positivos que sumen 100%.");
+            return setValidation("Ingresá cuentas distintas y porcentajes positivos que sumen 100%.");
         }
         setValidation("");
         create({
@@ -820,13 +908,12 @@ function NewDelivery({ account, busy, cancel, create }) {
                         value: price,
                         onChange: (e)=>setPrice(e.target.value)
                     }),
-                    dolar && enPesos > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
+                    enPesos > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
                         className: "ars",
                         children: [
                             "≈ $ ",
-                            (0, __TURBOPACK__imported__module__77167__["s"])(enPesos, dolar.ars),
-                            " ARS · ",
-                            dolar.fuente
+                            (0, __TURBOPACK__imported__module__77167__["s"])(enPesos, ars),
+                            " ARS"
                         ]
                     }) : null
                 ]
@@ -847,7 +934,7 @@ function NewDelivery({ account, busy, cancel, create }) {
                                     required: true,
                                     className: "mono",
                                     value: s.address,
-                                    placeholder: "Dirección de Stellar",
+                                    placeholder: "Dirección de cuenta",
                                     onChange: (e)=>setSplits((all)=>all.map((x, j)=>j === i ? {
                                                     ...x,
                                                     address: e.target.value
@@ -939,7 +1026,7 @@ function NewDelivery({ account, busy, cancel, create }) {
 }
 function ProjectWorkspace({ account }) {
     const [rol, setRol] = useRol();
-    const { dolar } = (0, __TURBOPACK__imported__module__77167__["S"])();
+    const { ars } = (0, __TURBOPACK__imported__module__77167__["I"])();
     const [onboarding, setOnboarding] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
     const [tour, setTour] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
     const [rows, setRows] = (0, __TURBOPACK__imported__module__71645__["useState"])([]);
@@ -1010,7 +1097,7 @@ function ProjectWorkspace({ account }) {
                     window.setTimeout(()=>setTour(true), 700);
                 }
             }
-            if (owners.some((r)=>r.status === "rejected") || batch.some((r)=>r.status === "rejected")) setListError("No pude leer parte de la lista de Stellar. Podés actualizar o abrir una entrega por número.");
+            if (owners.some((r)=>r.status === "rejected") || batch.some((r)=>r.status === "rejected")) setListError("No pude leer parte de la lista. Podés actualizar o abrir una entrega por número.");
             // Lo que se puede cobrar de una: entregas depositadas donde esta cuenta está en el reparto y
             // todavía no cobró. Se pregunta a la cadena, no al navegador.
             const candidatas = filas.filter((d)=>d.status === "Paid" && d.splits.some((s)=>s.collaborator === account.direccion)).slice(0, 10);
@@ -1406,23 +1493,11 @@ function ProjectWorkspace({ account }) {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
                                         className: "fig",
                                         "data-tour": "precio",
-                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("strong", {
-                                            className: "big",
-                                            children: [
-                                                "$",
-                                                detail.price_usdc
-                                            ]
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(MontoFlip, {
+                                            usdc: detail.price_usdc,
+                                            ars: ars
                                         })
                                     }),
-                                    dolar ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
-                                        className: "ars",
-                                        children: [
-                                            "≈ $ ",
-                                            (0, __TURBOPACK__imported__module__77167__["s"])((0, __TURBOPACK__imported__module__77167__["r"])(detail.price_usdc), dolar.ars),
-                                            " ARS · ",
-                                            dolar.fuente
-                                        ]
-                                    }) : null,
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("p", {
                                         className: "of",
                                         children: [
@@ -1604,8 +1679,7 @@ function ProjectWorkspace({ account }) {
                                 ]
                             }),
                             (owner || share) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ReputacionCard, {
-                                address: detail.owner,
-                                ars: dolar?.ars
+                                address: detail.owner
                             }),
                             (owner || share) && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("article", {
                                 className: "pcard",
@@ -1766,39 +1840,8 @@ function ProjectWorkspace({ account }) {
                             })
                         ]
                     }),
-                    listing && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
-                        className: "pcard",
-                        role: "status",
-                        "aria-label": "Leyendo proyectos",
-                        children: [
-                            0,
-                            1,
-                            2
-                        ].map((i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
-                                className: "sk-fila",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                        className: "sk sk-av"
-                                    }),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
-                                        className: "sk-grupo",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                                className: "sk sk-line",
-                                                style: {
-                                                    width: i === 1 ? "46%" : "66%"
-                                                }
-                                            }),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                                className: "sk sk-short"
-                                            })
-                                        ]
-                                    }),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                        className: "sk sk-amt"
-                                    })
-                                ]
-                            }, i))
+                    listing && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(BarrasCargando, {
+                        etiqueta: "Leyendo proyectos"
                     }),
                     listError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
                         className: "login-error",
@@ -1809,10 +1852,11 @@ function ProjectWorkspace({ account }) {
                         className: "screen-sub",
                         children: "Todavía no aparecen entregas para tu cuenta. Podés abrir una por número."
                     }),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
-                        className: refrescando ? "project-lista barriendo" : "project-lista",
-                        role: "status",
-                        "aria-label": refrescando ? "Actualizando" : undefined,
+                    refrescando ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(BarrasCargando, {
+                        etiqueta: "Actualizando",
+                        filas: 2
+                    }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("div", {
+                        className: "project-lista",
                         children: gruposOrdenados.map(([heading, group])=>group.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("section", {
                                 className: "project-group",
                                 children: [
@@ -1822,7 +1866,7 @@ function ProjectWorkspace({ account }) {
                                     }),
                                     group.map((d)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ProjectCard, {
                                             d: d,
-                                            ars: dolar?.ars,
+                                            ars: ars,
                                             onClick: ()=>show(d.id)
                                         }, d.id))
                                 ]

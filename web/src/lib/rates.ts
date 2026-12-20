@@ -83,7 +83,50 @@ export function aNumero(texto: string): number {
 export function pesos(monto: number, ars: number): string {
   const valor = monto * ars;
   return valor.toLocaleString("es-AR", {
-    minimumFractionDigits: 0,
+    minimumFractionDigits: valor >= 1000 ? 0 : 2,
     maximumFractionDigits: valor >= 1000 ? 0 : 2,
   });
+}
+
+/** La cotización que carga Facu en Ajustes. Manda sobre la automática y la usan todas las tarjetas. */
+const CLAVE_COTIZACION = "trato.cotizacion.v1";
+export const COTIZACION_REFERENCIA = 1000;
+const EVENTO = "trato:cotizacion";
+
+export function leerCotizacion(): number | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const valor = Number(window.localStorage.getItem(CLAVE_COTIZACION));
+    return Number.isFinite(valor) && valor > 0 ? valor : null;
+  } catch {
+    return null;
+  }
+}
+
+export function guardarCotizacion(ars: number | null) {
+  if (typeof window === "undefined") return;
+  try {
+    if (ars && ars > 0) window.localStorage.setItem(CLAVE_COTIZACION, String(Math.round(ars)));
+    else window.localStorage.removeItem(CLAVE_COTIZACION);
+    window.dispatchEvent(new Event(EVENTO));
+  } catch {
+    /* sin storage queda la automática */
+  }
+}
+
+/** El número que ven las tarjetas: el que cargó Facu, o el automático, o una referencia. */
+export function useCotizacion(): { ars: number; manual: boolean } {
+  const { dolar } = useDolar();
+  const [manual, setManual] = useState<number | null>(null);
+  useEffect(() => {
+    const leer = () => setManual(leerCotizacion());
+    leer();
+    window.addEventListener(EVENTO, leer);
+    window.addEventListener("storage", leer);
+    return () => {
+      window.removeEventListener(EVENTO, leer);
+      window.removeEventListener("storage", leer);
+    };
+  }, []);
+  return { ars: manual ?? dolar?.ars ?? COTIZACION_REFERENCIA, manual: manual !== null };
 }

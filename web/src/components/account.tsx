@@ -14,6 +14,7 @@ import { cambiarJurado, estadoJurado, salir as salirCuenta, useCuenta, useSesion
 import { useSaldo } from "@/lib/use-saldo";
 import { hasProxy, MODEL, saveKey, storedKey } from "@/lib/demo";
 import { CONTRACT_ID, EXPLORER_CONTRACT, readToken } from "@/lib/trato";
+import { guardarCotizacion, useCotizacion } from "@/lib/rates";
 
 const REPO = "https://github.com/rfacuuu/trato";
 
@@ -38,6 +39,10 @@ export default function Account({ onClose }: { onClose: () => void }) {
   const [saved, setSaved] = useState(false);
   const [open, setOpen] = useState(false);
   const [moneda, setMoneda] = useState("USDC");
+  const cotizacion = useCotizacion();
+  const [dolarDraft, setDolarDraft] = useState("");
+  const [dolarOk, setDolarOk] = useState("");
+  useEffect(() => { setDolarDraft(String(Math.round(cotizacion.ars))); }, [cotizacion.ars]);
   const [montado, setMontado] = useState(false);
 
   // El panel se monta en el body: si queda adentro del header, cualquier z-index o
@@ -130,6 +135,34 @@ export default function Account({ onClose }: { onClose: () => void }) {
             {simbolo === "USDC" ? <UsdcMark size={16} /> : null}
             {saldoTexto}
           </span>
+        </div>
+
+        {/* Ajustes: la cotización que usan todas las tarjetas para mostrar pesos. */}
+        <div className="ajustes">
+          <span className="ajustes-titulo">Ajustes</span>
+          <label className="ajustes-campo">
+            <span className="sheet-k">Cotización del dólar</span>
+            <span className="ajustes-fila">
+              <span className="ajustes-signo">$</span>
+              <input className="ajustes-input" type="number" inputMode="numeric" min={1} step={1}
+                value={dolarDraft} onChange={(e) => { setDolarDraft(e.target.value); setDolarOk(""); }} />
+              <span className="ajustes-sufijo">por USDC</span>
+            </span>
+          </label>
+          <div className="ajustes-pie">
+            <span className="ajustes-nota">
+              {cotizacion.manual ? "La cargaste vos. Todas las tarjetas la usan." : `Automática: $ ${cotizacion.ars.toLocaleString("es-AR")} por USDC.`}
+            </span>
+            <button className="link" disabled={!Number(dolarDraft) || Number(dolarDraft) === Math.round(cotizacion.ars)}
+              onClick={() => {
+                guardarCotizacion(Number(dolarDraft));
+                setDolarOk("Listo, la uso en todas las tarjetas.");
+              }}>Guardar</button>
+          </div>
+          {dolarOk ? <span className="ajustes-ok" role="status">{dolarOk}</span> : null}
+          {cotizacion.manual ? (
+            <button className="link ajustes-reset" onClick={() => { guardarCotizacion(null); setDolarOk(""); }}>Volver a la automática</button>
+          ) : null}
         </div>
 
         {sesionActual?.cuenta === "mia" ? (

@@ -31,7 +31,7 @@ function Invitacion() {
     async function enviar() {
         if (!inv || guardando) return;
         if (direccion.trim().length < 10) {
-            setError("Pegá tu dirección de Stellar completa: empieza con G y tiene 56 caracteres.");
+            setError("Pegá tu dirección de cuenta completa: empieza con G y tiene 56 caracteres.");
             return;
         }
         setError(null);
@@ -118,7 +118,7 @@ function Invitacion() {
                                     className: "field",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                            children: "Tu dirección de Stellar"
+                                            children: "Tu dirección de cuenta"
                                         }),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("input", {
                                             value: direccion,

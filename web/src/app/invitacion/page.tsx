@@ -31,7 +31,7 @@ export default function Invitacion() {
   async function enviar() {
     if (!inv || guardando) return;
     if (direccion.trim().length < 10) {
-      setError("Pegá tu dirección de Stellar completa: empieza con G y tiene 56 caracteres.");
+      setError("Pegá tu dirección de cuenta completa: empieza con G y tiene 56 caracteres.");
       return;
     }
     setError(null);
@@ -77,7 +77,7 @@ export default function Invitacion() {
             ) : (
               <>
                 <label className="field">
-                  <span>Tu dirección de Stellar</span>
+                  <span>Tu dirección de cuenta</span>
                   <input
                     value={direccion}
                     onChange={(event) => setDireccion(event.target.value)}

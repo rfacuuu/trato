@@ -571,20 +571,20 @@ a.tab.on { color: var(--accent); }
 
 .hero {
   margin: -10px calc(-1 * var(--lado)) 0;
-  padding: var(--arriba) var(--lado) 62px;
+  padding: var(--arriba) var(--lado) 70px;
   background: linear-gradient(180deg, #634ec1 0%, #6653c4 34%, #7f6ccd 58%, #a99be0 76%, #d5cfee 90%, #f5f5f7 100%);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 28px;
 }
-.hero .topbar { padding: 0; gap: 52px; }
+.hero .topbar { padding: 0; gap: 56px; }
 /* Inicio: el logo a la izquierda y el avatar a la derecha, igual que en el resto de las
    pantallas; el saludo va debajo, sin avatar al lado para no duplicar. */
-.hero-top { flex-direction: column; align-items: stretch; gap: 30px; }
+.hero-top { flex-direction: column; align-items: stretch; gap: 34px; }
 .hero-bar { display: flex; align-items: center; gap: 8px; }
 .hero-greet { display: flex; flex-direction: column; line-height: 1.2; }
-.hero-hi { font-size: 12.5px; font-weight: 500; color: rgba(255, 255, 255, 0.78); }
-.hero-name { font-size: 17px; font-weight: 650; letter-spacing: -0.02em; color: #fff; }
+.hero-hi { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.8); }
+.hero-name { font-size: 21px; font-weight: 700; letter-spacing: -0.025em; color: #fff; margin-top: 2px; }
 
 .saldo.hero-saldo {
   background: transparent;
@@ -594,7 +594,7 @@ a.tab.on { color: var(--accent); }
   gap: 10px;
 }
 .hero-saldo .saldo-label { color: rgba(255, 255, 255, 0.75); }
-.hero-saldo .saldo-total { color: #fff; font-size: 46px; line-height: 1; letter-spacing: -0.045em; }
+.hero-saldo .saldo-total { color: #fff; font-size: 56px; line-height: 1; letter-spacing: -0.045em; }
 .hero-saldo .saldo-bar { height: 6px; background: rgba(255, 255, 255, 0.28); }
 .hero-saldo .saldo-bar .on { background: #fff; }
 .hero-saldo .saldo-legend { color: rgba(255, 255, 255, 0.82); font-size: 12.5px; justify-content: space-between; }
@@ -1284,7 +1284,7 @@ a.tab.on { color: var(--accent); }
   left: 0;
   right: 0;
   top: 0;
-  height: min(64vh, 560px);
+  height: min(68vh, 600px);
   background: linear-gradient(180deg, #634ec1 0%, #6653c4 34%, #7f6ccd 58%, #a99be0 76%, #d5cfee 90%, #f5f5f7 100%);
   pointer-events: none;
 }
@@ -1349,3 +1349,50 @@ a.tab.on { color: var(--accent); }
   from { transform: translateX(-115%); }
   to { transform: translateX(230%); }
 }
+
+/* Bloque de carga: barras en violeta translúcido, la banda de luz cruzando y el destello arriba
+   a la derecha. Es la referencia del 20/12, con los colores de la app. */
+.bloque-cargando { position: relative; overflow: hidden; }
+.bloque-cargando .sk {
+  background: rgba(99, 78, 193, 0.1) linear-gradient(90deg, rgba(99, 78, 193, 0.08) 0%, rgba(255, 255, 255, 0.9) 42%, rgba(99, 78, 193, 0.08) 84%);
+  background-size: 420px 100%;
+}
+.bloque-cargando::before {
+  content: "";
+  position: absolute;
+  top: -34px;
+  right: -34px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99, 78, 193, 0.16) 0%, rgba(99, 78, 193, 0) 70%);
+  pointer-events: none;
+}
+.bloque-cargando .destello {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  line-height: 0;
+  filter: drop-shadow(0 0 6px rgba(99, 78, 193, 0.5)) drop-shadow(0 0 16px rgba(167, 139, 250, 0.7));
+  animation: destello 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes destello {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Ajustes dentro de la hoja de la cuenta: la cotización del dólar que usan las tarjetas. */
+.ajustes { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 18px; background: #f6f6f8; margin: 10px 0 4px; }
+.ajustes-titulo { font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.ajustes-campo { display: flex; flex-direction: column; gap: 6px; }
+.ajustes-fila { display: flex; align-items: center; gap: 8px; background: #fff; border-radius: 14px; padding: 8px 12px; box-shadow: 0 1px 2px rgba(16, 17, 20, 0.05); }
+.ajustes-signo { color: var(--muted); font-size: 15px; font-weight: 650; }
+.ajustes-input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 16px; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; outline: 0; }
+.ajustes-sufijo { color: var(--muted); font-size: 12.5px; }
+.ajustes-pie { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+.ajustes-nota { font-size: 11.5px; line-height: 1.35; color: var(--muted); }
+.ajustes-pie .link { border: 0; background: transparent; font: inherit; font-size: 13.5px; font-weight: 650; color: var(--accent); cursor: pointer; padding: 0; }
+.ajustes-pie .link:disabled { color: var(--muted); opacity: .5; cursor: default; }
+.ajustes-ok { font-size: 12px; font-weight: 650; color: #2f7d4f; }
+.ajustes-reset { align-self: flex-start; border: 0; background: transparent; font: inherit; font-size: 12px; color: var(--muted); cursor: pointer; padding: 0; text-decoration: underline; }

@@ -673,6 +673,7 @@ function stringifyError(error) {
 15284, 
 81266, 
 80246, 
+77167, 
 ((__turbopack_context__) => {
 
 
@@ -1629,7 +1630,147 @@ __turbopack_context__.s([
     0,
     storedKey
 ], 80246);
+// MERGED MODULE: [project]/src/lib/rates.ts [app-client] (ecmascript)
+;
+var __TURBOPACK__imported__module__71645__4 = __TURBOPACK__imported__module__71645__;
 "use client";
+;
+const PROXY1 = ("TURBOPACK compile-time value", "https://trato-gateway.facundoromero.workers.dev") ?? "";
+const CLAVE = "trato.dolar.v1";
+const TTL = 10 * 60 * 1000;
+function leerCache() {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    try {
+        const crudo = window.sessionStorage.getItem(CLAVE);
+        if (!crudo) return null;
+        const datos = JSON.parse(crudo);
+        return Number.isFinite(datos?.ars) && datos.ars > 0 ? datos : null;
+    } catch  {
+        return null;
+    }
+}
+function guardarCache(dolar) {
+    try {
+        window.sessionStorage.setItem(CLAVE, JSON.stringify(dolar));
+    } catch  {
+    /* sin storage la cotización se vuelve a pedir: no rompe nada */ }
+}
+function useDolar() {
+    const [dolar, setDolar] = (0, __TURBOPACK__imported__module__71645__4["useState"])(null);
+    const [estado, setEstado] = (0, __TURBOPACK__imported__module__71645__4["useState"])("cargando");
+    (0, __TURBOPACK__imported__module__71645__4["useEffect"])(()=>{
+        const cache = leerCache();
+        if (cache) {
+            setDolar(cache);
+            setEstado("listo");
+            if (Date.now() - cache.at < TTL) return;
+        }
+        let vivo = true;
+        (async ()=>{
+            try {
+                const r = await fetch(`${PROXY1.replace(/\/+$/, "")}/rates`, {
+                    signal: AbortSignal.timeout(7000)
+                });
+                if (!r.ok) throw new Error(String(r.status));
+                const datos = await r.json();
+                if (!Number.isFinite(datos.ars) || Number(datos.ars) <= 0) throw new Error("sin cotización");
+                const fresco = {
+                    ars: Number(datos.ars),
+                    fuente: datos.fuente ?? "dólar blue",
+                    at: Date.now(),
+                    vieja: Boolean(datos.vieja)
+                };
+                guardarCache(fresco);
+                if (vivo) {
+                    setDolar(fresco);
+                    setEstado("listo");
+                }
+            } catch  {
+                if (vivo && !cache) setEstado("sin dato");
+            }
+        })();
+        return ()=>{
+            vivo = false;
+        };
+    }, []);
+    return {
+        dolar,
+        estado
+    };
+}
+function aNumero(texto) {
+    const limpio = String(texto).trim().replace(/\./g, "").replace(",", ".");
+    const n = Number(limpio);
+    return Number.isFinite(n) ? n : 0;
+}
+function pesos(monto, ars) {
+    const valor = monto * ars;
+    return valor.toLocaleString("es-AR", {
+        minimumFractionDigits: valor >= 1000 ? 0 : 2,
+        maximumFractionDigits: valor >= 1000 ? 0 : 2
+    });
+}
+/** La cotización que carga Facu en Ajustes. Manda sobre la automática y la usan todas las tarjetas. */ const CLAVE_COTIZACION = "trato.cotizacion.v1";
+const COTIZACION_REFERENCIA = 1000;
+const EVENTO = "trato:cotizacion";
+function leerCotizacion() {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    try {
+        const valor = Number(window.localStorage.getItem(CLAVE_COTIZACION));
+        return Number.isFinite(valor) && valor > 0 ? valor : null;
+    } catch  {
+        return null;
+    }
+}
+function guardarCotizacion(ars) {
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    try {
+        if (ars && ars > 0) window.localStorage.setItem(CLAVE_COTIZACION, String(Math.round(ars)));
+        else window.localStorage.removeItem(CLAVE_COTIZACION);
+        window.dispatchEvent(new Event(EVENTO));
+    } catch  {
+    /* sin storage queda la automática */ }
+}
+function useCotizacion() {
+    const { dolar } = useDolar();
+    const [manual, setManual] = (0, __TURBOPACK__imported__module__71645__4["useState"])(null);
+    (0, __TURBOPACK__imported__module__71645__4["useEffect"])(()=>{
+        const leer = ()=>setManual(leerCotizacion());
+        leer();
+        window.addEventListener(EVENTO, leer);
+        window.addEventListener("storage", leer);
+        return ()=>{
+            window.removeEventListener(EVENTO, leer);
+            window.removeEventListener("storage", leer);
+        };
+    }, []);
+    return {
+        ars: manual ?? dolar?.ars ?? COTIZACION_REFERENCIA,
+        manual: manual !== null
+    };
+}
+__turbopack_context__.s([
+    "I",
+    0,
+    useCotizacion,
+    "S",
+    0,
+    useDolar,
+    "q",
+    0,
+    guardarCotizacion,
+    "r",
+    0,
+    aNumero,
+    "s",
+    0,
+    pesos
+], 77167);
+"use client";
+;
 ;
 ;
 ;
@@ -1664,6 +1805,14 @@ function Account1({ onClose }) {
     const [saved, setSaved] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
     const [open, setOpen] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
     const [moneda, setMoneda] = (0, __TURBOPACK__imported__module__71645__2["useState"])("USDC");
+    const cotizacion = useCotizacion();
+    const [dolarDraft, setDolarDraft] = (0, __TURBOPACK__imported__module__71645__2["useState"])("");
+    const [dolarOk, setDolarOk] = (0, __TURBOPACK__imported__module__71645__2["useState"])("");
+    (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
+        setDolarDraft(String(Math.round(cotizacion.ars)));
+    }, [
+        cotizacion.ars
+    ]);
     const [montado, setMontado] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
     // El panel se monta en el body: si queda adentro del header, cualquier z-index o
     // transform de arriba lo agarra de rehén y el fondo no oscurece la barra de abajo.
@@ -1797,6 +1946,80 @@ function Account1({ onClose }) {
                                 saldoTexto
                             ]
                         })
+                    ]
+                }),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                    className: "ajustes",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                            className: "ajustes-titulo",
+                            children: "Ajustes"
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("label", {
+                            className: "ajustes-campo",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "sheet-k",
+                                    children: "Cotización del dólar"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
+                                    className: "ajustes-fila",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                            className: "ajustes-signo",
+                                            children: "$"
+                                        }),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("input", {
+                                            className: "ajustes-input",
+                                            type: "number",
+                                            inputMode: "numeric",
+                                            min: 1,
+                                            step: 1,
+                                            value: dolarDraft,
+                                            onChange: (e)=>{
+                                                setDolarDraft(e.target.value);
+                                                setDolarOk("");
+                                            }
+                                        }),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                            className: "ajustes-sufijo",
+                                            children: "por USDC"
+                                        })
+                                    ]
+                                })
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                            className: "ajustes-pie",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "ajustes-nota",
+                                    children: cotizacion.manual ? "La cargaste vos. Todas las tarjetas la usan." : `Automática: $ ${cotizacion.ars.toLocaleString("es-AR")} por USDC.`
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
+                                    className: "link",
+                                    disabled: !Number(dolarDraft) || Number(dolarDraft) === Math.round(cotizacion.ars),
+                                    onClick: ()=>{
+                                        guardarCotizacion(Number(dolarDraft));
+                                        setDolarOk("Listo, la uso en todas las tarjetas.");
+                                    },
+                                    children: "Guardar"
+                                })
+                            ]
+                        }),
+                        dolarOk ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                            className: "ajustes-ok",
+                            role: "status",
+                            children: dolarOk
+                        }) : null,
+                        cotizacion.manual ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
+                            className: "link ajustes-reset",
+                            onClick: ()=>{
+                                guardarCotizacion(null);
+                                setDolarOk("");
+                            },
+                            children: "Volver a la automática"
+                        }) : null
                     ]
                 }),
                 sesionActual?.cuenta === "mia" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
