@@ -6,14 +6,14 @@
  */
 
 import { Card, ChevronLeft, Copy, ExternalLink } from "@wonder-design/icons-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { GithubMark, StellarMark, UsdcMark } from "@/components/marks";
 import { cambiarJurado, estadoJurado, salir as salirCuenta, useCuenta, useSesion } from "@/lib/accounts";
 import { useSaldo } from "@/lib/use-saldo";
 import { hasProxy, MODEL, saveKey, storedKey } from "@/lib/demo";
-import { CONTRACT_ID, EXPLORER_CONTRACT, readToken } from "@/lib/trato";
+import { CONTRACT_ID, EXPLORER_CONTRACT, readReputacion, readToken, type Reputacion } from "@/lib/trato";
 import { guardarCotizacion, useCotizacion } from "@/lib/rates";
 
 const REPO = "https://github.com/rfacuuu/trato";
@@ -35,9 +35,56 @@ export default function Account({ onClose }: { onClose: () => void }) {
     };
   }, [sesionActual?.cuenta, sesionActual?.token]);
   const { monto, simbolo, estado } = useSaldo(cuenta?.direccion);
+  // La reputación de la cuenta va en el encabezado de la hoja: es lo primero que alguien quiere ver.
+  useEffect(() => {
+    const direccion = cuenta?.direccion;
+    if (!direccion) return;
+    let vivo = true;
+    setRep(null);
+    readReputacion(direccion).then((r) => { if (vivo) setRep(r); }).catch(() => { if (vivo) setRep(null); });
+    return () => { vivo = false; };
+  }, [cuenta?.direccion]);
   const [draft, setDraft] = useState("");
   const [saved, setSaved] = useState(false);
   const [open, setOpen] = useState(false);
+  const [rep, setRep] = useState<Reputacion | null>(null);
+  const [foto, setFoto] = useState<string | null>(null);
+  const fotoInput = useRef<HTMLInputElement | null>(null);
+
+  // La foto del perfil: la que elija Facu queda guardada en este dispositivo.
+  useEffect(() => {
+    try { setFoto(window.localStorage.getItem("trato.avatar.v1")); } catch { /* sin storage queda el inicial */ }
+  }, []);
+
+  async function elegirFoto(file: File) {
+    try {
+      const dataUrl = await new Promise<string>((resolver, rechazar) => {
+        const lector = new FileReader();
+        lector.onload = () => resolver(String(lector.result));
+        lector.onerror = () => rechazar(new Error("no se pudo leer"));
+        lector.readAsDataURL(file);
+      });
+      const img = await new Promise<HTMLImageElement>((resolver, rechazar) => {
+        const el = new Image();
+        el.onload = () => resolver(el);
+        el.onerror = () => rechazar(new Error("no se pudo abrir"));
+        el.src = dataUrl;
+      });
+      const lado = 256;
+      const canvas = document.createElement("canvas");
+      canvas.width = lado;
+      canvas.height = lado;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const min = Math.min(img.width, img.height);
+      ctx.drawImage(img, (img.width - min) / 2, (img.height - min) / 2, min, min, 0, 0, lado, lado);
+      const chica = canvas.toDataURL("image/jpeg", 0.82);
+      try { window.localStorage.setItem("trato.avatar.v1", chica); } catch { /* sin storage dura la sesión */ }
+      setFoto(chica);
+    } catch {
+      /* si la foto no se puede leer, queda la que había */
+    }
+  }
   const [moneda, setMoneda] = useState("USDC");
   const cotizacion = useCotizacion();
   const [dolarDraft, setDolarDraft] = useState("");
@@ -94,7 +141,7 @@ export default function Account({ onClose }: { onClose: () => void }) {
   return createPortal(
     <div className="sheet-backdrop" onClick={onClose}>
       <div
-        className="sheet"
+        className="sheet cuenta"
         role="dialog"
         aria-modal="true"
         aria-label="Tu cuenta"
@@ -102,31 +149,41 @@ export default function Account({ onClose }: { onClose: () => void }) {
       >
         <button className="sheet-grab" onClick={onClose} aria-label="Cerrar" />
 
-        <div className="profile-head">
-          <span className="profile-av">FR</span>
-          <div className="profile-id">
-            <div className="profile-name">Facundo</div>
-            <div className="profile-sub">Tu cuenta</div>
-          </div>
-        </div>
-
-        <div className="sheet-row">
-          <span className="sheet-k">Cuenta</span>
-          <span className="sheet-v row-mark">
-            <StellarMark size={16} />
-            {cuenta ? cuenta.nombre : "sin cuenta"}
-          </span>
-        </div>
-
-        <div className="sheet-row">
-          <span className="sheet-k">Dirección</span>
-          <button
-            className="sheet-v mono copy-row"
-            onClick={() => void navigator.clipboard.writeText(cuenta?.direccion ?? "")}
-          >
-            {cuenta ? `${cuenta.direccion.slice(0, 6)}…${cuenta.direccion.slice(-6)}` : "—"}
-            <Copy size={14} />
+        {/* El perfil, arriba de todo: degradé de la marca, avatar, nombre, cuenta y los tres números. */}
+        <div className="perfil-top">
+          <div className="perfil-grad" />
+          <button className="perfil-avatar" onClick={() => fotoInput.current?.click()} aria-label="Cambiar la foto del perfil">
+            {foto ? <img src={foto} alt="Foto de perfil" /> : <span>{cuenta ? cuenta.nombre.slice(0, 2).toUpperCase() : "··"}</span>}
+            <span className="perfil-camara" aria-hidden="true">＋</span>
           </button>
+          <input ref={fotoInput} type="file" accept="image/*" hidden
+            onChange={(e) => { const f = e.target.files?.[0]; if (f) void elegirFoto(f); e.target.value = ""; }} />
+        </div>
+
+        <div className="perfil-id">
+          <div className="perfil-nombre">Facundo</div>
+          <button className="perfil-dir mono" onClick={() => void navigator.clipboard.writeText(cuenta?.direccion ?? "")}>
+            {cuenta ? `${cuenta.nombre} · ${cuenta.direccion.slice(0, 6)}…${cuenta.direccion.slice(-6)}` : "sin cuenta"}
+            <Copy size={13} />
+          </button>
+        </div>
+
+        <div className="perfil-stats">
+          <div className="perfil-stat">
+            <span className="perfil-ico" aria-hidden="true">▤</span>
+            <b>{rep ? rep.entregas : "–"}</b>
+            <span className="k">entregas</span>
+          </div>
+          <div className="perfil-stat">
+            <span className="perfil-ico" aria-hidden="true">✓</span>
+            <b>{rep ? rep.cerradas : "–"}</b>
+            <span className="k">cierres</span>
+          </div>
+          <div className="perfil-stat">
+            <span className="perfil-ico" aria-hidden="true">$</span>
+            <b>{rep ? `$${rep.cobrado_usdc}` : "–"}</b>
+            <span className="k">cobrado, USDC</span>
+          </div>
         </div>
 
         <div className="sheet-row">

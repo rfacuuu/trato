@@ -1375,3 +1375,90 @@ a.tab.on { color: var(--accent); }
 .ajustes-pie .link:disabled { color: var(--muted); opacity: .5; cursor: default; }
 .ajustes-ok { font-size: 12px; font-weight: 650; color: #2f7d4f; }
 .ajustes-reset { align-self: flex-start; border: 0; background: transparent; font: inherit; font-size: 12px; color: var(--muted); cursor: pointer; padding: 0; text-decoration: underline; }
+
+/* Perfil con la reputación: ventana que se abre desde el avatar, con el degradé de la marca. */
+.perfil { gap: 0; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+.perfil-top { position: relative; margin: 2px 0 0; }
+.perfil-grad {
+  height: 118px; border-radius: 22px;
+  background: linear-gradient(135deg, #634ec1 0%, #6d59c8 42%, #9c8ad9 78%, #c9c0ee 100%);
+}
+.perfil-avatar {
+  position: absolute; left: 18px; bottom: -30px;
+  width: 72px; height: 72px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent); color: #fff;
+  font-size: 24px; font-weight: 800; letter-spacing: -0.02em;
+  border: 4px solid var(--card);
+  box-shadow: 0 8px 20px rgba(16, 17, 20, 0.16);
+}
+.perfil-cerrar {
+  position: absolute; top: 10px; right: 10px;
+  width: 32px; height: 32px; border-radius: 50%; border: 0;
+  display: grid; place-items: center; cursor: pointer;
+  background: rgba(255, 255, 255, 0.9); color: var(--ink);
+}
+.perfil-id { display: flex; flex-direction: column; gap: 4px; margin: 40px 0 14px; padding-left: 2px; }
+.perfil-nombre { font-size: 20px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); }
+.perfil-dir {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+  border: 0; background: transparent; padding: 0; cursor: pointer;
+  color: var(--muted); font-size: 12.5px;
+}
+.perfil-cargando { padding: 6px 2px 12px; }
+.perfil-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.perfil-stat {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: var(--wash); border-radius: 18px; padding: 12px 6px 11px;
+}
+.perfil-ico {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; margin-bottom: 2px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 13px; font-weight: 800;
+}
+.perfil-stat b { font-size: 18px; font-weight: 750; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.perfil-stat .k { font-size: 10.5px; letter-spacing: 0.02em; color: var(--muted); text-align: center; }
+.perfil-accion { width: 100%; }
+.perfil-copiado { display: block; text-align: center; font-size: 12px; font-weight: 650; color: var(--accent); margin-top: 8px; }
+.perfil-publico {
+  align-self: center; margin-top: 10px; display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none;
+}
+
+/* La entrada al perfil dentro de la hoja de la cuenta. */
+.perfil-entrada {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  border: 0; border-radius: 18px; background: #f6f6f8; padding: 12px 14px; margin: 10px 0 4px;
+  font: inherit; color: var(--ink); cursor: pointer;
+}
+.perfil-entrada:disabled { opacity: .5; }
+.perfil-entrada-av {
+  width: 36px; height: 36px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; background: var(--accent); color: #fff;
+  font-size: 13px; font-weight: 800;
+}
+.perfil-entrada-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.perfil-entrada-txt b { font-size: 14.5px; font-weight: 700; }
+.perfil-entrada-txt span { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+
+/* La hoja de la cuenta ahora lleva el perfil arriba: scrollea entera y no se aprieta. */
+.sheet.cuenta { max-height: 92vh; overflow-y: auto; gap: 12px; padding-top: 6px; }
+.sheet.cuenta .perfil-top { margin-top: -2px; }
+.sheet.cuenta .perfil-grad { height: 104px; border-radius: 20px; }
+.sheet.cuenta .perfil-avatar { width: 64px; height: 64px; font-size: 21px; bottom: -26px; }
+.sheet.cuenta .perfil-id { margin: 34px 0 10px; }
+.sheet.cuenta .perfil-stats { margin-bottom: 8px; }
+.sheet.cuenta .ajustes { margin: 6px 0 2px; }
+.sheet.cuenta .tech-toggle { margin-top: 4px; }
+
+/* El avatar del perfil: foto real si la hay, si no las iniciales, y se toca para cambiarla. */
+.perfil-avatar { padding: 0; overflow: hidden; cursor: pointer; }
+.perfil-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.perfil-camara {
+  position: absolute; right: -2px; bottom: -2px;
+  width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--ink); color: #fff; font-size: 13px; line-height: 1;
+  border: 2px solid var(--card);
+}

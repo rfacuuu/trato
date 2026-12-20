@@ -162,7 +162,6 @@ function ReputacionCard({ address }: { address: string }) {
       <div className="fig"><span className="big">${rep.cobrado_usdc}</span><span className="of">cobrados en total</span></div>
       <p className="of">{rep.entregas} {rep.entregas === 1 ? "entrega creada" : "entregas creadas"}{rep.desde ? ` · desde ${rep.desde}` : ""}.</p>
     </>}
-    <Link className="link" href={`/reputacion/?cuenta=${address}`}>Ver la constancia pública</Link>
   </article>;
 }
 

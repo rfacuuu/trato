@@ -803,11 +803,6 @@ function ReputacionCard({ address }) {
                         ]
                     })
                 ]
-            }),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(__TURBOPACK__imported__module__22016__["default"], {
-                className: "link",
-                href: `/reputacion/?cuenta=${address}`,
-                children: "Ver la constancia pública"
             })
         ]
     });

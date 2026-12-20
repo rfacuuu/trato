@@ -1801,9 +1801,65 @@ function Account1({ onClose }) {
         sesionActual?.token
     ]);
     const { monto, simbolo, estado } = useSaldo(cuenta?.direccion);
+    // La reputación de la cuenta va en el encabezado de la hoja: es lo primero que alguien quiere ver.
+    (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
+        const direccion = cuenta?.direccion;
+        if (!direccion) return;
+        let vivo = true;
+        setRep(null);
+        readReputacion(direccion).then((r)=>{
+            if (vivo) setRep(r);
+        }).catch(()=>{
+            if (vivo) setRep(null);
+        });
+        return ()=>{
+            vivo = false;
+        };
+    }, [
+        cuenta?.direccion
+    ]);
     const [draft, setDraft] = (0, __TURBOPACK__imported__module__71645__2["useState"])("");
     const [saved, setSaved] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
     const [open, setOpen] = (0, __TURBOPACK__imported__module__71645__2["useState"])(false);
+    const [rep, setRep] = (0, __TURBOPACK__imported__module__71645__2["useState"])(null);
+    const [foto, setFoto] = (0, __TURBOPACK__imported__module__71645__2["useState"])(null);
+    const fotoInput = (0, __TURBOPACK__imported__module__71645__2["useRef"])(null);
+    // La foto del perfil: la que elija Facu queda guardada en este dispositivo.
+    (0, __TURBOPACK__imported__module__71645__2["useEffect"])(()=>{
+        try {
+            setFoto(window.localStorage.getItem("trato.avatar.v1"));
+        } catch  {}
+    }, []);
+    async function elegirFoto(file) {
+        try {
+            const dataUrl = await new Promise((resolver, rechazar)=>{
+                const lector = new FileReader();
+                lector.onload = ()=>resolver(String(lector.result));
+                lector.onerror = ()=>rechazar(new Error("no se pudo leer"));
+                lector.readAsDataURL(file);
+            });
+            const img = await new Promise((resolver, rechazar)=>{
+                const el = new Image();
+                el.onload = ()=>resolver(el);
+                el.onerror = ()=>rechazar(new Error("no se pudo abrir"));
+                el.src = dataUrl;
+            });
+            const lado = 256;
+            const canvas = document.createElement("canvas");
+            canvas.width = lado;
+            canvas.height = lado;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return;
+            const min = Math.min(img.width, img.height);
+            ctx.drawImage(img, (img.width - min) / 2, (img.height - min) / 2, min, min, 0, 0, lado, lado);
+            const chica = canvas.toDataURL("image/jpeg", 0.82);
+            try {
+                window.localStorage.setItem("trato.avatar.v1", chica);
+            } catch  {}
+            setFoto(chica);
+        } catch  {
+        /* si la foto no se puede leer, queda la que había */ }
+    }
     const [moneda, setMoneda] = (0, __TURBOPACK__imported__module__71645__2["useState"])("USDC");
     const cotizacion = useCotizacion();
     const [dolarDraft, setDolarDraft] = (0, __TURBOPACK__imported__module__71645__2["useState"])("");
@@ -1860,7 +1916,7 @@ function Account1({ onClose }) {
         className: "sheet-backdrop",
         onClick: onClose,
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-            className: "sheet",
+            className: "sheet cuenta",
             role: "dialog",
             "aria-modal": "true",
             "aria-label": "Tu cuenta",
@@ -1872,59 +1928,112 @@ function Account1({ onClose }) {
                     "aria-label": "Cerrar"
                 }),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-                    className: "profile-head",
+                    className: "perfil-top",
                     children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                            className: "profile-av",
-                            children: "FR"
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
+                            className: "perfil-grad"
                         }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-                            className: "profile-id",
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("button", {
+                            className: "perfil-avatar",
+                            onClick: ()=>fotoInput.current?.click(),
+                            "aria-label": "Cambiar la foto del perfil",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
-                                    className: "profile-name",
-                                    children: "Facundo"
+                                foto ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("img", {
+                                    src: foto,
+                                    alt: "Foto de perfil"
+                                }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    children: cuenta ? cuenta.nombre.slice(0, 2).toUpperCase() : "··"
                                 }),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
-                                    className: "profile-sub",
-                                    children: "Tu cuenta"
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "perfil-camara",
+                                    "aria-hidden": "true",
+                                    children: "＋"
+                                })
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("input", {
+                            ref: fotoInput,
+                            type: "file",
+                            accept: "image/*",
+                            hidden: true,
+                            onChange: (e)=>{
+                                const f = e.target.files?.[0];
+                                if (f) void elegirFoto(f);
+                                e.target.value = "";
+                            }
+                        })
+                    ]
+                }),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                    className: "perfil-id",
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
+                            className: "perfil-nombre",
+                            children: "Facundo"
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("button", {
+                            className: "perfil-dir mono",
+                            onClick: ()=>void navigator.clipboard.writeText(cuenta?.direccion ?? ""),
+                            children: [
+                                cuenta ? `${cuenta.nombre} · ${cuenta.direccion.slice(0, 6)}…${cuenta.direccion.slice(-6)}` : "sin cuenta",
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(Copy, {
+                                    size: 13
                                 })
                             ]
                         })
                     ]
                 }),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-                    className: "sheet-row",
+                    className: "perfil-stats",
                     children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                            className: "sheet-k",
-                            children: "Cuenta"
-                        }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("span", {
-                            className: "sheet-v row-mark",
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                            className: "perfil-stat",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(__TURBOPACK__imported__module__43974__["_"], {
-                                    size: 16
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "perfil-ico",
+                                    "aria-hidden": "true",
+                                    children: "▤"
                                 }),
-                                cuenta ? cuenta.nombre : "sin cuenta"
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("b", {
+                                    children: rep ? rep.entregas : "–"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "k",
+                                    children: "entregas"
+                                })
                             ]
-                        })
-                    ]
-                }),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
-                    className: "sheet-row",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
-                            className: "sheet-k",
-                            children: "Dirección"
                         }),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("button", {
-                            className: "sheet-v mono copy-row",
-                            onClick: ()=>void navigator.clipboard.writeText(cuenta?.direccion ?? ""),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                            className: "perfil-stat",
                             children: [
-                                cuenta ? `${cuenta.direccion.slice(0, 6)}…${cuenta.direccion.slice(-6)}` : "—",
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])(Copy, {
-                                    size: 14
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "perfil-ico",
+                                    "aria-hidden": "true",
+                                    children: "✓"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("b", {
+                                    children: rep ? rep.cerradas : "–"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "k",
+                                    children: "cierres"
+                                })
+                            ]
+                        }),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsxs"])("div", {
+                            className: "perfil-stat",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "perfil-ico",
+                                    "aria-hidden": "true",
+                                    children: "$"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("b", {
+                                    children: rep ? `$${rep.cobrado_usdc}` : "–"
+                                }),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
+                                    className: "k",
+                                    children: "cobrado, USDC"
                                 })
                             ]
                         })

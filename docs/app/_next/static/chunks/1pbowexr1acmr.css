@@ -3001,3 +3001,274 @@ a.tab.on {
   text-decoration: underline;
 }
 
+.perfil {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  gap: 0;
+}
+
+.perfil-top {
+  margin: 2px 0 0;
+  position: relative;
+}
+
+.perfil-grad {
+  background: linear-gradient(135deg, #634ec1 0%, #6d59c8 42%, #9c8ad9 78%, #c9c0ee 100%);
+  border-radius: 22px;
+  height: 118px;
+}
+
+.perfil-avatar {
+  background: var(--accent);
+  color: #fff;
+  letter-spacing: -.02em;
+  border: 4px solid var(--card);
+  border-radius: 50%;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  font-size: 24px;
+  font-weight: 800;
+  display: grid;
+  position: absolute;
+  bottom: -30px;
+  left: 18px;
+  box-shadow: 0 8px 20px #10111429;
+}
+
+.perfil-cerrar {
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  color: var(--ink);
+  background: #ffffffe6;
+  border: 0;
+  border-radius: 50%;
+  place-items: center;
+  display: grid;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.perfil-id {
+  flex-direction: column;
+  gap: 4px;
+  margin: 40px 0 14px;
+  padding-left: 2px;
+  display: flex;
+}
+
+.perfil-nombre {
+  letter-spacing: -.025em;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.perfil-dir {
+  cursor: pointer;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  font-size: 12.5px;
+  display: inline-flex;
+}
+
+.perfil-cargando {
+  padding: 6px 2px 12px;
+}
+
+.perfil-stats {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+  display: grid;
+}
+
+.perfil-stat {
+  background: var(--wash);
+  border-radius: 18px;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 12px 6px 11px;
+  display: flex;
+}
+
+.perfil-ico {
+  background: var(--accent-soft);
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+  border-radius: 50%;
+  place-items: center;
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 800;
+  display: grid;
+}
+
+.perfil-stat b {
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.perfil-stat .k {
+  letter-spacing: .02em;
+  color: var(--muted);
+  text-align: center;
+  font-size: 10.5px;
+}
+
+.perfil-accion {
+  width: 100%;
+}
+
+.perfil-copiado {
+  text-align: center;
+  color: var(--accent);
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 650;
+  display: block;
+}
+
+.perfil-publico {
+  color: var(--muted);
+  align-self: center;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+}
+
+.perfil-entrada {
+  text-align: left;
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  background: #f6f6f8;
+  border: 0;
+  border-radius: 18px;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 4px;
+  padding: 12px 14px;
+  display: flex;
+}
+
+.perfil-entrada:disabled {
+  opacity: .5;
+}
+
+.perfil-entrada-av {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+  font-weight: 800;
+  display: grid;
+}
+
+.perfil-entrada-txt {
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  display: flex;
+}
+
+.perfil-entrada-txt b {
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.perfil-entrada-txt span {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+.sheet.cuenta {
+  gap: 12px;
+  max-height: 92vh;
+  padding-top: 6px;
+  overflow-y: auto;
+}
+
+.sheet.cuenta .perfil-top {
+  margin-top: -2px;
+}
+
+.sheet.cuenta .perfil-grad {
+  border-radius: 20px;
+  height: 104px;
+}
+
+.sheet.cuenta .perfil-avatar {
+  width: 64px;
+  height: 64px;
+  font-size: 21px;
+  bottom: -26px;
+}
+
+.sheet.cuenta .perfil-id {
+  margin: 34px 0 10px;
+}
+
+.sheet.cuenta .perfil-stats {
+  margin-bottom: 8px;
+}
+
+.sheet.cuenta .ajustes {
+  margin: 6px 0 2px;
+}
+
+.sheet.cuenta .tech-toggle {
+  margin-top: 4px;
+}
+
+.perfil-avatar {
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+}
+
+.perfil-avatar img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.perfil-camara {
+  background: var(--ink);
+  color: #fff;
+  border: 2px solid var(--card);
+  border-radius: 50%;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font-size: 13px;
+  line-height: 1;
+  display: grid;
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+}
+
