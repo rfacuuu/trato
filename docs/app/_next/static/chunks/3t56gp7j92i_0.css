@@ -3272,3 +3272,68 @@ a.tab.on {
   right: -2px;
 }
 
+.rol-pick {
+  flex-direction: column;
+  gap: 10px;
+  display: flex;
+}
+
+.rol-card {
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  background: #f6f6f8;
+  border: 0;
+  border-radius: 20px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  display: flex;
+}
+
+.rol-card.on {
+  background: var(--accent-soft);
+}
+
+.rol-card b {
+  letter-spacing: -.01em;
+  font-size: 15px;
+  display: block;
+}
+
+.rol-card .rol-sub {
+  color: var(--muted);
+  margin-top: 2px;
+  font-size: 12.5px;
+  display: block;
+}
+
+.rol-dot {
+  border-radius: 50%;
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+
+.rol-dot.cliente {
+  background: #6b55c9;
+}
+
+.rol-dot.equipo {
+  background: #b9a8f0;
+}
+
+.rol-skip {
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  align-self: flex-start;
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 650;
+}
+
