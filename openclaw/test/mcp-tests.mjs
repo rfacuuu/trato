@@ -25,6 +25,25 @@ if (!process.env.TRATO_STATE_DIR) {
   process.env.TRATO_STATE_DIR = state;
 }
 
+// The parser resolves a bare day (or a day + month) to the next time that date
+// actually happens, so the expected values are computed, not hardcoded: a test
+// written in December stops meaning the same thing in January.
+function iso(d) { return d.toISOString().slice(0, 10); }
+function dueWithMonth(day, monthIndex) {
+  const now = new Date();
+  const y = now.getFullYear();
+  let d = new Date(Date.UTC(y, monthIndex, day));
+  if (d.getTime() < now.getTime() - 12 * 3600 * 1000) d = new Date(Date.UTC(y + 1, monthIndex, day));
+  return iso(d);
+}
+function dueDayOnly(day) {
+  const now = new Date();
+  const m = now.getMonth();
+  let d = new Date(Date.UTC(now.getFullYear(), m, day));
+  if (d.getTime() < now.getTime() - 12 * 3600 * 1000) d = new Date(Date.UTC(now.getFullYear(), m + 1, day));
+  return iso(d);
+}
+
 const withChain = process.argv.includes('--chain');
 const child = spawn(process.execPath, [path.join(HERE, '..', 'mcp', 'trato-mcp.mjs')], {
   stdio: ['pipe', 'pipe', 'inherit'],
@@ -99,7 +118,7 @@ await test('parse_brief saca monto, reparto, cliente y fecha', async () => {
   const p = await ok('trato_parse_brief', { brief: BRIEF });
   if (p.price_usdc !== '800') throw new Error(`precio ${p.price_usdc}`);
   if (p.client !== 'Café La Casona') throw new Error(`cliente ${p.client}`);
-  if (p.due !== '2026-12-20') throw new Error(`fecha ${p.due}`);
+  if (p.due !== dueDayOnly(20)) throw new Error(`fecha ${p.due} (esperaba ${dueDayOnly(20)})`);
   const [a, b] = p.splits;
   if (a.pct !== 60 || b.pct !== 40) throw new Error(`reparto ${JSON.stringify(p.splits)}`);
   if (a.label !== 'owner' || b.label !== 'ilustradora') throw new Error(`etiquetas ${JSON.stringify(p.splits)}`);
@@ -130,7 +149,7 @@ await test('parse_brief entiende dolares, u$s y un solo 100%', async () => {
   const a = await ok('trato_parse_brief', { brief: 'le hice el logo a Kiosco Luz por 800 dólares, 100% para mí, entrego el 20 de diciembre' });
   if (a.price_usdc !== '800') throw new Error(`precio ${a.price_usdc}`);
   if (a.splits.length !== 1 || a.splits[0].pct !== 100) throw new Error(`reparto ${JSON.stringify(a.splits)}`);
-  if (a.due !== '2026-12-20') throw new Error(`fecha ${a.due}`);
+  if (a.due !== dueWithMonth(20, 11)) throw new Error(`fecha ${a.due} (esperaba ${dueWithMonth(20, 11)})`);
   const b = await ok('trato_parse_brief', { brief: 'hice la web para Panadería Sol por u$s 1.200, 70/30 con Juli' });
   if (b.price_usdc !== '1200') throw new Error(`precio ${b.price_usdc}`);
 });
