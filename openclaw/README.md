@@ -142,7 +142,39 @@ It needs a funded owner key but writes nothing on chain.
 ## What is not tested yet
 
 - **The paid and closed states.** Creating a delivery is covered end to end. Paying it needs USDC from the client's account, and the test USDC on this deployment was issued by a key that is not in the repo, so `Paid` and `Closed` are only covered by the contract's own Rust tests, not by the console. The console reads the state from the contract either way; the mapping lives in one table in `console/public/index.html`.
-- **A model-driven turn.** Everything here was exercised through the MCP tool layer and the OpenClaw Gateway's `tools/invoke`. No LLM was configured in the environment where this was built, so the skill has not yet been run by a model. The tool contracts and the skill instructions are what a model would consume.
+- **A model-driven turn.** Run for real on 23 Dec 2026 with OpenClaw 2026.12.18 and a Fireworks router (`glm-5p3-fast`) as the model. Three turns in one session: the brief in Spanish, `dale, creala`, and a follow-up question. The model called `trato_parse_brief` and `trato_build_delivery`, showed the card, waited for the yes, called `trato_create_delivery` and read the delivery back. Delivery 31 on testnet, tx `a256d070121708157ee95b8a0c9bbdd748185cb62385bb3b25d0ff2a16050967`. It also caught that "20 de diciembre" had already passed and asked before using 2027. How to configure it is in [Running it with a model](#running-it-with-a-model).
+
+## Running it with a model
+
+The MCP server and the skill are the whole integration; the model is whatever you configure. This is the setup that ran the demo:
+
+```bash
+# any OpenAI-compatible endpoint works; this one is Fireworks
+export FIREWORKS_API_KEY=...            # never commit it
+openclaw config set models.providers.fireworks '{
+  "baseUrl": "https://api.fireworks.ai/inference/v1",
+  "api": "openai-completions",
+  "apiKey": "${FIREWORKS_API_KEY}",
+  "models": [{ "id": "accounts/fireworks/routers/glm-5p3-fast", "name": "GLM 5.3 Fast",
+               "input": ["text"], "contextWindow": 256000, "maxTokens": 16000,
+               "responseModelEquivalent": true }]
+}' --strict-json --merge
+openclaw config set agents.defaults.model 'fireworks/accounts/fireworks/routers/glm-5p3-fast'
+
+openclaw mcp add trato --command node \
+  --arg "$PWD/mcp/trato-mcp.mjs" --cwd "$PWD" \
+  --env TRATO_STATE_DIR="$PWD/.state"
+openclaw mcp probe trato                 # 6 tools
+openclaw skills install ./skills/trato-delivery --as trato-delivery
+
+# the demo, one turn at a time
+openclaw agent --local --session-key trato-demo \
+  --message "le hice el logo a Kiosco Luz por 800 USDC, 100% para mí, entrego el 20 de diciembre"
+openclaw agent --local --session-key trato-demo --message "dale, creala"
+openclaw agent --local --session-key trato-demo --message "¿ya pagó el cliente?"
+```
+
+`--local` runs the turn in the CLI process, so you do not need the Gateway running. The same session key keeps the conversation, which is what makes the second turn a confirmation of the draft the first one built.
 
 ## Notes for judges and for anyone reusing this
 
