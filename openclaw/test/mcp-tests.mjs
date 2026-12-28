@@ -95,11 +95,20 @@ await test('tools/list expone las 6 herramientas', async () => {
   if (!create.annotations || create.annotations.readOnlyHint !== false) throw new Error('falta la anotacion de escritura');
 });
 
+// Las fechas del brief se resuelven al proximo 20 de diciembre, no a uno fijo: el test se
+// rompia solo cuando esa fecha quedaba en el pasado.
+function proximoDia(mes, dia) {
+  const hoy = new Date();
+  let anio = hoy.getUTCFullYear();
+  if (new Date(Date.UTC(anio, mes - 1, dia)) <= hoy) anio += 1;
+  return `${anio}-${String(mes).padStart(2, "0")}-${String(dia).padStart(2, "0")}`;
+}
+
 await test('parse_brief saca monto, reparto, cliente y fecha', async () => {
   const p = await ok('trato_parse_brief', { brief: BRIEF });
   if (p.price_usdc !== '800') throw new Error(`precio ${p.price_usdc}`);
   if (p.client !== 'Café La Casona') throw new Error(`cliente ${p.client}`);
-  if (p.due !== '2026-12-20') throw new Error(`fecha ${p.due}`);
+  if (p.due !== proximoDia(1, 20)) throw new Error(`fecha ${p.due}`);
   const [a, b] = p.splits;
   if (a.pct !== 60 || b.pct !== 40) throw new Error(`reparto ${JSON.stringify(p.splits)}`);
   if (a.label !== 'owner' || b.label !== 'ilustradora') throw new Error(`etiquetas ${JSON.stringify(p.splits)}`);
@@ -130,7 +139,7 @@ await test('parse_brief entiende dolares, u$s y un solo 100%', async () => {
   const a = await ok('trato_parse_brief', { brief: 'le hice el logo a Kiosco Luz por 800 dólares, 100% para mí, entrego el 20 de diciembre' });
   if (a.price_usdc !== '800') throw new Error(`precio ${a.price_usdc}`);
   if (a.splits.length !== 1 || a.splits[0].pct !== 100) throw new Error(`reparto ${JSON.stringify(a.splits)}`);
-  if (a.due !== '2026-12-20') throw new Error(`fecha ${a.due}`);
+  if (a.due !== proximoDia(12, 20)) throw new Error(`fecha ${a.due}`);
   const b = await ok('trato_parse_brief', { brief: 'hice la web para Panadería Sol por u$s 1.200, 70/30 con Juli' });
   if (b.price_usdc !== '1200') throw new Error(`precio ${b.price_usdc}`);
 });
