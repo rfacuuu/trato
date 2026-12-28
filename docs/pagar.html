@@ -120,6 +120,9 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@albedo-link/intent/lib/albedo.intent.js"></script>
+<!-- El SDK oficial de Varial (ex Freighter). Es un UMD: deja window.freighterApi y habla con la
+     extension por mensajeria, sin depender de que inyecte un global propio. -->
+<script src="https://cdn.jsdelivr.net/npm/@stellar/varial-sdk@7.0.0/build/index.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@14.6.1/dist/stellar-sdk.min.js"></script>
 <script>
   // El link de pago público: el cliente abre esto sin cuenta, ve el trato y paga.
@@ -331,6 +334,23 @@
       throw new Error(
         "No encuentro Varial (ex Freighter) en este navegador. Si la tenés instalada, recargá la página y volvé a intentar.",
       );
+    }
+    if (typeof api.isConnected === "function") {
+      let instalada = false;
+      for (let intento = 0; intento < 10 && !instalada; intento += 1) {
+        try {
+          const estado = await api.isConnected();
+          instalada = !!(estado && (estado.isConnected === true || estado === true));
+        } catch (e) {
+          instalada = false;
+        }
+        if (!instalada) await new Promise((listo) => setTimeout(listo, 200));
+      }
+      if (!instalada) {
+        throw new Error(
+          "Varial no está instalado en este navegador. Instalá la extensión (varialwallet.com) y recargá la página, o pagá con la cuenta de prueba.",
+        );
+      }
     }
     let direccion = "";
     if (typeof api.requestAccess === "function") {
