@@ -105,6 +105,8 @@
 
   <p class="error" id="error" hidden></p>
 
+  <div class="ok" id="listo" hidden>La entrega está armada y simulada. Tocá otra vez el botón de tu wallet para firmarla.</div>
+
   <div class="o">firmá con tu wallet</div>
   <div class="wallets">
     <button class="btn ghost" data-wallet="freighter" type="button">Varial (ex Freighter)</button>
@@ -141,6 +143,9 @@
   const $ = (id) => document.getElementById(id);
   const corta = (a) => (a ? a.slice(0, 6) + "…" + a.slice(-5) : "—");
   let wallet = null;
+  // La transacción se arma y se simula ANTES del clic que firma: si entre el clic y la
+  // wallet hay llamadas de red, el navegador bloquea la ventana de Albedo.
+  let preparada = null;
 
   function tstAStroops(texto) {
     const limpio = String(texto || "").trim().replace(/\s/g, "").replace(/\./g, "").replace(",", ".");
@@ -221,6 +226,11 @@
       $("suma-detalle").className = "linea mal";
     }
     return { bps, problema, filas };
+  }
+
+  function claveFormulario() {
+    const filas = leerReparto().map((f) => f.cuenta.trim() + ":" + f.pct.trim()).join("|");
+    return [$("concepto").value.trim(), $("precio").value.trim(), filas].join("§");
   }
 
   function aviso(texto) {
@@ -337,6 +347,7 @@
   async function crearConWallet(nombre) {
     aviso("");
     $("resultado").hidden = true;
+    $("listo").hidden = true;
     const boton = document.querySelector('[data-wallet="' + nombre + '"]');
     const original = boton.textContent;
 
@@ -352,46 +363,58 @@
     }
 
     boton.disabled = true;
-    boton.textContent = "Conectando…";
     try {
-      wallet = await CONECTORES[nombre]();
-      if (wallet.red && wallet.red.indexOf("main") >= 0) {
-        throw new Error("Tu wallet está en mainnet. Cambiala a testnet y volvé a intentar.");
-      }
+      // Primer clic: conectar (la wallet abre su ventana acá, dentro del gesto) y dejar la
+      // transacción armada y simulada. Segundo clic: firmar, sin llamadas de red antes.
+      const yaPreparada = preparada && preparada.clave === claveFormulario() && preparada.wallet === (wallet && wallet.direccion);
+      if (!yaPreparada) {
+        boton.textContent = "Conectando…";
+        wallet = await CONECTORES[nombre]();
+        if (wallet.red && wallet.red.indexOf("main") >= 0) {
+          throw new Error("Tu wallet está en mainnet. Cambiala a testnet y volvé a intentar.");
+        }
 
-      const server = new StellarSdk.rpc.Server(RPC);
-      let cuenta;
-      try {
-        cuenta = await server.getAccount(wallet.direccion);
-      } catch (e) {
-        boton.textContent = "Fondeando tu cuenta…";
-        const fondeo = await fetch("https://friendbot.stellar.org/?addr=" + encodeURIComponent(wallet.direccion));
-        if (!fondeo.ok) throw new Error("Tu cuenta no existe en testnet y Friendbot no la pudo fondear.");
-        cuenta = await server.getAccount(wallet.direccion);
+        const server = new StellarSdk.rpc.Server(RPC);
+        let cuenta;
+        try {
+          cuenta = await server.getAccount(wallet.direccion);
+        } catch (e) {
+          boton.textContent = "Fondeando tu cuenta…";
+          const fondeo = await fetch("https://friendbot.stellar.org/?addr=" + encodeURIComponent(wallet.direccion));
+          if (!fondeo.ok) throw new Error("Tu cuenta no existe en testnet y Friendbot no la pudo fondear.");
+          cuenta = await server.getAccount(wallet.direccion);
+        }
+
+        boton.textContent = "Preparando…";
+        const contrato = new StellarSdk.Contract(CONTRATO);
+        const reparto = revision.filas
+          .filter((f) => f.cuenta)
+          .map((f) => splitScVal(f.cuenta, Math.round(Number(f.pct) * 100)));
+        // El contrato desplegado en el demo toma cuatro argumentos: dueño, precio, reparto y
+        // el concepto de 32 bytes. (El fuente del repo agrega un vencimiento que el despliegue
+        // activo todavía no tiene; queda anotado para el equipo.)
+        let tx = new StellarSdk.TransactionBuilder(cuenta, { fee: "1000000", networkPassphrase: RED })
+          .addOperation(
+            contrato.call(
+              "create_delivery",
+              StellarSdk.nativeToScVal(wallet.direccion, { type: "address" }),
+              StellarSdk.nativeToScVal(precio, { type: "i128" }),
+              StellarSdk.xdr.ScVal.scvVec(reparto),
+              StellarSdk.xdr.ScVal.scvBytes(bytesDelConcepto(concepto)),
+            ),
+          )
+          .setTimeout(120)
+          .build();
+        tx = await server.prepareTransaction(tx);
+        preparada = { xdr: tx.toXDR(), clave: claveFormulario(), wallet: wallet.direccion };
+        boton.textContent = "Firmar la entrega";
+        $("listo").hidden = false;
+        return;
       }
 
       boton.textContent = "Firmando…";
-      const contrato = new StellarSdk.Contract(CONTRATO);
-      const reparto = revision.filas
-        .filter((f) => f.cuenta)
-        .map((f) => splitScVal(f.cuenta, Math.round(Number(f.pct) * 100)));
-      // El contrato desplegado en el demo toma cuatro argumentos: dueño, precio, reparto y
-      // el concepto de 32 bytes. (El fuente del repo agrega un vencimiento que el despliegue
-      // activo todavía no tiene; queda anotado para el equipo.)
-      let tx = new StellarSdk.TransactionBuilder(cuenta, { fee: "1000000", networkPassphrase: RED })
-        .addOperation(
-          contrato.call(
-            "create_delivery",
-            StellarSdk.nativeToScVal(wallet.direccion, { type: "address" }),
-            StellarSdk.nativeToScVal(precio, { type: "i128" }),
-            StellarSdk.xdr.ScVal.scvVec(reparto),
-            StellarSdk.xdr.ScVal.scvBytes(bytesDelConcepto(concepto)),
-          ),
-        )
-        .setTimeout(60)
-        .build();
-      tx = await server.prepareTransaction(tx);
-      const firmada = await firmar(tx.toXDR());
+      const firmada = await firmar(preparada.xdr);
+      const server = new StellarSdk.rpc.Server(RPC);
       const envio = await server.sendTransaction(new StellarSdk.Transaction(firmada, RED));
       const hash = envio.hash;
       if (!hash) throw new Error("La red no devolvió el hash de la transacción.");
@@ -408,6 +431,8 @@
             $("link-recibo").href = "recibo.html?id=" + nuevo;
           }
           $("resultado").hidden = false;
+          $("listo").hidden = true;
+          preparada = null;
           $("resultado").scrollIntoView({ block: "center" });
           return;
         }
@@ -417,9 +442,13 @@
       throw new Error("La transacción se envió pero la red todavía no la confirmó. Buscala con este hash: " + hash);
     } catch (problema) {
       aviso(String(problema.message || problema));
+      preparada = null;
+      boton.textContent = original;
     } finally {
       boton.disabled = false;
-      boton.textContent = original;
+      if (boton.textContent === "Conectando…" || boton.textContent === "Preparando…" || boton.textContent === "Fondeando tu cuenta…") {
+        boton.textContent = original;
+      }
     }
   }
 
@@ -431,7 +460,17 @@
     revisarSuma();
   });
   ["concepto", "precio"].forEach((campo) => $(campo).addEventListener("input", revisarSuma));
-  $("filas").addEventListener("input", revisarSuma);
+  $("filas").addEventListener("input", () => {
+    preparada = null;
+    $("listo").hidden = true;
+    revisarSuma();
+  });
+  ["concepto", "precio"].forEach((campo) =>
+    $(campo).addEventListener("input", () => {
+      preparada = null;
+      $("listo").hidden = true;
+    }),
+  );
 
   nuevaFila("", "60");
   nuevaFila("", "40");
