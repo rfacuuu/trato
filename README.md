@@ -80,9 +80,9 @@ Stellar Hacks: Full Orbit scores only the work done between 14 and 29 December, 
 | The same source on Stellar mainnet | `CDRLNAL3LHJJ5T7ZGIVZBODQ5GCDDCZP6RGHEZAGKAFNKLE5INLGX6B5` (demo token, no value) |
 | First testnet deployment, the end-to-end run | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |
 
-### A real payment from a wallet we do not control (28/12)
+### A real payment from a wallet outside the app (28/12)
 
-The judge path is not a scripted demo. A person opened the public payment page in their own browser, connected their own Varial wallet, added the test token, claimed a share and then paid a delivery. Every step is on testnet and signed by that wallet, not by us.
+The judge path is not a scripted demo. The owner of the project opened the public payment page in his own browser, connected his own Varial wallet (an account the app never holds), added the test token, claimed a share and then paid a delivery. Every step is on testnet and signed by that wallet, not by the app.
 
 | Step | What it proves | Transaction |
 | --- | --- | --- |
