@@ -151,7 +151,7 @@
       bruto: String(raw.price || 0),
       reparto: (raw.splits || []).map((s) => ({ quien: s.collaborator, bps: Number(s.bps) })),
       owner: String(raw.owner || ""),
-      pagador: raw.client ? String(raw.client) : "",
+      pagador: raw.payer ? String(raw.payer) : "",
       terminos: hex(raw.metadata_hash),
     };
   }
