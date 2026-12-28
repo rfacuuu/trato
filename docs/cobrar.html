@@ -69,16 +69,15 @@
     <p id="bajada">Leyendo la entrega de la cadena…</p>
   </header>
 
+  <p class="pie" id="explicacion">Esta página lee una entrega del contrato de Trato en Stellar testnet y te deja cobrar tu parte con tu wallet. Necesita JavaScript para leerla y para firmar. El estado de cada entrega, escrito en texto plano, está en <a href="d/">las fichas</a>; el resumen del proyecto para un lector automático, en <a href="llms.txt">llms.txt</a>.</p>
+
   <div id="cargando" class="card"><span class="linea">Buscando la entrega en Stellar testnet…</span></div>
-  <div id="no-existe" class="card" hidden>
-    <span class="sub">Ese link no sirve o la entrega no existe.</span>
-    <span class="linea">Pedile otro link a quien te lo pasó.</span>
-  </div>
+  <div id="no-existe" class="card" hidden></div>
 
   <div id="trato" hidden>
     <div class="card">
-      <span class="k">A pagar</span>
-      <span class="monto" id="precio">—</span>
+      <span class="k">Monto de la entrega</span>
+      <span class="monto" id="precio"></span>
       <span class="sub" id="moneda">TST en Stellar testnet</span>
       <span class="linea" id="estado"></span>
     </div>
@@ -112,9 +111,9 @@
 
     <div class="card" style="margin-top:12px">
       <span class="k">Detalle</span>
-      <div class="fila"><span>Creada por</span><b id="owner">—</b></div>
-      <div class="fila"><span>Términos (hash)</span><b id="terminos">—</b></div>
-      <div class="fila"><span>Contrato</span><b id="contrato">—</b></div>
+      <div class="fila"><span>Creada por</span><b id="owner"></b></div>
+      <div class="fila"><span>Términos (hash)</span><b id="terminos"></b></div>
+      <div class="fila"><span>Contrato</span><b id="contrato"></b></div>
     </div>
   </div>
 </main>
@@ -531,9 +530,18 @@
     boton.addEventListener("click", function () { cobrarConWallet(boton.dataset.wallet); });
   });
 
+  function mostrarNoExiste() {
+    var caja = $("no-existe");
+    if (!caja.dataset.listo) {
+      caja.innerHTML = '<span class="sub">Ese link no sirve o la entrega no existe.</span><span class="linea">Pedile otro link a quien te lo pasó.</span>';
+      caja.dataset.listo = "1";
+    }
+    caja.hidden = false;
+  }
+
   if (!id) {
     $("cargando").hidden = true;
-    $("no-existe").hidden = false;
+    mostrarNoExiste();
   } else {
     leerEntrega(id)
       .then(pintar)

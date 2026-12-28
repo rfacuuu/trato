@@ -63,24 +63,26 @@
     <p id="bajada">Buscando el pago en la cadena…</p>
   </header>
 
+  <p class="pie" id="explicacion">Esta página arma el recibo de una entrega pagada leyendo la transacción en Stellar testnet. Necesita JavaScript para leer la cadena. Los mismos datos, escritos en texto plano, están en <a href="d/">las fichas</a>.</p>
+
   <div id="cargando" class="card"><span class="dato">Leyendo Stellar testnet…</span></div>
-  <div id="no-existe" class="card" hidden><span class="sub">No encontré esa entrega. Revisá el link.</span></div>
+  <div id="no-existe" class="card" hidden></div>
 
   <div id="recibo" hidden>
     <div class="card">
-      <span class="sello" id="sello">Pagado</span>
-      <span class="monto" id="precio">—</span>
-      <span class="sub" id="concepto">—</span>
+      <span class="sello" id="sello"></span>
+      <span class="monto" id="precio"></span>
+      <span class="sub" id="concepto"></span>
       <span class="dato" id="estado"></span>
     </div>
 
     <div class="card">
       <span class="k">Quién pagó</span>
-      <span class="dato" id="pagador">—</span>
+      <span class="dato" id="pagador"></span>
       <span class="k">Cuándo</span>
-      <span class="dato" id="cuando">—</span>
+      <span class="dato" id="cuando"></span>
       <span class="k">Transacción</span>
-      <span class="dato" id="tx">—</span>
+      <span class="dato" id="tx"></span>
       <span class="pie" id="pie-tx"></span>
     </div>
 
@@ -88,9 +90,9 @@
       <span class="k">Cómo se reparte</span>
       <div id="reparto"></div>
       <span class="k">Términos (hash)</span>
-      <span class="dato" id="terminos">—</span>
+      <span class="dato" id="terminos"></span>
       <span class="k">Contrato</span>
-      <span class="dato" id="contrato">—</span>
+      <span class="dato" id="contrato"></span>
     </div>
 
     <button class="btn" id="copiar">Copiar recibo</button>
@@ -255,9 +257,18 @@
     $("imprimir").addEventListener("click", () => window.print());
   }
 
+  function mostrarNoExiste() {
+    var caja = $("no-existe");
+    if (!caja.dataset.listo) {
+      caja.innerHTML = '<span class="sub">No encontré esa entrega. Revisá el link.</span>';
+      caja.dataset.listo = "1";
+    }
+    caja.hidden = false;
+  }
+
   if (!id) {
     $("cargando").hidden = true;
-    $("no-existe").hidden = false;
+    mostrarNoExiste();
   } else {
     (async () => {
       try {
@@ -279,7 +290,7 @@
         pintar(entrega, hash);
       } catch (error) {
         $("cargando").hidden = true;
-        $("no-existe").hidden = false;
+        mostrarNoExiste();
       }
     })();
   }
