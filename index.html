@@ -75,24 +75,23 @@
 
   <h2>Tres tratos para mirar</h2>
   <div class="card">
-    <div class="fila"><span><b>#29 · Afiche Feria Salta</b><br><span class="muted">250,00 TST · 60/40</span></span><span><span class="estado">Created</span><br><a href="./d/29.html">ficha</a></span></div>
-    <div class="fila"><span><b>#26 · Landing SaltaDev</b><br><span class="muted">320,00 TST · ya depositado</span></span><span><span class="estado">Paid</span><br><a href="./d/26.html">ficha</a></span></div>
-    <div class="fila"><span><b>#24 · Rebranding Bodega Colomé</b><br><span class="muted">480,00 TST · cobrado el 100% y cerrado</span></span><span><span class="estado">Closed</span><br><a href="./d/24.html">ficha</a></span></div>
+    <div class="fila"><span><b>#29 · Afiche Feria Salta</b><br><span class="muted">250,00 TST · 60/40</span></span><span><span class="estado">Created</span><br><a href="./pagar.html?id=29">pagar</a></span></div>
+    <div class="fila"><span><b>#26 · Landing SaltaDev</b><br><span class="muted">320,00 TST · ya depositado</span></span><span><span class="estado">Paid</span><br><a href="./cobrar.html?id=26">cobrar</a></span></div>
+    <div class="fila"><span><b>#24 · Rebranding Bodega Colomé</b><br><span class="muted">480,00 TST · cobrado el 100% y cerrado</span></span><span><span class="estado">Closed</span><br><a href="./app/proyectos/">en la app</a></span></div>
   </div>
-  <p class="muted">Las fichas son HTML plano con los datos leídos de la cadena: se abren sin JavaScript y sin wallet. <a href="./d/">Todas las fichas</a>.</p>
+  <p class="muted">Los tres salen del contrato: el #29 espera el depósito, el #26 ya lo tiene y el #24 se cobró entero y se cerró.</p>
 
   <h2>Un pago real, firmado fuera de la app</h2>
   <div class="card">
     <p style="margin:0 0 8px">La entrega <b>#41</b> la pagó una wallet externa (Albedo) que nunca vio el código de Trato: el link de pago, la firma en la wallet y el recibo que sale de la cadena.</p>
     <p class="mono" style="margin:0 0 8px"><a href="https://stellar.expert/explorer/testnet/tx/4247edda556ae397995006b5f44f6005f3ed06b99d50934d984d561d6666ac1b">4247edda556ae397995006b5f44f6005f3ed06b99d50934d984d561d6666ac1b</a></p>
-    <p style="margin:0"><a href="./recibo.html?id=41&amp;tx=4247edda556ae397995006b5f44f6005f3ed06b99d50934d984d561d6666ac1b">Ver el recibo</a> · <a href="./d/41.html">Ficha de la entrega</a></p>
+    <p style="margin:0"><a href="./recibo.html?id=41&amp;tx=4247edda556ae397995006b5f44f6005f3ed06b99d50934d984d561d6666ac1b">Ver el recibo</a></p>
   </div>
 
   <h2>Dónde está todo</h2>
   <div class="card">
     <ul>
       <li><a href="./app/proyectos/">La app</a> — tus entregas, el botón de pagar y el de cobrar.</li>
-      <li><a href="./d/">Las fichas de cada entrega</a> — qué se debe, cómo se reparte y qué pasó, en texto plano.</li>
       <li><a href="./contract.html">El contrato</a> — qué guarda, qué funciones tiene y qué no puede hacer.</li>
       <li><a href="https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E">El contrato en stellar.expert</a> — cada depósito, cobro y cierre, firmado.</li>
       <li><a href="./llms.txt">llms.txt</a> — el resumen del proyecto para un lector automático.</li>
