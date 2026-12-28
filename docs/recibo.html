@@ -71,6 +71,7 @@
   <div id="recibo" hidden>
     <div class="card">
       <span class="sello" id="sello"></span>
+      <span class="sub" id="titulo"></span>
       <span class="monto" id="precio"></span>
       <span class="sub" id="concepto"></span>
       <span class="dato" id="estado"></span>
@@ -103,6 +104,7 @@
   </div>
 </main>
 
+<script src="vendor/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@14.6.1/dist/stellar-sdk.min.js"></script>
 <script>
   // El recibo: la prueba de que el cliente pagó, sin mandar a nadie a un explorador.
@@ -202,6 +204,7 @@
     $("concepto").textContent = entrega.estado === "Created" ? "Todavía sin pagar" : "TST en Stellar testnet";
     $("estado").textContent = "Estado del contrato: " + entrega.estado;
     $("sello").textContent = entrega.estado === "Created" ? "Sin pagar" : "Pagado";
+    $("titulo").textContent = conceptoDe(entrega);
     $("pagador").textContent = entrega.pagador || "—";
     $("cuando").textContent = fecha(entrega.pagado);
     $("tx").textContent = hash || "No está en la ventana reciente del RPC";
@@ -302,6 +305,36 @@
 
   // La imagen: el recibo como tarjeta para mandar por WhatsApp. Se dibuja en un canvas
   // con la identidad de la app (Figtree, violeta, tarjeta blanca) y sale como PNG.
+  // Los 32 bytes del contrato son el título de la entrega cuando son texto legible.
+  function conceptoDe(entrega) {
+    const h = (entrega && entrega.terminos) || "";
+    if (h.length !== 64) return "";
+    let t = "";
+    for (let i = 0; i < h.length; i += 2) {
+      const b = parseInt(h.slice(i, i + 2), 16);
+      if (b === 0) break;
+      if (b < 32 || b > 126) return "";
+      t += String.fromCharCode(b);
+    }
+    return t.trim();
+  }
+
+  function dibujarQR(x, url, lado, x0, y0) {
+    const qr = qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    const n = qr.getModuleCount();
+    const m = lado / n;
+    x.fillStyle = "#ffffff";
+    x.fillRect(x0 - 14, y0 - 14, lado + 28, lado + 28);
+    x.fillStyle = "#101114";
+    for (let f = 0; f < n; f += 1) {
+      for (let c = 0; c < n; c += 1) {
+        if (qr.isDark(f, c)) x.fillRect(x0 + c * m, y0 + f * m, Math.ceil(m), Math.ceil(m));
+      }
+    }
+  }
+
   function cargar(src) {
     return new Promise((listo, falla) => {
       const img = new Image();
@@ -318,6 +351,8 @@
     const x = c.getContext("2d");
     const ACCENT = "#634ec1", INK = "#101114", MUTED = "#6e7079", LINE = "rgba(16,17,20,.10)", WASH = "#f1edfd";
     const corto = (a) => (a ? a.slice(0, 6) + "…" + a.slice(-5) : "—");
+    const concepto = conceptoDe(entrega);
+    const enlace = hash ? EXPLORER + hash : "https://stellar.expert/explorer/testnet/contract/" + CONTRATO;
 
     x.fillStyle = "#f5f5f7"; x.fillRect(0, 0, W, H);
     x.fillStyle = "#ffffff";
@@ -327,28 +362,33 @@
     x.fillStyle = INK; x.font = '700 38px Figtree, sans-serif';
     x.fillText("Trato", L + 52, y + 4);
 
-    y += 84;
+    y += 88;
     x.fillStyle = MUTED; x.font = '600 24px Figtree, sans-serif';
     x.fillText("RECIBO · ENTREGA #" + entrega.id, L, y);
 
-    y += 86;
-    x.fillStyle = ACCENT; x.font = '700 96px Figtree, sans-serif';
+    if (concepto) {
+      y += 54;
+      x.fillStyle = INK; x.font = '600 34px Figtree, sans-serif';
+      x.fillText(concepto, L, y);
+    }
+
+    y += 80;
+    x.fillStyle = ACCENT; x.font = '700 92px Figtree, sans-serif';
     x.fillText(entrega.estado === "Created" ? "Sin pagar" : tst(entrega.precio) + " TST", L, y);
 
-    y += 46;
+    y += 44;
     x.fillStyle = MUTED; x.font = '400 28px Figtree, sans-serif';
     x.fillText(entrega.estado === "Created" ? "Todavía no entró la plata" : "en Stellar testnet · token de prueba", L, y);
 
-    // sello de estado
     y += 40;
-    const texto = (entrega.estado === "Created" ? "Sin pagar" : "Pagado").toUpperCase();
+    const sello = (entrega.estado === "Created" ? "Sin pagar" : "Pagado").toUpperCase();
     x.font = '700 24px Figtree, sans-serif';
-    const ancho = x.measureText(texto).width + 44;
+    const ancho = x.measureText(sello).width + 44;
     x.fillStyle = WASH;
     x.beginPath(); x.roundRect(L, y, ancho, 52, 26); x.fill();
-    x.fillStyle = ACCENT; x.fillText(texto, L + 22, y + 35);
+    x.fillStyle = ACCENT; x.fillText(sello, L + 22, y + 35);
 
-    y += 96;
+    y += 92;
     x.strokeStyle = LINE; x.lineWidth = 2;
     x.beginPath(); x.moveTo(L, y); x.lineTo(R, y); x.stroke();
 
@@ -356,24 +396,45 @@
       ["QUIÉN PAGÓ", corto(entrega.pagador)],
       ["CUÁNDO", fecha(entrega.pagado)],
       ["CÓMO SE REPARTE", entrega.reparto.map((p) => (p.bps / 100) + "% · " + corto(p.quien)).join("   ")],
-      ["TRANSACCIÓN", hash ? hash.slice(0, 24) + "…" : "ver el historial del contrato"],
-      ["CONTRATO", corto(CONTRATO)],
     ];
     for (const [k, v] of filas) {
-      y += 64;
+      y += 62;
       x.fillStyle = MUTED; x.font = '600 22px Figtree, sans-serif';
       x.fillText(k, L, y);
-      y += 48;
+      y += 46;
       x.fillStyle = INK; x.font = '400 30px Figtree, sans-serif';
       x.fillText(String(v), L, y);
     }
 
-    y = H - M - 96;
-    x.strokeStyle = LINE; x.beginPath(); x.moveTo(L, y - 44); x.lineTo(R, y - 44); x.stroke();
-    x.fillStyle = INK; x.font = '600 26px Figtree, sans-serif';
-    x.fillText("Se lee de la cadena: cualquiera con el hash puede comprobarlo.", L, y);
-    x.fillStyle = MUTED; x.font = '400 24px Figtree, sans-serif';
-    x.fillText("rfacuuu.github.io/trato · Stellar testnet", L, y + 42);
+    // Bloque de prueba: el hash completo, para que se pueda comprobar, y el QR que lo abre.
+    const qrLado = 208, qrX = R - qrLado, qrY = H - M - 96 - qrLado - 34;
+    dibujarQR(x, enlace, qrLado, qrX, qrY);
+    x.fillStyle = MUTED; x.font = '600 20px Figtree, sans-serif';
+    x.fillText("ESCANEÁ PARA VER LA TRANSACCIÓN", L, qrY + 24);
+    x.fillStyle = INK; x.font = '400 21px ui-monospace, Menlo, monospace';
+    const anchoTexto = qrX - L - 36;
+    const porLinea = Math.max(20, Math.floor(anchoTexto / 12.6));
+    const partes = [];
+    if (hash) {
+      for (let i = 0; i < hash.length; i += porLinea) partes.push(hash.slice(i, i + porLinea));
+    } else {
+      partes.push("El pago es anterior a la ventana de eventos del RPC.");
+    }
+    let hy = qrY + 60;
+    for (const linea of partes) {
+      x.fillText(linea, L, hy);
+      hy += 30;
+    }
+    x.fillStyle = MUTED; x.font = '400 20px Figtree, sans-serif';
+    x.fillText("Contrato " + corto(CONTRATO) + " · el QR abre la transacción completa", L, hy + 12);
+
+    const pieY = H - M - 58;
+    x.strokeStyle = LINE;
+    x.beginPath(); x.moveTo(L, pieY - 46); x.lineTo(R, pieY - 46); x.stroke();
+    x.fillStyle = INK; x.font = '600 24px Figtree, sans-serif';
+    x.fillText("Se lee de la cadena: cualquiera con el hash puede comprobarlo.", L, pieY);
+    x.fillStyle = MUTED; x.font = '400 22px Figtree, sans-serif';
+    x.fillText("rfacuuu.github.io/trato · Stellar testnet", L, pieY + 36);
 
     return c;
   }
