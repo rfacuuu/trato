@@ -242,6 +242,17 @@
       try {
         localStorage.removeItem(CLAVE_IDEMPOTENCIA + id);
       } catch (e) {}
+      // Esperamos la confirmación antes de mandar al recibo: si no, el recibo lee la cadena
+      // antes de que la transacción entre y muestra la entrega todavía sin pagar.
+      boton.textContent = "Confirmando…";
+      const server = new StellarSdk.rpc.Server(RPC);
+      for (let intento = 0; intento < 20; intento += 1) {
+        try {
+          const estado = await server.getTransaction(cuerpo.hash);
+          if (estado.status === "SUCCESS" || estado.status === "FAILED") break;
+        } catch (e) {}
+        await new Promise((listo) => setTimeout(listo, 1500));
+      }
       location.href = "recibo.html?id=" + id + "&tx=" + cuerpo.hash;
     } catch (problema) {
       error.textContent = problema.message || "No pude pagar esta entrega.";
