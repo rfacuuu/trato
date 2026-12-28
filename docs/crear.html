@@ -433,6 +433,7 @@
           $("resultado").hidden = false;
           $("listo").hidden = true;
           preparada = null;
+          boton.textContent = "Entrega creada";
           $("resultado").scrollIntoView({ block: "center" });
           return;
         }
@@ -446,7 +447,7 @@
       boton.textContent = original;
     } finally {
       boton.disabled = false;
-      if (boton.textContent === "Conectando…" || boton.textContent === "Preparando…" || boton.textContent === "Fondeando tu cuenta…") {
+      if (["Conectando…", "Preparando…", "Fondeando tu cuenta…", "Firmando…"].includes(boton.textContent)) {
         boton.textContent = original;
       }
     }
