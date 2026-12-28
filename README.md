@@ -41,7 +41,7 @@ Cada fila se puede abrir en su página: `pagar.html?id=<n>` si espera el depósi
 
 # Trato
 
-**The client pays in TST and the money stays in a contract until the work is delivered. The split between collaborators lives on chain.**
+**The client pays in TST into a contract before the work starts. Each collaborator claims their share from the contract, and nobody has to chase the person who collected the money. Until the first claim, the owner can refund the client.**
 
 [![CI](https://github.com/rfacuuu/trato/actions/workflows/ci.yml/badge.svg)](https://github.com/rfacuuu/trato/actions/workflows/ci.yml)
 ![Stellar testnet + mainnet](https://img.shields.io/badge/Stellar-testnet_%2B_mainnet-7d00ff?logo=stellar&logoColor=white)
@@ -67,7 +67,7 @@ The next step is Android. Not a dashboard with twenty widgets: an app that feels
 
 ## What it is
 
-A studio or a freelancer publishes a delivery with a price and a split between the people who did the work. The client pays in TST and the money stays in a Soroban contract until the work is delivered: each collaborator claims their share, the owner closes the delivery, and the whole history stays public on chain.
+A studio or a freelancer publishes a delivery with a price and a split between the people who did the work. The client pays in TST into a Soroban contract before the work starts. The money is not released by a delivery confirmation: each collaborator claims their share from the contract whenever they want, without going through the person who collected it, and the owner closes the delivery once 100% has been claimed. Until the first claim, the owner can refund the client. The whole history stays public on chain.
 
 It is for small studios and freelancers who get paid in dollars and split the work between two or three people. The client walks away with a receipt they can verify, collaborators get paid without having to trust whoever collected the money, and the delivery leaves a public record that it was paid: what an invoice should be.
 
