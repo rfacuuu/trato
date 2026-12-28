@@ -261,7 +261,13 @@
   } else {
     (async () => {
       try {
-        const entrega = await leerEntrega(id);
+        let entrega = await leerEntrega(id);
+        // Si el recibo se abre justo después de pagar, la transacción puede no haber entrado
+        // todavía: reintentamos un rato antes de mostrar la entrega como impaga.
+        for (let intento = 0; entrega.estado === "Created" && intento < 8; intento += 1) {
+          await new Promise((listo) => setTimeout(listo, 2000));
+          entrega = await leerEntrega(id);
+        }
         let hash = txDeLaUrl;
         if (!hash) {
           try {
