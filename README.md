@@ -7,7 +7,7 @@ Abajo, lo que ya corrió y se puede verificar sin firmar nada:
 1. **El trato que espera el depósito (#29):** <https://rfacuuu.github.io/trato/pagar.html?id=29> — se ve el precio, el reparto entre colaboradores y el botón de pagar.
 2. **El trato ya depositado (#26):** <https://rfacuuu.github.io/trato/cobrar.html?id=26> — la plata está en el contrato y cada colaborador puede cobrar su parte cuando quiera; nadie la puede sacar antes.
 3. **El trato cerrado (#24):** <https://rfacuuu.github.io/trato/panel.html> — en el panel del dueño se ve el historial completo: lo cobrado, lo que falta y quién no cobró.
-4. **El recibo de un pago real, firmado con una wallet externa a la app:** <https://rfacuuu.github.io/trato/recibo.html?id=41&tx=4247edda556ae397995006b5f44f6005f3ed06b99d50934d984d561d6666ac1b> — pagador, monto, reparto, hash de los términos y contrato, todo leído de la cadena, con el hash completo y un QR para comprobarlo.
+4. **El recibo del último pago real (la #54, 600,00 TST, 28/12):** <https://rfacuuu.github.io/trato/recibo.html?id=54&tx=b8cc6c64599ea7917b8775fe403f45ab6ed7e5a3bafe3b2eacaef769d902b241> — pagador, monto, reparto, hash de los términos y contrato, todo leído de la cadena, con el hash completo y un QR para comprobarlo.
 
 ### Datos para un lector automático
 
@@ -26,6 +26,8 @@ Estado al 28/12/2026:
   #29 Created  250,00 TST  60/40   esperando el depósito
   #26 Paid     320,00 TST          depositada, falta cobrar
   #24 Closed   480,00 TST          cobrada al 100% y cerrada
+  #54 Paid     600,00 TST          pagada el 28/12, la del video
+  #53 Paid     800,00 TST          pagada el 28/12
   #41 Paid       1,00 TST          pagada desde una wallet externa (Albedo)
   #45 Paid       2,00 TST          cobro parcial del 70% desde la wallet de un colaborador
   #1  Created  1.200,00 TST        primera entrega del contrato, se deja sin pagar
@@ -45,7 +47,7 @@ Cada fila se puede abrir en su ficha (`/d/29.html`, `/d/41.html`, …) y contras
 ![Stellar testnet + mainnet](https://img.shields.io/badge/Stellar-testnet_%2B_mainnet-7d00ff?logo=stellar&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 
-[Try the demo](https://rfacuuu.github.io/trato/app/proyectos/) · [90-second video](https://rfacuuu.github.io/trato/trato-demo-voz.mp4) · [Live contract](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E) · [The Vault](docs/BOVEDA.md) · [Build status](STATUS.md)
+[Try the demo](https://rfacuuu.github.io/trato/app/proyectos/) · [46-second video](https://rfacuuu.github.io/trato/trato-demo-voz.mp4) · [Live contract](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E) · [The Vault](docs/BOVEDA.md) · [Build status](STATUS.md)
 
 ![The demo reading delivery #1 from the Trato contract on Stellar testnet](docs/screenshot.png)
 
@@ -121,7 +123,7 @@ Stellar Hacks: Full Orbit scores only the work done between 14 and 29 December, 
 | Contract the app reads, Stellar testnet | `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` |
 | Token the demo settles in, testnet (TST) | `CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI` |
 | The same source on Stellar mainnet | `CDRLNAL3LHJJ5T7ZGIVZBODQ5GCDDCZP6RGHEZAGKAFNKLE5INLGX6B5` (demo token, no value) |
-| First testnet deployment, the end-to-end run | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |
+| First testnet deployment, the end-to-end run (historical, not the one running today) | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |
 
 ### A real payment from a wallet outside the app (28/12)
 
@@ -153,7 +155,7 @@ There are two paths today: the app (`/app/`) signs for real on testnet with the 
 - **Demo:** https://rfacuuu.github.io/trato/ — you can walk through it without a wallet.
 - **The app:** https://rfacuuu.github.io/trato/app/proyectos/ — sign in, create a delivery, pay and get paid; every step is a signed transaction on testnet.
 - **An account's reputation, without signing in:** https://rfacuuu.github.io/trato/app/reputacion/?cuenta=GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI
-- **Video (90 s, with voice):** https://rfacuuu.github.io/trato/trato-demo-voz.mp4
+- **Video (46 s, with voice):** https://rfacuuu.github.io/trato/trato-demo-voz.mp4
 - **Live contract on testnet:** [`CDVMCCOV…LR44E`](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E). Delivery #1 ran end to end: create → pay → two claims → close (transactions below).
 - **The Vault**, the 17/12 express challenge: [docs/BOVEDA.md](docs/BOVEDA.md)
 - **Collect your share with your own wallet:** `https://rfacuuu.github.io/trato/cobrar.html?id=<delivery>` — the page reads the delivery, shows your percentage and the state of the deposit, and signs only the claim with Varial, xBull or Albedo. If your account does not have the test token yet, it tells you how to add it once before signing anything.
@@ -182,7 +184,7 @@ A `Delivery` stores the owner, the price, the split, the hash of the terms, the 
 | Contract | Address | Status |
 | --- | --- | --- |
 | Trato | `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` | **Live.** This is the one the demo reads and uses. Test TST token. |
-| Trato, deployment 1 | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` | Historical: the end-to-end run with test USDC. |
+| Trato, deployment 1 (historical, replaced by `CDVMCCOV…LR44E`) | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` | Historical: the end-to-end run with test USDC. |
 | Demo USDC (SAC) | `CABWITPA3NBVCW3W4DRM3FS2F5FC44RX6VOHDVSYIOUYD6PSBDHSODPO` | Historical, from deployment 1. |
 | Asset | `USDC:GBQA64BSBG6BJPKKZ7LLDS6264ZGNRZQ2R2AFBTILPV5TQ5JQ5S7AOCQ` | Historical, from deployment 1. |
 
@@ -283,7 +285,7 @@ The demo runs on Stellar testnet, and the main contract is also deployed on main
 | What | Address |
 | --- | --- |
 | Trato contract, live (the one the demo uses) | `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` |
-| Trato, first deployment (the full run with test USDC) | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |
+| Trato, first deployment (historical, the full run with test USDC; today the contract is `CDVMCCOV…LR44E`) | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |
 | Demo token, TST (the asset's SAC) | `CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI` |
 | Test USDC, SAC (historical) | `CABWITPA3NBVCW3W4DRM3FS2F5FC44RX6VOHDVSYIOUYD6PSBDHSODPO` |
 | Test USDC, asset | `USDC:GBQA64BSBG6BJPKKZ7LLDS6264ZGNRZQ2R2AFBTILPV5TQ5JQ5S7AOCQ` |
