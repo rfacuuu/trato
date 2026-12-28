@@ -76,11 +76,14 @@
   .wallets { display: flex; gap: 8px; }
   .wallets .btn { border: 1px solid var(--track); }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+  .marca { display: flex; align-items: center; gap: 9px; margin: 0 6px 12px; }
+  .marca .simbolo { height: 26px; width: auto; display: block; }
+  .marca span { font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
 </style>
 </head>
 <body>
 <main>
-  <img class="logo" src="app/brand/trato-simbolo.svg" alt="" style="display:block;height:24px;margin:0 6px 12px">
+  <div class="marca"><img class="simbolo" src="app/brand/trato-simbolo.svg" alt=""><span>Trato</span></div>
   <header>
     <h1>Crear una entrega</h1>
     <p id="bajada">Se firma con tu wallet: el dueño de la entrega sos vos, no la cuenta de prueba.</p>
