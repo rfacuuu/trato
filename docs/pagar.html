@@ -51,6 +51,14 @@
   .barra span { display: block; height: 100%; background: var(--accent); }
   .barra span + span { background: var(--accent-soft); }
   .logo { display: block; height: 22px; margin: 0 6px 12px; }
+  .o { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px;
+       text-transform: uppercase; letter-spacing: .08em; margin: 16px 2px 6px; }
+  .o::before, .o::after { content: ""; height: 1px; background: var(--track); flex: 1; }
+  .wallets { display: flex; gap: 8px; }
+  .wallets .btn { border: 1px solid var(--track); }
+  .aviso { border-radius: 16px; padding: 14px; font-size: 13px; margin-top: 10px; background: #fff7e6; color: #7a4b00; }
+  .aviso b { font-weight: 700; }
+  .aviso a { color: inherit; }
 </style>
 </head>
 <body>
@@ -85,6 +93,15 @@
     <div id="pagar-bloque" hidden>
       <button class="btn" id="pagar">Pagar</button>
       <p class="pie">Se firma una sola transacción. La plata queda en el contrato, no en manos de quien te pasó el link: si nadie cobró todavía, se puede devolver.</p>
+
+      <div class="o">o pagá con tu wallet</div>
+      <div class="wallets">
+        <button class="btn ghost" data-wallet="freighter" type="button">Freighter</button>
+        <button class="btn ghost" data-wallet="xbull" type="button">xBull</button>
+        <button class="btn ghost" data-wallet="albedo" type="button">Albedo</button>
+      </div>
+      <p class="pie">Tu wallet firma el pago desde tu cuenta: la plata sale de ahí, no de la cuenta de prueba.</p>
+      <div class="aviso" id="wallet-aviso" hidden></div>
     </div>
 
     <div id="pagado-bloque" class="ok" hidden>
@@ -102,6 +119,7 @@
   </div>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@albedo-link/intent/lib/albedo.intent.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@14.6.1/dist/stellar-sdk.min.js"></script>
 <script>
   // El link de pago público: el cliente abre esto sin cuenta, ve el trato y paga.
@@ -191,7 +209,7 @@
 
     if (entrega.estado === "Created") {
       $("pagar-bloque").hidden = false;
-      $("pagar").textContent = "Pagar " + tst(entrega.precio) + " TST";
+      $("pagar").textContent = "Pagar " + tst(entrega.precio) + " TST con la cuenta de prueba";
       $("pagar").dataset.bruto = entrega.bruto;
     } else {
       $("pagado-bloque").hidden = false;
@@ -250,6 +268,147 @@
       boton.textContent = original;
     }
   }
+
+  // ---------- camino con wallet propia ----------
+  // El visitante firma el pago desde su cuenta. Si no tiene el token de prueba, se lo decimos
+  // claro y le dejamos el camino de la cuenta de prueba, que anda siempre.
+  const RED = "Test SDF Network ; September 2015";
+  const TOKEN = "CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI";
+  const EMISOR = "GBQA64BSBG6BJPKKZ7LLDS6264ZGNRZQ2R2AFBTILPV5TQ5JQ5S7AOCQ";
+  let wallet = null;
+
+  function aviso(html) {
+    const caja = $("wallet-aviso");
+    caja.innerHTML = html;
+    caja.hidden = !html;
+  }
+
+  async function conectarFreighter() {
+    const api = window.freighterApi || window.freighter;
+    if (!api) throw new Error("No encuentro Freighter en este navegador.");
+    if (typeof api.requestAccess === "function") await api.requestAccess();
+    const clave = typeof api.getPublicKey === "function" ? await api.getPublicKey() : null;
+    const direccion = typeof clave === "string" ? clave : clave && (clave.publicKey || clave.address);
+    if (!direccion) throw new Error("Freighter no devolvió ninguna cuenta.");
+    let red = "";
+    if (typeof api.getNetwork === "function") {
+      const n = await api.getNetwork();
+      red = typeof n === "string" ? n : (n && (n.network || n.networkPassphrase)) || "";
+    }
+    return { nombre: "freighter", direccion: direccion, red: String(red).toLowerCase() };
+  }
+
+  async function conectarXbull() {
+    if (!window.xBullSDK) throw new Error("No encuentro xBull en este navegador.");
+    const res = await window.xBullSDK.connect({ canRequestPublicKey: true, canRequestSign: true });
+    const direccion = res && (res.publicKey || res.address);
+    if (!direccion) throw new Error("xBull no devolvió ninguna cuenta.");
+    return { nombre: "xbull", direccion: direccion, red: "" };
+  }
+
+  async function conectarAlbedo() {
+    if (!window.albedo || typeof window.albedo.publicKey !== "function") {
+      throw new Error("No pude cargar Albedo. Probá con Freighter o xBull.");
+    }
+    const res = await window.albedo.publicKey({});
+    if (!res || !res.pubkey) throw new Error("Albedo no devolvió ninguna cuenta.");
+    return { nombre: "albedo", direccion: res.pubkey, red: String(res.network || "").toLowerCase() };
+  }
+
+  const CONECTORES = { freighter: conectarFreighter, xbull: conectarXbull, albedo: conectarAlbedo };
+
+  async function firmar(xdr) {
+    if (wallet.nombre === "albedo") {
+      const res = await window.albedo.tx({ xdr: xdr, network: "testnet", submit: false });
+      return res.signed_envelope_xdr || res.xdr;
+    }
+    if (wallet.nombre === "freighter") {
+      const api = window.freighterApi || window.freighter;
+      if (!api || typeof api.signTransaction !== "function") throw new Error("Freighter no puede firmar desde esta página.");
+      const res = await api.signTransaction(xdr, { networkPassphrase: RED });
+      return typeof res === "string" ? res : (res && res.signedTxXdr);
+    }
+    if (wallet.nombre === "xbull" && window.xBullSDK && typeof window.xBullSDK.signXDR === "function") {
+      return await window.xBullSDK.signXDR(xdr, { network: "TESTNET" });
+    }
+    throw new Error("Esa wallet no puede firmar desde la página.");
+  }
+
+  async function saldoDelToken(direccion) {
+    const server = new StellarSdk.rpc.Server(RPC);
+    const token = new StellarSdk.Contract(TOKEN);
+    const cuenta = new StellarSdk.Account(LEE_DESDE, "0");
+    const tx = new StellarSdk.TransactionBuilder(cuenta, { fee: "1000000", networkPassphrase: RED })
+      .addOperation(token.call("balance", StellarSdk.nativeToScVal(direccion, { type: "address" })))
+      .setTimeout(30)
+      .build();
+    const sim = await server.simulateTransaction(tx);
+    if (sim.error) return 0n;
+    return BigInt(StellarSdk.scValToNative(sim.result.retval));
+  }
+
+  async function pagarConWallet(nombre) {
+    aviso("");
+    const boton = document.querySelector('[data-wallet="' + nombre + '"]');
+    const original = boton.textContent;
+    boton.disabled = true;
+    boton.textContent = "Conectando…";
+    try {
+      wallet = await CONECTORES[nombre]();
+      if (wallet.red && wallet.red.indexOf("main") >= 0) {
+        throw new Error("Tu wallet está en mainnet. Cambiala a testnet y volvé a intentar.");
+      }
+      const server = new StellarSdk.rpc.Server(RPC);
+      let cuenta;
+      try {
+        cuenta = await server.getAccount(wallet.direccion);
+      } catch (e) {
+        aviso("Tu cuenta todavía no existe en testnet. La fondeamos con Friendbot y seguimos…");
+        const fondeo = await fetch("https://friendbot.stellar.org/?addr=" + encodeURIComponent(wallet.direccion));
+        if (!fondeo.ok) throw new Error("No pude fondear tu cuenta con Friendbot.");
+        cuenta = await server.getAccount(wallet.direccion);
+      }
+
+      const saldo = await saldoDelToken(wallet.direccion);
+      if (saldo <= 0n) {
+        aviso(
+          "<b>Tu cuenta " + corta(wallet.direccion) + " no tiene TST</b>, el token de prueba con el que se paga este trato." +
+            " Necesitás que te transfieran TST desde el emisor <b>" + corta(EMISOR) + "</b> (Stellar testnet)." +
+            " Mientras tanto podés pagar con la cuenta de prueba, que anda siempre: es el botón de arriba.",
+        );
+        boton.disabled = false;
+        boton.textContent = original;
+        return;
+      }
+
+      boton.textContent = "Firmando…";
+      const contrato = new StellarSdk.Contract(CONTRATO);
+      let tx = new StellarSdk.TransactionBuilder(cuenta, { fee: "1000000", networkPassphrase: RED })
+        .addOperation(contrato.call("pay", StellarSdk.nativeToScVal(id, { type: "u64" }), StellarSdk.nativeToScVal(wallet.direccion, { type: "address" })))
+        .setTimeout(60)
+        .build();
+      tx = await server.prepareTransaction(tx);
+      const firmada = await firmar(tx.toXDR());
+      const envio = await server.sendTransaction(new StellarSdk.Transaction(firmada, RED));
+      const hash = envio.hash;
+      if (!hash) throw new Error("La red no devolvió el hash de la transacción.");
+      for (let intento = 0; intento < 20; intento += 1) {
+        const estado = await server.getTransaction(hash);
+        if (estado.status === "SUCCESS") { location.href = "recibo.html?id=" + id + "&tx=" + hash; return; }
+        if (estado.status === "FAILED") throw new Error("La transacción falló en la red. Mirá el detalle en Stellar Expert.");
+        await new Promise((listo) => setTimeout(listo, 1500));
+      }
+      location.href = "recibo.html?id=" + id + "&tx=" + hash;
+    } catch (problema) {
+      aviso(String(problema.message || problema));
+      boton.disabled = false;
+      boton.textContent = original;
+    }
+  }
+
+  document.querySelectorAll("[data-wallet]").forEach(function (boton) {
+    boton.addEventListener("click", function () { pagarConWallet(boton.dataset.wallet); });
+  });
 
   if (!id) {
     $("cargando").hidden = true;
