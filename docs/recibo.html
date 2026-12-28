@@ -95,7 +95,9 @@
       <span class="dato" id="contrato"></span>
     </div>
 
-    <button class="btn" id="copiar">Copiar recibo</button>
+    <button class="btn" id="imagen">Descargar imagen</button>
+    <img id="preview" alt="Recibo de Trato" hidden style="width:100%;border-radius:22px;margin:10px 0 0;box-shadow:0 14px 40px rgba(16,17,20,.12)">
+    <button class="btn ghost" id="copiar">Copiar recibo</button>
     <button class="btn ghost" id="imprimir">Imprimir o guardar en PDF</button>
     <p class="pie"><a id="link-trato" href="pagar.html">Ver la entrega</a> · este recibo se lee de la cadena: cualquiera con el hash puede comprobarlo sin creernos.</p>
   </div>
@@ -192,7 +194,7 @@
     return "";
   }
 
-  function pintar(entrega, hash) {
+  async function pintar(entrega, hash) {
     $("cargando").hidden = true;
     $("recibo").hidden = false;
     $("bajada").textContent = "Entrega #" + entrega.id + " · " + corta(entrega.owner);
@@ -236,6 +238,37 @@
       reparto.appendChild(fila);
     });
 
+    const dibujar = async () => {
+      const c = tarjeta(entrega, hash);
+      await pintarSimbolo(c);
+      return c;
+    };
+    $("imagen").addEventListener("click", async () => {
+      const boton = $("imagen");
+      const original = boton.textContent;
+      boton.disabled = true;
+      boton.textContent = "Armando la imagen…";
+      try {
+        const c = await dibujar();
+        $("preview").src = c.toDataURL("image/png");
+        $("preview").hidden = false;
+        await descargar(c, "trato-recibo-" + entrega.id + ".png");
+        boton.textContent = "Descargada";
+        setTimeout(() => (boton.textContent = original), 2500);
+      } catch (e) {
+        boton.textContent = "No se pudo generar";
+        setTimeout(() => (boton.textContent = original), 2500);
+      } finally {
+        boton.disabled = false;
+      }
+    });
+
+    if (parametros.get("preview") === "1") {
+      const c = await dibujar();
+      $("preview").src = c.toDataURL("image/png");
+      $("preview").hidden = false;
+    }
+
     $("copiar").addEventListener("click", async () => {
       const lineas = [
         "Recibo de la entrega #" + entrega.id,
@@ -264,6 +297,104 @@
       caja.dataset.listo = "1";
     }
     caja.hidden = false;
+  }
+
+
+  // La imagen: el recibo como tarjeta para mandar por WhatsApp. Se dibuja en un canvas
+  // con la identidad de la app (Figtree, violeta, tarjeta blanca) y sale como PNG.
+  function cargar(src) {
+    return new Promise((listo, falla) => {
+      const img = new Image();
+      img.onload = () => listo(img);
+      img.onerror = falla;
+      img.src = src;
+    });
+  }
+
+  function tarjeta(entrega, hash) {
+    const W = 1080, H = 1350, M = 56, L = M + 56, R = W - M - 56;
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    const ACCENT = "#634ec1", INK = "#101114", MUTED = "#6e7079", LINE = "rgba(16,17,20,.10)", WASH = "#f1edfd";
+    const corto = (a) => (a ? a.slice(0, 6) + "…" + a.slice(-5) : "—");
+
+    x.fillStyle = "#f5f5f7"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#ffffff";
+    x.beginPath(); x.roundRect(M, M, W - 2 * M, H - 2 * M, 48); x.fill();
+
+    let y = M + 104;
+    x.fillStyle = INK; x.font = '700 38px Figtree, sans-serif';
+    x.fillText("Trato", L + 52, y + 4);
+
+    y += 84;
+    x.fillStyle = MUTED; x.font = '600 24px Figtree, sans-serif';
+    x.fillText("RECIBO · ENTREGA #" + entrega.id, L, y);
+
+    y += 86;
+    x.fillStyle = ACCENT; x.font = '700 96px Figtree, sans-serif';
+    x.fillText(entrega.estado === "Created" ? "Sin pagar" : tst(entrega.precio) + " TST", L, y);
+
+    y += 46;
+    x.fillStyle = MUTED; x.font = '400 28px Figtree, sans-serif';
+    x.fillText(entrega.estado === "Created" ? "Todavía no entró la plata" : "en Stellar testnet · token de prueba", L, y);
+
+    // sello de estado
+    y += 40;
+    const texto = (entrega.estado === "Created" ? "Sin pagar" : "Pagado").toUpperCase();
+    x.font = '700 24px Figtree, sans-serif';
+    const ancho = x.measureText(texto).width + 44;
+    x.fillStyle = WASH;
+    x.beginPath(); x.roundRect(L, y, ancho, 52, 26); x.fill();
+    x.fillStyle = ACCENT; x.fillText(texto, L + 22, y + 35);
+
+    y += 96;
+    x.strokeStyle = LINE; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(L, y); x.lineTo(R, y); x.stroke();
+
+    const filas = [
+      ["QUIÉN PAGÓ", corto(entrega.pagador)],
+      ["CUÁNDO", fecha(entrega.pagado)],
+      ["CÓMO SE REPARTE", entrega.reparto.map((p) => (p.bps / 100) + "% · " + corto(p.quien)).join("   ")],
+      ["TRANSACCIÓN", hash ? hash.slice(0, 24) + "…" : "ver el historial del contrato"],
+      ["CONTRATO", corto(CONTRATO)],
+    ];
+    for (const [k, v] of filas) {
+      y += 64;
+      x.fillStyle = MUTED; x.font = '600 22px Figtree, sans-serif';
+      x.fillText(k, L, y);
+      y += 48;
+      x.fillStyle = INK; x.font = '400 30px Figtree, sans-serif';
+      x.fillText(String(v), L, y);
+    }
+
+    y = H - M - 96;
+    x.strokeStyle = LINE; x.beginPath(); x.moveTo(L, y - 44); x.lineTo(R, y - 44); x.stroke();
+    x.fillStyle = INK; x.font = '600 26px Figtree, sans-serif';
+    x.fillText("Se lee de la cadena: cualquiera con el hash puede comprobarlo.", L, y);
+    x.fillStyle = MUTED; x.font = '400 24px Figtree, sans-serif';
+    x.fillText("rfacuuu.github.io/trato · Stellar testnet", L, y + 42);
+
+    return c;
+  }
+
+  async function pintarSimbolo(canvas) {
+    try {
+      const img = await cargar("app/brand/trato-simbolo.svg");
+      canvas.getContext("2d").drawImage(img, 56 + 56, 56 + 104 - 32, 40, 40);
+    } catch (e) { /* si no carga, queda sólo el texto */ }
+  }
+
+  function descargar(canvas, nombre) {
+    return new Promise((listo) => {
+      canvas.toBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = nombre; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        listo(url);
+      }, "image/png");
+    });
   }
 
   if (!id) {
