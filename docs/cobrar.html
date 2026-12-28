@@ -94,7 +94,7 @@
       <button class="btn" id="pagar">Pagar</button>
       <p class="pie">Se firma una sola transacción. La plata queda en el contrato, no en manos de quien te pasó el link: si nadie cobró todavía, se puede devolver.</p>
 
-      <div class="o">o pagá con tu wallet</div>
+      <div class="o">cobrá con tu wallet</div>
       <div class="wallets">
         <button class="btn ghost" data-wallet="freighter" type="button">Varial (ex Freighter)</button>
         <button class="btn ghost" data-wallet="xbull" type="button">xBull</button>
@@ -210,13 +210,10 @@
       reparto.appendChild(fila);
     });
 
-    if (entrega.estado === "Created") {
-      $("pagar-bloque").hidden = false;
-      $("pagar").textContent = "Pagar " + tst(entrega.precio) + " TST con la cuenta de prueba";
-      $("pagar").dataset.bruto = entrega.bruto;
-    } else {
-      $("pagado-bloque").hidden = false;
-    }
+    $("pagado-bloque").hidden = entrega.estado !== "Paid";
+    $("pagar-bloque").hidden = false;
+    $("pagar").hidden = true;
+    if ($("pagar").nextElementSibling) $("pagar").nextElementSibling.hidden = true;
   }
 
   async function pagar() {
