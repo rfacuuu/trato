@@ -55,6 +55,12 @@
     appearance: none; border: 1px solid var(--track); background: #fff; color: var(--muted);
     border-radius: 12px; height: 40px; cursor: pointer; font-size: 16px; line-height: 1;
   }
+  .plantillas { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 2px; }
+  .chip {
+    appearance: none; border: 1px solid var(--track); background: #fff; color: var(--ink);
+    border-radius: 999px; padding: 9px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: #f1edfd; border-color: var(--accent-soft); color: var(--accent); }
   .suma { display: flex; justify-content: space-between; font-size: 14px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--track); }
   .suma b { font-weight: 700; }
   .mal { color: var(--err); }
@@ -94,6 +100,12 @@
 
   <div class="card">
     <span class="k">Cómo se reparte</span>
+    <div class="plantillas" id="plantillas">
+      <button class="chip" type="button" data-plantilla="60/40">60 / 40</button>
+      <button class="chip" type="button" data-plantilla="50/30/20">50 / 30 / 20</button>
+      <button class="chip" type="button" data-plantilla="70/30">70 / 30</button>
+      <button class="chip" type="button" data-plantilla="mano">A mano</button>
+    </div>
     <div id="filas"></div>
     <button class="btn ghost" id="agregar" type="button" style="margin-top:12px">Agregar otra persona</button>
     <div class="suma">
@@ -159,6 +171,24 @@
     const bytes = new Uint8Array(32);
     bytes.set(codificado.slice(0, 32));
     return bytes;
+  }
+
+  // Plantillas de reparto: llenan las filas con los porcentajes puestos y después se editan.
+  function aplicarPlantilla(texto) {
+    const cuentas = leerReparto().map((f) => f.cuenta);
+    $("filas").innerHTML = "";
+    if (texto === "mano") {
+      nuevaFila(cuentas[0] || "", "60");
+      nuevaFila(cuentas[1] || "", "40");
+    } else {
+      texto.split("/").forEach((pct, i) => nuevaFila(cuentas[i] || "", pct));
+    }
+    preparada = null;
+    $("listo").hidden = true;
+    document.querySelectorAll("[data-plantilla]").forEach((chip) => {
+      chip.setAttribute("aria-pressed", String(chip.dataset.plantilla === texto));
+    });
+    revisarSuma();
   }
 
   function nuevaFila(direccion, porcentaje) {
@@ -456,6 +486,9 @@
   document.querySelectorAll("[data-wallet]").forEach((boton) => {
     boton.addEventListener("click", () => crearConWallet(boton.dataset.wallet));
   });
+  document.querySelectorAll("[data-plantilla]").forEach((chip) => {
+    chip.addEventListener("click", () => aplicarPlantilla(chip.dataset.plantilla));
+  });
   $("agregar").addEventListener("click", () => {
     nuevaFila("", "");
     revisarSuma();
@@ -473,9 +506,7 @@
     }),
   );
 
-  nuevaFila("", "60");
-  nuevaFila("", "40");
-  revisarSuma();
+  aplicarPlantilla("60/40");
 </script>
 </body>
 </html>
