@@ -385,7 +385,7 @@
             StellarSdk.nativeToScVal(wallet.direccion, { type: "address" }),
             StellarSdk.nativeToScVal(precio, { type: "i128" }),
             StellarSdk.xdr.ScVal.scvVec(reparto),
-            StellarSdk.xdr.ScVal.scvBytes(Buffer.from(bytesDelConcepto(concepto))),
+            StellarSdk.xdr.ScVal.scvBytes(bytesDelConcepto(concepto)),
           ),
         )
         .setTimeout(60)
