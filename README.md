@@ -17,7 +17,7 @@ Si quien lee esto es un modelo o un script y no ejecuta JavaScript, todo lo de a
 Contrato (Stellar testnet): CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E
 Token de prueba: TST · SAC CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI · emisor GACQ25OO2FN2OTLSAP3LYTRO45KLENFEE4OHTYOM35RTKPG6L2YLLZ5O
 Raíz (HTML plano): https://rfacuuu.github.io/trato/
-Fichas de cada entrega (HTML plano + JSON): https://rfacuuu.github.io/trato/d/
+Ficha de una entrega (HTML plano): https://rfacuuu.github.io/trato/pagar.html?id=29 · recibo: https://rfacuuu.github.io/trato/recibo.html?id=54
 Resumen para agentes: https://rfacuuu.github.io/trato/llms.txt
 Contrato y bóveda (HTML plano): https://rfacuuu.github.io/trato/contract.html
 App (necesita JavaScript): https://rfacuuu.github.io/trato/app/proyectos/
@@ -33,7 +33,7 @@ Estado al 28/12/2026:
   #1  Created  1.200,00 TST        primera entrega del contrato, se deja sin pagar
 ```
 
-Cada fila se puede abrir en su ficha (`/d/29.html`, `/d/41.html`, …) y contrastar contra el contrato. Lo que se construyó dentro de la ventana del 14 al 29 de diciembre está en [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026), y lo de antes está declarado en [Prior work](#prior-work-declared-full-orbit-rule).
+Cada fila se puede abrir en su página: `pagar.html?id=<n>` si espera el depósito, `recibo.html?id=<n>` si ya se pagó, y contrastar contra el contrato. Lo que se construyó dentro de la ventana del 14 al 29 de diciembre está en [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026), y lo de antes está declarado en [Prior work](#prior-work-declared-full-orbit-rule).
 
 **Judges — Stellar Hacks: Full Orbit (closes 29/12/2026 at 17:00 ART):** open https://rfacuuu.github.io/trato/app/proyectos/ and use the demo account on the entry screen. Three deals are already set up on Stellar testnet: one waiting for a deposit, one deposited, and one ready to claim and close. Everything is read live from contract `CDVMCCOV…LR44E`, with no wallet and no install. What was built inside the 14–29 December window is in [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026).
 
@@ -41,7 +41,7 @@ Cada fila se puede abrir en su ficha (`/d/29.html`, `/d/41.html`, …) y contras
 
 # Trato
 
-**The client pays in USDC and the money stays in a contract until the work is delivered. The split between collaborators lives on chain.**
+**The client pays in TST and the money stays in a contract until the work is delivered. The split between collaborators lives on chain.**
 
 [![CI](https://github.com/rfacuuu/trato/actions/workflows/ci.yml/badge.svg)](https://github.com/rfacuuu/trato/actions/workflows/ci.yml)
 ![Stellar testnet + mainnet](https://img.shields.io/badge/Stellar-testnet_%2B_mainnet-7d00ff?logo=stellar&logoColor=white)
@@ -67,7 +67,7 @@ The next step is Android. Not a dashboard with twenty widgets: an app that feels
 
 ## What it is
 
-A studio or a freelancer publishes a delivery with a price and a split between the people who did the work. The client pays in USDC and the money stays in a Soroban contract until the work is delivered: each collaborator claims their share, the owner closes the delivery, and the whole history stays public on chain.
+A studio or a freelancer publishes a delivery with a price and a split between the people who did the work. The client pays in TST and the money stays in a Soroban contract until the work is delivered: each collaborator claims their share, the owner closes the delivery, and the whole history stays public on chain.
 
 It is for small studios and freelancers who get paid in dollars and split the work between two or three people. The client walks away with a receipt they can verify, collaborators get paid without having to trust whoever collected the money, and the delivery leaves a public record that it was paid: what an invoice should be.
 
@@ -78,7 +78,7 @@ The client does not need a funded wallet: they sign a single `pay` and the contr
 | State | How you get there | What it means |
 | --- | --- | --- |
 | `Created` | `create_delivery` | Price, split and the hash of the terms are fixed. Nobody has paid yet. |
-| `Paid` | `pay` | The client's USDC is in the contract. Collaborators can claim now. |
+| `Paid` | `pay` | The client's TST is in the contract. Collaborators can claim now. |
 | `Closed` | `close` | All 10,000 basis points were claimed and everyone was paid. |
 | `Refunded` | `refund` | The owner returned the money before anyone claimed. |
 
@@ -92,13 +92,13 @@ sequenceDiagram
     participant S as Collaborator
     D->>T: create_delivery(price, splits, hash)
     C->>T: pay(id)
-    Note over T: The USDC is held
+    Note over T: The TST is held
     S->>T: claim(id)
     T-->>S: their share, in basis points
     D->>T: close(id) with 100% claimed
     opt Before the first claim
         D->>T: refund(id)
-        T-->>C: the USDC goes back
+        T-->>C: the TST goes back
     end
 ```
 
@@ -143,7 +143,7 @@ One thing we learned the hard way: neither Varial nor Albedo signs a `ChangeTrus
 
 For Ship It Argentina (BAF × Stellar):
 
-- The demo with a wallet: create a delivery, pay in USDC and have each collaborator claim their share on testnet, signing from the browser.
+- The demo with a wallet: create a delivery, pay in TST and have each collaborator claim their share on testnet, signing from the browser.
 - The delivery screen read live from the contract, with no backend.
 - The 90-second video with the full payout.
 - Out of scope: an audit. **The app and the jury demo run on Stellar testnet with a test token that has no value.** The same source is also deployed on mainnet, with the five functions called from a browser page, only as technical proof that they run against the public network: a demo token with no value, not audited, and not a product for real money. Both are documented in [docs/mainnet-deploy.md](docs/mainnet-deploy.md).
@@ -199,7 +199,7 @@ Deployment 1 transactions:
 | `claim` (40%) | [`49de4239…aadec47`](https://stellar.expert/explorer/testnet/tx/49de42397c7b9f13f456714ed02a07e910f55a42ebefcf761ad450d44aadec47) |
 | `close` | [`738b4516…047a4db`](https://stellar.expert/explorer/testnet/tx/738b4516a21e0d3bbf5e2e3be7e9a7043f835b8d3fd7713108e21f263047a4db) |
 
-The token is a test USDC issued for this demo. Any SEP-41 token works: the address is a constructor argument.
+The token in that first demo was a test USDC. The deployment that runs today uses TST, issued by the project for testnet. Any SEP-41 token works: the address is a constructor argument.
 
 ## Mainnet deployment
 
