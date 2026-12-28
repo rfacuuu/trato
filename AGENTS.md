@@ -74,6 +74,14 @@ To publish the app, copy `web/out/` over `docs/app/` and push `main`: Pages serv
 - The deployed contracts are not replaced. A change that needs different contract behaviour is a new deployment alongside the ones linked in `web/src/lib/testnet.json` and the README, never a redeploy over them.
 - A public payment link is additive too: the existing delivery flow stays as it is.
 
+## Wallets and the test token
+
+Neither Varial (ex Freighter) nor Albedo signs a `ChangeTrust` operation from a web page; both answer "transaction contains unsupported operation type: OperationTypeChangeTrust". No page may create the trustline for the person.
+
+- `docs/cobrar.html` checks the account's trustline through Horizon before signing anything. If the token is missing it shows the code `TST` and the full issuer with a copy button, asks the person to add it in their wallet once (Add token), and offers a retry. Only then does it sign, and it signs the `claim` alone.
+- `docs/pagar.html` follows the same rule: it reads the balance and tells the payer what is missing, but never signs a trustline.
+- Verified on 28/12 with a wallet we do not control: trustline, claim and payment, with the three hashes in the README.
+
 ## Before submitting (pre-flight)
 
 - **The jury switch has to be open.** The demo login is a KV flag (`demo_activo`) that the owner toggles from the panel; while it is closed the gateway answers "invalid credentials" to `/demo` and a judge cannot get past the entry screen. Check it with `curl -X POST -H 'Origin: https://rfacuuu.github.io' https://trato-gateway.facundoromero.workers.dev/demo` — a token means open.

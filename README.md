@@ -80,6 +80,20 @@ Stellar Hacks: Full Orbit scores only the work done between 14 and 29 December, 
 | The same source on Stellar mainnet | `CDRLNAL3LHJJ5T7ZGIVZBODQ5GCDDCZP6RGHEZAGKAFNKLE5INLGX6B5` (demo token, no value) |
 | First testnet deployment, the end-to-end run | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |
 
+### A real payment from a wallet we do not control (28/12)
+
+The judge path is not a scripted demo. A person opened the public payment page in their own browser, connected their own Varial wallet, added the test token, claimed a share and then paid a delivery. Every step is on testnet and signed by that wallet, not by us.
+
+| Step | What it proves | Transaction |
+| --- | --- | --- |
+| Add the TST trustline | the wallet creates the trustline itself; the page does not sign it for them | [`0ef619ef…701e`](https://stellar.expert/explorer/testnet/tx/0ef619ef51448619c55cd9f9ab429c580172864a919dfca6d30f14d488ab701e) |
+| Claim the share of delivery #45, 1,40 TST | the contract moves the collaborator's part into a wallet the app never holds | [`5e23acf8…2c56`](https://stellar.expert/explorer/testnet/tx/5e23acf80081dbfb609a7e6a72b64c8ed6313055d5c8f002aad767cdaac72c56) |
+| Pay delivery #41, 1,00 TST | the payer signs from their own wallet and the receipt shows them as payer | [`4247edda…ac1b`](https://stellar.expert/explorer/testnet/tx/4247edda556ae397995006b5f44f6005f3ed06b99d50934d984d561d6666ac1b) |
+
+Wallet used for the run: `GCH6YFFLGGTYR2F6VE5NT3EYTKWYWNOAC2ALD5FKV6RDJUXQNF24T35J`. After the claim and the payment it holds 0,40 TST: 1,40 claimed minus 1,00 paid.
+
+One thing we learned the hard way: neither Varial nor Albedo signs a `ChangeTrust` operation from a page. So the claim page never tries. It reads the account's trustline, and when the token is missing it shows the code `TST` and the full issuer `GACQ25OO2FN2OTLSAP3LYTRO45KLENFEE4OHTYOM35RTKPG6L2YLLZ5O` so the person adds it in their wallet once; after that the page signs only the claim, which both wallets accept.
+
 ## What ships on 20/12
 
 For Ship It Argentina (BAF × Stellar):
@@ -99,6 +113,7 @@ There are two paths today: the app (`/app/`) signs for real on testnet with the 
 - **Video (90 s, with voice):** https://rfacuuu.github.io/trato/trato-demo-voz.mp4
 - **Live contract on testnet:** [`CDVMCCOV…LR44E`](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E). Delivery #1 ran end to end: create → pay → two claims → close (transactions below).
 - **The Vault**, the 17/12 express challenge: [docs/BOVEDA.md](docs/BOVEDA.md)
+- **Collect your share with your own wallet:** `https://rfacuuu.github.io/trato/cobrar.html?id=<delivery>` — the page reads the delivery, shows your percentage and the state of the deposit, and signs only the claim with Varial, xBull or Albedo. If your account does not have the test token yet, it tells you how to add it once before signing anything.
 - **A public payment link and its receipt:** `https://rfacuuu.github.io/trato/pagar.html?id=<delivery>` — the client opens it without an account, pays the delivery and lands on `recibo.html?id=<delivery>`, a receipt with the transaction hash, the payer, the split, the terms hash and the contract, all read from the chain. Same pattern as `contract.html` and `mainnet.html`: one static page, no backend of its own.
 
 ## The contract
