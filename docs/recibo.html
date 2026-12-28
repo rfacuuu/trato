@@ -49,7 +49,7 @@
            color: var(--ok); background: #fbeaf4; border-radius: 999px; padding: 4px 10px; margin-bottom: 8px; }
   .logo { display: block; height: 22px; margin: 0 6px 12px; }
   .marca { display: flex; align-items: center; gap: 9px; margin: 0 6px 12px; }
-  .marca .simbolo { height: 26px; width: auto; display: block; }
+  .marca .simbolo { height: 34px; width: auto; display: block; }
   .marca span { font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
   @media print {
     body { background: #fff; }
@@ -464,21 +464,38 @@
     return c;
   }
 
-  // La marca es el archivo oficial del repo (docs/app/brand/trato-lockup-blanco.svg), sin
-  // redibujar nada: va tal cual sobre un chip violeta, como en la app.
+  // La marca es el símbolo oficial del repo (docs/app/brand/trato-simbolo.svg) más la palabra
+  // en Figtree, igual que el header del sitio: en blanco sobre un chip violeta, como en la app.
   async function pintarMarca(canvas) {
     const x = canvas.getContext("2d");
     const chipX = 112, chipY = 112, chipW = 306, chipH = 94;
     x.fillStyle = "#634ec1";
     x.beginPath(); x.roundRect(chipX, chipY, chipW, chipH, 47); x.fill();
+    const texto = "Trato", alto = 52, brecha = 14;
+    x.font = '700 34px Figtree, sans-serif';
+    let ancho = 0, marca = null;
     try {
-      const img = await cargar("app/brand/trato-lockup-blanco.svg");
-      const alto = 40, ancho = (img.naturalWidth / img.naturalHeight) * alto;
-      x.drawImage(img, chipX + (chipW - ancho) / 2, chipY + (chipH - alto) / 2, ancho, alto);
+      const img = await cargar("app/brand/trato-simbolo.svg");
+      ancho = Math.round((img.naturalWidth / img.naturalHeight) * alto);
+      marca = document.createElement("canvas");
+      marca.width = ancho; marca.height = alto;
+      const mx = marca.getContext("2d");
+      mx.drawImage(img, 0, 0, ancho, alto);
+      mx.globalCompositeOperation = "source-in";
+      mx.fillStyle = "#ffffff";
+      mx.fillRect(0, 0, ancho, alto);
     } catch (e) {
-      x.fillStyle = "#ffffff"; x.font = '700 36px Figtree, sans-serif';
-      x.fillText("Trato", chipX + 40, chipY + 60);
+      marca = null; ancho = 0;
     }
+    x.save();
+    x.fillStyle = "#ffffff";
+    x.textBaseline = "middle";
+    const anchoTexto = x.measureText(texto).width;
+    const total = ancho + (marca ? brecha : 0) + anchoTexto;
+    const x0 = chipX + (chipW - total) / 2;
+    if (marca) x.drawImage(marca, x0, chipY + (chipH - alto) / 2, ancho, alto);
+    x.fillText(texto, marca ? x0 + ancho + brecha : chipX + (chipW - anchoTexto) / 2, chipY + chipH / 2 + 2);
+    x.restore();
   }
 
   function descargar(canvas, nombre) {
