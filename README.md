@@ -1,3 +1,15 @@
+## El camino del jurado, en 60 segundos
+
+Si tenés veinte proyectos por delante, esto es todo lo que hace falta para ver Trato funcionando: tres clics y un link.
+
+1. **Abrí la app:** <https://rfacuuu.github.io/trato/app/proyectos/> y entrá con la cuenta demo. No hace falta wallet, ni instalar nada, ni crear cuenta.
+2. **El trato que espera el depósito (#29):** se ve el precio, el reparto entre colaboradores y el botón de pagar. Es el estado en el que el cliente todavía no puso la plata.
+3. **El trato ya depositado (#26):** la plata está en el contrato y cada colaborador puede cobrar su parte cuando quiera; nadie la puede sacar antes.
+4. **El trato cerrado (#24):** el historial completo, con el depósito, los cobros y el cierre al 100%.
+5. **El recibo de un pago real, firmado con una wallet externa a la app:** <https://rfacuuu.github.io/trato/recibo.html?id=41&tx=4247edda556ae397995006b5f44f6005f3ed06b99d50934d984d561d6666ac1b> — pagador, monto, reparto, hash de los términos y contrato, todo leído de la cadena.
+
+Todo se lee de la cadena en el momento, contra el contrato `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` en Stellar testnet. Lo que se construyó dentro de la ventana del 14 al 29 de diciembre está en [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026), y lo de antes está declarado en [Prior work](#prior-work-declared-full-orbit-rule).
+
 **Judges — Stellar Hacks: Full Orbit (closes 29/12/2026 at 17:00 ART):** open https://rfacuuu.github.io/trato/app/proyectos/ and use the demo account on the entry screen. Three deals are already set up on Stellar testnet: one waiting for a deposit, one deposited, and one ready to claim and close. Everything is read live from contract `CDVMCCOV…LR44E`, with no wallet and no install. What was built inside the 14–29 December window is in [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026).
 
 **Ship It Argentina jury access (20/12):** https://rfacuuu.github.io/trato/app/proyectos/ — opens on 20/12 at 10:00 (Argentina time) in the account picker on the entry screen. Inside there are three deals already set up on Stellar testnet: one waiting for a deposit, one deposited, and one ready to claim and close.
