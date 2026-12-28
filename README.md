@@ -14,6 +14,14 @@
 
 ![The demo reading delivery #1 from the Trato contract on Stellar testnet](docs/screenshot.png)
 
+## Prior work, declared (Full Orbit rule)
+
+Full Orbit scores only what was built between 14 and 29 December 2026, and the organizer asks that any earlier work be called out here. This is that declaration.
+
+- **Nothing in this repo predates 14 December 2026.** The repository was created on 16 December 2026 at 20:51 UTC and the first commit is from the same day at 20:53 UTC (`Add common files and directories to .gitignore`). Every contract, page, test and document was written between 16 and 29 December 2026, inside the window.
+- There is no earlier codebase behind it: no fork, no imported project, no private prototype carried in. The idea of a delivery split into shares that each person claims from the contract starts here, in this repo.
+- The other hackathons in the same window are the same repo continued, not a separate prior project. The tag `v1.0.0` of 20 December is the snapshot Build Your Bridge evaluated; everything after it is additive.
+
 ## Where this is going
 
 Trato is not a tool for people who already know crypto. The point is to bring the blockchain to a mainstream audience: a small studio or a freelancer should be able to get paid in dollars and split the work without having to learn what a wallet, a gas fee or a block explorer is. The chain has to be there, but underneath: you see it when you want to see it, not at the front door.
