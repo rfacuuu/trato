@@ -121,7 +121,7 @@ For Ship It Argentina (BAF × Stellar):
 - The demo with a wallet: create a delivery, pay in USDC and have each collaborator claim their share on testnet, signing from the browser.
 - The delivery screen read live from the contract, with no backend.
 - The 90-second video with the full payout.
-- Out of scope: an audit. The app and the jury demo run on testnet with a test token, and the main contract is also deployed on mainnet with the five functions called from a browser page. Both are documented in [docs/mainnet-deploy.md](docs/mainnet-deploy.md).
+- Out of scope: an audit. **The app and the jury demo run on Stellar testnet with a test token that has no value.** The same source is also deployed on mainnet, with the five functions called from a browser page, only as technical proof that they run against the public network: a demo token with no value, not audited, and not a product for real money. Both are documented in [docs/mainnet-deploy.md](docs/mainnet-deploy.md).
 
 There are two paths today: the app (`/app/`) signs for real on testnet with the demo accounts, which the gateway signs for; and `contract.html` reads the chain and connects the wallet (Freighter, xBull, Albedo) to show address and balance and prepare the exact call, without signing. The Vault screen does sign its `claim`.
 
@@ -178,7 +178,7 @@ The token is a test USDC issued for this demo. Any SEP-41 token works: the addre
 
 ## Mainnet deployment
 
-The same contract source is also deployed on Stellar mainnet, and the five functions the app uses were called from a browser page against it.
+The same contract source is also deployed on Stellar mainnet, and the five functions the app uses were called from a browser page against it. This is a technical proof with a demo token that has no value: the app and the jury demo stay on testnet, and there is no audit.
 
 | Piece | Address |
 | --- | --- |
@@ -268,7 +268,7 @@ The demo app signs with the test accounts from the worker, so a jury member gets
 
 ### What we do not use, and why
 
-Anchors and SEP-24/SEP-31 (fiat on and off ramps) and the Stellar Disbursement Platform are out of scope. The demo runs on testnet with a test token; the main contract is also deployed on mainnet, described in [Mainnet deployment](#mainnet-deployment), and what is missing there is the audit.
+Anchors and SEP-24/SEP-31 (fiat on and off ramps) and the Stellar Disbursement Platform are out of scope. The demo runs on testnet with a test token; the main contract is also deployed on mainnet, described in [Mainnet deployment](#mainnet-deployment), and what is missing there is the audit: it is technical proof with a demo token, not a product for real money.
 
 ## Design decisions
 
