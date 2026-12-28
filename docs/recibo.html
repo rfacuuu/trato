@@ -63,7 +63,7 @@
     <p id="bajada">Buscando el pago en la cadena…</p>
   </header>
 
-  <p class="pie" id="explicacion">Esta página arma el recibo de una entrega pagada leyendo la transacción en Stellar testnet. Necesita JavaScript para leer la cadena. Los mismos datos, escritos en texto plano, están en <a href="d/">las fichas</a>.</p>
+  <p class="pie" id="explicacion">Esta página arma el recibo de una entrega pagada leyendo la transacción en Stellar testnet. Necesita JavaScript para leer la cadena. Los mismos datos, en texto plano, están en <a href="llms.txt">llms.txt</a>.</p>
 
   <div id="cargando" class="card"><span class="dato">Leyendo Stellar testnet…</span></div>
   <div id="no-existe" class="card" hidden></div>
@@ -97,6 +97,7 @@
     </div>
 
     <button class="btn" id="imagen">Descargar imagen</button>
+    <a class="btn ghost" id="aviso-wa" href="#" target="_blank" rel="noreferrer" hidden>Avisar a los colaboradores por WhatsApp</a>
     <img id="preview" alt="Recibo de Trato" hidden style="width:100%;border-radius:22px;margin:10px 0 0;box-shadow:0 14px 40px rgba(16,17,20,.12)">
     <button class="btn ghost" id="copiar">Copiar recibo</button>
     <button class="btn ghost" id="imprimir">Imprimir o guardar en PDF</button>
@@ -205,6 +206,20 @@
     $("estado").textContent = "Estado del contrato: " + entrega.estado;
     $("sello").textContent = entrega.estado === "Created" ? "Sin pagar" : "Pagado";
     $("titulo").textContent = conceptoDe(entrega);
+    if (entrega.estado !== "Created") {
+      const base = location.href.split("?")[0].replace(/recibo\.html$/, "");
+      const link = base + "cobrar.html?id=" + entrega.id;
+      const partes = entrega.reparto
+        .map((p) => (p.bps / 100).toLocaleString("es-AR") + "% · " + corta(p.quien))
+        .join("  ");
+      const mensaje =
+        "Hola, te tocó cobrar en Trato. Entrega #" + entrega.id +
+        (conceptoDe(entrega) ? " (" + conceptoDe(entrega) + ")" : "") +
+        ": " + tst(entrega.precio) + " TST, reparto " + partes + ". " +
+        "Cobrá tu parte acá: " + link;
+      $("aviso-wa").href = "https://wa.me/?text=" + encodeURIComponent(mensaje);
+      $("aviso-wa").hidden = false;
+    }
     $("pagador").textContent = entrega.pagador || "—";
     $("cuando").textContent = fecha(entrega.pagado);
     $("tx").textContent = hash || "No está en la ventana reciente del RPC";
@@ -429,8 +444,9 @@
     x.fillText("Contrato " + corto(CONTRATO) + " · el QR abre la transacción completa", L, hy + 12);
 
     const pieY = H - M - 58;
+    const lineaY = Math.round((qrY + qrLado + pieY - 26) / 2);
     x.strokeStyle = LINE;
-    x.beginPath(); x.moveTo(L, pieY - 46); x.lineTo(R, pieY - 46); x.stroke();
+    x.beginPath(); x.moveTo(L, lineaY); x.lineTo(R, lineaY); x.stroke();
     x.fillStyle = INK; x.font = '600 24px Figtree, sans-serif';
     x.fillText("Se lee de la cadena: cualquiera con el hash puede comprobarlo.", L, pieY);
     x.fillStyle = MUTED; x.font = '400 22px Figtree, sans-serif';
