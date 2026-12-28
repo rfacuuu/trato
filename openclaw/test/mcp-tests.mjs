@@ -16,10 +16,16 @@ if (!process.env.TRATO_STATE_DIR) {
   fs.rmSync(state, { recursive: true, force: true });
   fs.mkdirSync(state, { recursive: true });
   const src = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '.state');
-  if (fs.existsSync(path.join(src, 'owner.env'))) fs.copyFileSync(path.join(src, 'owner.env'), path.join(state, 'owner.env'));
+  const { Keypair } = await import('@stellar/stellar-sdk');
+  // Un clon limpio no tiene .state/owner.env (esta gitignoreado): se genera una cuenta
+  // descartable para que la matriz corra igual.
+  if (fs.existsSync(path.join(src, 'owner.env'))) {
+    fs.copyFileSync(path.join(src, 'owner.env'), path.join(state, 'owner.env'));
+  } else {
+    fs.writeFileSync(path.join(state, 'owner.env'), `TRATO_OWNER_SECRET=${Keypair.random().secret()}\n`);
+  }
   // Only the owner is a known contact here, so the "missing address" case stays a real miss.
   const secret = (fs.readFileSync(path.join(state, 'owner.env'), 'utf8').match(/=(\S+)/) || [])[1];
-  const { Keypair } = await import('@stellar/stellar-sdk');
   const contacts = secret ? { owner: Keypair.fromSecret(secret).publicKey() } : {};
   fs.writeFileSync(path.join(state, 'contacts.json'), JSON.stringify(contacts, null, 2));
   process.env.TRATO_STATE_DIR = state;
@@ -67,6 +73,42 @@ async function fails(name, args = {}, match) {
 
 let passed = 0;
 const failures = [];
+let skipped = 0;
+function skip(name, reason) {
+  skipped += 1;
+  console.log(`skip ${name} -> ${reason}`);
+}
+
+/**
+ * Los tests que leen la cadena necesitan una cuenta con fondos en testnet. Si no hay red o la
+ * cuenta no existe, se saltean con un mensaje claro en vez de teñir la matriz de rojo.
+ * TRATO_TEST_NO_CHAIN=1 los saltea a proposito (sirve para correr sin red).
+ */
+async function cadenaLista() {
+  if (process.env.TRATO_TEST_NO_CHAIN === '1') return { si: false, motivo: 'TRATO_TEST_NO_CHAIN=1' };
+  try {
+    const { rpc, Networks } = await import('@stellar/stellar-sdk');
+    const servidor = new rpc.Server('https://soroban-testnet.stellar.org');
+    const estado = fs.readFileSync(process.env.TRATO_STATE_DIR + '/owner.env', 'utf8').trim().split('=')[1];
+    const { Keypair } = await import('@stellar/stellar-sdk');
+    const cuenta = Keypair.fromSecret(estado).publicKey();
+    try {
+      await servidor.getAccount(cuenta);
+      return { si: true };
+    } catch (error) {
+      const fondeo = await fetch(`https://friendbot.stellar.org/?addr=${cuenta}`).catch(() => null);
+      if (fondeo && fondeo.ok) {
+        await new Promise((listo) => setTimeout(listo, 4000));
+        await servidor.getAccount(cuenta);
+        return { si: true };
+      }
+      return { si: false, motivo: 'la cuenta de prueba no está fondeada y Friendbot no respondió' };
+    }
+  } catch (error) {
+    return { si: false, motivo: `sin red para leer la cadena (${String(error.message).slice(0, 60)})` };
+  }
+}
+
 async function test(name, fn) {
   try {
     await fn();
@@ -237,17 +279,24 @@ await test('create_delivery rechaza un draft inexistente', async () => {
   await fails('trato_create_delivery', { draft_id: 'dft_noexiste', confirm: true }, 'No existe');
 });
 
-await test('get_delivery lee una entrega del contrato', async () => {
-  const d = await ok('trato_get_delivery', { id: 1 });
-  if (d.id !== 1) throw new Error(`id ${d.id}`);
-  if (!['Created', 'Paid', 'Closed', 'Refunded'].includes(d.status)) throw new Error(`estado ${d.status}`);
-  if (d.splits.reduce((a, s) => a + s.bps, 0) !== 10000) throw new Error('splits raros en cadena');
-});
+const cadena = await cadenaLista();
 
-await test('list_by_owner devuelve ids', async () => {
-  const { delivery_ids } = await ok('trato_list_by_owner', {});
-  if (!Array.isArray(delivery_ids)) throw new Error('no es un array');
-});
+if (cadena.si) {
+  await test('get_delivery lee una entrega del contrato', async () => {
+    const d = await ok('trato_get_delivery', { id: 1 });
+    if (d.id !== 1) throw new Error(`id ${d.id}`);
+    if (!['Created', 'Paid', 'Closed', 'Refunded'].includes(d.status)) throw new Error(`estado ${d.status}`);
+    if (d.splits.reduce((a, s) => a + s.bps, 0) !== 10000) throw new Error('splits raros en cadena');
+  });
+
+  await test('list_by_owner devuelve ids', async () => {
+    const { delivery_ids } = await ok('trato_list_by_owner', {});
+    if (!Array.isArray(delivery_ids)) throw new Error('no es un array');
+  });
+} else {
+  skip('get_delivery lee una entrega del contrato', cadena.motivo);
+  skip('list_by_owner devuelve ids', cadena.motivo);
+}
 
 if (withChain) {
   await test('create_delivery crea la entrega y el hash coincide', async () => {
@@ -263,7 +312,7 @@ if (withChain) {
   });
 }
 
-console.log(`\n${passed} ok, ${failures.length} fallidos`);
+console.log(`\n${passed} ok, ${skipped} salteados, ${failures.length} fallidos`);
 if (failures.length) {
   for (const f of failures) console.log(`- ${f}`);
   child.kill();
