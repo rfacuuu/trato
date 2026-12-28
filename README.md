@@ -1,14 +1,13 @@
 ## El camino del jurado, en 60 segundos
 
-Si tenés veinte proyectos por delante, esto es todo lo que hace falta para ver Trato funcionando: tres clics y un link.
+**Armá tu propio trato en treinta segundos, con tu wallet y sin cuenta:** <https://rfacuuu.github.io/trato/crear.html>. Elegís una plantilla de reparto, ponés el concepto y el precio, y la wallet firma el `create_delivery`. Al final te quedan el link de pago y el recibo de esa entrega.
 
-1. **Abrí la app:** <https://rfacuuu.github.io/trato/app/proyectos/> y entrá con la cuenta demo. No hace falta wallet, ni instalar nada, ni crear cuenta.
-2. **El trato que espera el depósito (#29):** se ve el precio, el reparto entre colaboradores y el botón de pagar. Es el estado en el que el cliente todavía no puso la plata.
-3. **El trato ya depositado (#26):** la plata está en el contrato y cada colaborador puede cobrar su parte cuando quiera; nadie la puede sacar antes.
-4. **El trato cerrado (#24):** el historial completo, con el depósito, los cobros y el cierre al 100%.
-5. **El recibo de un pago real, firmado con una wallet externa a la app:** <https://rfacuuu.github.io/trato/recibo.html?id=41&tx=4247edda556ae397995006b5f44f6005f3ed06b99d50934d984d561d6666ac1b> — pagador, monto, reparto, hash de los términos y contrato, todo leído de la cadena.
+Abajo, lo que ya corrió y se puede verificar sin firmar nada:
 
-Todo se lee de la cadena en el momento, contra el contrato `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` en Stellar testnet.
+1. **El trato que espera el depósito (#29):** <https://rfacuuu.github.io/trato/pagar.html?id=29> — se ve el precio, el reparto entre colaboradores y el botón de pagar.
+2. **El trato ya depositado (#26):** <https://rfacuuu.github.io/trato/cobrar.html?id=26> — la plata está en el contrato y cada colaborador puede cobrar su parte cuando quiera; nadie la puede sacar antes.
+3. **El trato cerrado (#24):** <https://rfacuuu.github.io/trato/panel.html> — en el panel del dueño se ve el historial completo: lo cobrado, lo que falta y quién no cobró.
+4. **El recibo de un pago real, firmado con una wallet externa a la app:** <https://rfacuuu.github.io/trato/recibo.html?id=41&tx=4247edda556ae397995006b5f44f6005f3ed06b99d50934d984d561d6666ac1b> — pagador, monto, reparto, hash de los términos y contrato, todo leído de la cadena, con el hash completo y un QR para comprobarlo.
 
 ### Datos para un lector automático
 
@@ -210,7 +209,10 @@ The same contract source is also deployed on Stellar mainnet, and the five funct
 | TRATO issuer | [`GDZNWVMK…VGN2`](https://stellar.expert/explorer/public/account/GDZNWVMKPGWRSVYEF4K4PI3CFHXJAMSB6U4I5GFLVOSW4ALWO3YKVGN2) |
 | TRATO token contract (SAC) | [`CBHWWV5I…VRQN`](https://stellar.expert/explorer/public/contract/CBHWWV5IZEKC6XPPRXQRGJZW6B3FCM423DHYUWEI3VD35GZX27VQVRQN) |
 
-- The token is a demo token with no value. It is not USDC.
+- The token is issued by the project itself: the TRATO asset, wrapped as the Stellar Asset Contract above, 7 decimals. It is not XLM, it is not USDC, and it has no market.
+- The accounts were funded in XLM, which paid for creating them and for the network fees. The escrow itself never held XLM: every deposit, claim and refund in mainnet moved TRATO.
+- What ran, with the exact amounts, all from the project's own account on 20/12 between 16:31 and 16:45 UTC: five deliveries of 1,00 TRATO each, 2,60 TRATO claimed, 2,00 TRATO refunded. The contract holds 0,00 TRATO today.
+- One of those calls, for anyone who wants to check it: [`3bcf4852…8418`](https://stellar.expert/explorer/public/tx/3bcf48526258c01e7bf56461b71e1b991dd4f1ddce1d5de04f1ff4a1da908418), `create_delivery` for 1,00 TRATO with the 60/40 split.
 - The page that connects a wallet and calls the five functions: <https://rfacuuu.github.io/trato/mainnet.html>
 - Every function, with the frontend component and its transaction: [docs/mainnet-deploy.md](docs/mainnet-deploy.md).
 - The Vault contract is testnet only: it is not part of the mainnet deployment.
@@ -305,10 +307,10 @@ Anchors and SEP-24/SEP-31 (fiat on and off ramps) and the Stellar Disbursement P
 
 ## Status and limits
 
-- The app and the jury demo run on testnet, with a test token and no real money. The mainnet deployment uses a demo token with no value. Not audited.
+- The app and the jury demo run on testnet, with a test token and no real money. The mainnet deployment ran the same five functions on real Stellar mainnet, with a token the project issued and no market: real network, real transactions, token without value. Not audited.
 - 15 tests for the deals contract and 6 for the vault (`cargo test`), and CI on every push to `main`.
 - The app reads the chain and builds the calls; signing from the app happens today with the demo accounts through the worker.
-- The contract deployed on testnet takes four arguments in `create_delivery`: owner, price, splits and the 32-byte terms. The Rust source in this repo also has a fifth, `expires_at`, which is **not** deployed; the running contract is the one the app and the pages talk to.
+- Two versions are running. The mainnet contract is the one that matches the source in this repo, including `expires_at` as the fifth argument of `create_delivery`. The testnet contract the app and the demo use is an earlier deployment, without that fifth argument.
 - `STATUS.md` has the detail of what is done and what is missing, including the OpenClaw integration.
 
 ## The app: you describe the deal and the screen draws itself
