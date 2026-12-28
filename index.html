@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trato — el cliente paga y la plata espera en un contrato hasta que el trabajo está entregado</title>
+<meta name="description" content="Trato es un escrow para trabajo creativo sobre Stellar: el cliente deposita en un contrato, el reparto entre colaboradores vive en la cadena y cada uno cobra su parte. Demo en testnet, sin instalar nada.">
+<link rel="canonical" href="./app/">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Figtree";
+    src: url("fonts/figtree-latin.woff2") format("woff2");
+    font-weight: 400 700; font-style: normal; font-display: swap;
+  }
+  :root {
+    --bg: #f5f5f7; --card: #ffffff; --ink: #101114; --muted: #6e7079;
+    --accent: #634ec1; --accent-soft: #d5cdf9; --wash: #f1edfd;
+    --track: #ececef; --line: rgba(16,17,20,.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 26px 16px 56px; }
+  .marca { display: flex; align-items: center; gap: 9px; margin: 0 0 18px; }
+  .marca .simbolo { height: 26px; width: auto; display: block; }
+  .marca span { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+  h1 { font-size: 30px; line-height: 1.15; letter-spacing: -.03em; margin: 0 0 10px; }
+  h2 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 30px 0 10px; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 17px; color: #2b2d33; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .card {
+    background: var(--card); border-radius: 22px; padding: 18px; margin: 0 0 12px;
+    box-shadow: 0 1px 2px rgba(16,17,20,.04), 0 14px 40px rgba(16,17,20,.06);
+  }
+  .btn {
+    display: block; text-align: center; text-decoration: none; padding: 16px 22px; border-radius: 999px;
+    background: var(--ink); color: #fff; font-weight: 600; margin: 18px 0 6px;
+  }
+  .btn.ghost { background: transparent; color: var(--accent); padding: 10px; font-size: 15px; font-weight: 600; }
+  .fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .fila:first-child { border-top: 0; }
+  .fila b { font-weight: 600; }
+  .fila span:last-child { color: var(--muted); white-space: nowrap; }
+  .estado { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: var(--wash); color: var(--accent); border-radius: 999px; padding: 3px 9px; }
+  a { color: var(--accent); }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+  ul { padding-left: 18px; margin: 0; }
+  li { margin: 0 0 6px; }
+</style>
+<script>
+  // El link de la Bóveda que quedó entregado en el challenge apunta a la raíz con
+  // #baf-boveda y el contrato y el código como parámetros. Esa pantalla vive en
+  // contract.html, así que ese hash se manda ahí. El resto de la raíz es una página
+  // que se lee sin JavaScript: el botón grande es el que entra a la app.
+  (function () {
+    var h = location.hash || "";
+    if (h.indexOf("baf-boveda") >= 0) location.replace("./contract.html" + h);
+  })();
+</script>
+</head>
+<body>
+<main>
+  <div class="marca"><img class="simbolo" src="app/brand/trato-simbolo.svg" alt=""><span>Trato</span></div>
+
+  <h1>El cliente paga y la plata espera en un contrato hasta que el trabajo está entregado.</h1>
+  <p class="lead">Trato es un escrow para trabajo creativo sobre Stellar. El cliente deposita una vez; el reparto entre los colaboradores vive en la cadena; cada uno cobra su parte cuando quiere, sin pedirle permiso a nadie. El historial queda público.</p>
+
+  <a class="btn" href="./app/">Entrar a la app</a>
+  <p class="muted">Sin instalar nada y sin wallet: la app abre con la cuenta demo. Corre en Stellar <b>testnet</b> con un token de prueba (TST), no mueve dinero real.</p>
+
+  <h2>Tres tratos para mirar</h2>
+  <div class="card">
+    <div class="fila"><span><b>#29 · Afiche Feria Salta</b><br><span class="muted">250,00 TST · 60/40</span></span><span><span class="estado">Created</span><br><a href="./d/29.html">ficha</a></span></div>
+    <div class="fila"><span><b>#26 · Landing SaltaDev</b><br><span class="muted">320,00 TST · ya depositado</span></span><span><span class="estado">Paid</span><br><a href="./d/26.html">ficha</a></span></div>
+    <div class="fila"><span><b>#24 · Rebranding Bodega Colomé</b><br><span class="muted">480,00 TST · cobrado el 100% y cerrado</span></span><span><span class="estado">Closed</span><br><a href="./d/24.html">ficha</a></span></div>
+  </div>
+  <p class="muted">Las fichas son HTML plano con los datos leídos de la cadena: se abren sin JavaScript y sin wallet. <a href="./d/">Todas las fichas</a>.</p>
+
+  <h2>Un pago real, firmado fuera de la app</h2>
+  <div class="card">
+    <p style="margin:0 0 8px">La entrega <b>#41</b> la pagó una wallet externa (Albedo) que nunca vio el código de Trato: el link de pago, la firma en la wallet y el recibo que sale de la cadena.</p>
+    <p class="mono" style="margin:0 0 8px"><a href="https://stellar.expert/explorer/testnet/tx/4247edda556ae397995006b5f44f6005f3ed06b99d50934d984d561d6666ac1b">4247edda556ae397995006b5f44f6005f3ed06b99d50934d984d561d6666ac1b</a></p>
+    <p style="margin:0"><a href="./recibo.html?id=41&amp;tx=4247edda556ae397995006b5f44f6005f3ed06b99d50934d984d561d6666ac1b">Ver el recibo</a> · <a href="./d/41.html">Ficha de la entrega</a></p>
+  </div>
+
+  <h2>Dónde está todo</h2>
+  <div class="card">
+    <ul>
+      <li><a href="./app/proyectos/">La app</a> — tus entregas, el botón de pagar y el de cobrar.</li>
+      <li><a href="./d/">Las fichas de cada entrega</a> — qué se debe, cómo se reparte y qué pasó, en texto plano.</li>
+      <li><a href="./contract.html">El contrato</a> — qué guarda, qué funciones tiene y qué no puede hacer.</li>
+      <li><a href="https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E">El contrato en stellar.expert</a> — cada depósito, cobro y cierre, firmado.</li>
+      <li><a href="./llms.txt">llms.txt</a> — el resumen del proyecto para un lector automático.</li>
+      <li><a href="https://github.com/rfacuuu/trato">El código</a> — contrato en Rust, app, gateway y tests.</li>
+      <li><a href="./trato-demo-voz.mp4">El video de 90 segundos</a>.</li>
+    </ul>
+  </div>
+
+  <h2>Qué es verdad y qué no</h2>
+  <p class="muted">Todo lo de arriba se puede verificar contra la cadena: el contrato <span class="mono">CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E</span> en Stellar testnet, con un token de prueba. No hay usuarios reales todavía ni dinero real: lo que hay es el circuito completo funcionando y documentado, incluido un pago firmado desde una wallet que no es la nuestra.</p>
+</main>
+</body>
+</html>
