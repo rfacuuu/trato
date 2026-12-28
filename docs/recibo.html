@@ -72,6 +72,12 @@
   <div id="no-existe" class="card" hidden></div>
 
   <div id="recibo" hidden>
+    <div class="card" id="rep-card" hidden>
+      <span class="k">Reputación de quien hizo el trabajo</span>
+      <span class="dato" id="rep-linea"></span>
+      <a class="pie" id="rep-link" href="#" style="display:inline-block;margin-top:6px">Ver la reputación completa</a>
+    </div>
+
     <div class="card">
       <span class="sello" id="sello"></span>
       <span class="sub" id="titulo"></span>
@@ -171,6 +177,45 @@
     };
   }
 
+  // Las entregas de una cuenta: list_by devuelve solo los números.
+  async function listBy(cuenta) {
+    const server = new StellarSdk.rpc.Server(RPC);
+    const contrato = new StellarSdk.Contract(CONTRATO);
+    const origen = new StellarSdk.Account(LEE_DESDE, "0");
+    const tx = new StellarSdk.TransactionBuilder(origen, { fee: "1000000", networkPassphrase: StellarSdk.Networks.TESTNET })
+      .addOperation(contrato.call("list_by", StellarSdk.Address.fromString(cuenta).toScVal()))
+      .setTimeout(30)
+      .build();
+    const sim = await server.simulateTransaction(tx);
+    if (sim.error) throw new Error(String(sim.error));
+    const lista = StellarSdk.scValToNative(sim.result.retval);
+    return (Array.isArray(lista) ? lista : []).map(Number).filter((n) => n > 0);
+  }
+
+  // "N entregas pagadas, X cobrado" de la cuenta que hizo el trabajo, leído del contrato.
+  async function cargarReputacion(cuenta) {
+    if (!cuenta) return;
+    try {
+      const ids = await listBy(cuenta);
+      if (!ids.length) return;
+      const vistas = [];
+      for (let i = 0; i < ids.length; i += 5) {
+        const lote = await Promise.allSettled(ids.slice(i, i + 5).map((n) => leerEntrega(n)));
+        lote.forEach((r) => { if (r.status === "fulfilled") vistas.push(r.value); });
+      }
+      const pagadas = vistas.filter((d) => d.estado === "Paid" || d.estado === "Closed");
+      const cobrado = vistas.filter((d) => d.estado === "Closed").reduce((suma, d) => suma + d.precio, 0n);
+      $("rep-linea").textContent =
+        pagadas.length + (pagadas.length === 1 ? " entrega pagada · " : " entregas pagadas · ") +
+        tst(cobrado) + " TST cobrado";
+      const base = location.href.split("?")[0].replace(/recibo\.html$/, "");
+      $("rep-link").href = base + "app/reputacion/?cuenta=" + cuenta;
+      $("rep-card").hidden = false;
+    } catch (e) {
+      /* si la cadena no contesta, el recibo queda como estaba */
+    }
+  }
+
   async function rpc(method, params) {
     const r = await fetch(RPC, {
       method: "POST",
@@ -224,6 +269,8 @@
       $("aviso-wa").href = "https://wa.me/?text=" + encodeURIComponent(mensaje);
       $("aviso-wa").hidden = false;
     }
+    // La reputación se lee de la cadena en segundo plano: el recibo no espera por ella.
+    cargarReputacion(entrega.owner);
     $("pagador").textContent = entrega.pagador || "—";
     $("cuando").textContent = fecha(entrega.pagado);
     $("tx").textContent = hash || "No está en la ventana reciente del RPC";

@@ -87,6 +87,12 @@
     </div>
 
     <div class="card">
+      <span class="k">Quién hizo qué</span>
+      <div id="quienes"></div>
+      <span class="linea">Cada uno cobra su parte del contrato cuando quiere, sin pasar por quien juntó la plata.</span>
+    </div>
+
+    <div class="card">
       <span class="k">Cómo se reparte</span>
       <div class="barra" id="barra"></div>
       <div id="reparto"></div>
@@ -194,7 +200,7 @@
     $("precio").textContent = tst(entrega.precio);
     $("estado").textContent =
       entrega.estado === "Created"
-        ? "Todavía nadie pagó: la plata entra al contrato y queda ahí hasta que se entrega."
+        ? "Todavía nadie pagó: la plata entra al contrato y cada uno cobra su parte de ahí cuando quiere."
         : "Estado: " + entrega.estado;
     $("owner").textContent = corta(entrega.owner);
     $("terminos").textContent = entrega.terminos.slice(0, 16) + "…";
@@ -220,6 +226,8 @@
       reparto.appendChild(fila);
     });
 
+    pintarQuienes(entrega);
+
     if (entrega.estado === "Created") {
       $("pagar-bloque").hidden = false;
       $("pagar").textContent = "Pagar " + tst(entrega.precio) + " TST con la cuenta de prueba";
@@ -229,6 +237,49 @@
       $("pagado-bloque").hidden = false;
       avisarColaboradores(entrega);
     }
+  }
+
+  // Los nombres que conocemos: las dos cuentas del proyecto y los contactos que guardó el agente
+  // en este navegador. Si no hay nombre, se muestra el handle de la cuenta, que es lo que hay.
+  const NOMBRES = {
+    "GCOOYPF6UOJVGCKTPJCGMUGZ7RZEMXI2ZKG7ZUB4NRQFQDWAAXZEH572": "Cuenta demo",
+    "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI": "Mi cuenta",
+  };
+  function nombreDe(cuenta) {
+    if (NOMBRES[cuenta]) return NOMBRES[cuenta];
+    try {
+      const mapa = JSON.parse(localStorage.getItem("trato.agent.contacts") || "{}");
+      for (const nombre of Object.keys(mapa)) {
+        if (String(mapa[nombre] || "").toUpperCase() === cuenta) return nombre;
+      }
+    } catch (e) { /* sin storage se usa el handle */ }
+    return "";
+  }
+  function pintarQuienes(entrega) {
+    const caja = $("quienes");
+    if (!caja) return;
+    caja.innerHTML = "";
+    entrega.reparto.forEach((parte) => {
+      const fila = document.createElement("div");
+      fila.className = "fila";
+      const quien = document.createElement("span");
+      const nombre = nombreDe(parte.quien);
+      const negrita = document.createElement("b");
+      negrita.textContent = nombre || corta(parte.quien);
+      quien.appendChild(negrita);
+      if (nombre) {
+        const dir = document.createElement("span");
+        dir.className = "linea";
+        dir.style.display = "inline";
+        dir.textContent = " · " + corta(parte.quien);
+        quien.appendChild(dir);
+      }
+      const pct = document.createElement("span");
+      pct.textContent = (parte.bps / 100).toLocaleString("es-AR") + "%";
+      fila.appendChild(quien);
+      fila.appendChild(pct);
+      caja.appendChild(fila);
+    });
   }
 
   // Un botón que solo puede fallar es peor que no tenerlo: si la cuenta de prueba no llega a
