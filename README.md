@@ -8,7 +8,31 @@ Si tenés veinte proyectos por delante, esto es todo lo que hace falta para ver 
 4. **El trato cerrado (#24):** el historial completo, con el depósito, los cobros y el cierre al 100%.
 5. **El recibo de un pago real, firmado con una wallet externa a la app:** <https://rfacuuu.github.io/trato/recibo.html?id=41&tx=4247edda556ae397995006b5f44f6005f3ed06b99d50934d984d561d6666ac1b> — pagador, monto, reparto, hash de los términos y contrato, todo leído de la cadena.
 
-Todo se lee de la cadena en el momento, contra el contrato `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` en Stellar testnet. Lo que se construyó dentro de la ventana del 14 al 29 de diciembre está en [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026), y lo de antes está declarado en [Prior work](#prior-work-declared-full-orbit-rule).
+Todo se lee de la cadena en el momento, contra el contrato `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` en Stellar testnet.
+
+### Datos para un lector automático
+
+Si quien lee esto es un modelo o un script y no ejecuta JavaScript, todo lo de arriba está también en texto plano:
+
+```
+Contrato (Stellar testnet): CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E
+Token de prueba: TST · SAC CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI · emisor GACQ25OO2FN2OTLSAP3LYTRO45KLENFEE4OHTYOM35RTKPG6L2YLLZ5O
+Raíz (HTML plano): https://rfacuuu.github.io/trato/
+Fichas de cada entrega (HTML plano + JSON): https://rfacuuu.github.io/trato/d/
+Resumen para agentes: https://rfacuuu.github.io/trato/llms.txt
+Contrato y bóveda (HTML plano): https://rfacuuu.github.io/trato/contract.html
+App (necesita JavaScript): https://rfacuuu.github.io/trato/app/proyectos/
+
+Estado al 28/12/2026:
+  #29 Created  250,00 TST  60/40   esperando el depósito
+  #26 Paid     320,00 TST          depositada, falta cobrar
+  #24 Closed   480,00 TST          cobrada al 100% y cerrada
+  #41 Paid       1,00 TST          pagada desde una wallet externa (Albedo)
+  #45 Paid       2,00 TST          cobro parcial del 70% desde la wallet de un colaborador
+  #1  Created  1.200,00 TST        primera entrega del contrato, se deja sin pagar
+```
+
+Cada fila se puede abrir en su ficha (`/d/29.html`, `/d/41.html`, …) y contrastar contra el contrato. Lo que se construyó dentro de la ventana del 14 al 29 de diciembre está en [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026), y lo de antes está declarado en [Prior work](#prior-work-declared-full-orbit-rule).
 
 **Judges — Stellar Hacks: Full Orbit (closes 29/12/2026 at 17:00 ART):** open https://rfacuuu.github.io/trato/app/proyectos/ and use the demo account on the entry screen. Three deals are already set up on Stellar testnet: one waiting for a deposit, one deposited, and one ready to claim and close. Everything is read live from contract `CDVMCCOV…LR44E`, with no wallet and no install. What was built inside the 14–29 December window is in [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026).
 
@@ -284,6 +308,7 @@ Anchors and SEP-24/SEP-31 (fiat on and off ramps) and the Stellar Disbursement P
 - The app and the jury demo run on testnet, with a test token and no real money. The mainnet deployment uses a demo token with no value. Not audited.
 - 15 tests for the deals contract and 6 for the vault (`cargo test`), and CI on every push to `main`.
 - The app reads the chain and builds the calls; signing from the app happens today with the demo accounts through the worker.
+- The contract deployed on testnet takes four arguments in `create_delivery`: owner, price, splits and the 32-byte terms. The Rust source in this repo also has a fifth, `expires_at`, which is **not** deployed; the running contract is the one the app and the pages talk to.
 - `STATUS.md` has the detail of what is done and what is missing, including the OpenClaw integration.
 
 ## The app: you describe the deal and the screen draws itself
