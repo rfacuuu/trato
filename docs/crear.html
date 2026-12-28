@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trato — Crear una entrega</title>
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Figtree";
+    src: url("fonts/figtree-latin.woff2") format("woff2");
+    font-weight: 400 700; font-style: normal; font-display: swap;
+  }
+  :root {
+    --bg: #f5f5f7; --card: #ffffff; --ink: #101114; --muted: #6e7079;
+    --accent: #634ec1; --accent-soft: #d5cdf9; --err: #b3261e; --ok: #8f2a63; --track: #ececef;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    min-height: 100vh; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 520px; margin: 0 auto; padding: 18px 12px 40px; }
+  header { padding: 4px 6px 10px; }
+  header h1 { font-size: 24px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  header p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+  .card {
+    background: var(--card); border-radius: 22px; padding: 18px; margin: 0 0 12px;
+    box-shadow: 0 1px 2px rgba(16,17,20,.04), 0 14px 40px rgba(16,17,20,.06);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .k { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .linea { font-size: 13px; color: var(--muted); margin-top: 6px; word-break: break-word; }
+  .pie { font-size: 12px; color: var(--muted); margin: 10px 2px 0; }
+  .pie a { color: var(--accent); }
+  label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-top: 10px; }
+  input {
+    appearance: none; border: 1px solid var(--track); border-radius: 14px; padding: 13px 14px;
+    font: inherit; font-size: 16px; color: var(--ink); background: #fff; width: 100%;
+  }
+  input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent-soft); }
+  .btn {
+    appearance: none; border: 0; width: 100%; padding: 16px 22px; border-radius: 999px;
+    background: var(--ink); color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+  }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--accent); font-size: 15px; padding: 12px; border: 1px solid var(--track); }
+  .fila { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; padding: 5px 0; }
+  .fila b { font-weight: 600; }
+  .reparto-fila { display: grid; grid-template-columns: 1fr 92px 34px; gap: 8px; align-items: center; margin-top: 8px; }
+  .reparto-fila input { font-size: 14px; padding: 11px 12px; }
+  .quitar {
+    appearance: none; border: 1px solid var(--track); background: #fff; color: var(--muted);
+    border-radius: 12px; height: 40px; cursor: pointer; font-size: 16px; line-height: 1;
+  }
+  .suma { display: flex; justify-content: space-between; font-size: 14px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--track); }
+  .suma b { font-weight: 700; }
+  .mal { color: var(--err); }
+  .bien { color: var(--ok); }
+  .aviso { border-radius: 16px; padding: 14px; font-size: 13px; margin-top: 10px; background: #fff7e6; color: #7a4b00; }
+  .aviso b { font-weight: 700; }
+  .error { color: var(--err); font-size: 14px; margin: 10px 2px 0; }
+  .ok { background: #fbeaf4; color: var(--ok); border-radius: 16px; padding: 14px; font-size: 14px; }
+  .ok a { color: var(--ok); font-weight: 600; }
+  .o { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px;
+       text-transform: uppercase; letter-spacing: .08em; margin: 16px 2px 6px; }
+  .o::before, .o::after { content: ""; height: 1px; background: var(--track); flex: 1; }
+  .wallets { display: flex; gap: 8px; }
+  .wallets .btn { border: 1px solid var(--track); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="app/brand/trato-simbolo.svg" alt="" style="display:block;height:24px;margin:0 6px 12px">
+  <header>
+    <h1>Crear una entrega</h1>
+    <p id="bajada">Se firma con tu wallet: el dueño de la entrega sos vos, no la cuenta de prueba.</p>
+  </header>
+
+  <p class="pie" id="explicacion">Esta página arma una entrega en el contrato de Trato (Stellar testnet) y la firma con tu wallet. Ponés el concepto, el precio en TST y cómo se reparte entre las personas; el contrato exige que el reparto sume 100%. Necesita JavaScript para firmar. El resumen del proyecto está en <a href="llms.txt">llms.txt</a>.</p>
+
+  <div class="card">
+    <label for="concepto">Concepto</label>
+    <input id="concepto" maxlength="32" placeholder="Identidad visual · Café La Casona">
+    <span class="linea">Hasta 32 bytes: es lo que queda escrito en el contrato.</span>
+
+    <label for="precio">Precio en TST</label>
+    <input id="precio" inputmode="decimal" placeholder="800,00">
+    <span class="linea">Token de prueba de Stellar testnet. No es dinero real.</span>
+  </div>
+
+  <div class="card">
+    <span class="k">Cómo se reparte</span>
+    <div id="filas"></div>
+    <button class="btn ghost" id="agregar" type="button" style="margin-top:12px">Agregar otra persona</button>
+    <div class="suma">
+      <span>Suma del reparto</span>
+      <b id="suma">—</b>
+    </div>
+    <span class="linea" id="suma-detalle"></span>
+  </div>
+
+  <p class="error" id="error" hidden></p>
+
+  <div class="o">firmá con tu wallet</div>
+  <div class="wallets">
+    <button class="btn ghost" data-wallet="freighter" type="button">Varial (ex Freighter)</button>
+    <button class="btn ghost" data-wallet="xbull" type="button">xBull</button>
+    <button class="btn ghost" data-wallet="albedo" type="button">Albedo</button>
+  </div>
+  <p class="pie">La wallet firma una sola transacción <span class="mono">create_delivery</span>. No se mueve plata: el cliente paga después, con el link que te queda al final.</p>
+
+  <div id="resultado" class="card" hidden>
+    <span class="k">Entrega creada</span>
+    <span class="sub" id="resultado-id" style="font-size:22px;font-weight:700"></span>
+    <span class="linea" id="resultado-hash"></span>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <a class="btn ghost" id="link-pagar" href="#" style="flex:1 1 40%;text-decoration:none;text-align:center">Link de pago</a>
+      <a class="btn ghost" id="link-recibo" href="#" style="flex:1 1 40%;text-decoration:none;text-align:center">Recibo</a>
+    </div>
+  </div>
+
+  <p class="pie"><a href="./">Volver a Trato</a> · <a href="contract.html">Qué guarda el contrato</a> · <a href="app/proyectos/">La app</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@albedo-link/intent/lib/albedo.intent.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stellar/varial-sdk@7.0.0/build/index.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@14.6.1/dist/stellar-sdk.min.js"></script>
+<script>
+  // Crear una entrega sin pasar por la cuenta demo: el dueño es la wallet de quien firma.
+  // Mismo patrón que pagar.html: la transacción se arma acá, se simula contra el RPC,
+  // la firma la wallet y el envío lo hace la página.
+  const CONTRATO = "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E";
+  const RPC = "https://soroban-testnet.stellar.org";
+  const RED = StellarSdk.Networks.TESTNET;
+  const EXPLORER = "https://stellar.expert/explorer/testnet/tx/";
+
+  const $ = (id) => document.getElementById(id);
+  const corta = (a) => (a ? a.slice(0, 6) + "…" + a.slice(-5) : "—");
+  let wallet = null;
+
+  function tstAStroops(texto) {
+    const limpio = String(texto || "").trim().replace(/\s/g, "").replace(/\./g, "").replace(",", ".");
+    if (!/^\d+(\.\d{0,7})?$/.test(limpio)) return null;
+    const [entero, frac = ""] = limpio.split(".");
+    return BigInt(entero) * 10000000n + BigInt((frac + "0000000").slice(0, 7));
+  }
+
+  function bytesDelConcepto(texto) {
+    const codificado = new TextEncoder().encode(String(texto || "").trim());
+    const bytes = new Uint8Array(32);
+    bytes.set(codificado.slice(0, 32));
+    return bytes;
+  }
+
+  function nuevaFila(direccion, porcentaje) {
+    const fila = document.createElement("div");
+    fila.className = "reparto-fila";
+    const quien = document.createElement("input");
+    quien.placeholder = "G… (cuenta de Stellar)";
+    quien.value = direccion || "";
+    quien.dataset.campo = "cuenta";
+    const pct = document.createElement("input");
+    pct.placeholder = "%";
+    pct.inputMode = "decimal";
+    pct.value = porcentaje || "";
+    pct.dataset.campo = "pct";
+    const quitar = document.createElement("button");
+    quitar.type = "button";
+    quitar.className = "quitar";
+    quitar.textContent = "×";
+    quitar.title = "Quitar";
+    quitar.addEventListener("click", () => {
+      if ($("filas").children.length > 1) {
+        fila.remove();
+        revisarSuma();
+      }
+    });
+    fila.appendChild(quien);
+    fila.appendChild(pct);
+    fila.appendChild(quitar);
+    $("filas").appendChild(fila);
+  }
+
+  function leerReparto() {
+    return [...$("filas").children].map((fila) => {
+      const cuenta = fila.querySelector('[data-campo="cuenta"]').value.trim();
+      const pct = fila.querySelector('[data-campo="pct"]').value.trim().replace(",", ".");
+      return { cuenta, pct };
+    });
+  }
+
+  function revisarSuma() {
+    const filas = leerReparto();
+    let total = 0;
+    let problema = "";
+    filas.forEach((fila, i) => {
+      const n = Number(fila.pct);
+      if (!fila.pct) problema = problema || "Falta el porcentaje de la fila " + (i + 1) + ".";
+      else if (!isFinite(n) || n <= 0) problema = problema || "El porcentaje de la fila " + (i + 1) + " tiene que ser mayor a 0.";
+      else total += Math.round(n * 100);
+      if (!/^G[A-Z2-7]{55}$/.test(fila.cuenta)) {
+        problema = problema || "La cuenta de la fila " + (i + 1) + " no parece una cuenta de Stellar (empieza con G y tiene 56 caracteres).";
+      }
+    });
+    const bps = total;
+    const pctTotal = (bps / 100).toLocaleString("es-AR");
+    $("suma").textContent = pctTotal + "%";
+    $("suma").className = bps === 10000 ? "bien" : "mal";
+    if (bps === 10000) {
+      $("suma-detalle").textContent = "Suma exacta: 10.000 puntos básicos. El contrato lo exige así.";
+      $("suma-detalle").className = "linea bien";
+    } else if (bps > 10000) {
+      $("suma-detalle").textContent = "Se pasa por " + ((bps - 10000) / 100).toLocaleString("es-AR") + " puntos. Tiene que sumar exactamente 100%.";
+      $("suma-detalle").className = "linea mal";
+    } else {
+      $("suma-detalle").textContent = "Faltan " + ((10000 - bps) / 100).toLocaleString("es-AR") + " puntos para llegar al 100%.";
+      $("suma-detalle").className = "linea mal";
+    }
+    return { bps, problema, filas };
+  }
+
+  function aviso(texto) {
+    const caja = $("error");
+    if (!texto) {
+      caja.hidden = true;
+      caja.innerHTML = "";
+      return;
+    }
+    caja.hidden = false;
+    caja.textContent = texto;
+  }
+
+  // --- wallets: los mismos conectores que pagar.html ---
+  function buscarVarial() {
+    const candidatos = [window.varialApi, window.varial, window.stellar, window.freighterApi, window.freighter];
+    for (const candidato of candidatos) {
+      if (!candidato) continue;
+      if (
+        typeof candidato.requestAccess === "function" ||
+        typeof candidato.getPublicKey === "function" ||
+        typeof candidato.signTransaction === "function"
+      ) {
+        return candidato;
+      }
+    }
+    return null;
+  }
+
+  async function esperarVarial(ms) {
+    const fin = Date.now() + (ms || 2500);
+    for (;;) {
+      const api = buscarVarial();
+      if (api) return api;
+      if (Date.now() >= fin) return null;
+      await new Promise((listo) => setTimeout(listo, 120));
+    }
+  }
+
+  async function conectarVarial() {
+    const api = await esperarVarial(2500);
+    if (!api) throw new Error("No encuentro Varial (ex Freighter) en este navegador. Si la tenés instalada, recargá la página y volvé a intentar.");
+    let direccion = "";
+    if (typeof api.requestAccess === "function") {
+      const acceso = await api.requestAccess();
+      if (acceso && acceso.error) throw new Error(acceso.error.message || "Varial no autorizó la conexión.");
+      direccion = typeof acceso === "string" ? acceso : (acceso && (acceso.address || acceso.publicKey)) || "";
+    }
+    if (!direccion && typeof api.getPublicKey === "function") {
+      const clave = await api.getPublicKey();
+      if (clave && clave.error) throw new Error(clave.error.message || "Varial no devolvió la cuenta.");
+      direccion = typeof clave === "string" ? clave : (clave && (clave.publicKey || clave.address)) || "";
+    }
+    if (!direccion) throw new Error("Varial no devolvió ninguna cuenta. Abrila, desbloqueala y probá de nuevo.");
+    let red = "";
+    if (typeof api.getNetwork === "function") {
+      try {
+        const n = await api.getNetwork();
+        red = String(typeof n === "string" ? n : (n && (n.network || n.networkPassphrase)) || "").toLowerCase();
+      } catch (e) {
+        red = "";
+      }
+    }
+    return { nombre: "freighter", direccion: direccion, red: red, api: api };
+  }
+
+  async function conectarXbull() {
+    if (!window.xBullSDK) throw new Error("No encuentro xBull en este navegador.");
+    const res = await window.xBullSDK.connect({ canRequestPublicKey: true, canRequestSign: true });
+    const direccion = res && (res.publicKey || res.address);
+    if (!direccion) throw new Error("xBull no devolvió ninguna cuenta.");
+    return { nombre: "xbull", direccion: direccion, red: "" };
+  }
+
+  async function conectarAlbedo() {
+    if (!window.albedo || typeof window.albedo.publicKey !== "function") {
+      throw new Error("No pude cargar Albedo. Probá con Varial o xBull.");
+    }
+    const res = await window.albedo.publicKey({});
+    if (!res || !res.pubkey) throw new Error("Albedo no devolvió ninguna cuenta.");
+    return { nombre: "albedo", direccion: res.pubkey, red: String(res.network || "").toLowerCase() };
+  }
+
+  const CONECTORES = { freighter: conectarVarial, xbull: conectarXbull, albedo: conectarAlbedo };
+
+  async function firmar(xdr) {
+    if (wallet.nombre === "albedo") {
+      const res = await window.albedo.tx({ xdr: xdr, network: "testnet", submit: false });
+      return res.signed_envelope_xdr || res.xdr;
+    }
+    if (wallet.nombre === "freighter") {
+      const api = wallet.api || buscarVarial();
+      if (!api || typeof api.signTransaction !== "function") throw new Error("Varial no puede firmar desde esta página.");
+      const res = await api.signTransaction(xdr, { networkPassphrase: RED, address: wallet.direccion });
+      if (res && res.error) throw new Error(res.error.message || "Varial no firmó la transacción.");
+      const firmado = typeof res === "string" ? res : (res && (res.signedTxXdr || res.signedTransaction)) || "";
+      if (!firmado) throw new Error("Varial no devolvió la transacción firmada.");
+      return firmado;
+    }
+    if (wallet.nombre === "xbull" && window.xBullSDK && typeof window.xBullSDK.signXDR === "function") {
+      return await window.xBullSDK.signXDR(xdr, { network: "TESTNET" });
+    }
+    throw new Error("Esa wallet no puede firmar desde la página.");
+  }
+
+  // --- crear ---
+  function splitScVal(cuenta, bps) {
+    return StellarSdk.xdr.ScVal.scvMap([
+      new StellarSdk.xdr.ScMapEntry({ key: StellarSdk.xdr.ScVal.scvSymbol("bps"), val: StellarSdk.nativeToScVal(bps, { type: "u32" }) }),
+      new StellarSdk.xdr.ScMapEntry({ key: StellarSdk.xdr.ScVal.scvSymbol("collaborator"), val: StellarSdk.nativeToScVal(cuenta, { type: "address" }) }),
+    ]);
+  }
+
+  async function crearConWallet(nombre) {
+    aviso("");
+    $("resultado").hidden = true;
+    const boton = document.querySelector('[data-wallet="' + nombre + '"]');
+    const original = boton.textContent;
+
+    const concepto = $("concepto").value.trim();
+    const precio = tstAStroops($("precio").value);
+    const revision = revisarSuma();
+
+    if (!concepto) return aviso("Poné el concepto de la entrega: es lo que queda escrito en el contrato.");
+    if (!precio || precio <= 0n) return aviso("El precio tiene que ser un número mayor a 0, por ejemplo 800,00.");
+    if (revision.problema) return aviso(revision.problema);
+    if (revision.bps !== 10000) {
+      return aviso("El reparto tiene que sumar exactamente 100%. Ahora suma " + (revision.bps / 100).toLocaleString("es-AR") + "%.");
+    }
+
+    boton.disabled = true;
+    boton.textContent = "Conectando…";
+    try {
+      wallet = await CONECTORES[nombre]();
+      if (wallet.red && wallet.red.indexOf("main") >= 0) {
+        throw new Error("Tu wallet está en mainnet. Cambiala a testnet y volvé a intentar.");
+      }
+
+      const server = new StellarSdk.rpc.Server(RPC);
+      let cuenta;
+      try {
+        cuenta = await server.getAccount(wallet.direccion);
+      } catch (e) {
+        boton.textContent = "Fondeando tu cuenta…";
+        const fondeo = await fetch("https://friendbot.stellar.org/?addr=" + encodeURIComponent(wallet.direccion));
+        if (!fondeo.ok) throw new Error("Tu cuenta no existe en testnet y Friendbot no la pudo fondear.");
+        cuenta = await server.getAccount(wallet.direccion);
+      }
+
+      boton.textContent = "Firmando…";
+      const contrato = new StellarSdk.Contract(CONTRATO);
+      const reparto = revision.filas
+        .filter((f) => f.cuenta)
+        .map((f) => splitScVal(f.cuenta, Math.round(Number(f.pct) * 100)));
+      // El contrato desplegado en el demo toma cuatro argumentos: dueño, precio, reparto y
+      // el concepto de 32 bytes. (El fuente del repo agrega un vencimiento que el despliegue
+      // activo todavía no tiene; queda anotado para el equipo.)
+      let tx = new StellarSdk.TransactionBuilder(cuenta, { fee: "1000000", networkPassphrase: RED })
+        .addOperation(
+          contrato.call(
+            "create_delivery",
+            StellarSdk.nativeToScVal(wallet.direccion, { type: "address" }),
+            StellarSdk.nativeToScVal(precio, { type: "i128" }),
+            StellarSdk.xdr.ScVal.scvVec(reparto),
+            StellarSdk.xdr.ScVal.scvBytes(Buffer.from(bytesDelConcepto(concepto))),
+          ),
+        )
+        .setTimeout(60)
+        .build();
+      tx = await server.prepareTransaction(tx);
+      const firmada = await firmar(tx.toXDR());
+      const envio = await server.sendTransaction(new StellarSdk.Transaction(firmada, RED));
+      const hash = envio.hash;
+      if (!hash) throw new Error("La red no devolvió el hash de la transacción.");
+
+      for (let intento = 0; intento < 25; intento += 1) {
+        const estado = await server.getTransaction(hash);
+        if (estado.status === "SUCCESS") {
+          const nuevo = estado.returnValue ? Number(StellarSdk.scValToNative(estado.returnValue)) : 0;
+          $("resultado-id").textContent = nuevo ? "Entrega #" + nuevo : "Entrega creada";
+          $("resultado-hash").innerHTML =
+            'Firmada por <span class="mono">' + wallet.direccion + '</span> · <a href="' + EXPLORER + hash + '" target="_blank" rel="noreferrer">ver la transacción</a>';
+          if (nuevo) {
+            $("link-pagar").href = "pagar.html?id=" + nuevo;
+            $("link-recibo").href = "recibo.html?id=" + nuevo;
+          }
+          $("resultado").hidden = false;
+          $("resultado").scrollIntoView({ block: "center" });
+          return;
+        }
+        if (estado.status === "FAILED") throw new Error("La transacción falló en la red. Mirá el detalle en Stellar Expert: " + EXPLORER + hash);
+        await new Promise((listo) => setTimeout(listo, 1500));
+      }
+      throw new Error("La transacción se envió pero la red todavía no la confirmó. Buscala con este hash: " + hash);
+    } catch (problema) {
+      aviso(String(problema.message || problema));
+    } finally {
+      boton.disabled = false;
+      boton.textContent = original;
+    }
+  }
+
+  document.querySelectorAll("[data-wallet]").forEach((boton) => {
+    boton.addEventListener("click", () => crearConWallet(boton.dataset.wallet));
+  });
+  $("agregar").addEventListener("click", () => {
+    nuevaFila("", "");
+    revisarSuma();
+  });
+  ["concepto", "precio"].forEach((campo) => $(campo).addEventListener("input", revisarSuma));
+  $("filas").addEventListener("input", revisarSuma);
+
+  nuevaFila("", "60");
+  nuevaFila("", "40");
+  revisarSuma();
+</script>
+</body>
+</html>
