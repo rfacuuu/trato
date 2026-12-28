@@ -19,6 +19,12 @@ for (const file of ['owner.env', 'contacts.json']) {
   const from = path.join(ROOT, '.state', file);
   if (fs.existsSync(from)) fs.copyFileSync(from, path.join(STATE, file));
 }
+// Un clon limpio no tiene .state/owner.env (esta gitignoreado): se genera una cuenta
+// descartable para que la consola arranque igual.
+if (!fs.existsSync(path.join(STATE, 'owner.env'))) {
+  const { Keypair } = await import('@stellar/stellar-sdk');
+  fs.writeFileSync(path.join(STATE, 'owner.env'), `TRATO_OWNER_SECRET=${Keypair.random().secret()}\n`);
+}
 
 const server = spawn(process.execPath, [path.join(ROOT, 'console', 'server.mjs')], {
   env: { ...process.env, PORT: String(PORT), TRATO_STATE_DIR: STATE },
@@ -48,6 +54,7 @@ const post = async (p, body, raw) => {
 };
 
 let passed = 0;
+let skipped = 0;
 const failures = [];
 async function test(name, fn) {
   try {
@@ -129,18 +136,53 @@ await test('GET /api/contacts devuelve el mapa', async () => {
   if (!body.sofi) throw new Error('falta sofi');
 });
 
-await test('GET /api/delivery/:id lee el estado del contrato', async () => {
-  const { status, body } = await get('/api/delivery/1');
-  eq(status, 200, 'status');
-  if (!['Created', 'Paid', 'Closed', 'Refunded'].includes(body.status)) throw new Error(`estado ${body.status}`);
-});
+/**
+ * Leer una entrega de la cadena necesita una cuenta con fondos en testnet. Si no hay red o la
+ * cuenta no existe, el test se saltea con un mensaje claro en vez de teñir la matriz de rojo.
+ * TRATO_TEST_NO_CHAIN=1 lo saltea a proposito (sirve para correr sin red).
+ */
+async function cadenaLista() {
+  if (process.env.TRATO_TEST_NO_CHAIN === '1') return { si: false, motivo: 'TRATO_TEST_NO_CHAIN=1' };
+  try {
+    const { rpc, Keypair } = await import('@stellar/stellar-sdk');
+    const servidor = new rpc.Server('https://soroban-testnet.stellar.org');
+    const secreto = fs.readFileSync(path.join(STATE, 'owner.env'), 'utf8').trim().split('=')[1];
+    const cuenta = Keypair.fromSecret(secreto).publicKey();
+    try {
+      await servidor.getAccount(cuenta);
+      return { si: true };
+    } catch (error) {
+      const fondeo = await fetch(`https://friendbot.stellar.org/?addr=${cuenta}`).catch(() => null);
+      if (fondeo && fondeo.ok) {
+        await new Promise((listo) => setTimeout(listo, 4000));
+        await servidor.getAccount(cuenta);
+        return { si: true };
+      }
+      return { si: false, motivo: 'la cuenta de prueba no está fondeada y Friendbot no respondió' };
+    }
+  } catch (error) {
+    return { si: false, motivo: `sin red para leer la cadena (${String(error.message).slice(0, 60)})` };
+  }
+}
+
+const cadena = await cadenaLista();
+if (cadena.si) {
+  await test('GET /api/delivery/:id lee el estado del contrato', async () => {
+    const { status, body } = await get('/api/delivery/1');
+    eq(status, 200, 'status');
+    if (!['Created', 'Paid', 'Closed', 'Refunded'].includes(body.status)) throw new Error(`estado ${body.status}`);
+  });
+} else {
+  skipped += 1;
+  console.log(`skip GET /api/delivery/:id lee el estado del contrato -> ${cadena.motivo}`);
+}
 
 await test('una ruta desconocida da 404', async () => {
   const { status } = await get('/api/nada');
   eq(status, 404, 'status');
 });
 
-console.log(`\n${passed} ok, ${failures.length} fallidos`);
+console.log(`\n${passed} ok, ${skipped} salteados, ${failures.length} fallidos`);
 server.kill();
 fs.rmSync(STATE, { recursive: true, force: true });
 if (failures.length) {
