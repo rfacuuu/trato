@@ -257,8 +257,16 @@
     });
 
     const dibujar = async () => {
+      // La tipografía de la marca es Figtree, el mismo archivo del repo: hay que pedirla
+      // al navegador antes de dibujar, si no el canvas cae en una fuente del sistema.
+      try {
+        await document.fonts.load('700 92px Figtree');
+        await document.fonts.load('600 34px Figtree');
+        await document.fonts.load('400 30px Figtree');
+        await document.fonts.ready;
+      } catch (e) { /* si el navegador no expone fonts, sigue con lo que haya */ }
       const c = tarjeta(entrega, hash);
-      await pintarSimbolo(c);
+      await pintarMarca(c);
       return c;
     };
     $("imagen").addEventListener("click", async () => {
@@ -374,8 +382,6 @@
     x.beginPath(); x.roundRect(M, M, W - 2 * M, H - 2 * M, 48); x.fill();
 
     let y = M + 104;
-    x.fillStyle = INK; x.font = '700 38px Figtree, sans-serif';
-    x.fillText("Trato", L + 52, y + 4);
 
     y += 88;
     x.fillStyle = MUTED; x.font = '600 24px Figtree, sans-serif';
@@ -455,11 +461,21 @@
     return c;
   }
 
-  async function pintarSimbolo(canvas) {
+  // La marca es el archivo oficial del repo (docs/app/brand/trato-lockup-blanco.svg), sin
+  // redibujar nada: va tal cual sobre un chip violeta, como en la app.
+  async function pintarMarca(canvas) {
+    const x = canvas.getContext("2d");
+    const chipX = 112, chipY = 112, chipW = 306, chipH = 94;
+    x.fillStyle = "#634ec1";
+    x.beginPath(); x.roundRect(chipX, chipY, chipW, chipH, 47); x.fill();
     try {
-      const img = await cargar("app/brand/trato-simbolo.svg");
-      canvas.getContext("2d").drawImage(img, 56 + 56, 56 + 104 - 32, 40, 40);
-    } catch (e) { /* si no carga, queda sólo el texto */ }
+      const img = await cargar("app/brand/trato-lockup-blanco.svg");
+      const alto = 40, ancho = (img.naturalWidth / img.naturalHeight) * alto;
+      x.drawImage(img, chipX + (chipW - ancho) / 2, chipY + (chipH - alto) / 2, ancho, alto);
+    } catch (e) {
+      x.fillStyle = "#ffffff"; x.font = '700 36px Figtree, sans-serif';
+      x.fillText("Trato", chipX + 40, chipY + 60);
+    }
   }
 
   function descargar(canvas, nombre) {
