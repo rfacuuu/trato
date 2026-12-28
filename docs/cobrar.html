@@ -473,17 +473,25 @@
 
       const habilitada = await tieneTrustline(wallet.direccion);
       if (!habilitada) {
-        aviso("<b>Primero habilitamos el token de prueba (TST) en tu cuenta.</b> Te va a aparecer una firma para crearlo; no mueve plata. Después cobrás tu parte.");
-        boton.textContent = "Habilitando TST…";
-        let linea = new StellarSdk.TransactionBuilder(cuenta, { fee: "1000000", networkPassphrase: RED })
-          .addOperation(StellarSdk.Operation.changeTrust({ asset: new StellarSdk.Asset("TST", EMISOR_TST), limit: "1000000000" }))
-          .setTimeout(60)
-          .build();
-        linea = await server.prepareTransaction(linea);
-        const firmaLinea = await firmar(linea.toXDR());
-        const envioLinea = await server.sendTransaction(new StellarSdk.Transaction(firmaLinea, RED));
-        if (!(await esperarTx(server, envioLinea.hash))) throw new Error("No pude habilitar el token en tu cuenta. Probá de nuevo.");
-        cuenta = await server.getAccount(wallet.direccion);
+        aviso(
+          "<b>Tu cuenta todavía no tiene el token TST.</b> Las wallets no dejan crear esa línea de confianza desde una página, así que hay que agregarla a mano una sola vez:<br><br>" +
+            "1. Abrí tu wallet y buscá <b>Add token</b> (agregar token).<br>" +
+            "2. Código del token: <b>TST</b><br>" +
+            "3. Emisor: <b>" + EMISOR_TST + "</b> " +
+            "<button type=\"button\" class=\"btn ghost\" id=\"copiar-emisor\" style=\"margin-left:6px\">Copiar emisor</button><br>" +
+            "4. Volvé a esta página y tocá <b>Ya lo agregué, reintentar</b>.<br><br>" +
+            "Cuando el token esté en tu cuenta, esta página firma solo el cobro.",
+        );
+        const copiar = $("copiar-emisor");
+        if (copiar) {
+          copiar.addEventListener("click", function () {
+            if (navigator.clipboard) navigator.clipboard.writeText(EMISOR_TST);
+            copiar.textContent = "Copiado";
+          });
+        }
+        boton.textContent = "Ya lo agregué, reintentar";
+        boton.disabled = false;
+        return;
       }
 
       boton.textContent = "Firmando…";
