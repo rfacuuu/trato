@@ -154,7 +154,7 @@
       precio: BigInt(raw.price || 0),
       reparto: (raw.splits || []).map((s) => ({ quien: s.collaborator, bps: Number(s.bps) })),
       owner: String(raw.owner || ""),
-      pagador: raw.client ? String(raw.client) : "",
+      pagador: raw.payer ? String(raw.payer) : "",
       pagado: Number(raw.paid_at || 0),
       terminos: hex(raw.metadata_hash),
     };
@@ -200,15 +200,21 @@
     $("sello").textContent = entrega.estado === "Created" ? "Sin pagar" : "Pagado";
     $("pagador").textContent = entrega.pagador || "—";
     $("cuando").textContent = fecha(entrega.pagado);
-    $("tx").textContent = hash || "Está en el historial del contrato";
+    $("tx").textContent = hash || "No está en la ventana reciente del RPC";
     $("pie-tx").innerHTML = "";
-    if (hash) {
+    {
       const enlace = document.createElement("a");
-      enlace.href = EXPLORER + hash;
+      enlace.href = hash ? EXPLORER + hash : "https://stellar.expert/explorer/testnet/contract/" + CONTRATO;
       enlace.target = "_blank";
       enlace.rel = "noreferrer";
-      enlace.textContent = "Verla en Stellar Expert";
+      enlace.textContent = hash ? "Verla en Stellar Expert" : "Ver las transacciones del contrato";
       $("pie-tx").appendChild(enlace);
+      if (!hash) {
+        const nota = document.createElement("span");
+        nota.textContent =
+          " El pago es anterior a la ventana de eventos que guarda el RPC. El hash queda acá cuando el recibo se abre justo después de pagar.";
+        $("pie-tx").appendChild(nota);
+      }
     }
     $("terminos").textContent = entrega.terminos;
     $("contrato").textContent = CONTRATO;
