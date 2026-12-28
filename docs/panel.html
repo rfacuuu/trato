@@ -110,15 +110,19 @@
     return entero + "," + frac;
   }
 
+  // El título vive en metadata_hash como bytes UTF-8. Antes se descartaba entero
+  // si aparecía un byte fuera de ASCII, así que cualquier nombre con acento o
+  // punto medio ("Identidad visual · Café La Casona") se mostraba vacío.
   function tituloDe(bytes) {
     const datos = (bytes && bytes.data) || bytes || [];
-    let texto = "";
-    for (const b of datos) {
-      if (b === 0) break;
-      if (b < 32 || b > 126) return "";
-      texto += String.fromCharCode(b);
+    const arreglo = Array.from(datos);
+    const fin = arreglo.indexOf(0);
+    const limpio = fin === -1 ? arreglo : arreglo.slice(0, fin);
+    try {
+      return new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(limpio)).trim();
+    } catch (e) {
+      return "";
     }
-    return texto;
   }
 
   async function leerEntregas(dueno) {
