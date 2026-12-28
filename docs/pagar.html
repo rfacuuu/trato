@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trato — Pagar un trato</title>
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Figtree";
+    src: url("fonts/figtree-latin.woff2") format("woff2");
+    font-weight: 400 700; font-style: normal; font-display: swap;
+  }
+  :root {
+    --bg: #f5f5f7; --card: #ffffff; --ink: #101114; --muted: #6e7079;
+    --accent: #634ec1; --accent-soft: #d5cdf9; --err: #b3261e; --ok: #8f2a63; --track: #ececef;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    min-height: 100vh; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 460px; margin: 0 auto; padding: 18px 12px 40px; }
+  header { padding: 4px 6px 10px; }
+  header h1 { font-size: 24px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  header p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+  .card {
+    background: var(--card); border-radius: 22px; padding: 18px; margin: 0 0 12px;
+    box-shadow: 0 1px 2px rgba(16,17,20,.04), 0 14px 40px rgba(16,17,20,.06);
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .k { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .monto { font-size: 40px; font-weight: 700; letter-spacing: -.04em; color: var(--accent); line-height: 1.1; }
+  .sub { font-size: 15px; font-weight: 600; }
+  .linea { font-size: 13px; color: var(--muted); margin-top: 6px; word-break: break-all; }
+  .fila { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 5px 0; }
+  .fila b { font-weight: 600; }
+  .btn {
+    appearance: none; border: 0; width: 100%; padding: 16px 22px; border-radius: 999px;
+    background: var(--ink); color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+  }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--accent); font-size: 15px; padding: 12px; }
+  .ok { background: #fbeaf4; color: var(--ok); border-radius: 16px; padding: 14px; font-size: 14px; }
+  .error { color: var(--err); font-size: 14px; margin: 10px 2px 0; }
+  .pie { font-size: 12px; color: var(--muted); margin: 10px 2px 0; }
+  .pie a { color: var(--accent); }
+  .barra { height: 8px; background: var(--track); border-radius: 999px; overflow: hidden; margin: 10px 0 2px; display: flex; }
+  .barra span { display: block; height: 100%; background: var(--accent); }
+  .barra span + span { background: var(--accent-soft); }
+  .logo { display: block; height: 22px; margin: 0 6px 12px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="app/brand/trato-lockup.svg" alt="Trato">
+  <header>
+    <h1>Pagar este trato</h1>
+    <p id="bajada">Leyendo la entrega de la cadena…</p>
+  </header>
+
+  <div id="cargando" class="card"><span class="linea">Buscando la entrega en Stellar testnet…</span></div>
+  <div id="no-existe" class="card" hidden>
+    <span class="sub">Ese link no sirve o la entrega no existe.</span>
+    <span class="linea">Pedile otro link a quien te lo pasó.</span>
+  </div>
+
+  <div id="trato" hidden>
+    <div class="card">
+      <span class="k">A pagar</span>
+      <span class="monto" id="precio">—</span>
+      <span class="sub" id="moneda">TST en Stellar testnet</span>
+      <span class="linea" id="estado"></span>
+    </div>
+
+    <div class="card">
+      <span class="k">Cómo se reparte</span>
+      <div class="barra" id="barra"></div>
+      <div id="reparto"></div>
+      <span class="linea">El reparto vive en el contrato y suma 100%. Cada uno cobra su parte cuando quiere.</span>
+    </div>
+
+    <div id="pagar-bloque" hidden>
+      <button class="btn" id="pagar">Pagar</button>
+      <p class="pie">Se firma una sola transacción. La plata queda en el contrato, no en manos de quien te pasó el link: si nadie cobró todavía, se puede devolver.</p>
+    </div>
+
+    <div id="pagado-bloque" class="ok" hidden>
+      <b>Esta entrega ya está pagada.</b> <a id="link-recibo" href="recibo.html">Ver el recibo</a> con el hash de la transacción.
+    </div>
+
+    <p class="error" id="error" hidden></p>
+
+    <div class="card" style="margin-top:12px">
+      <span class="k">Detalle</span>
+      <div class="fila"><span>Creada por</span><b id="owner">—</b></div>
+      <div class="fila"><span>Términos (hash)</span><b id="terminos">—</b></div>
+      <div class="fila"><span>Contrato</span><b id="contrato">—</b></div>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@14.6.1/dist/stellar-sdk.min.js"></script>
+<script>
+  // El link de pago público: el cliente abre esto sin cuenta, ve el trato y paga.
+  // La entrega se lee de la cadena; la firma la hace el gateway que ya usa la app.
+  const CONTRATO = "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E";
+  const RPC = "https://soroban-testnet.stellar.org";
+  const LEE_DESDE = "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI";
+  const GATEWAY = "https://trato-gateway.facundoromero.workers.dev";
+  const CLAVE_IDEMPOTENCIA = "trato.pago." + CONTRATO + ".";
+
+  const $ = (id) => document.getElementById(id);
+  const corta = (a) => (a ? a.slice(0, 6) + "…" + a.slice(-5) : "—");
+  const id = Number(new URLSearchParams(location.search).get("id") || 0);
+
+  function tst(stroops) {
+    const v = BigInt(stroops || 0);
+    const entero = (v / 10000000n).toLocaleString("es-AR");
+    const frac = (v % 10000000n).toString().padStart(7, "0").replace(/0+$/, "").padEnd(2, "0");
+    return entero + "," + frac;
+  }
+  function hex(bytes) {
+    const datos = (bytes && bytes.data) || bytes || [];
+    return Array.from(datos).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  function estadoDe(raw) {
+    return Array.isArray(raw.status) ? String(raw.status[0]) : String(raw.status || "");
+  }
+
+  async function leerEntrega(numero) {
+    const server = new StellarSdk.rpc.Server(RPC);
+    const contrato = new StellarSdk.Contract(CONTRATO);
+    const cuenta = new StellarSdk.Account(LEE_DESDE, "0");
+    const tx = new StellarSdk.TransactionBuilder(cuenta, {
+      fee: "1000000",
+      networkPassphrase: StellarSdk.Networks.TESTNET,
+    })
+      .addOperation(contrato.call("get_delivery", StellarSdk.nativeToScVal(numero, { type: "u64" })))
+      .setTimeout(30)
+      .build();
+    const sim = await server.simulateTransaction(tx);
+    if (sim.error) throw new Error(String(sim.error));
+    const raw = StellarSdk.scValToNative(sim.result.retval);
+    return {
+      id: Number(raw.id || numero),
+      estado: estadoDe(raw),
+      precio: BigInt(raw.price || 0),
+      bruto: String(raw.price || 0),
+      reparto: (raw.splits || []).map((s) => ({ quien: s.collaborator, bps: Number(s.bps) })),
+      owner: String(raw.owner || ""),
+      pagador: raw.client ? String(raw.client) : "",
+      terminos: hex(raw.metadata_hash),
+    };
+  }
+
+  function pintar(entrega) {
+    $("cargando").hidden = true;
+    $("trato").hidden = false;
+    $("bajada").textContent = "Entrega #" + entrega.id + " · " + corta(entrega.owner);
+    $("precio").textContent = tst(entrega.precio);
+    $("estado").textContent =
+      entrega.estado === "Created"
+        ? "Todavía nadie pagó: la plata entra al contrato y queda ahí hasta que se entrega."
+        : "Estado: " + entrega.estado;
+    $("owner").textContent = corta(entrega.owner);
+    $("terminos").textContent = entrega.terminos.slice(0, 16) + "…";
+    $("contrato").textContent = corta(CONTRATO);
+    $("link-recibo").href = "recibo.html?id=" + entrega.id;
+
+    const barra = $("barra");
+    const reparto = $("reparto");
+    barra.innerHTML = "";
+    reparto.innerHTML = "";
+    entrega.reparto.forEach((parte) => {
+      const tramo = document.createElement("span");
+      tramo.style.width = parte.bps / 100 + "%";
+      barra.appendChild(tramo);
+      const fila = document.createElement("div");
+      fila.className = "fila";
+      const pct = document.createElement("span");
+      pct.textContent = (parte.bps / 100).toLocaleString("es-AR") + "%";
+      const quien = document.createElement("b");
+      quien.textContent = corta(parte.quien);
+      fila.appendChild(pct);
+      fila.appendChild(quien);
+      reparto.appendChild(fila);
+    });
+
+    if (entrega.estado === "Created") {
+      $("pagar-bloque").hidden = false;
+      $("pagar").textContent = "Pagar " + tst(entrega.precio) + " TST";
+      $("pagar").dataset.bruto = entrega.bruto;
+    } else {
+      $("pagado-bloque").hidden = false;
+    }
+  }
+
+  async function pagar() {
+    const boton = $("pagar");
+    const error = $("error");
+    error.hidden = true;
+    boton.disabled = true;
+    const original = boton.textContent;
+    boton.textContent = "Firmando el pago…";
+    try {
+      const entrada = await fetch(GATEWAY + "/demo", { method: "POST" });
+      if (!entrada.ok) {
+        throw new Error(
+          entrada.status === 403 || entrada.status === 401
+            ? "El pago con la cuenta de prueba está cerrado ahora. Pedile a quien te pasó el link que lo abra."
+            : "No pude entrar con la cuenta de prueba (error " + entrada.status + ").",
+        );
+      }
+      const sesion = await entrada.json();
+      const clave = (() => {
+        try {
+          const guardada = localStorage.getItem(CLAVE_IDEMPOTENCIA + id);
+          if (guardada) return guardada;
+          const nueva = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())).slice(0, 60);
+          localStorage.setItem(CLAVE_IDEMPOTENCIA + id, nueva);
+          return nueva;
+        } catch (e) {
+          return "pago-" + id + "-" + Date.now();
+        }
+      })();
+      const respuesta = await fetch(GATEWAY + "/delivery/transaction", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + sesion.token,
+          "Idempotency-Key": clave,
+        },
+        body: JSON.stringify({ action: "pay", id: id, expectedPrice: boton.dataset.bruto }),
+      });
+      const cuerpo = await respuesta.json().catch(() => ({}));
+      if (!respuesta.ok || !cuerpo.hash) {
+        throw new Error((cuerpo.error && cuerpo.error.message) || "El servidor no aceptó el pago.");
+      }
+      try {
+        localStorage.removeItem(CLAVE_IDEMPOTENCIA + id);
+      } catch (e) {}
+      location.href = "recibo.html?id=" + id + "&tx=" + cuerpo.hash;
+    } catch (problema) {
+      error.textContent = problema.message || "No pude pagar esta entrega.";
+      error.hidden = false;
+      boton.disabled = false;
+      boton.textContent = original;
+    }
+  }
+
+  if (!id) {
+    $("cargando").hidden = true;
+    $("no-existe").hidden = false;
+  } else {
+    $("pagar").addEventListener("click", pagar);
+    leerEntrega(id)
+      .then(pintar)
+      .catch(() => {
+        $("cargando").hidden = true;
+        $("no-existe").hidden = false;
+      });
+  }
+</script>
+</body>
+</html>
