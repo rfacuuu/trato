@@ -73,6 +73,16 @@ It is for small studios and freelancers who get paid in dollars and split the wo
 
 The client does not need a funded wallet: they sign a single `pay` and the contract does the rest.
 
+## Por qué esto no es otro escrow / Why this is not another escrow
+
+Un escrow normal es de uno a uno: el cliente deja la plata, hay un destinatario, y cuando el trabajo se libera la plata va a esa única cuenta. Si el trabajo lo hicieron tres personas, alguien tiene que repartirla después. Ese reparto es justo el problema que Trato ataca.
+
+- **Una entrega, varios colaboradores.** El reparto se define al crear la entrega y vive en el contrato: hasta 10 cuentas, en puntos base, sumando 100%.
+- **Cada uno cobra del contrato.** No hay un intermediario que reciba todo y reparta: cada colaborador firma su propio `claim` y la plata sale del contrato a su cuenta.
+- **El recibo lo prueba.** El pago y cada cobro quedan con su hash y su cuenta, así que quien hizo el trabajo puede mostrar que cobró sin depender de la palabra de quien juntó la plata.
+
+Comparado con GigPay, el otro escrow de esta hackathon: ellos resuelven el uno a uno con hitos, liberación firmada por el cliente y auto-cobro a las 72 horas de silencio. Eso está bien resuelto y Trato no lo tiene: **los hitos y la liberación automática por silencio son un límite declarado hoy.** Lo que Trato tiene y ellos no es el reparto: en GigPay el destinatario queda fijo al fondear, uno solo; en Trato una misma entrega le paga a varias personas y cada una cobra por su lado.
+
 ## How it works
 
 | State | How you get there | What it means |
@@ -313,6 +323,9 @@ Anchors and SEP-24/SEP-31 (fiat on and off ramps) and the Stellar Disbursement P
 - 15 tests for the deals contract and 6 for the vault (`cargo test`), and CI on every push to `main`.
 - The app reads the chain and builds the calls; signing from the app happens today with the demo accounts through the worker.
 - Two versions are running. The mainnet contract is the one that matches the source in this repo, including `expires_at` as the fifth argument of `create_delivery`. The testnet contract the app and the demo use is an earlier deployment, without that fifth argument.
+- No hay plazo de silencio: si el cliente deja de responder, el colaborador no cobra solo. La plata queda en el contrato hasta que alguien firme un cobro o el dueño devuelva.
+- No hay tramos dentro de una entrega. Una entrega es un monto con un reparto; un proyecto por etapas son varias entregas, cada una con su pago.
+- No hay estado de disputa ni árbitro. La única protección es que el dueño puede devolver el pago completo hasta el primer cobro; después de eso, cada colaborador cobra lo suyo y el dueño cierra.
 - `STATUS.md` has the detail of what is done and what is missing, including the OpenClaw integration.
 
 ## The app: you describe the deal and the screen draws itself
