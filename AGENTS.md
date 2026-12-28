@@ -78,3 +78,15 @@ To publish the app, copy `web/out/` over `docs/app/` and push `main`: Pages serv
 
 - **The jury switch has to be open.** The demo login is a KV flag (`demo_activo`) that the owner toggles from the panel; while it is closed the gateway answers "invalid credentials" to `/demo` and a judge cannot get past the entry screen. Check it with `curl -X POST -H 'Origin: https://rfacuuu.github.io' https://trato-gateway.facundoromero.workers.dev/demo` — a token means open.
 - The public payment link and the receipt are `docs/pagar.html` and `docs/recibo.html`, outside the Next export: they ship by editing the file, no build step.
+
+## Running the openclaw tests
+
+```bash
+cd openclaw && npm ci && npm test
+```
+
+Both suites (the MCP server and the console) run from a throwaway state dir. A clean clone has no
+`.state/owner.env` because it is gitignored, so the suites generate a throwaway Stellar account and
+fund it with Friendbot when they need to read the chain. Without network, set
+`TRATO_TEST_NO_CHAIN=1` and the two chain tests are skipped with a clear message instead of failing:
+the rest of the matrix runs the same.
