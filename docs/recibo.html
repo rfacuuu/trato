@@ -48,16 +48,19 @@
   .sello { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
            color: var(--ok); background: #fbeaf4; border-radius: 999px; padding: 4px 10px; margin-bottom: 8px; }
   .logo { display: block; height: 22px; margin: 0 6px 12px; }
+  .marca { display: flex; align-items: center; gap: 9px; margin: 0 6px 12px; }
+  .marca .simbolo { height: 26px; width: auto; display: block; }
+  .marca span { font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
   @media print {
     body { background: #fff; }
-    .btn, .pie, .logo { display: none !important; }
+    .btn, .pie, .logo, .marca { display: none !important; }
     .card { box-shadow: none; border: 1px solid #e2e2e7; }
   }
 </style>
 </head>
 <body>
 <main>
-  <img class="logo" src="app/brand/trato-lockup.svg" alt="Trato">
+  <div class="marca"><img class="simbolo" src="app/brand/trato-simbolo.svg" alt=""><span>Trato</span></div>
   <header>
     <h1>Recibo</h1>
     <p id="bajada">Buscando el pago en la cadena…</p>
