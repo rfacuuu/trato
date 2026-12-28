@@ -65,3 +65,11 @@ To publish the app, copy `web/out/` over `docs/app/` and push `main`: Pages serv
 - `worker/src/delivery.js` — operation building, pre-checks, submit, wait, reads.
 - `worker/src/idempotency.js`, `worker/src/webhooks.js`, `worker/src/rates.js` — the small pieces.
 - `docs/API.md` — the public API and webhook contract.
+
+## Stellar Hacks: Full Orbit (closes 29 Dec 2026)
+
+- What the jury reads: the *Full Orbit* section of `README.md`, the live demo, and `docs/demo-testnet.md` with the on-chain hashes.
+- `./run.sh` runs `cargo test --workspace` and serves the static app on localhost; `./run.sh test` only the tests; `./run.sh build` the contract wasm.
+- `tag v1.0.0` is the snapshot Build Your Bridge evaluated. Do not move or delete it: new work lands after it.
+- The deployed contracts are not replaced. A change that needs different contract behaviour is a new deployment alongside the ones linked in `web/src/lib/testnet.json` and the README, never a redeploy over them.
+- A public payment link is additive too: the existing delivery flow stays as it is.

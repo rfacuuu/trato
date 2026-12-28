@@ -1,4 +1,6 @@
-**Jury access:** https://rfacuuu.github.io/trato/app/proyectos/ — opens on 20/12 at 10:00 (Argentina time) in the account picker on the entry screen. Inside there are three deals already set up on Stellar testnet: one waiting for a deposit, one deposited, and one ready to claim and close.
+**Judges — Stellar Hacks: Full Orbit (closes 29/12/2026 at 17:00 ART):** open https://rfacuuu.github.io/trato/app/proyectos/ and use the demo account on the entry screen. Three deals are already set up on Stellar testnet: one waiting for a deposit, one deposited, and one ready to claim and close. Everything is read live from contract `CDVMCCOV…LR44E`, with no wallet and no install. What was built inside the 14–29 December window is in [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026).
+
+**Ship It Argentina jury access (20/12):** https://rfacuuu.github.io/trato/app/proyectos/ — opens on 20/12 at 10:00 (Argentina time) in the account picker on the entry screen. Inside there are three deals already set up on Stellar testnet: one waiting for a deposit, one deposited, and one ready to claim and close.
 
 # Trato
 
@@ -54,6 +56,29 @@ sequenceDiagram
         T-->>C: the USDC goes back
     end
 ```
+
+## Full Orbit (14–29 Dec 2026)
+
+Stellar Hacks: Full Orbit scores only the work done between 14 and 29 December, so this is that list. The repo was created on 16 December and everything below landed inside the window.
+
+- **The contract**, `contracts/trato/src/lib.rs`: price fixed at creation, split in basis points that must add up to 10,000, pull claims per collaborator, `refund` only before the first claim, `close` only at 100% claimed.
+- **Two testnet deployments** and two deliveries run end to end on chain, with every transaction hash in [docs/demo-testnet.md](docs/demo-testnet.md).
+- **A mainnet deployment** of the same source, with the five functions called from a browser page, in [docs/mainnet-deploy.md](docs/mainnet-deploy.md).
+- **The app**: a static Next.js export that reads the contract over Soroban RPC and signs through a Cloudflare Worker, so the browser never holds a key.
+- **Screens drawn by a model**: the deal is described in words and OpenUI draws the screen from eleven components of our own.
+- **The OpenClaw agent integration** (`openclaw/`): a skill, an MCP server with six tools and a console to approve a delivery, tested against the testnet contract.
+- **A gateway with an API and webhooks** for studios ([docs/API.md](docs/API.md)), and the 17/12 express challenge contract, `contracts/vault`.
+- **One command to see it run**: `./run.sh` runs the contract tests and serves the same static app on localhost, see [Run it locally](#run-it-locally).
+
+### Where it runs today
+
+| What | Where |
+| --- | --- |
+| Demo the judges use | <https://rfacuuu.github.io/trato/app/proyectos/> |
+| Contract the app reads, Stellar testnet | `CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E` |
+| Token the demo settles in, testnet (TST) | `CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI` |
+| The same source on Stellar mainnet | `CDRLNAL3LHJJ5T7ZGIVZBODQ5GCDDCZP6RGHEZAGKAFNKLE5INLGX6B5` (demo token, no value) |
+| First testnet deployment, the end-to-end run | `CDCNQ5ID3OT4JNHUNG3KYCOCJH6X7K2JHHXPRXBPX54B36GG7VFQO3NV` |
 
 ## What ships on 20/12
 
@@ -131,6 +156,16 @@ The same contract source is also deployed on Stellar mainnet, and the five funct
 - The Vault contract is testnet only: it is not part of the mainnet deployment.
 
 ## Run it locally
+
+### One command
+
+```bash
+./run.sh
+```
+
+It runs `cargo test --workspace` and then serves the same static app that is on GitHub Pages at <http://localhost:8080/trato/app/proyectos/>, reading Stellar testnet over RPC. No wallet, no keys, no accounts. `./run.sh test` runs only the Rust tests; `./run.sh build` builds the contract wasm. It needs Rust and Python 3; Stellar CLI 30+ only for `build` and for deploying your own copy.
+
+### The manual steps
 
 Requirements: stable Rust with the `wasm32v1-none` target, and Stellar CLI 30 or newer.
 
