@@ -1,12 +1,13 @@
 1:"$Sreact.fragment"
-3:"/trato/app/_next/static/chunks/3vuk327qd64es.js"
-4:I[39756,["$3"],"default"]
-5:I[37457,["$3"],"default"]
-d:I[68027,["$3"],"default",1]
+3:"/trato/app/_next/static/chunks/1ewmli3lkxj86.js"
+4:I[91822,["$3"],"default"]
+5:I[39756,["$3"],"default"]
+6:I[37457,["$3"],"default"]
+e:I[68027,["$3"],"default",1]
 :HL["/trato/app/_next/static/chunks/3t56gp7j92i_0.css","style"]
-2:T73d,
+2:T736,
 (function () {
-  var BUILD = "1797745255";
+  var BUILD = "dev";
   var VURL = "/trato/app/version.json";
   try {
     var here = new URL(location.href);
@@ -46,28 +47,28 @@ d:I[68027,["$3"],"default",1]
   window.addEventListener("focus", check);
   window.addEventListener("pageshow", function (e) { if (e.persisted) check(); });
 })();
-9:X
-a:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lb","p":false,"v":null}}]]
-7:[["children",{"s":"invitacion","h":512,"d":{"r":"$L8","p":false,"v":"$9"},"c":"$Qa"}]]
-0:{"P":null,"c":["","invitacion",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/trato/app/_next/static/chunks/3t56gp7j92i_0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/trato/app/_next/static/chunks/3vuk327qd64es.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-build":"1797745255","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"\n@font-face {\n  font-family: \"Figtree\";\n  src: url(\"/trato/app/fonts/Figtree.woff2\") format(\"woff2\");\n  font-weight: 400 700;\n  font-style: normal;\n  font-display: swap;\n}\n"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":"$L6"}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]]}]]}],"p":false,"v":null},"c":"$Q7"},"h":{"r":"$Lc","p":false,"v":null}},"m":"$undefined","G":["$d",["$Le"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"l0z2KASp17DzEtEBJxuY6"}
-f:I[47257,["$3"],"ClientPageRoot"]
-10:"/trato/app/_next/static/chunks/35qvmtzxd8o-h.js"
-11:I[22917,["$3","$10"],"default"]
-14:I[97367,["$3"],"OutletBoundary"]
-15:"$Sreact.suspense"
-17:"ViewportBoundary"
-18:I[97367,["$3"],"$17"]
-1a:"MetadataBoundary"
-1b:I[97367,["$3"],"$1a"]
-6:["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]
-8:["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-b:["$","$1","c",{"children":[["$","$Lf",null,{"Component":"$11","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@12","$@13"]}}],[["$","script","script-0",{"src":"/trato/app/_next/static/chunks/35qvmtzxd8o-h.js","async":true,"nonce":"$undefined"}]],["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}]
-c:["$","$1","h",{"children":[null,["$","$L18",null,{"children":"$L19"}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":"$L1c"}]}],null]}],null]}]
-e:["$","link","0",{"rel":"stylesheet","href":"/trato/app/_next/static/chunks/3t56gp7j92i_0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-9:C
-12:{}
-13:"$b:props:children:0:props:serverProvidedParams:params"
-19:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
-1d:I[27201,["$3"],"IconMark"]
-16:null
-1c:[["$","title","0",{"children":"Trato — deals that draw their own screen"}],["$","meta","1",{"name":"description","content":"Describe the deal in words. OpenUI turns it into the screen: price, split, terms and the exact Stellar call that puts it on chain."}],["$","link","2",{"rel":"icon","href":"/trato/app/icon.svg?icon.3kfpbyd12t4ob.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1d","3",{}]]
+a:X
+b:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$Lc","p":false,"v":null}}]]
+8:[["children",{"s":"invitacion","h":512,"d":{"r":"$L9","p":false,"v":"$a"},"c":"$Qb"}]]
+0:{"P":null,"c":["","invitacion",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/trato/app/_next/static/chunks/3t56gp7j92i_0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/trato/app/_next/static/chunks/1ewmli3lkxj86.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","data-build":"dev","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"\n@font-face {\n  font-family: \"Figtree\";\n  src: url(\"/trato/app/fonts/Figtree.woff2\") format(\"woff2\");\n  font-weight: 400 700;\n  font-style: normal;\n  font-display: swap;\n}\n"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":"$L7"}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":"$Ld","p":false,"v":null}},"m":"$undefined","G":["$e",["$Lf"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"COt0b_Xn9fIXv7T8vPWbW"}
+10:I[47257,["$3"],"ClientPageRoot"]
+11:"/trato/app/_next/static/chunks/1r5spnwze90oh.js"
+12:I[22917,["$3","$11"],"default"]
+15:I[97367,["$3"],"OutletBoundary"]
+16:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[97367,["$3"],"$18"]
+1b:"MetadataBoundary"
+1c:I[97367,["$3"],"$1b"]
+7:["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]
+9:["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+c:["$","$1","c",{"children":[["$","$L10",null,{"Component":"$12","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@13","$@14"]}}],[["$","script","script-0",{"src":"/trato/app/_next/static/chunks/1r5spnwze90oh.js","async":true,"nonce":"$undefined"}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}]
+d:["$","$1","h",{"children":[null,["$","$L19",null,{"children":"$L1a"}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":"$L1d"}]}],null]}],null]}]
+f:["$","link","0",{"rel":"stylesheet","href":"/trato/app/_next/static/chunks/3t56gp7j92i_0.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+a:C
+13:{}
+14:"$c:props:children:0:props:serverProvidedParams:params"
+1a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1e:I[27201,["$3"],"IconMark"]
+17:null
+1d:[["$","title","0",{"children":"Trato — deals that draw their own screen"}],["$","meta","1",{"name":"description","content":"Describe the deal in words. OpenUI turns it into the screen: price, split, terms and the exact Stellar call that puts it on chain."}],["$","link","2",{"rel":"icon","href":"/trato/app/icon.svg?icon.3kfpbyd12t4ob.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1e","3",{}]]
