@@ -99,6 +99,7 @@ There are two paths today: the app (`/app/`) signs for real on testnet with the 
 - **Video (90 s, with voice):** https://rfacuuu.github.io/trato/trato-demo-voz.mp4
 - **Live contract on testnet:** [`CDVMCCOV…LR44E`](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E). Delivery #1 ran end to end: create → pay → two claims → close (transactions below).
 - **The Vault**, the 17/12 express challenge: [docs/BOVEDA.md](docs/BOVEDA.md)
+- **A public payment link and its receipt:** `https://rfacuuu.github.io/trato/pagar.html?id=<delivery>` — the client opens it without an account, pays the delivery and lands on `recibo.html?id=<delivery>`, a receipt with the transaction hash, the payer, the split, the terms hash and the contract, all read from the chain. Same pattern as `contract.html` and `mainnet.html`: one static page, no backend of its own.
 
 ## The contract
 

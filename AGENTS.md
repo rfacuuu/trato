@@ -73,3 +73,8 @@ To publish the app, copy `web/out/` over `docs/app/` and push `main`: Pages serv
 - `tag v1.0.0` is the snapshot Build Your Bridge evaluated. Do not move or delete it: new work lands after it.
 - The deployed contracts are not replaced. A change that needs different contract behaviour is a new deployment alongside the ones linked in `web/src/lib/testnet.json` and the README, never a redeploy over them.
 - A public payment link is additive too: the existing delivery flow stays as it is.
+
+## Before submitting (pre-flight)
+
+- **The jury switch has to be open.** The demo login is a KV flag (`demo_activo`) that the owner toggles from the panel; while it is closed the gateway answers "invalid credentials" to `/demo` and a judge cannot get past the entry screen. Check it with `curl -X POST -H 'Origin: https://rfacuuu.github.io' https://trato-gateway.facundoromero.workers.dev/demo` — a token means open.
+- The public payment link and the receipt are `docs/pagar.html` and `docs/recibo.html`, outside the Next export: they ship by editing the file, no build step.
