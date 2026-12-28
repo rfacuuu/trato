@@ -68,7 +68,7 @@
 
   <p class="pie" id="explicacion">Esta página arma el recibo de una entrega pagada leyendo la transacción en Stellar testnet. Necesita JavaScript para leer la cadena. Los mismos datos, en texto plano, están en <a href="llms.txt">llms.txt</a>.</p>
 
-  <div id="cargando" class="card"><span class="dato">Leyendo Stellar testnet…</span></div>
+  <div id="cargando" class="card"><span class="dato" id="cargando-texto">Leyendo Stellar testnet…</span></div>
   <div id="no-existe" class="card" hidden></div>
 
   <div id="recibo" hidden>
@@ -87,6 +87,7 @@
       <span class="dato" id="cuando"></span>
       <span class="k">Transacción</span>
       <span class="dato" id="tx"></span>
+      <div id="qr" hidden style="margin:12px 0 0;width:170px"></div>
       <span class="pie" id="pie-tx"></span>
     </div>
 
@@ -226,6 +227,22 @@
     $("pagador").textContent = entrega.pagador || "—";
     $("cuando").textContent = fecha(entrega.pagado);
     $("tx").textContent = hash || "No está en la ventana reciente del RPC";
+    // El QR va también en la página, no solo en la tarjeta que se descarga: el que lee el recibo
+    // en el celular lo escanea y cae en la transacción sin copiar nada.
+    const cajaQR = $("qr");
+    cajaQR.innerHTML = "";
+    cajaQR.hidden = true;
+    if (hash) {
+      try {
+        const qr = qrcode(0, "M");
+        qr.addData(EXPLORER + hash);
+        qr.make();
+        cajaQR.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
+        const svg = cajaQR.querySelector("svg");
+        if (svg) { svg.setAttribute("width", "170"); svg.setAttribute("height", "170"); }
+        cajaQR.hidden = false;
+      } catch (e) { cajaQR.hidden = true; }
+    }
     $("pie-tx").innerHTML = "";
     {
       const enlace = document.createElement("a");
@@ -516,6 +533,7 @@
   } else {
     (async () => {
       try {
+        $("cargando-texto").textContent = "Recibo de la entrega #" + id + " · leyendo la cadena…";
         let entrega = await leerEntrega(id);
         // Si el recibo se abre justo después de pagar, la transacción puede no haber entrado
         // todavía: reintentamos un rato antes de mostrar la entrega como impaga.
@@ -526,7 +544,12 @@
         let hash = txDeLaUrl;
         if (!hash) {
           try {
-            hash = await buscarPago(id);
+            // La consulta de eventos puede tardar: si no contesta en 4 s, el recibo sale igual
+            // con lo que ya se leyó del contrato y el hash queda como enlace al explorador.
+            hash = await Promise.race([
+              buscarPago(id),
+              new Promise((listo) => setTimeout(() => listo(""), 4000)),
+            ]);
           } catch (e) {
             hash = "";
           }

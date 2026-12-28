@@ -157,8 +157,47 @@
 <main>
   <header>
     <h1>Trato</h1>
-    <p>Pago en garant&iacute;a para trabajo creativo</p>
+    <p>Qu&eacute; guarda el contrato, qu&eacute; puede hacer y qu&eacute; no</p>
   </header>
+
+  <section class="card" id="que-guarda">
+    <div class="head"><h2>Qu&eacute; guarda</h2></div>
+    <p class="wallet-msg">Cada entrega es un registro en el contrato <span class="mono">CDVMCCOV&hellip;LR44E</span> de Stellar testnet. El contrato no guarda plata en la cuenta de nadie: cuando el cliente paga, el token de prueba (TST) queda a nombre del contrato hasta que cada socio retira su parte.</p>
+    <div class="facts">
+      <div class="fact"><span class="k">Due&ntilde;o</span><span class="v">la cuenta que hizo el trabajo y crea la entrega</span></div>
+      <div class="fact"><span class="k">Precio</span><span class="v">en unidades base del token (7 decimales)</span></div>
+      <div class="fact"><span class="k">Reparto</span><span class="v">cuentas y puntos base: suman 10.000 = 100%, hasta 10 cuentas</span></div>
+      <div class="fact"><span class="k">Nombre</span><span class="v">32 bytes en <span class="mono">metadata_hash</span>; si es texto, la app lo muestra</span></div>
+      <div class="fact"><span class="k">Estado</span><span class="v">Created, Paid, Closed o Refunded</span></div>
+      <div class="fact"><span class="k">Pagador</span><span class="v">la cuenta que deposit&oacute;, con fecha y hash</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="funciones">
+    <div class="head"><h2>Las funciones</h2></div>
+    <div class="facts">
+      <div class="fact"><span class="k mono">create_delivery</span><span class="v">crea la entrega con precio, reparto y nombre. Firma el due&ntilde;o.</span></div>
+      <div class="fact"><span class="k mono">set_splits</span><span class="v">cambia el reparto, solo mientras nadie pag&oacute;. Firma el due&ntilde;o.</span></div>
+      <div class="fact"><span class="k mono">pay</span><span class="v">el cliente deposita el precio entero. Firma quien paga.</span></div>
+      <div class="fact"><span class="k mono">claim</span><span class="v">cada socio retira su parte cuando quiere. Firma cada socio.</span></div>
+      <div class="fact"><span class="k mono">refund</span><span class="v">devuelve el dep&oacute;sito al cliente si todav&iacute;a nadie cobr&oacute;.</span></div>
+      <div class="fact"><span class="k mono">close</span><span class="v">cierra la entrega cuando se cobr&oacute; el 100%.</span></div>
+      <div class="fact"><span class="k mono">get_delivery &middot; list_by</span><span class="v">lectura p&uacute;blica, sin permiso ni cuenta.</span></div>
+    </div>
+  </section>
+
+  <section class="card" id="limites">
+    <div class="head"><h2>Qu&eacute; no puede hacer</h2></div>
+    <ul class="wallet-msg" style="margin:0;padding-left:18px">
+      <li>No tiene due&ntilde;o ni llave de administrador: nadie puede cambiar el precio ni el reparto despu&eacute;s de que el cliente pag&oacute;.</li>
+      <li>No puede mover plata de la cuenta de nadie: cada paso lo firma la cuenta que corresponde.</li>
+      <li>No puede pagar dos veces la misma parte ni dejar cobrar antes del dep&oacute;sito.</li>
+      <li>No puede cerrar una entrega si queda alguien sin cobrar, ni devolver el dep&oacute;sito despu&eacute;s de un cobro.</li>
+      <li>El contrato de testnet que usa la app no vence; el de mainnet s&iacute;, con <span class="mono">expires_at</span> en <span class="mono">create_delivery</span>.</li>
+      <li>No es dinero real: el token es de prueba y la red es testnet.</li>
+    </ul>
+    <p class="wallet-msg">Lo de abajo lee este mismo contrato en vivo: la entrega #1, tu cuenta y la b&oacute;veda.</p>
+  </section>
 
   <section class="card" id="wallet-card">
     <div class="wallet-top">

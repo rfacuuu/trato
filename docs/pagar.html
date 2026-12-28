@@ -139,6 +139,7 @@
   const CONTRATO = "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E";
   const RPC = "https://soroban-testnet.stellar.org";
   const LEE_DESDE = "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI";
+  const CUENTA_DEMO = "GCOOYPF6UOJVGCKTPJCGMUGZ7RZEMXI2ZKG7ZUB4NRQFQDWAAXZEH572";
   const GATEWAY = "https://trato-gateway.facundoromero.workers.dev";
   const CLAVE_IDEMPOTENCIA = "trato.pago." + CONTRATO + ".";
 
@@ -223,9 +224,31 @@
       $("pagar-bloque").hidden = false;
       $("pagar").textContent = "Pagar " + tst(entrega.precio) + " TST con la cuenta de prueba";
       $("pagar").dataset.bruto = entrega.bruto;
+      revisarSaldoDemo(entrega);
     } else {
       $("pagado-bloque").hidden = false;
       avisarColaboradores(entrega);
+    }
+  }
+
+  // Un botón que solo puede fallar es peor que no tenerlo: si la cuenta de prueba no llega a
+  // cubrir el precio, no se muestra y queda el camino de la wallet, que firma desde la cuenta
+  // de quien paga.
+  async function revisarSaldoDemo(entrega) {
+    const boton = $("pagar");
+    try {
+      const saldo = await saldoDelToken(CUENTA_DEMO);
+      if (saldo >= BigInt(entrega.bruto)) return;
+      boton.hidden = true;
+      const nota = document.createElement("p");
+      nota.className = "pie";
+      nota.id = "sin-saldo-demo";
+      nota.textContent =
+        "La cuenta de prueba no tiene saldo para esta entrega (" + tst(entrega.precio) +
+        " TST). Pagala con tu wallet, acá abajo.";
+      boton.parentNode.insertBefore(nota, boton.nextSibling);
+    } catch (e) {
+      /* si no se pudo leer el saldo, el botón queda como estaba */
     }
   }
 
@@ -489,7 +512,7 @@
         aviso(
           "<b>Tu cuenta " + corta(wallet.direccion) + " no tiene TST</b>, el token de prueba con el que se paga este trato." +
             " Necesitás que te transfieran TST desde el emisor <b>" + EMISOR + "</b> (Stellar testnet, 7 decimales)." +
-            " Mientras tanto podés pagar con la cuenta de prueba, que anda siempre: es el botón de arriba.",
+            "",
         );
         boton.disabled = false;
         boton.textContent = original;
