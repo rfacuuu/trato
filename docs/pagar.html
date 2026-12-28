@@ -285,7 +285,7 @@
   // claro y le dejamos el camino de la cuenta de prueba, que anda siempre.
   const RED = "Test SDF Network ; September 2015";
   const TOKEN = "CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI";
-  const EMISOR = "GBQA64BSBG6BJPKKZ7LLDS6264ZGNRZQ2R2AFBTILPV5TQ5JQ5S7AOCQ";
+  const EMISOR = "GACQ25OO2FN2OTLSAP3LYTRO45KLENFEE4OHTYOM35RTKPG6L2YLLZ5O";
   let wallet = null;
 
   function aviso(html) {
@@ -384,7 +384,7 @@
       if (saldo <= 0n) {
         aviso(
           "<b>Tu cuenta " + corta(wallet.direccion) + " no tiene TST</b>, el token de prueba con el que se paga este trato." +
-            " Necesitás que te transfieran TST desde el emisor <b>" + corta(EMISOR) + "</b> (Stellar testnet)." +
+            " Necesitás que te transfieran TST desde el emisor <b>" + EMISOR + "</b> (Stellar testnet, 7 decimales)." +
             " Mientras tanto podés pagar con la cuenta de prueba, que anda siempre: es el botón de arriba.",
         );
         boton.disabled = false;
