@@ -1,3 +1,5 @@
+> **Actualización 28/12/2026 — Stellar Hacks: Full Orbit.** El mismo contrato también está desplegado en **mainnet** (`CDRLNAL3…X6B5`, con un token de demo sin valor y sin auditoría), y la app sigue leyendo el de **testnet**, `CDVMCCOV…LR44E`. El workspace tiene 21 tests: 15 del contrato de tratos y 6 de la bóveda. Lo de abajo es el estado al 18/12 y queda como historial; el resumen para el jurado y los contract IDs vigentes están en el README, sección *Full Orbit (14–29 Dec 2026)*.
+
 # Trato — estado del build 1
 
 Actualizado el 18 de diciembre de 2026. Todo en **testnet**, nada en mainnet, no se gastó plata y no se firmó nada por vos.
