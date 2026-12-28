@@ -214,10 +214,10 @@
     const bps = total;
     const pctTotal = (bps / 100).toLocaleString("es-AR");
     $("suma").textContent = pctTotal + "%";
-    $("suma").className = bps === 10000 ? "bien" : "mal";
+    $("suma").className = bps === 10000 ? "" : "mal";
     if (bps === 10000) {
       $("suma-detalle").textContent = "Suma exacta: 10.000 puntos básicos. El contrato lo exige así.";
-      $("suma-detalle").className = "linea bien";
+      $("suma-detalle").className = "linea";
     } else if (bps > 10000) {
       $("suma-detalle").textContent = "Se pasa por " + ((bps - 10000) / 100).toLocaleString("es-AR") + " puntos. Tiene que sumar exactamente 100%.";
       $("suma-detalle").className = "linea mal";

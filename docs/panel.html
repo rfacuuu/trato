@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trato — Panel del dueño</title>
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Figtree";
+    src: url("fonts/figtree-latin.woff2") format("woff2");
+    font-weight: 400 700; font-style: normal; font-display: swap;
+  }
+  :root {
+    --bg: #f5f5f7; --card: #ffffff; --ink: #101114; --muted: #6e7079;
+    --accent: #634ec1; --accent-soft: #d5cdf9; --err: #b3261e; --ok: #8f2a63; --track: #ececef;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    min-height: 100vh; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 620px; margin: 0 auto; padding: 18px 12px 40px; }
+  header { padding: 4px 6px 10px; }
+  header h1 { font-size: 24px; font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+  header p { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+  .card {
+    background: var(--card); border-radius: 22px; padding: 18px; margin: 0 0 12px;
+    box-shadow: 0 1px 2px rgba(16,17,20,.04), 0 14px 40px rgba(16,17,20,.06);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .k { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .linea { font-size: 13px; color: var(--muted); margin-top: 6px; word-break: break-word; }
+  .pie { font-size: 12px; color: var(--muted); margin: 10px 2px 0; }
+  .pie a, .linea a { color: var(--accent); }
+  input {
+    appearance: none; border: 1px solid var(--track); border-radius: 14px; padding: 13px 14px;
+    font: inherit; font-size: 14px; color: var(--ink); background: #fff; width: 100%;
+  }
+  input:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent-soft); }
+  .btn {
+    appearance: none; border: 0; width: 100%; padding: 15px 22px; border-radius: 999px;
+    background: var(--ink); color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+  }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--accent); font-size: 14px; padding: 11px; border: 1px solid var(--track); }
+  .fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; padding: 6px 0; border-top: 1px solid var(--track); }
+  .fila:first-child { border-top: 0; }
+  .fila b { font-weight: 600; }
+  .monto { font-size: 26px; font-weight: 700; letter-spacing: -.02em; color: var(--accent); }
+  .barra { height: 8px; background: var(--track); border-radius: 999px; overflow: hidden; margin: 10px 0 4px; display: flex; }
+  .barra span { display: block; height: 100%; background: var(--accent); }
+  .estado { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: #f1edfd; color: var(--accent); border-radius: 999px; padding: 3px 9px; }
+  .si { color: var(--ok); font-weight: 600; }
+  .no { color: var(--err); font-weight: 600; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+  .error { color: var(--err); font-size: 14px; margin: 10px 2px 0; }
+  .wa { color: var(--accent); font-size: 13px; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <img src="app/brand/trato-simbolo.svg" alt="" style="display:block;height:24px;margin:0 6px 12px">
+  <header>
+    <h1>Panel del dueño</h1>
+    <p>Qué se cobró, qué falta y quién no cobró todavía, leído de la cadena.</p>
+  </header>
+
+  <p class="pie" id="explicacion">Escribí la cuenta del dueño (o la de cualquiera que haya creado entregas). La página lee sus entregas del contrato de Trato en Stellar testnet y, para cada colaborador, si ya cobró o no. Necesita JavaScript: consulta la cadena. El resumen del proyecto está en <a href="llms.txt">llms.txt</a>.</p>
+
+  <div class="card">
+    <span class="k">Cuenta del dueño</span>
+    <input id="cuenta" placeholder="G… (cuenta de Stellar)" value="GCOOYPF6UOJVGCKTPJCGMUGZ7RZEMXI2ZKG7ZUB4NRQFQDWAAXZEH572">
+    <button class="btn" id="ver" type="button" style="margin-top:12px">Ver las entregas</button>
+    <span class="linea">Por defecto, la cuenta demo del proyecto.</span>
+  </div>
+
+  <p class="error" id="error" hidden></p>
+
+  <div id="resumen" class="card" hidden>
+    <span class="k">Resumen</span>
+    <div class="fila"><span>Entregas</span><b id="r-entregas">—</b></div>
+    <div class="fila"><span>Facturado en entregas pagadas</span><b id="r-facturado">—</b></div>
+    <div class="fila"><span>Cobrado por los colaboradores</span><b id="r-cobrado">—</b></div>
+    <div class="fila"><span>Falta cobrar</span><b id="r-falta">—</b></div>
+  </div>
+
+  <div id="lista"></div>
+
+  <p class="pie"><a href="./">Volver a Trato</a> · <a href="crear.html">Crear una entrega</a> · <a href="app/proyectos/">La app</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@14.6.1/dist/stellar-sdk.min.js"></script>
+<script>
+  // El panel del dueño: para cada entrega, cuánto entró, cuánto se cobró y quién falta.
+  // El estado de cada cobro no está en get_delivery, pero sí en el almacenamiento del
+  // contrato: se consulta la entrada `Claimed(id, cuenta)` con getLedgerEntries.
+  const CONTRATO = "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E";
+  const RPC = "https://soroban-testnet.stellar.org";
+  const LEE_DESDE = "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI";
+  const $ = (id) => document.getElementById(id);
+  const corta = (a) => (a ? a.slice(0, 6) + "…" + a.slice(-5) : "—");
+
+  function tst(stroops) {
+    const v = BigInt(stroops || 0);
+    const entero = (v / 10000000n).toLocaleString("es-AR");
+    const frac = (v % 10000000n).toString().padStart(7, "0").replace(/0+$/, "").padEnd(2, "0");
+    return entero + "," + frac;
+  }
+
+  function tituloDe(bytes) {
+    const datos = (bytes && bytes.data) || bytes || [];
+    let texto = "";
+    for (const b of datos) {
+      if (b === 0) break;
+      if (b < 32 || b > 126) return "";
+      texto += String.fromCharCode(b);
+    }
+    return texto;
+  }
+
+  async function leerEntregas(dueno) {
+    const server = new StellarSdk.rpc.Server(RPC);
+    const contrato = new StellarSdk.Contract(CONTRATO);
+    const cuenta = new StellarSdk.Account(LEE_DESDE, "0");
+
+    const simular = async (metodo, ...args) => {
+      const tx = new StellarSdk.TransactionBuilder(cuenta, { fee: "1000000", networkPassphrase: StellarSdk.Networks.TESTNET })
+        .addOperation(contrato.call(metodo, ...args))
+        .setTimeout(30)
+        .build();
+      const sim = await server.simulateTransaction(tx);
+      if (sim.error) throw new Error(String(sim.error));
+      return StellarSdk.scValToNative(sim.result.retval);
+    };
+
+    const ids = (await simular("list_by", StellarSdk.nativeToScVal(dueno, { type: "address" }))).map(Number);
+    const entregas = [];
+    for (const id of ids.sort((a, b) => b - a)) {
+      const raw = await simular("get_delivery", StellarSdk.nativeToScVal(id, { type: "u64" }));
+      entregas.push({
+        id,
+        titulo: tituloDe(raw.metadata_hash),
+        estado: Array.isArray(raw.status) ? String(raw.status[0]) : String(raw.status || ""),
+        precio: BigInt(raw.price || 0),
+        cobradoBps: Number(raw.claimed_bps || 0),
+        cobros: Number(raw.claimed_count || 0),
+        reparto: (raw.splits || []).map((s) => ({ cuenta: String(s.collaborator), bps: Number(s.bps) })),
+      });
+    }
+
+    // Quién cobró: se consulta la entrada de almacenamiento de cada colaborador.
+    for (const entrega of entregas) {
+      for (const parte of entrega.reparto) {
+        try {
+          const clave = StellarSdk.xdr.ScVal.scvVec([
+            StellarSdk.xdr.ScVal.scvSymbol("Claimed"),
+            StellarSdk.nativeToScVal(entrega.id, { type: "u64" }),
+            StellarSdk.nativeToScVal(parte.cuenta, { type: "address" }),
+          ]);
+          const lk = StellarSdk.xdr.LedgerKey.contractData(
+            new StellarSdk.xdr.LedgerKeyContractData({
+              contract: new StellarSdk.Address(CONTRATO).toScAddress(),
+              key: clave,
+              durability: StellarSdk.xdr.ContractDataDurability.persistent(),
+            }),
+          );
+          const leido = await server.getLedgerEntries(lk);
+          parte.cobro = leido.entries.length > 0;
+        } catch (e) {
+          parte.cobro = null;
+        }
+      }
+    }
+    return entregas;
+  }
+
+  function pintar(entregas) {
+    const lista = $("lista");
+    lista.innerHTML = "";
+    let facturado = 0n;
+    let cobrado = 0n;
+
+    entregas.forEach((entrega) => {
+      const tarjeta = document.createElement("div");
+      tarjeta.className = "card";
+
+      const cabecera = document.createElement("div");
+      cabecera.className = "fila";
+      cabecera.innerHTML =
+        "<span><b>#" + entrega.id + "</b>" + (entrega.titulo ? " · " + entrega.titulo : "") + "</span>" +
+        '<span class="estado">' + entrega.estado + "</span>";
+      tarjeta.appendChild(cabecera);
+
+      const monto = document.createElement("div");
+      monto.className = "monto";
+      monto.textContent = tst(entrega.precio) + " TST";
+      tarjeta.appendChild(monto);
+
+      if (entrega.estado !== "Created") {
+        facturado += entrega.precio;
+        cobrado += (entrega.precio * BigInt(entrega.cobradoBps)) / 10000n;
+      }
+
+      const barra = document.createElement("div");
+      barra.className = "barra";
+      const lleno = document.createElement("span");
+      lleno.style.width = entrega.cobradoBps / 100 + "%";
+      barra.appendChild(lleno);
+      tarjeta.appendChild(barra);
+
+      const detalle = document.createElement("div");
+      detalle.className = "fila";
+      detalle.innerHTML =
+        "<span>Cobrado " + (entrega.cobradoBps / 100).toLocaleString("es-AR") + "%</span>" +
+        "<span>Falta " + ((10000 - entrega.cobradoBps) / 100).toLocaleString("es-AR") + "%</span>";
+      tarjeta.appendChild(detalle);
+
+      entrega.reparto.forEach((parte) => {
+        const fila = document.createElement("div");
+        fila.className = "fila";
+        const esperado = (entrega.precio * BigInt(parte.bps)) / 10000n;
+        const izquierda = document.createElement("span");
+        izquierda.innerHTML =
+          corta(parte.cuenta) + ' <span class="linea">' + (parte.bps / 100).toLocaleString("es-AR") + "% · " + tst(esperado) + " TST</span>";
+        const derecha = document.createElement("span");
+        if (parte.cobro === true) {
+          derecha.className = "si";
+          derecha.textContent = "cobró";
+        } else if (parte.cobro === false) {
+          derecha.className = "no";
+          derecha.textContent = "no cobró";
+        } else {
+          derecha.className = "linea";
+          derecha.textContent = "no se pudo leer";
+        }
+        fila.appendChild(izquierda);
+        fila.appendChild(derecha);
+        tarjeta.appendChild(fila);
+      });
+
+      const acciones = document.createElement("div");
+      acciones.style.display = "flex";
+      acciones.style.gap = "8px";
+      acciones.style.flexWrap = "wrap";
+      acciones.style.marginTop = "12px";
+
+      const enlace = (texto, href) => {
+        const a = document.createElement("a");
+        a.className = "btn ghost";
+        a.href = href;
+        a.textContent = texto;
+        a.style.textDecoration = "none";
+        a.style.textAlign = "center";
+        a.style.flex = "1 1 40%";
+        return a;
+      };
+
+      if (entrega.estado === "Created") acciones.appendChild(enlace("Link de pago", "pagar.html?id=" + entrega.id));
+      if (entrega.estado === "Paid") acciones.appendChild(enlace("Cobrar", "cobrar.html?id=" + entrega.id));
+      acciones.appendChild(enlace("Recibo", "recibo.html?id=" + entrega.id));
+      tarjeta.appendChild(acciones);
+
+      const pendientes = entrega.reparto.filter((p) => p.cobro === false);
+      if (pendientes.length && entrega.estado === "Paid") {
+        const avisar = document.createElement("div");
+        avisar.style.marginTop = "10px";
+        pendientes.forEach((parte) => {
+          const base = location.href.split("?")[0].replace(/panel\.html$/, "");
+          const texto =
+            "Hola, te tocó cobrar en Trato. Entrega #" + entrega.id +
+            " (" + tst(entrega.precio) + " TST), tu parte es " + (parte.bps / 100).toLocaleString("es-AR") + "%. " +
+            "Cobrala acá: " + base + "cobrar.html?id=" + entrega.id;
+          const a = document.createElement("a");
+          a.className = "wa";
+          a.href = "https://wa.me/?text=" + encodeURIComponent(texto);
+          a.target = "_blank";
+          a.rel = "noreferrer";
+          a.textContent = "Avisarle a " + corta(parte.cuenta) + " por WhatsApp";
+          avisar.appendChild(a);
+          avisar.appendChild(document.createElement("br"));
+        });
+        tarjeta.appendChild(avisar);
+      }
+
+      lista.appendChild(tarjeta);
+    });
+
+    $("r-entregas").textContent = String(entregas.length);
+    $("r-facturado").textContent = tst(facturado) + " TST";
+    $("r-cobrado").textContent = tst(cobrado) + " TST";
+    $("r-falta").textContent = tst(facturado - cobrado) + " TST";
+    $("resumen").hidden = entregas.length === 0;
+    if (!entregas.length) {
+      $("error").hidden = false;
+      $("error").textContent = "Esa cuenta no tiene entregas como dueño.";
+    }
+  }
+
+  async function cargar() {
+    const dueno = $("cuenta").value.trim();
+    const error = $("error");
+    error.hidden = true;
+    if (!/^G[A-Z2-7]{55}$/.test(dueno)) {
+      error.hidden = false;
+      error.textContent = "La cuenta tiene que empezar con G y tener 56 caracteres.";
+      return;
+    }
+    const boton = $("ver");
+    boton.disabled = true;
+    boton.textContent = "Leyendo la cadena…";
+    try {
+      pintar(await leerEntregas(dueno));
+    } catch (problema) {
+      error.hidden = false;
+      error.textContent = String(problema.message || problema);
+    } finally {
+      boton.disabled = false;
+      boton.textContent = "Ver las entregas";
+    }
+  }
+
+  $("ver").addEventListener("click", cargar);
+  cargar();
+</script>
+</body>
+</html>
