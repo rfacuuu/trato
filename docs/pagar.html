@@ -96,7 +96,7 @@
 
       <div class="o">o pagá con tu wallet</div>
       <div class="wallets">
-        <button class="btn ghost" data-wallet="freighter" type="button">Freighter</button>
+        <button class="btn ghost" data-wallet="freighter" type="button">Varial (ex Freighter)</button>
         <button class="btn ghost" data-wallet="xbull" type="button">xBull</button>
         <button class="btn ghost" data-wallet="albedo" type="button">Albedo</button>
       </div>
@@ -260,6 +260,17 @@
       try {
         localStorage.removeItem(CLAVE_IDEMPOTENCIA + id);
       } catch (e) {}
+      // Esperamos la confirmación antes de mandar al recibo: si no, el recibo lee la cadena
+      // antes de que la transacción entre y muestra la entrega todavía sin pagar.
+      boton.textContent = "Confirmando…";
+      const server = new StellarSdk.rpc.Server(RPC);
+      for (let intento = 0; intento < 20; intento += 1) {
+        try {
+          const estado = await server.getTransaction(cuerpo.hash);
+          if (estado.status === "SUCCESS" || estado.status === "FAILED") break;
+        } catch (e) {}
+        await new Promise((listo) => setTimeout(listo, 1500));
+      }
       location.href = "recibo.html?id=" + id + "&tx=" + cuerpo.hash;
     } catch (problema) {
       error.textContent = problema.message || "No pude pagar esta entrega.";
@@ -285,11 +296,11 @@
 
   async function conectarFreighter() {
     const api = window.freighterApi || window.freighter;
-    if (!api) throw new Error("No encuentro Freighter en este navegador.");
+    if (!api) throw new Error("No encuentro Varial (ex Freighter) en este navegador.");
     if (typeof api.requestAccess === "function") await api.requestAccess();
     const clave = typeof api.getPublicKey === "function" ? await api.getPublicKey() : null;
     const direccion = typeof clave === "string" ? clave : clave && (clave.publicKey || clave.address);
-    if (!direccion) throw new Error("Freighter no devolvió ninguna cuenta.");
+    if (!direccion) throw new Error("Varial no devolvió ninguna cuenta.");
     let red = "";
     if (typeof api.getNetwork === "function") {
       const n = await api.getNetwork();
@@ -308,7 +319,7 @@
 
   async function conectarAlbedo() {
     if (!window.albedo || typeof window.albedo.publicKey !== "function") {
-      throw new Error("No pude cargar Albedo. Probá con Freighter o xBull.");
+      throw new Error("No pude cargar Albedo. Probá con Varial o xBull.");
     }
     const res = await window.albedo.publicKey({});
     if (!res || !res.pubkey) throw new Error("Albedo no devolvió ninguna cuenta.");
@@ -324,7 +335,7 @@
     }
     if (wallet.nombre === "freighter") {
       const api = window.freighterApi || window.freighter;
-      if (!api || typeof api.signTransaction !== "function") throw new Error("Freighter no puede firmar desde esta página.");
+      if (!api || typeof api.signTransaction !== "function") throw new Error("Varial no puede firmar desde esta página.");
       const res = await api.signTransaction(xdr, { networkPassphrase: RED });
       return typeof res === "string" ? res : (res && res.signedTxXdr);
     }
