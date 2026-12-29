@@ -150,6 +150,10 @@
     return Array.isArray(raw.status) ? String(raw.status[0]) : String(raw.status || "");
   }
 
+  // Los estados del contrato, en castellano, iguales en todo el sitio.
+  const ESTADOS = { Created: "Creada", Paid: "Pagada", Closed: "Cerrada", Refunded: "Devuelta", Expired: "Vencida" };
+  const enCastellano = (estado) => ESTADOS[estado] || estado;
+
   async function leerEntrega(numero) {
     const server = new StellarSdk.rpc.Server(RPC);
     const contrato = new StellarSdk.Contract(CONTRATO);
@@ -167,6 +171,7 @@
     return {
       id: Number(raw.id || numero),
       estado: estadoDe(raw),
+      cobradoBps: Number(raw.claimed_bps || 0),
       precio: BigInt(raw.price || 0),
       bruto: String(raw.price || 0),
       reparto: (raw.splits || []).map((s) => ({ quien: s.collaborator, bps: Number(s.bps) })),
@@ -183,8 +188,8 @@
     $("precio").textContent = tst(entrega.precio);
     $("estado").textContent =
       entrega.estado === "Created"
-        ? "Todavía nadie pagó: la plata entra al contrato y queda ahí hasta que se entrega."
-        : "Estado: " + entrega.estado;
+        ? "Todavía nadie pagó. Cuando el cliente deposite, vas a poder cobrar tu parte."
+        : "Estado: " + enCastellano(entrega.estado);
     $("owner").textContent = corta(entrega.owner);
     $("terminos").textContent = entrega.terminos.slice(0, 16) + "…";
     $("contrato").textContent = corta(CONTRATO);
@@ -213,6 +218,15 @@
     $("pagar-bloque").hidden = false;
     $("pagar").hidden = true;
     if ($("pagar").nextElementSibling) $("pagar").nextElementSibling.hidden = true;
+    // Si el contrato ya tiene el 100% cobrado no queda nada que firmar: se dice, no se muestran
+    // los botones de wallet como si todavía hubiera plata adentro.
+    if (entrega.cobradoBps >= 10000) {
+      $("pagar-bloque").hidden = true;
+      const ya = document.createElement("div");
+      ya.className = "aviso";
+      ya.innerHTML = "<b>Ya cobraste tu parte.</b> Esta entrega tiene el 100% cobrado en el contrato: no queda plata adentro.";
+      $("pagado-bloque").insertAdjacentElement("afterend", ya);
+    }
   }
 
   async function pagar() {

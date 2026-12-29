@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trato — el cliente paga y la plata espera en un contrato hasta que el trabajo está entregado</title>
+<title>Trato — el reparto se cobra del contrato</title>
 <meta name="description" content="Trato es un escrow para trabajo creativo sobre Stellar: el cliente deposita en un contrato, el reparto entre colaboradores vive en la cadena y cada uno cobra su parte. Demo en testnet, sin instalar nada.">
 <link rel="canonical" href="./app/">
 <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -75,17 +75,19 @@
 
   <h2>Tres tratos para mirar</h2>
   <div class="card">
-    <div class="fila"><span><b>#29 · Afiche Feria Salta</b><br><span class="muted">250,00 TST · 60/40</span></span><span><span class="estado">Created</span><br><a href="./pagar.html?id=29">pagar</a></span></div>
-    <div class="fila"><span><b>#26 · Landing SaltaDev</b><br><span class="muted">320,00 TST · ya depositado</span></span><span><span class="estado">Paid</span><br><a href="./cobrar.html?id=26">cobrar</a></span></div>
-    <div class="fila"><span><b>#24 · Rebranding Bodega Colomé</b><br><span class="muted">480,00 TST · cobrado el 100% y cerrado</span></span><span><span class="estado">Closed</span><br><a href="./app/proyectos/">en la app</a></span></div>
+    <div class="fila"><span><b>#29 · Afiche Feria Salta</b><br><span class="muted">250,00 TST · 60/40</span></span><span><span class="estado">Creada</span><br><a href="./app/proyectos/?entrega=29">pagar</a></span></div>
+    <div class="fila"><span><b>#26 · Landing SaltaDev</b><br><span class="muted">320,00 TST · ya depositado</span></span><span><span class="estado">Pagada</span><br><a href="./app/proyectos/?entrega=26">cobrar</a></span></div>
+    <div class="fila"><span><b>#24 · Rebranding Bodega Colomé</b><br><span class="muted">480,00 TST · cobrado el 100% y cerrado</span></span><span><span class="estado">Cerrada</span><br><a href="./app/proyectos/?entrega=24">en la app</a></span></div>
   </div>
   <p class="muted">Los tres salen del contrato: el #29 espera el depósito, el #26 ya lo tiene y el #24 se cobró entero y se cerró.</p>
 
-  <h2>Un pago real, con su recibo</h2>
+  <h2>Un pago de afuera, con su recibo</h2>
   <div class="card">
-    <p style="margin:0 0 8px">La entrega <b>#54</b> se pagó el 28 de diciembre: 600,00 TST que entraron al contrato con una sola firma. El recibo sale de la cadena, con el hash completo, la fecha y un QR para comprobarlo.</p>
-    <p class="mono" style="margin:0 0 8px"><a href="https://stellar.expert/explorer/testnet/tx/b8cc6c64599ea7917b8775fe403f45ab6ed7e5a3bafe3b2eacaef769d902b241">b8cc6c64599ea7917b8775fe403f45ab6ed7e5a3bafe3b2eacaef769d902b241</a></p>
-    <p style="margin:0"><a href="./recibo.html?id=54&amp;tx=b8cc6c64599ea7917b8775fe403f45ab6ed7e5a3bafe3b2eacaef769d902b241">Ver el recibo</a></p>
+    <p style="margin:0 0 8px">La prueba que importa es la de una persona que no es del proyecto. Abrió una cuenta nueva de Stellar, agregó el token desde su wallet, cobró <b>60,00 TST</b> de la entrega <b>#55</b> y después pagó la entrega <b>#46</b> con esos mismos tokens. Todo firmado por esa wallet, nada por la app.</p>
+    <p class="mono" style="margin:0 0 6px"><a href="https://stellar.expert/explorer/testnet/tx/3d444c75aade4cd225150e9ce649c0d71a8932793139c8c119a048a4dea2c8ed">3d444c75…c8ed</a> · el cobro de la #55</p>
+    <p class="mono" style="margin:0 0 6px"><a href="https://stellar.expert/explorer/testnet/tx/eea85a933b8d812a9339436f5fa822081596825bc907f088539c29db87530990">eea85a93…0990</a> · el pago de la #46</p>
+    <p style="margin:0 0 8px"><a href="./recibo.html?id=55">Ver el recibo de la #55</a> · <a href="./recibo.html?id=46">el de la #46</a> · <a href="./app/reputacion/?cuenta=GDSXRP7I3MOSSQIP6A74HH67OAHCKPPWJX5OHV4CNFO4HQXWEVQU6NA2">la reputación de esa cuenta</a></p>
+    <p class="muted" style="margin:0">El primer pago real del proyecto, la <b>#54</b> de 600,00 TST, también está: <a href="./recibo.html?id=54&amp;tx=b8cc6c64599ea7917b8775fe403f45ab6ed7e5a3bafe3b2eacaef769d902b241">su recibo</a>.</p>
   </div>
 
   <h2>Dónde está todo</h2>
@@ -103,7 +105,7 @@
   </div>
 
   <h2>Qué es verdad y qué no</h2>
-  <p class="muted">Todo lo de arriba se puede verificar contra la cadena: el contrato <span class="mono">CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E</span> en Stellar testnet, con un token de prueba. No hay usuarios reales todavía ni dinero real: lo que hay es el circuito completo funcionando y documentado, con el pago de la #54, su hash y su recibo.</p>
+  <p class="muted">Todo lo de arriba se puede verificar contra la cadena: el contrato <span class="mono">CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E</span> en Stellar testnet, con un token de prueba. No hay dinero real: lo que hay es el circuito completo funcionando, con una persona de afuera cobrando y pagando, y cada paso con su hash.</p>
 </main>
 </body>
 </html>

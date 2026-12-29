@@ -102,6 +102,9 @@
   const LEE_DESDE = "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI";
   const $ = (id) => document.getElementById(id);
   const corta = (a) => (a ? a.slice(0, 6) + "…" + a.slice(-5) : "—");
+  // Los estados del contrato, en castellano, iguales en todo el sitio.
+  const ESTADOS = { Created: "Creada", Paid: "Pagada", Closed: "Cerrada", Refunded: "Devuelta", Expired: "Vencida" };
+  const enCastellano = (estado) => ESTADOS[estado] || estado;
 
   function tst(stroops) {
     const v = BigInt(stroops || 0);
@@ -195,7 +198,7 @@
       cabecera.className = "fila";
       cabecera.innerHTML =
         "<span><b>#" + entrega.id + "</b>" + (entrega.titulo ? " · " + entrega.titulo : "") + "</span>" +
-        '<span class="estado">' + entrega.estado + "</span>";
+        '<span class="estado">' + enCastellano(entrega.estado) + "</span>";
       tarjeta.appendChild(cabecera);
 
       const monto = document.createElement("div");

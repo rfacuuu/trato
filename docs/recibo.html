@@ -145,6 +145,9 @@
   function estadoDe(raw) {
     return Array.isArray(raw.status) ? String(raw.status[0]) : String(raw.status || "");
   }
+
+  // Los estados del contrato, en castellano, iguales en todo el sitio.
+  const ESTADOS = { Created: "Creada", Paid: "Pagada", Closed: "Cerrada", Refunded: "Devuelta", Expired: "Vencida" };
   function fecha(segundos) {
     const n = Number(segundos || 0);
     if (!n) return "—";
@@ -169,6 +172,7 @@
       id: Number(raw.id || numero),
       estado: estadoDe(raw),
       precio: BigInt(raw.price || 0),
+      cobrado: BigInt(raw.paid_out || 0),
       reparto: (raw.splits || []).map((s) => ({ quien: s.collaborator, bps: Number(s.bps) })),
       owner: String(raw.owner || ""),
       pagador: raw.payer ? String(raw.payer) : "",
@@ -204,7 +208,9 @@
         lote.forEach((r) => { if (r.status === "fulfilled") vistas.push(r.value); });
       }
       const pagadas = vistas.filter((d) => d.estado === "Paid" || d.estado === "Closed");
-      const cobrado = vistas.filter((d) => d.estado === "Closed").reduce((suma, d) => suma + d.precio, 0n);
+      // Lo cobrado es lo que el contrato dice que salió (`paid_out`), no el precio de las cerradas:
+      // así esta línea, la ficha y la reputación dan el mismo número.
+      const cobrado = vistas.reduce((suma, d) => suma + d.cobrado, 0n);
       $("rep-linea").textContent =
         pagadas.length + (pagadas.length === 1 ? " entrega pagada · " : " entregas pagadas · ") +
         tst(cobrado) + " TST cobrado";
@@ -252,7 +258,7 @@
     $("bajada").textContent = "Entrega #" + entrega.id + " · " + corta(entrega.owner);
     $("precio").textContent = entrega.estado === "Created" ? "—" : tst(entrega.precio);
     $("concepto").textContent = entrega.estado === "Created" ? "Todavía sin pagar" : "TST en Stellar testnet";
-    $("estado").textContent = "Estado del contrato: " + entrega.estado;
+    $("estado").textContent = "Estado del contrato: " + (ESTADOS[entrega.estado] || entrega.estado);
     $("sello").textContent = entrega.estado === "Created" ? "Sin pagar" : "Pagado";
     $("titulo").textContent = conceptoDe(entrega);
     if (entrega.estado !== "Created") {
