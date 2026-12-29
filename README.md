@@ -77,9 +77,9 @@ The client does not need a funded wallet: they sign a single `pay` and the contr
 
 Un escrow normal es de uno a uno: el cliente deja la plata, hay un destinatario, y cuando el trabajo se libera la plata va a esa única cuenta. Si el trabajo lo hicieron tres personas, alguien tiene que repartirla después. Ese reparto es justo el problema que Trato ataca.
 
-En un escrow común el destinatario queda fijo al fondear. En Trato el reparto se fija antes de que entre la plata y cada colaborador cobra su parte por su cuenta, hasta diez.
+En un escrow común el destinatario queda fijo al fondear. En Trato el reparto se fija antes de que entre la plata y cada colaborador cobra su parte por su cuenta; la app acepta hasta diez cuentas en ese reparto.
 
-- **Una entrega, varios colaboradores.** El reparto se define al crear la entrega y vive en el contrato: hasta 10 cuentas, en puntos base, sumando 100%.
+- **Una entrega, varios colaboradores.** El reparto se define al crear la entrega y vive en el contrato en puntos base que suman 100%. El contrato no pone tope de cuentas: el límite de diez lo aplica la app al crear la entrega, y el contrato acepta cualquier cantidad que sume 10.000.
 - **Cada uno cobra del contrato.** No hay un intermediario que reciba todo y reparta: cada colaborador firma su propio `claim` y la plata sale del contrato a su cuenta.
 - **El recibo lo prueba.** El pago y cada cobro quedan con su hash y su cuenta, así que quien hizo el trabajo puede mostrar que cobró sin depender de la palabra de quien juntó la plata.
 
