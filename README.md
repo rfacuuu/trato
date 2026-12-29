@@ -149,6 +149,21 @@ Wallet used for the run: `GCH6YFFLGGTYR2F6VE5NT3EYTKWYWNOAC2ALD5FKV6RDJUXQNF24T3
 
 One thing we learned the hard way: neither Varial nor Albedo signs a `ChangeTrust` operation from a page. So the claim page never tries. It reads the account's trustline, and when the token is missing it shows the code `TST` and the full issuer `GACQ25OO2FN2OTLSAP3LYTRO45KLENFEE4OHTYOM35RTKPG6L2YLLZ5O` so the person adds it in their wallet once; after that the page signs only the claim, which both wallets accept.
 
+### A second person, outside the project (28/12)
+
+The run above is the owner with their own wallet. This one is someone with no link to the project: a new Stellar account, funded from the testnet faucet, that added the token from its own wallet, received a share through the contract, claimed it and then paid a delivery with what it had just collected.
+
+| Step | What it proves | Transaction |
+| --- | --- | --- |
+| Fund the new account from the faucet | a fresh account, no relation to the project | [`c947bada…0ada`](https://stellar.expert/explorer/testnet/tx/c947badaea5a5d490e9bce4965ee18eb9fcb4c90c8564f823ea0805c913a0ada) |
+| Add the TST trustline from that wallet | the person adds the token in their own wallet; the page does not sign it | [`bd5a34c0…4982`](https://stellar.expert/explorer/testnet/tx/bd5a34c032de88dae1b57ae2e7832153f0e69d45c27ac98bc17e131890174982) |
+| Create delivery #55, 60,00 TST, 100% to that address | the contract takes an address the project does not control | [`246f14dc…6b34`](https://stellar.expert/explorer/testnet/tx/246f14dc5986cc315e2a5a5880fdb52a94fdbcfdb885b07ea9d7af599d646b34) |
+| Pay #55 into the contract | the delivery is funded before anyone claims | [`4b9f3883…3964`](https://stellar.expert/explorer/testnet/tx/4b9f388330098c97fb2d73cbd9c0901c4d9a8c4d3d428689e0babdad11b03964) |
+| Claim #55, 60,00 TST from that wallet | the share lands in the external account, signed by it | [`3d444c75…c8ed`](https://stellar.expert/explorer/testnet/tx/3d444c75aade4cd225150e9ce649c0d71a8932793139c8c119a048a4dea2c8ed) |
+| Pay delivery #46, 1,00 TST from the same wallet | the same person pays with what they just collected | [`eea85a93…0990`](https://stellar.expert/explorer/testnet/tx/eea85a933b8d812a9339436f5fa822081596825bc907f088539c29db87530990) |
+
+Account: `GDSXRP7I3MOSSQIP6A74HH67OAHCKPPWJX5OHV4CNFO4HQXWEVQU6NA2`. It ends with 59,00 TST: 60,00 claimed minus 1,00 paid. The delivery itself was funded by the project's demo account, the one the jury app signs with; the external wallet signed only the claim and the payment.
+
 ## What ships on 20/12
 
 For Ship It Argentina (BAF × Stellar):
