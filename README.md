@@ -345,6 +345,7 @@ Anchors and SEP-24/SEP-31 (fiat on and off ramps) and the Stellar Disbursement P
 - The app and the jury demo run on testnet, with a test token and no real money. The mainnet deployment ran the same five functions on real Stellar mainnet, with a token the project issued and no market: real network, real transactions, token without value. Not audited.
 - 36 tests: 30 for the deals contract, including every error path and the edges, and 6 for the vault (`cargo test`), and CI on every push to `main`.
 - The app reads the chain and builds the calls; signing from the app happens today with the demo accounts through the worker.
+- The ten-collaborator cap is the app's, not the contract's: `create_delivery` accepts any number of splits that add up to 10,000 bps, and the gateway the app signs through rejects more than ten before it builds the transaction.
 - Two versions are running. The mainnet contract is the one that matches the source in this repo, including `expires_at` as the fifth argument of `create_delivery`. The testnet contract the app and the demo use is an earlier deployment, without that fifth argument.
 - No hay plazo de silencio: si el cliente deja de responder, el colaborador no cobra solo. La plata queda en el contrato hasta que alguien firme un cobro o el dueño devuelva.
 - No hay tramos dentro de una entrega. Una entrega es un monto con un reparto; un proyecto por etapas son varias entregas, cada una con su pago.
