@@ -102,3 +102,6 @@ impl Vault {
         env.storage().instance().get(&OPEN).unwrap_or(false)
     }
 }
+
+#[cfg(test)]
+mod test;

@@ -4,7 +4,7 @@ use crate::{Vault, VaultClient};
 
 fn setup(env: &Env, amount: i128) -> (VaultClient<'_>, Address, Address) {
     let admin = Address::generate(env);
-    let sac = env.register_stellar_asset_contract_v2(admin);
+    let sac = env.register_stellar_asset_contract_v2(admin.clone());
     let token = sac.address();
     let id = env.register(
         Vault,
@@ -17,7 +17,7 @@ fn setup(env: &Env, amount: i128) -> (VaultClient<'_>, Address, Address) {
 /// Igual que setup pero además devuelve el token, para probar top_up.
 fn setup_con_token(env: &Env, amount: i128) -> (VaultClient<'_>, Address, Address, Address) {
     let admin = Address::generate(env);
-    let sac = env.register_stellar_asset_contract_v2(admin);
+    let sac = env.register_stellar_asset_contract_v2(admin.clone());
     let token = sac.address();
     let id = env.register(
         Vault,
