@@ -287,6 +287,58 @@
   const EMISOR = "GACQ25OO2FN2OTLSAP3LYTRO45KLENFEE4OHTYOM35RTKPG6L2YLLZ5O";
   let wallet = null;
 
+  /**
+   * Los errores de la wallet y de la red no se muestran crudos: llegan como objetos o como
+   * "HostError: Error(Contract, #10)" y no le dicen nada a nadie. Traducimos el código a una
+   * frase y decimos qué hacer. El 10 y el 13 vienen del contrato del token, no del de Trato.
+   */
+  function textoDeError(problema, contexto) {
+    const crudo =
+      typeof problema === "string"
+        ? problema
+        : problema && typeof problema.message === "string"
+          ? problema.message
+          : "";
+    const codigo = (crudo.match(/Error\(Contract, #(\d+)\)/) || [])[1];
+    if (codigo === "10") {
+      return contexto === "cobro"
+        ? "Tu cuenta no tiene TST suficiente para mover esta plata. Mirá el saldo en tu wallet y volvé a intentar."
+        : "Tu cuenta no tiene TST suficiente para pagar esta entrega. Cargá TST en esa cuenta y volvé a intentar.";
+    }
+    if (codigo === "13") {
+      return (
+        "Tu cuenta todavía no tiene la trustline del token TST. Agregala con el emisor " +
+        "GACQ25OO2FN2OTLSAP3LYTRO45KLENFEE4OHTYOM35RTKPG6L2YLLZ5O y volvé a intentar."
+      );
+    }
+    if (/popup|bloquead|blocked|ventana emergente/i.test(crudo)) {
+      return "El navegador bloqueó la ventana de la wallet. Permití las ventanas emergentes para esta página y volvé a intentar.";
+    }
+    if (/cancel|rechaz|reject|denied|declin|cerr/i.test(crudo)) {
+      return "Cerraste la ventana de la wallet antes de firmar. Volvé a intentar y confirmá la firma ahí.";
+    }
+    if (crudo && crudo !== "[object Object]" && !/HostError|Error\(Contract/.test(crudo)) return crudo;
+    return "No se pudo firmar la transacción, probá de nuevo.";
+  }
+
+  /** Si la wallet no contesta, la página no se queda colgada en "Firmando…". */
+  function conTiempo(promesa, segundos, texto) {
+    let reloj;
+    const corte = new Promise(function (_, falla) {
+      reloj = setTimeout(function () {
+        falla(new Error(texto));
+      }, segundos * 1000);
+    });
+    return Promise.race([promesa, corte]).finally(function () {
+      clearTimeout(reloj);
+    });
+  }
+
+  const SIN_RESPUESTA_FIRMA =
+    "La wallet no respondió en 30 segundos. Si quedó una ventana abierta esperando la firma, cerrala, volvé a intentar y confirmá ahí.";
+  const SIN_RESPUESTA_WALLET =
+    "La wallet no abrió en 30 segundos. Revisá que la extensión esté desbloqueada y que el navegador no esté bloqueando la ventana.";
+
   function aviso(html) {
     const caja = $("wallet-aviso");
     caja.innerHTML = html;
@@ -450,7 +502,7 @@
     boton.disabled = true;
     boton.textContent = "Conectando…";
     try {
-      wallet = await CONECTORES[nombre]();
+      wallet = await conTiempo(CONECTORES[nombre](), 30, SIN_RESPUESTA_WALLET);
       if (wallet.red && wallet.red.indexOf("main") >= 0) {
         throw new Error("Tu wallet está en mainnet. Cambiala a testnet y volvé a intentar.");
       }
@@ -502,7 +554,7 @@
         .setTimeout(60)
         .build();
       tx = await server.prepareTransaction(tx);
-      const firmada = await firmar(tx.toXDR());
+      const firmada = await conTiempo(firmar(tx.toXDR()), 30, SIN_RESPUESTA_FIRMA);
       const envio = await server.sendTransaction(new StellarSdk.Transaction(firmada, RED));
       const hash = envio.hash;
       if (!hash) throw new Error("La red no devolvió el hash de la transacción.");
@@ -514,7 +566,7 @@
       boton.textContent = original;
       setTimeout(function () { location.reload(); }, 4000);
     } catch (problema) {
-      aviso(String(problema.message || problema));
+      aviso(textoDeError(problema, "cobro"));
       boton.disabled = false;
       boton.textContent = original;
     }
