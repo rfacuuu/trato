@@ -652,6 +652,7 @@
   });
 
   function mostrarNoExiste() {
+    $("cargando").hidden = true;
     var caja = $("no-existe");
     if (!caja.dataset.listo) {
       caja.innerHTML = '<span class="sub">Ese link no sirve o la entrega no existe.</span><span class="linea">Pedile otro link a quien te lo pasó.</span>';

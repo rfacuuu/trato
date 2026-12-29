@@ -100,7 +100,7 @@
     <div class="card">
       <span class="k">Cómo se reparte</span>
       <div id="reparto"></div>
-      <span class="k">Términos (hash)</span>
+      <span class="k">Nombre guardado en el contrato</span>
       <span class="dato" id="terminos"></span>
       <span class="k">Contrato</span>
       <span class="dato" id="contrato"></span>
@@ -111,7 +111,7 @@
     <img id="preview" alt="Recibo de Trato" hidden style="width:100%;border-radius:22px;margin:10px 0 0;box-shadow:0 14px 40px rgba(16,17,20,.12)">
     <button class="btn ghost" id="copiar">Copiar recibo</button>
     <button class="btn ghost" id="imprimir">Imprimir o guardar en PDF</button>
-    <p class="pie"><a id="link-trato" href="pagar.html">Ver la entrega</a> · este recibo se lee de la cadena: cualquiera con el hash puede comprobarlo sin creernos.</p>
+    <p class="pie"><a id="link-trato" href="app/proyectos/">Ver la entrega en la app</a> · este recibo se lee de la cadena: cualquiera con el hash puede comprobarlo sin creernos.</p>
   </div>
 </main>
 
@@ -151,7 +151,10 @@
   function fecha(segundos) {
     const n = Number(segundos || 0);
     if (!n) return "—";
-    return new Date(n * 1000).toISOString().replace("T", " ").replace(".000Z", " UTC");
+    // En castellano, como el resto de la página.
+    return new Date(n * 1000).toLocaleString("es-AR", {
+      day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
+    });
   }
 
   async function leerEntrega(numero) {
@@ -266,7 +269,7 @@
       const link = base + "cobrar.html?id=" + entrega.id;
       const partes = entrega.reparto
         .map((p) => (p.bps / 100).toLocaleString("es-AR") + "% · " + corta(p.quien))
-        .join("  ");
+        .join(", ");
       const mensaje =
         "Hola, te tocó cobrar en Trato. Entrega #" + entrega.id +
         (conceptoDe(entrega) ? " (" + conceptoDe(entrega) + ")" : "") +
@@ -313,7 +316,7 @@
     }
     $("terminos").textContent = entrega.terminos;
     $("contrato").textContent = CONTRATO;
-    $("link-trato").href = "pagar.html?id=" + entrega.id;
+    $("link-trato").href = "app/proyectos/?entrega=" + entrega.id;
 
     const reparto = $("reparto");
     reparto.innerHTML = "";
@@ -376,7 +379,7 @@
         "Estado: " + entrega.estado,
         "Transacción: " + (hash || "ver en el historial del contrato"),
         "Contrato: " + CONTRATO,
-        "Términos: " + entrega.terminos,
+        "Nombre en el contrato: " + entrega.terminos,
       ];
       try {
         await navigator.clipboard.writeText(lineas.join("\n"));
@@ -390,6 +393,7 @@
   }
 
   function mostrarNoExiste() {
+    $("cargando").hidden = true;
     var caja = $("no-existe");
     if (!caja.dataset.listo) {
       caja.innerHTML = '<span class="sub">No encontré esa entrega. Revisá el link.</span>';
