@@ -77,9 +77,17 @@ The client does not need a funded wallet: they sign a single `pay` and the contr
 
 Un escrow normal es de uno a uno: el cliente deja la plata, hay un destinatario, y cuando el trabajo se libera la plata va a esa única cuenta. Si el trabajo lo hicieron tres personas, alguien tiene que repartirla después. Ese reparto es justo el problema que Trato ataca.
 
+En un escrow común el destinatario queda fijo al fondear. En Trato el reparto se fija antes de que entre la plata y cada colaborador cobra su parte por su cuenta, hasta diez.
+
 - **Una entrega, varios colaboradores.** El reparto se define al crear la entrega y vive en el contrato: hasta 10 cuentas, en puntos base, sumando 100%.
 - **Cada uno cobra del contrato.** No hay un intermediario que reciba todo y reparta: cada colaborador firma su propio `claim` y la plata sale del contrato a su cuenta.
 - **El recibo lo prueba.** El pago y cada cobro quedan con su hash y su cuenta, así que quien hizo el trabajo puede mostrar que cobró sin depender de la palabra de quien juntó la plata.
+
+**Lo que decidimos no tener.** No son olvidos: son el borde que elegimos para que el contrato haga una cosa y la haga bien.
+
+- **Sin plazo de silencio.** La plata no se mueve sola por inacción. Si el cliente deja de responder, el colaborador cobra cuando firma su cobro, no cuando el contrato se cansa de esperar.
+- **Sin tramos dentro de una entrega.** Una entrega es un monto con un reparto. Un proyecto por etapas son varias entregas, cada una con su pago y su recibo.
+- **Sin disputa ni árbitro.** El contrato no decide quién tiene razón. La protección es que el dueño devuelve hasta el primer cobro; después de eso, cada uno cobra lo suyo y el dueño cierra.
 
 Comparado con GigPay, el otro escrow de esta hackathon: ellos resuelven el uno a uno con hitos, liberación firmada por el cliente y auto-cobro a las 72 horas de silencio. Eso está bien resuelto y Trato no lo tiene: **los hitos y la liberación automática por silencio son un límite declarado hoy.** Lo que Trato tiene y ellos no es el reparto: en GigPay el destinatario queda fijo al fondear, uno solo; en Trato una misma entrega le paga a varias personas y cada una cobra por su lado.
 
