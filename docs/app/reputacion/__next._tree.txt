@@ -2,4 +2,4 @@
 :HL["/trato/app/_next/static/chunks/1lgkpn9e_nw4c.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"reputacion","h":96,"c":"$Q2"}]]
-0:{"b":"4NfjgY8Y7KWVMZqqSTPk5","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"ln6GcoOxvlZdPlyx2psxr","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
