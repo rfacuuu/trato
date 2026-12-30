@@ -208,6 +208,17 @@ const transactionLink = (hash)=>`https://stellar.expert/explorer/testnet/tx/${ha
     const id = "id" in action ? String(action.id) : "nueva";
     return `trato.op.${__TURBOPACK__imported__module__15284__1["z"]}.${action.action}.${id}`;
 }
+/**
+ * El hash del pago queda guardado en este navegador: recibo.html lo lee cuando se abre sin ?tx.
+ * Sin esto, el recibo de una entrega vieja se quedaba sin transacción, porque los eventos del RPC
+ * duran unos días y el hash no se guardaba en ningún lado.
+ */ function recordarRecibo(action, hash) {
+    if (action.action !== "pay") return;
+    try {
+        window.localStorage.setItem(`trato.recibo.${__TURBOPACK__imported__module__15284__1["z"]}.${action.id}`, hash);
+    } catch  {
+    /* sin almacenamiento el recibo se abre igual con el hash en el link */ }
+}
 function claveIdempotencia(action) {
     const almacen = claveDe(action);
     try {
@@ -269,6 +280,7 @@ async function runDeliveryAction(action, onSubmitted) {
     const hash = knownHash(body.hash);
     if (hash && (response.ok || response.status >= 500)) {
         onSubmitted(hash);
+        recordarRecibo(action, hash);
         const confirmada = await confirmDelivery(hash);
         olvidarClave(action);
         return confirmada;

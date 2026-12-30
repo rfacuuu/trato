@@ -32,6 +32,20 @@ function claveDe(action: DeliveryAction): string {
   return `trato.op.${CONTRACT_ID}.${action.action}.${id}`;
 }
 
+/**
+ * El hash del pago queda guardado en este navegador: recibo.html lo lee cuando se abre sin ?tx.
+ * Sin esto, el recibo de una entrega vieja se quedaba sin transacción, porque los eventos del RPC
+ * duran unos días y el hash no se guardaba en ningún lado.
+ */
+function recordarRecibo(action: DeliveryAction, hash: string) {
+  if (action.action !== "pay") return;
+  try {
+    window.localStorage.setItem(`trato.recibo.${CONTRACT_ID}.${action.id}`, hash);
+  } catch {
+    /* sin almacenamiento el recibo se abre igual con el hash en el link */
+  }
+}
+
 export function claveIdempotencia(action: DeliveryAction): string {
   const almacen = claveDe(action);
   try {
@@ -94,6 +108,7 @@ export async function runDeliveryAction(action: DeliveryAction, onSubmitted: (ha
   const hash = knownHash(body.hash);
   if (hash && (response.ok || response.status >= 500)) {
     onSubmitted(hash);
+    recordarRecibo(action, hash);
     const confirmada = await confirmDelivery(hash);
     olvidarClave(action);
     return confirmada;

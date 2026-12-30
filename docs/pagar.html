@@ -148,6 +148,8 @@
   const CUENTA_DEMO = "GCOOYPF6UOJVGCKTPJCGMUGZ7RZEMXI2ZKG7ZUB4NRQFQDWAAXZEH572";
   const GATEWAY = "https://trato-gateway.facundoromero.workers.dev";
   const CLAVE_IDEMPOTENCIA = "trato.pago." + CONTRATO + ".";
+  // Donde queda el hash del pago para que el recibo lo muestre después, aunque se abra sin ?tx.
+  const CLAVE_RECIBO = "trato.recibo." + CONTRATO + ".";
 
   const $ = (id) => document.getElementById(id);
   const corta = (a) => (a ? a.slice(0, 6) + "…" + a.slice(-5) : "—");
@@ -434,6 +436,7 @@
         } catch (e) {}
         await new Promise((listo) => setTimeout(listo, 1500));
       }
+      try { localStorage.setItem(CLAVE_RECIBO + id, cuerpo.hash); } catch (e) {}
       location.href = "recibo.html?id=" + id + "&tx=" + cuerpo.hash;
     } catch (problema) {
       error.textContent = textoDeError(problema, "pago");
@@ -635,10 +638,11 @@
       if (!hash) throw new Error("La red no devolvió el hash de la transacción.");
       for (let intento = 0; intento < 20; intento += 1) {
         const estado = await server.getTransaction(hash);
-        if (estado.status === "SUCCESS") { location.href = "recibo.html?id=" + id + "&tx=" + hash; return; }
+        if (estado.status === "SUCCESS") { try { localStorage.setItem(CLAVE_RECIBO + id, hash); } catch (e) {} location.href = "recibo.html?id=" + id + "&tx=" + hash; return; }
         if (estado.status === "FAILED") throw new Error("La transacción falló en la red. Mirá el detalle en Stellar Expert.");
         await new Promise((listo) => setTimeout(listo, 1500));
       }
+      try { localStorage.setItem(CLAVE_RECIBO + id, hash); } catch (e) {}
       location.href = "recibo.html?id=" + id + "&tx=" + hash;
     } catch (problema) {
       aviso(textoDeError(problema, "pago"));

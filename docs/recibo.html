@@ -130,7 +130,14 @@
   const corta = (a) => (a ? a.slice(0, 6) + "…" + a.slice(-5) : "—");
   const parametros = new URLSearchParams(location.search);
   const id = Number(parametros.get("id") || 0);
-  const txDeLaUrl = parametros.get("tx") || "";
+  // El hash del pago se guarda en este navegador al firmar (pagar.html y la app lo escriben ahí).
+  // Así un recibo viejo sigue mostrando su transacción aunque el evento ya no esté en la ventana
+  // del RPC y el link se abra sin ?tx. Si el link trae el hash, manda el link.
+  const CLAVE_RECIBO = "trato.recibo." + CONTRATO + ".";
+  function hashGuardado(numero) {
+    try { return localStorage.getItem(CLAVE_RECIBO + numero) || ""; } catch (e) { return ""; }
+  }
+  const txDeLaUrl = parametros.get("tx") || hashGuardado(id);
 
   function tst(stroops) {
     const v = BigInt(stroops || 0);
