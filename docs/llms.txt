@@ -20,6 +20,22 @@ Trato es una app web estática más un gateway en Cloudflare Workers. Todo corre
 - Reputación pública de una cuenta (sin login): https://rfacuuu.github.io/trato/app/reputacion/?cuenta=G…
 - Contrato y bóveda: https://rfacuuu.github.io/trato/contract.html
 
+## Modo demo
+
+La cadena tiene 56 entregas y 37 son pruebas técnicas: auditorías, links de pago, caídas del SDK,
+wallets de prueba y copias del mismo trámite. El contrato no tiene un campo para marcarlas y no se
+puede borrar nada de lo que ya está escrito, así que la app las deja afuera de la vista por defecto.
+La lista está escrita a mano, entrega por entrega y con su motivo, en
+`web/src/lib/entregas-de-prueba.ts`.
+
+- No es un filtro por nombre: es una lista cerrada. Cualquier entrega que no esté ahí se sigue viendo
+  igual, incluidas las de gente real. La #56, "Prueba auditoria", es la primera que sale de la lista
+  del demo.
+- No esconde nada: en Proyectos, "Ver también las de prueba" las devuelve a la lista y al conteo de
+  "Cobrar todo"; el carrusel de Inicio y el historial de trabajos usan el mismo criterio. Cualquier
+  entrega se abre igual por número ("Abrir entrega") o en el explorador. El panel del dueño
+  (`panel.html`) sigue mostrando todo: es la vista de auditoría.
+
 ## API
 
 Gateway: https://trato-gateway.facundoromero.workers.dev
