@@ -8,6 +8,7 @@
 import { useEffect, useState } from "react";
 
 import { EXPLORER_CONTRACT, readActividad, type Actividad } from "@/lib/trato";
+import { esPrueba } from "@/lib/entregas-de-prueba";
 
 const ETIQUETA: Record<Actividad["tipo"], string> = {
   creada: "Entrega creada",
@@ -25,8 +26,9 @@ export default function Historial() {
   const [verTodo, setVerTodo] = useState(false);
 
   useEffect(() => {
-    readActividad(10, ["Identidad Coyuyo", "Landing SaltaDev"])
-      .then(setFilas)
+    // Modo demo: el historial de Inicio tampoco muestra las entregas de prueba (ver lib/entregas-de-prueba.ts).
+    readActividad(20, ["Identidad Coyuyo", "Landing SaltaDev"])
+      .then((filas) => setFilas(filas.filter((fila) => !esPrueba(fila.entrega)).slice(0, 10)))
       .catch(() => { setError(true); setFilas([]); });
   }, []);
 

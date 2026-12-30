@@ -278,6 +278,7 @@ async function runDeliveryAction(action, onSubmitted) {
     }
     throw new TransactionError("El servidor no devolvió un hash. Revisá el historial antes de volver a enviar.", undefined, true);
 }
+var __TURBOPACK__imported__module__77167__ = __turbopack_context__.i(77167);
 var __TURBOPACK__imported__module__89601__ = __turbopack_context__.i(89601);
 // MERGED MODULE: [project]/src/lib/lote.ts [app-client] (ecmascript)
 ;
@@ -320,7 +321,10 @@ async function cobrarEnLote(ids, ejecutar, opciones = {}) {
     }
     return resultados;
 }
+var __TURBOPACK__imported__module__3579__ = __turbopack_context__.i(3579);
 "use client";
+;
+;
 ;
 ;
 ;
@@ -442,22 +446,29 @@ function readReview(id) {
             }, i))
     });
 }
-/** El monto grande del detalle, siempre en TST: una sola moneda en toda la app. */ function MontoFlip({ usdc }) {
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
+/** El monto grande del detalle: se toca y pasa de dólares a pesos, como en las tarjetas. */ function MontoFlip({ usdc, ars }) {
+    const [enPesos, setEnPesos] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("button", {
+        type: "button",
         className: "monto",
+        "aria-pressed": enPesos,
+        "aria-label": enPesos ? "Ver el monto en dólares" : "Ver el monto en pesos",
+        onClick: ()=>setEnPesos((v)=>!v),
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("strong", {
-                className: "big",
-                children: usdc
-            }),
+                className: enPesos ? "big entra-ars" : "big entra-usd",
+                children: enPesos ? `$ ${(0, __TURBOPACK__imported__module__77167__["s"])((0, __TURBOPACK__imported__module__77167__["r"])(usdc), ars)}` : `$${usdc}`
+            }, enPesos ? "ars" : "usd"),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                 className: "moneda",
-                children: "TST"
+                children: enPesos ? "ARS" : "USD"
             })
         ]
     });
 }
-function ProjectCard({ d, onClick }) {
+function ProjectCard({ d, ars, onClick }) {
+    // Tocar el monto lo pasa a pesos y lo vuelve a dólares. La moneda se dice al lado, sin otra línea.
+    const [enPesos, setEnPesos] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
         className: "pcard project-row",
         role: "button",
@@ -501,16 +512,23 @@ function ProjectCard({ d, onClick }) {
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
                 className: "fig",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("button", {
+                        type: "button",
                         className: "monto",
+                        "aria-pressed": enPesos,
+                        "aria-label": enPesos ? "Ver el monto en dólares" : "Ver el monto en pesos",
+                        onClick: (e)=>{
+                            e.stopPropagation();
+                            setEnPesos((v)=>!v);
+                        },
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
-                                className: "big",
-                                children: d.paid_out_usdc
-                            }),
+                                className: enPesos ? "big entra-ars" : "big entra-usd",
+                                children: enPesos ? `$ ${(0, __TURBOPACK__imported__module__77167__["s"])((0, __TURBOPACK__imported__module__77167__["r"])(d.paid_out_usdc), ars)}` : `$${d.paid_out_usdc}`
+                            }, enPesos ? "ars" : "usd"),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
                                 className: "moneda",
-                                children: "TST"
+                                children: enPesos ? "ARS" : "USD"
                             })
                         ]
                     }),
@@ -518,8 +536,7 @@ function ProjectCard({ d, onClick }) {
                         className: "of",
                         children: [
                             "de ",
-                            d.price_usdc,
-                            " TST"
+                            enPesos ? `$ ${(0, __TURBOPACK__imported__module__77167__["s"])((0, __TURBOPACK__imported__module__77167__["r"])(d.price_usdc), ars)}` : `$${d.price_usdc}`
                         ]
                     })
                 ]
@@ -634,8 +651,8 @@ function ReputacionCard({ address }) {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
                                 className: "big",
                                 children: [
-                                    rep.cobrado_usdc,
-                                    " TST"
+                                    "$",
+                                    rep.cobrado_usdc
                                 ]
                             }),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("span", {
@@ -661,6 +678,7 @@ function ReputacionCard({ address }) {
 }
 function NewDelivery({ account, busy, cancel, create }) {
     const other = __TURBOPACK__imported__module__1502__["H"].find((a)=>a.id !== account.id);
+    const { ars } = (0, __TURBOPACK__imported__module__77167__["I"])();
     const [title, setTitle] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
     const [price, setPrice] = (0, __TURBOPACK__imported__module__71645__["useState"])("");
     const [splits, setSplits] = (0, __TURBOPACK__imported__module__71645__["useState"])([
@@ -692,6 +710,7 @@ function NewDelivery({ account, busy, cancel, create }) {
             splits: next
         });
     }
+    const enPesos = (0, __TURBOPACK__imported__module__77167__["r"])(price);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("form", {
         className: "pcard project-forms",
         onSubmit: submit,
@@ -726,7 +745,15 @@ function NewDelivery({ account, busy, cancel, create }) {
                         placeholder: "0,01",
                         value: price,
                         onChange: (e)=>setPrice(e.target.value)
-                    })
+                    }),
+                    enPesos > 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("span", {
+                        className: "ars",
+                        children: [
+                            "≈ $ ",
+                            (0, __TURBOPACK__imported__module__77167__["s"])(enPesos, ars),
+                            " ARS"
+                        ]
+                    }) : null
                 ]
             }),
             splits.map((s, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("div", {
@@ -837,9 +864,14 @@ function NewDelivery({ account, busy, cancel, create }) {
 }
 function ProjectWorkspace({ account }) {
     const [rol, setRol] = (0, __TURBOPACK__imported__module__89601__["p"])();
+    const { ars } = (0, __TURBOPACK__imported__module__77167__["I"])();
     const [onboarding, setOnboarding] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
     const [tour, setTour] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
+    // La entrega pendiente sobre la que se abre el recorrido del jurado, si corresponde abrirlo.
+    const [tourPendiente, setTourPendiente] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
     const [rows, setRows] = (0, __TURBOPACK__imported__module__71645__["useState"])([]);
+    // Modo demo: si se muestran también las entregas de prueba (ver lib/demo.ts y el README).
+    const [verPruebas, setVerPruebas] = (0, __TURBOPACK__imported__module__71645__["useState"])(false);
     const [listing, setListing] = (0, __TURBOPACK__imported__module__71645__["useState"])(true);
     const [grupoActivo, setGrupoActivo] = (0, __TURBOPACK__imported__module__71645__["useState"])(null);
     const pillsRef = (0, __TURBOPACK__imported__module__71645__["useRef"])(null);
@@ -898,7 +930,13 @@ function ProjectWorkspace({ account }) {
             // El recorrido del jurado se abre solo la primera vez, sobre una entrega pendiente: los pasos
             // hablan del contrato y del reparto, y eso se ve en la ficha. Acá solo se anota cuál es la
             // entrega; el efecto de abajo espera a que el rol esté elegido para no abrirse encima.
-            // La lista abre en la lista: no salta sola a una entrega. El recorrido se abre desde "Ayuda".
+            if (!tourVisto() && !new URLSearchParams(location.search).get("entrega")) {
+                const pendiente = filas.find((d)=>d.status === "Created" && !(0, __TURBOPACK__imported__module__3579__["f"])(d.id));
+                if (pendiente) {
+                    show(pendiente.id);
+                    setTourPendiente(pendiente.id);
+                }
+            }
             if (owners.some((r)=>r.status === "rejected") || batch.some((r)=>r.status === "rejected")) setListError("No pude leer parte de la lista. Podés actualizar o abrir una entrega por número.");
             // Lo que se puede cobrar de una: entregas depositadas donde esta cuenta está en el reparto y
             // todavía no cobró. Se pregunta a la cadena, no al navegador.
@@ -920,6 +958,19 @@ function ProjectWorkspace({ account }) {
     ]);
     // El recorrido espera a que haya rol elegido y a que el onboarding esté cerrado: así también se
     // abre cuando el rol se elige en esta misma pantalla, no solo cuando ya venía guardado.
+    (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
+        if (tourPendiente === null) return;
+        if (rol === undefined || rol === null) return;
+        if (onboarding || tour) return;
+        if (tourVisto()) return;
+        const id = window.setTimeout(()=>setTour(true), 700);
+        return ()=>window.clearTimeout(id);
+    }, [
+        tourPendiente,
+        rol,
+        onboarding,
+        tour
+    ]);
     (0, __TURBOPACK__imported__module__71645__["useEffect"])(()=>{
         let current = true;
         setDetail(null);
@@ -1027,19 +1078,19 @@ function ProjectWorkspace({ account }) {
         }
     }
     async function cobrarTodo() {
-        if (lock.current || !cobrables.length) return;
+        if (lock.current || !cobrablesVisibles.length) return;
         lock.current = true;
         setBusy(true);
         setConfirmation(null);
         setLote({
-            total: cobrables.length,
+            total: cobrablesVisibles.length,
             hecho: 0
         });
         setTx({
-            text: `Cobrando ${cobrables.length} ${cobrables.length === 1 ? "entrega" : "entregas"} en orden…`
+            text: `Cobrando ${cobrablesVisibles.length} ${cobrablesVisibles.length === 1 ? "entrega" : "entregas"} en orden…`
         });
         try {
-            const resultados = await cobrarEnLote(cobrables, async (id)=>{
+            const resultados = await cobrarEnLote(cobrablesVisibles, async (id)=>{
                 const r = await runDeliveryAction({
                     action: "claim",
                     id
@@ -1098,22 +1149,26 @@ function ProjectWorkspace({ account }) {
             id: detail.id
         });
     };
+    // Modo demo: la lista y los cobros dejan afuera las entregas de prueba salvo que se pidan.
+    const ocultas = rows.filter((d)=>(0, __TURBOPACK__imported__module__3579__["f"])(d.id)).length;
+    const visibles = verPruebas ? rows : rows.filter((d)=>!(0, __TURBOPACK__imported__module__3579__["f"])(d.id));
+    const cobrablesVisibles = verPruebas ? cobrables : cobrables.filter((id)=>!(0, __TURBOPACK__imported__module__3579__["f"])(id));
     const grupos = [
         [
             "En el reparto",
-            rows.filter((d)=>!final(d) && d.owner !== account.direccion && d.splits.some((s)=>s.collaborator === account.direccion))
+            visibles.filter((d)=>!final(d) && d.owner !== account.direccion && d.splits.some((s)=>s.collaborator === account.direccion))
         ],
         [
             "Administro los pagos",
-            rows.filter((d)=>!final(d) && d.owner === account.direccion)
+            visibles.filter((d)=>!final(d) && d.owner === account.direccion)
         ],
         [
             "Depósitos que hice",
-            rows.filter((d)=>!final(d) && d.payer === account.direccion && d.owner !== account.direccion && !d.splits.some((s)=>s.collaborator === account.direccion))
+            visibles.filter((d)=>!final(d) && d.payer === account.direccion && d.owner !== account.direccion && !d.splits.some((s)=>s.collaborator === account.direccion))
         ],
         [
             "Cerradas o reembolsadas",
-            rows.filter(final)
+            visibles.filter(final)
         ]
     ];
     const orden = rol === "cliente" ? [
@@ -1314,15 +1369,16 @@ function ProjectWorkspace({ account }) {
                                         className: "fig",
                                         "data-tour": "precio",
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(MontoFlip, {
-                                            usdc: detail.price_usdc
+                                            usdc: detail.price_usdc,
+                                            ars: ars
                                         })
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("p", {
                                         className: "of",
                                         children: [
-                                            "Cobrado: ",
+                                            "Cobrado: $",
                                             detail.paid_out_usdc,
-                                            " TST · ",
+                                            " · ",
                                             detail.claimed_count,
                                             " de ",
                                             detail.splits.length,
@@ -1355,14 +1411,14 @@ function ProjectWorkspace({ account }) {
                                                     }),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("strong", {
                                                         children: [
-                                                            s.amount_usdc,
-                                                            " TST"
+                                                            "$",
+                                                            s.amount_usdc
                                                         ]
                                                     })
                                                 ]
                                             }, s.collaborator))
                                     }),
-                                    detail.payer && detail.payer !== detail.owner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("p", {
+                                    detail.payer && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("p", {
                                         className: "of",
                                         children: [
                                             "Depositó: ",
@@ -1377,7 +1433,7 @@ function ProjectWorkspace({ account }) {
                                                 className: "primary-btn",
                                                 disabled: stopped,
                                                 onClick: ()=>transaction("pay"),
-                                                children: rol === "cliente" ? `Pagar ${detail.price_usdc} TST` : owner ? "Depositar con mi cuenta" : `Depositar ${detail.price_usdc} TST`
+                                                children: rol === "cliente" ? `Pagar $${detail.price_usdc}` : owner ? "Depositar con mi cuenta" : `Depositar $${detail.price_usdc}`
                                             }),
                                             detail.status === "Created" && owner && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
                                                 className: "of",
@@ -1465,7 +1521,7 @@ function ProjectWorkspace({ account }) {
                                 "aria-label": "Confirmar operación",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("strong", {
-                                        children: confirmation.action === "pay" ? `¿Depositar {detail.price_usdc} TST?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"
+                                        children: confirmation.action === "pay" ? `¿Depositar $${detail.price_usdc}?` : confirmation.action === "claim" ? "¿Cobrar tu parte de esta entrega?" : "¿Cerrar esta entrega?"
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("p", {
                                         children: [
@@ -1582,14 +1638,14 @@ function ProjectWorkspace({ account }) {
                                 onClick: ()=>setCreate(true),
                                 children: "Nueva entrega"
                             }),
-                            cobrables.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("button", {
+                            cobrablesVisibles.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("button", {
                                 className: "link cobrar-todo",
                                 type: "button",
                                 disabled: stopped,
                                 onClick: ()=>void cobrarTodo(),
                                 children: [
                                     "Cobrar todo (",
-                                    cobrables.length,
+                                    cobrablesVisibles.length,
                                     ")"
                                 ]
                             }),
@@ -1615,15 +1671,43 @@ function ProjectWorkspace({ account }) {
                             })
                         ]
                     }),
-                    cobrables.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("p", {
+                    cobrablesVisibles.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("p", {
                         className: "of",
                         children: [
                             "Tenés ",
-                            cobrables.length,
+                            cobrablesVisibles.length,
                             " ",
-                            cobrables.length === 1 ? "cobro pendiente" : "cobros pendientes",
+                            cobrablesVisibles.length === 1 ? "cobro pendiente" : "cobros pendientes",
                             ": se firman de a uno, en orden."
                         ]
+                    }),
+                    !listing && ocultas > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("p", {
+                        className: "of demo-pruebas",
+                        children: verPruebas ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])(__TURBOPACK__imported__module__43476__["Fragment"], {
+                            children: [
+                                "Mostrando también las ",
+                                ocultas,
+                                " entregas de prueba. ",
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                                    className: "link",
+                                    type: "button",
+                                    onClick: ()=>setVerPruebas(false),
+                                    children: "Ocultarlas"
+                                })
+                            ]
+                        }) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])(__TURBOPACK__imported__module__43476__["Fragment"], {
+                            children: [
+                                "Vista de demo: sin las ",
+                                ocultas,
+                                " entregas de prueba. ",
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])("button", {
+                                    className: "link",
+                                    type: "button",
+                                    onClick: ()=>setVerPruebas(true),
+                                    children: "Ver también las de prueba"
+                                })
+                            ]
+                        })
                     }),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsxs"])("form", {
                         ref: findRef,
@@ -1709,6 +1793,7 @@ function ProjectWorkspace({ account }) {
                                         className: "project-group",
                                         children: group.map((d)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__["jsx"])(ProjectCard, {
                                                 d: d,
+                                                ars: ars,
                                                 onClick: ()=>show(d.id)
                                             }, d.id))
                                     }, heading))

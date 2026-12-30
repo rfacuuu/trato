@@ -1,12 +1,11 @@
 1:"$Sreact.fragment"
-3:"/trato/app/_next/static/chunks/1ewmli3lkxj86.js"
-4:I[91822,["$3"],"default"]
-5:I[39756,["$3"],"default"]
-6:I[37457,["$3"],"default"]
-:HL["/trato/app/_next/static/chunks/0i96433626qe4.css","style"]
+3:"/trato/app/_next/static/chunks/3vuk327qd64es.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+:HL["/trato/app/_next/static/chunks/3t56gp7j92i_0.css","style"]
 2:T73d,
 (function () {
-  var BUILD = "1798515908";
+  var BUILD = "1798595354";
   var VURL = "/trato/app/version.json";
   try {
     var here = new URL(location.href);
@@ -46,29 +45,29 @@
   window.addEventListener("focus", check);
   window.addEventListener("pageshow", function (e) { if (e.persisted) check(); });
 })();
-8:X
-9:[["children",{"s":"__PAGE__","h":160,"d":{"r":"$La","p":"$@b","v":null,"s":"$8"}}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/trato/app/_next/static/chunks/0i96433626qe4.css","precedence":"next"}],["$","script","script-0",{"src":"/trato/app/_next/static/chunks/1ewmli3lkxj86.js","async":true}]],["$","html",null,{"lang":"es","data-build":"1798515908","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"\n@font-face {\n  font-family: \"Figtree\";\n  src: url(\"/trato/app/fonts/Figtree.woff2\") format(\"woff2\");\n  font-weight: 400 700;\n  font-style: normal;\n  font-display: swap;\n}\n"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":[["$","$L4",null,{}],["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}]]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":"$Lc","p":"$@d","v":null,"s":"$8"}},"u":"$@e","b":"iSoGmcYgSrR1R2gRB7Um0"}
-f:"/trato/app/_next/static/chunks/3z7i08rif1k1i.js"
-10:"/trato/app/_next/static/chunks/0wwl287_vu_vy.js"
-11:"/trato/app/_next/static/chunks/1-m8im1pzdcw8.js"
-12:"/trato/app/_next/static/chunks/3v5rbxcu9kzbd.js"
-13:"/trato/app/_next/static/chunks/0za68otmd_ije.js"
-14:"/trato/app/_next/static/chunks/0fur8ym3_9rfq.js"
-15:I[33204,["$3","$f","$10","$11","$12","$13","$14"],"default"]
-16:I[97367,["$3"],"OutletBoundary"]
-17:"$Sreact.suspense"
-19:"ViewportBoundary"
-1a:I[97367,["$3"],"$19"]
-1b:"MetadataBoundary"
-1c:I[97367,["$3"],"$1b"]
-1d:I[27201,["$3"],"IconMark"]
-a:["$","$1","c",{"children":[["$","$L15",null,{}],[["$","script","script-0",{"src":"/trato/app/_next/static/chunks/3z7i08rif1k1i.js","async":true}],["$","script","script-1",{"src":"/trato/app/_next/static/chunks/0wwl287_vu_vy.js","async":true}],["$","script","script-2",{"src":"/trato/app/_next/static/chunks/1-m8im1pzdcw8.js","async":true}],["$","script","script-3",{"src":"/trato/app/_next/static/chunks/3v5rbxcu9kzbd.js","async":true}],["$","script","script-4",{"src":"/trato/app/_next/static/chunks/0za68otmd_ije.js","async":true}],["$","script","script-5",{"src":"/trato/app/_next/static/chunks/0fur8ym3_9rfq.js","async":true}]],["$","$L16",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@18"}]}]]}]
-c:["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Trato — el reparto se cobra del contrato"}],["$","meta","1",{"name":"description","content":"El cliente paga y la plata queda en un contrato: cada colaborador cobra su parte de ahí, sin pasar por quien juntó la plata. Reparto en la cadena, sobre Stellar."}],["$","link","2",{"rel":"icon","href":"/trato/app/icon.svg?icon.3kfpbyd12t4ob.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1d","3",{}]]}]}],null]}],null]}]
-8:300
-18:null
-e:true
-8:C
-7:"$undefined"
-d:"$undefined"
-b:"$undefined"
+7:X
+8:[["children",{"s":"__PAGE__","h":160,"d":{"r":"$L9","p":"$@a","v":null,"s":"$7"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/trato/app/_next/static/chunks/3t56gp7j92i_0.css","precedence":"next"}],["$","script","script-0",{"src":"/trato/app/_next/static/chunks/3vuk327qd64es.js","async":true}]],["$","html",null,{"lang":"en","data-build":"1798595354","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"\n@font-face {\n  font-family: \"Figtree\";\n  src: url(\"/trato/app/fonts/Figtree.woff2\") format(\"woff2\");\n  font-weight: 400 700;\n  font-style: normal;\n  font-display: swap;\n}\n"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]]}],["$","body",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"},"h":{"r":"$Lb","p":"$@c","v":null,"s":"$7"}},"u":"$@d","b":"NYNec1fvRXCOjaVBufpZ7"}
+e:"/trato/app/_next/static/chunks/27rbk8oi0n4kd.js"
+f:"/trato/app/_next/static/chunks/2q83a6qj15zcw.js"
+10:"/trato/app/_next/static/chunks/1-m8im1pzdcw8.js"
+11:"/trato/app/_next/static/chunks/0o_athpvsqbzw.js"
+12:"/trato/app/_next/static/chunks/0za68otmd_ije.js"
+13:"/trato/app/_next/static/chunks/0wvdx4u1o483o.js"
+14:I[33204,["$3","$e","$f","$10","$11","$12","$13"],"default"]
+15:I[97367,["$3"],"OutletBoundary"]
+16:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[97367,["$3"],"$18"]
+1a:"MetadataBoundary"
+1b:I[97367,["$3"],"$1a"]
+1c:I[27201,["$3"],"IconMark"]
+9:["$","$1","c",{"children":[["$","$L14",null,{}],[["$","script","script-0",{"src":"/trato/app/_next/static/chunks/27rbk8oi0n4kd.js","async":true}],["$","script","script-1",{"src":"/trato/app/_next/static/chunks/2q83a6qj15zcw.js","async":true}],["$","script","script-2",{"src":"/trato/app/_next/static/chunks/1-m8im1pzdcw8.js","async":true}],["$","script","script-3",{"src":"/trato/app/_next/static/chunks/0o_athpvsqbzw.js","async":true}],["$","script","script-4",{"src":"/trato/app/_next/static/chunks/0za68otmd_ije.js","async":true}],["$","script","script-5",{"src":"/trato/app/_next/static/chunks/0wvdx4u1o483o.js","async":true}]],["$","$L15",null,{"children":["$","$16",null,{"name":"Next.MetadataOutlet","children":"$@17"}]}]]}]
+b:["$","$1","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$16",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Trato — deals that draw their own screen"}],["$","meta","1",{"name":"description","content":"Describe the deal in words. OpenUI turns it into the screen: price, split, terms and the exact Stellar call that puts it on chain."}],["$","link","2",{"rel":"icon","href":"/trato/app/icon.svg?icon.3kfpbyd12t4ob.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1c","3",{}]]}]}],null]}],null]}]
+7:300
+17:null
+d:true
+7:C
+6:"$undefined"
+c:"$undefined"
+a:"$undefined"

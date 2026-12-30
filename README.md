@@ -35,9 +35,17 @@ Estado al 28/12/2026:
 
 Cada fila se puede abrir en su página: `pagar.html?id=<n>` si espera el depósito, `recibo.html?id=<n>` si ya se pagó, y contrastar contra el contrato. Lo que se construyó dentro de la ventana del 14 al 29 de diciembre está en [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026), y lo de antes está declarado en [Prior work](#prior-work-declared-full-orbit-rule).
 
-**Judges — Stellar Hacks: Full Orbit (closes 29/12/2026 at 17:00 ART):** open https://rfacuuu.github.io/trato/app/proyectos/ and use the demo account on the entry screen. Three deals are already set up on Stellar testnet: one waiting for a deposit, one deposited, and one already closed and paid out. Everything is read live from contract `CDVMCCOV…LR44E`, with no wallet and no install. What was built inside the 14–29 December window is in [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026).
+**Judges — Stellar Hacks: Full Orbit (closes 1/1/2027 at 14:00 ART):** open https://rfacuuu.github.io/trato/app/proyectos/ and use the demo account on the entry screen. Three deals are already set up on Stellar testnet: one waiting for a deposit, one deposited, and one already closed and paid out. Everything is read live from contract `CDVMCCOV…LR44E`, with no wallet and no install. What was built inside the 14–29 December window is in [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026).
 
 **Ship It Argentina jury access (20/12):** https://rfacuuu.github.io/trato/app/proyectos/ — opens on 20/12 at 10:00 (Argentina time) in the account picker on the entry screen. Inside there are three deals already set up on Stellar testnet: one waiting for a deposit, one deposited, and one already closed and paid out.
+
+### Modo demo: las entregas de prueba no se ven en la lista
+
+La cadena tiene 56 entregas y 37 son pruebas técnicas: auditorías, links de pago, caídas del SDK, wallets de prueba y copias del mismo trámite. El contrato no tiene un campo para marcarlas y no se puede borrar nada de lo que ya está escrito, así que la app las deja afuera de la vista por defecto. La lista está escrita a mano, entrega por entrega y con su motivo, en [`web/src/lib/entregas-de-prueba.ts`](web/src/lib/entregas-de-prueba.ts).
+
+- **No es un filtro por nombre**: es una lista cerrada. Cualquier entrega que no esté ahí se sigue viendo igual, incluidas las de gente real. La #56, "Prueba auditoria", es la primera que sale de la lista del demo.
+- **No esconde nada**: en Proyectos, "Ver también las de prueba" las devuelve a la lista y al conteo de "Cobrar todo"; el carrusel de Inicio y el historial de trabajos usan el mismo criterio. Cualquier entrega se abre igual por número ("Abrir entrega") o en el explorador. El panel del dueño (`panel.html`) sigue mostrando todo: es la vista de auditoría.
+- **Cómo se mantiene**: una prueba nueva se agrega con su id y su motivo en ese archivo y se vuelve a publicar la app. No hay nada que tocar en el contrato.
 
 # Trato
 

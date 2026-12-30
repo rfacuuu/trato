@@ -11693,7 +11693,9 @@ var __TURBOPACK__imported__module__22016__ = __turbopack_context__.i(22016);
 var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__1502__ = __turbopack_context__.i(1502);
 var __TURBOPACK__imported__module__15284__ = __turbopack_context__.i(15284);
+var __TURBOPACK__imported__module__3579__ = __turbopack_context__.i(3579);
 "use client";
+;
 ;
 ;
 ;
@@ -11749,7 +11751,8 @@ function ProyectosStrip() {
     (0, __TURBOPACK__imported__module__71645__1["useEffect"])(()=>{
         if (!account) return;
         let active = true;
-        (0, __TURBOPACK__imported__module__15284__["P"])(account.direccion).then((ids)=>Promise.all(ids.slice(-3).reverse().map(__TURBOPACK__imported__module__15284__["L"]))).then((rows)=>{
+        (0, __TURBOPACK__imported__module__15284__["P"])(account.direccion)// Modo demo: el carrusel de Inicio tampoco muestra las entregas de prueba (ver lib/demo.ts).
+        .then((ids)=>Promise.all(ids.filter((id)=>!(0, __TURBOPACK__imported__module__3579__["f"])(id)).slice(-3).reverse().map(__TURBOPACK__imported__module__15284__["L"]))).then((rows)=>{
             if (active) setState({
                 address: account.direccion,
                 rows
@@ -11966,7 +11969,9 @@ function Saldo({ hero = false }) {
 var __TURBOPACK__imported__module__43476__3 = __TURBOPACK__imported__module__43476__;
 var __TURBOPACK__imported__module__71645__3 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__15284__1 = __TURBOPACK__imported__module__15284__;
+var __TURBOPACK__imported__module__3579__1 = __TURBOPACK__imported__module__3579__;
 "use client";
+;
 ;
 ;
 ;
@@ -11983,10 +11988,11 @@ function Historial() {
     const [error, setError] = (0, __TURBOPACK__imported__module__71645__3["useState"])(false);
     const [verTodo, setVerTodo] = (0, __TURBOPACK__imported__module__71645__3["useState"])(false);
     (0, __TURBOPACK__imported__module__71645__3["useEffect"])(()=>{
-        (0, __TURBOPACK__imported__module__15284__1["m"])(10, [
+        // Modo demo: el historial de Inicio tampoco muestra las entregas de prueba (ver lib/entregas-de-prueba.ts).
+        (0, __TURBOPACK__imported__module__15284__1["m"])(20, [
             "Identidad Coyuyo",
             "Landing SaltaDev"
-        ]).then(setFilas).catch(()=>{
+        ]).then((filas)=>setFilas(filas.filter((fila)=>!(0, __TURBOPACK__imported__module__3579__1["f"])(fila.entrega)).slice(0, 10))).catch(()=>{
             setError(true);
             setFilas([]);
         });

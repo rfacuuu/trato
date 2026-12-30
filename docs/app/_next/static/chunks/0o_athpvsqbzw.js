@@ -771,6 +771,46 @@ const Account = /* @__PURE__ */ createWonderIcon("Account", {
 });
 ;
 const __TURBOPACK__default__export__ = Account;
+// MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/agent.js [app-client] (ecmascript)
+;
+;
+const Agent = /* @__PURE__ */ createWonderIcon("Agent", {
+    "16": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "fillRule": "evenodd",
+                "d": "M12.169 5.357c.69-1.152-.365-2.561-1.665-2.222l-6.366 1.66c-1.373.358-1.527 2.246-.23 2.822l1.416.63a.5.5 0 0 1 .287.358l.391 1.957c.269 1.344 2.052 1.653 2.758.477zm-1.413-1.254a.5.5 0 0 1 .555.74l-3.409 5.681a.5.5 0 0 1-.919-.159L6.592 8.41a1.5 1.5 0 0 0-.861-1.076l-1.417-.63a.5.5 0 0 1 .077-.94zM12.5 12a.5.5 0 0 1 0 1h-3a.5.5 0 1 1 0-1z",
+                "clipRule": "evenodd"
+            }
+        ]
+    ],
+    "20": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "fillRule": "evenodd",
+                "d": "M15.6 6.472c.705-1.175-.405-2.603-1.717-2.21l-8.795 2.64c-1.486.445-1.4 2.577.116 2.903l2.46.527a.5.5 0 0 1 .394.451l.203 2.627c.112 1.457 2.03 1.91 2.782.657zM14.17 5.22a.5.5 0 0 1 .572.736l-4.557 7.596a.5.5 0 0 1-.927-.219l-.203-2.628a1.5 1.5 0 0 0-1.18-1.351l-2.461-.528c-.506-.108-.535-.819-.04-.968zM15.5 15a.5.5 0 1 1 0 1h-4a.5.5 0 0 1 0-1z",
+                "clipRule": "evenodd"
+            }
+        ]
+    ],
+    "24": [
+        [
+            "path",
+            {
+                "fill": "currentColor",
+                "fillRule": "evenodd",
+                "d": "M19.45 7.123c.745-1.192-.412-2.662-1.746-2.218L5.09 9.11c-1.352.451-1.372 2.357-.03 2.836l3.698 1.32a.5.5 0 0 1 .327.406l.553 4.142c.186 1.393 2.014 1.788 2.758.596zm-1.43-1.27a.5.5 0 0 1 .583.74L11.548 17.88a.5.5 0 0 1-.919-.2l-.553-4.142a1.5 1.5 0 0 0-.982-1.214l-3.697-1.32a.5.5 0 0 1 .01-.945zM19.5 19a.5.5 0 1 1 0 1h-5a.5.5 0 1 1 0-1z",
+                "clipRule": "evenodd"
+            }
+        ]
+    ]
+});
+;
+const __TURBOPACK__default__export__1 = Agent;
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/arrow-down.js [app-client] (ecmascript)
 ;
 ;
@@ -804,7 +844,7 @@ const ArrowDown = /* @__PURE__ */ createWonderIcon("ArrowDown", {
     ]
 });
 ;
-const __TURBOPACK__default__export__1 = ArrowDown;
+const __TURBOPACK__default__export__2 = ArrowDown;
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/arrow-up.js [app-client] (ecmascript)
 ;
 ;
@@ -838,7 +878,7 @@ const ArrowUp = /* @__PURE__ */ createWonderIcon("ArrowUp", {
     ]
 });
 ;
-const __TURBOPACK__default__export__2 = ArrowUp;
+const __TURBOPACK__default__export__3 = ArrowUp;
 __turbopack_context__.s([
     "f",
     0,
@@ -877,7 +917,7 @@ const Folder = /* @__PURE__ */ createWonderIcon("Folder", {
     ]
 });
 ;
-const __TURBOPACK__default__export__3 = Folder;
+const __TURBOPACK__default__export__4 = Folder;
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/grid.js [app-client] (ecmascript)
 ;
 ;
@@ -911,7 +951,7 @@ const Grid = /* @__PURE__ */ createWonderIcon("Grid", {
     ]
 });
 ;
-const __TURBOPACK__default__export__4 = Grid;
+const __TURBOPACK__default__export__5 = Grid;
 var __TURBOPACK__imported__module__22016__ = __turbopack_context__.i(22016);
 var __TURBOPACK__imported__module__71645__1 = __TURBOPACK__imported__module__71645__;
 // MERGED MODULE: [project]/src/components/account.tsx [app-client] (ecmascript)
@@ -950,7 +990,7 @@ const ChevronLeft = /* @__PURE__ */ createWonderIcon("ChevronLeft", {
     ]
 });
 ;
-const __TURBOPACK__default__export__5 = ChevronLeft;
+const __TURBOPACK__default__export__6 = ChevronLeft;
 // MERGED MODULE: [project]/node_modules/@wonder-design/icons-react/dist/icons/copy.js [app-client] (ecmascript)
 ;
 ;
@@ -984,7 +1024,7 @@ const Copy = /* @__PURE__ */ createWonderIcon("Copy", {
     ]
 });
 ;
-const __TURBOPACK__default__export__6 = Copy;
+const __TURBOPACK__default__export__7 = Copy;
 __turbopack_context__.s([
     "f",
     0,
@@ -1023,7 +1063,7 @@ const ExternalLink = /* @__PURE__ */ createWonderIcon("ExternalLink", {
     ]
 });
 ;
-const __TURBOPACK__default__export__7 = ExternalLink;
+const __TURBOPACK__default__export__8 = ExternalLink;
 var __TURBOPACK__imported__module__71645__2 = __TURBOPACK__imported__module__71645__;
 var __TURBOPACK__imported__module__74080__ = __turbopack_context__.i(74080);
 var __TURBOPACK__imported__module__43974__ = __turbopack_context__.i(43974);
@@ -1075,7 +1115,8 @@ function hex(bytes) {
         const texto = new TextDecoder("utf-8", {
             fatal: true
         }).decode(new Uint8Array(datos.slice(0, fin))).trim();
-        return /^[\p{L}\p{N}][\p{L}\p{N} .,'&()\-/]*$/u.test(texto) ? texto : "";
+        // Los nombres del contrato llevan "·" como separador ("Identidad sonora · Radio Salta").
+        return /^[\p{L}\p{N}][\p{L}\p{N} .,'&()\-/·–—]*$/u.test(texto) ? texto : "";
     } catch  {
         return "";
     }
@@ -1828,7 +1869,7 @@ function Account1({ onClose }) {
         } catch  {
         /* si la foto no se puede leer, queda la que había */ }
     }
-    const [moneda, setMoneda] = (0, __TURBOPACK__imported__module__71645__2["useState"])("TST");
+    const [moneda, setMoneda] = (0, __TURBOPACK__imported__module__71645__2["useState"])("USDC");
     const cotizacion = useCotizacion();
     const [dolarDraft, setDolarDraft] = (0, __TURBOPACK__imported__module__71645__2["useState"])("");
     const [dolarOk, setDolarOk] = (0, __TURBOPACK__imported__module__71645__2["useState"])("");
@@ -1875,10 +1916,10 @@ function Account1({ onClose }) {
         const base = ("TURBOPACK compile-time value", "/trato/app") ?? "";
         window.location.href = `${base}/`;
     }
-    const saldoTexto = estado === "error" ? "sin datos" : monto === null ? "—" : `${monto.toLocaleString("es-AR", {
+    const saldoTexto = estado === "error" ? "sin datos" : monto === null ? "—" : `$${monto.toLocaleString("es-AR", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
-    })} TST`;
+    })}`;
     if (!montado) return null;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__74080__["createPortal"])(/*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("div", {
         className: "sheet-backdrop",
@@ -1997,11 +2038,11 @@ function Account1({ onClose }) {
                                     children: "$"
                                 }),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("b", {
-                                    children: rep ? `${rep.cobrado_usdc} TST` : "–"
+                                    children: rep ? `$${rep.cobrado_usdc}` : "–"
                                 }),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
                                     className: "k",
-                                    children: "cobrado, TST"
+                                    children: "cobrado, USDC"
                                 })
                             ]
                         })
@@ -2060,7 +2101,7 @@ function Account1({ onClose }) {
                                         }),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
                                             className: "ajustes-sufijo",
-                                            children: "por TST"
+                                            children: "por USDC"
                                         })
                                     ]
                                 })
@@ -2071,7 +2112,7 @@ function Account1({ onClose }) {
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("span", {
                                     className: "ajustes-nota",
-                                    children: cotizacion.manual ? "La cargaste vos. Todas las tarjetas la usan." : `Automática: $ ${cotizacion.ars.toLocaleString("es-AR")} por TST.`
+                                    children: cotizacion.manual ? "La cargaste vos. Todas las tarjetas la usan." : `Automática: $ ${cotizacion.ars.toLocaleString("es-AR")} por USDC.`
                                 }),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__43476__1["jsx"])("button", {
                                     className: "link",
@@ -2310,6 +2351,11 @@ const TABS = [
         id: "recibir",
         label: "Recibir",
         Icon: ArrowDown
+    },
+    {
+        id: "agente",
+        label: "Agente",
+        Icon: Agent
     }
 ];
 /** Aviso de la demo de jurados: dice donde esta parado y devuelve la app a su estado inicial. */ function AvisoDemo() {

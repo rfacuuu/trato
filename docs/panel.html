@@ -128,7 +128,18 @@
     }
   }
 
-  async function leerEntregas(dueno) {
+  // De a varias consultas a la vez: de a una, con veinticuatro entregas y sus cobros, el teléfono
+  // se queda treinta segundos mirando "Leyendo la cadena…" y parece que la página no anda.
+  const LOTE = 6;
+  async function deAPoco(items, tarea) {
+    const salida = [];
+    for (let i = 0; i < items.length; i += LOTE) {
+      salida.push(...(await Promise.all(items.slice(i, i + LOTE).map(tarea))));
+    }
+    return salida;
+  }
+
+  async function leerEntregas(dueno, aviso = () => {}) {
     const server = new StellarSdk.rpc.Server(RPC);
     const contrato = new StellarSdk.Contract(CONTRATO);
     const cuenta = new StellarSdk.Account(LEE_DESDE, "0");
@@ -144,10 +155,9 @@
     };
 
     const ids = (await simular("list_by", StellarSdk.nativeToScVal(dueno, { type: "address" }))).map(Number);
-    const entregas = [];
-    for (const id of ids.sort((a, b) => b - a)) {
+    const entregas = await deAPoco(ids.sort((a, b) => b - a), async (id) => {
       const raw = await simular("get_delivery", StellarSdk.nativeToScVal(id, { type: "u64" }));
-      entregas.push({
+      return {
         id,
         titulo: tituloDe(raw.metadata_hash),
         estado: Array.isArray(raw.status) ? String(raw.status[0]) : String(raw.status || ""),
@@ -155,12 +165,13 @@
         cobradoBps: Number(raw.claimed_bps || 0),
         cobros: Number(raw.claimed_count || 0),
         reparto: (raw.splits || []).map((s) => ({ cuenta: String(s.collaborator), bps: Number(s.bps) })),
-      });
-    }
+      };
+    });
 
     // Quién cobró: se consulta la entrada de almacenamiento de cada colaborador.
-    for (const entrega of entregas) {
-      for (const parte of entrega.reparto) {
+    aviso("Revisando los cobros…");
+    await deAPoco(entregas, async (entrega) => {
+      await deAPoco(entrega.reparto, async (parte) => {
         try {
           const clave = StellarSdk.xdr.ScVal.scvVec([
             StellarSdk.xdr.ScVal.scvSymbol("Claimed"),
@@ -179,8 +190,8 @@
         } catch (e) {
           parte.cobro = null;
         }
-      }
-    }
+      });
+    });
     return entregas;
   }
 
@@ -318,8 +329,9 @@
     const boton = $("ver");
     boton.disabled = true;
     boton.textContent = "Leyendo la cadena…";
+    const aviso = (texto) => { boton.textContent = texto; };
     try {
-      pintar(await leerEntregas(dueno));
+      pintar(await leerEntregas(dueno, aviso));
     } catch (problema) {
       error.hidden = false;
       error.textContent = String(problema.message || problema);

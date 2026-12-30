@@ -75,7 +75,8 @@ function textoDeBytes(bytes: unknown): string {
   if (!fin) return "";
   try {
     const texto = new TextDecoder("utf-8", { fatal: true }).decode(new Uint8Array(datos.slice(0, fin))).trim();
-    return /^[\p{L}\p{N}][\p{L}\p{N} .,'&()\-/]*$/u.test(texto) ? texto : "";
+    // Los nombres del contrato llevan "·" como separador ("Identidad sonora · Radio Salta").
+    return /^[\p{L}\p{N}][\p{L}\p{N} .,'&()\-/·–—]*$/u.test(texto) ? texto : "";
   } catch {
     return "";
   }

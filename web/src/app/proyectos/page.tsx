@@ -22,6 +22,7 @@ import { TransactionError, confirmDelivery, runDeliveryAction, transactionLink, 
 import { aNumero, pesos, useCotizacion } from "@/lib/rates";
 import { NOMBRE_ROL, useRol } from "@/lib/roles";
 import { cobrarEnLote } from "@/lib/lote";
+import { esPrueba } from "@/lib/entregas-de-prueba";
 import "./proyectos.css";
 
 const PASOS_TOUR: PasoTour[] = [
@@ -213,6 +214,8 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
   // La entrega pendiente sobre la que se abre el recorrido del jurado, si corresponde abrirlo.
   const [tourPendiente, setTourPendiente] = useState<number | null>(null);
   const [rows, setRows] = useState<DeliveryView[]>([]);
+  // Modo demo: si se muestran también las entregas de prueba (ver lib/demo.ts y el README).
+  const [verPruebas, setVerPruebas] = useState(false);
   const [listing, setListing] = useState(true);
   const [grupoActivo, setGrupoActivo] = useState<string | null>(null);
   const pillsRef = useRef<HTMLDivElement | null>(null);
@@ -270,7 +273,7 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
       // hablan del contrato y del reparto, y eso se ve en la ficha. Acá solo se anota cuál es la
       // entrega; el efecto de abajo espera a que el rol esté elegido para no abrirse encima.
       if (!tourVisto() && !new URLSearchParams(location.search).get("entrega")) {
-        const pendiente = filas.find((d) => d.status === "Created");
+        const pendiente = filas.find((d) => d.status === "Created" && !esPrueba(d.id));
         if (pendiente) {
           show(pendiente.id);
           setTourPendiente(pendiente.id);
@@ -375,15 +378,15 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
     } finally { lock.current = false; setBusy(false); }
   }
   async function cobrarTodo() {
-    if (lock.current || !cobrables.length) return;
+    if (lock.current || !cobrablesVisibles.length) return;
     lock.current = true;
     setBusy(true);
     setConfirmation(null);
-    setLote({ total: cobrables.length, hecho: 0 });
-    setTx({ text: `Cobrando ${cobrables.length} ${cobrables.length === 1 ? "entrega" : "entregas"} en orden…` });
+    setLote({ total: cobrablesVisibles.length, hecho: 0 });
+    setTx({ text: `Cobrando ${cobrablesVisibles.length} ${cobrablesVisibles.length === 1 ? "entrega" : "entregas"} en orden…` });
     try {
       const resultados = await cobrarEnLote(
-        cobrables,
+        cobrablesVisibles,
         async (id) => {
           const r = await runDeliveryAction({ action: "claim", id }, (hash) => setTx({ text: `Cobrando la entrega #${id}…`, hash }));
           return { hash: r.hash };
@@ -430,11 +433,15 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
     if (!detail || stopped) return;
     setConfirmation(action === "pay" ? { action, id: detail.id, expectedPrice: detail.price_raw } : { action, id: detail.id });
   };
+  // Modo demo: la lista y los cobros dejan afuera las entregas de prueba salvo que se pidan.
+  const ocultas = rows.filter((d) => esPrueba(d.id)).length;
+  const visibles = verPruebas ? rows : rows.filter((d) => !esPrueba(d.id));
+  const cobrablesVisibles = verPruebas ? cobrables : cobrables.filter((id) => !esPrueba(id));
   const grupos = [
-    ["En el reparto", rows.filter((d) => !final(d) && d.owner !== account.direccion && d.splits.some((s) => s.collaborator === account.direccion))],
-    ["Administro los pagos", rows.filter((d) => !final(d) && d.owner === account.direccion)],
-    ["Depósitos que hice", rows.filter((d) => !final(d) && d.payer === account.direccion && d.owner !== account.direccion && !d.splits.some((s) => s.collaborator === account.direccion))],
-    ["Cerradas o reembolsadas", rows.filter(final)],
+    ["En el reparto", visibles.filter((d) => !final(d) && d.owner !== account.direccion && d.splits.some((s) => s.collaborator === account.direccion))],
+    ["Administro los pagos", visibles.filter((d) => !final(d) && d.owner === account.direccion)],
+    ["Depósitos que hice", visibles.filter((d) => !final(d) && d.payer === account.direccion && d.owner !== account.direccion && !d.splits.some((s) => s.collaborator === account.direccion))],
+    ["Cerradas o reembolsadas", visibles.filter(final)],
   ] as const;
   const orden = rol === "cliente"
     ? ["Depósitos que hice", "En el reparto", "Administro los pagos", "Cerradas o reembolsadas"]
@@ -517,11 +524,16 @@ function ProjectWorkspace({ account }: { account: Cuenta }) {
         {rol === "cliente"
           ? <button className="primary-btn" type="button" disabled={stopped} onClick={() => { findRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); findRef.current?.querySelector("input")?.focus(); }}>Pagar una entrega</button>
           : <button className="primary-btn" type="button" disabled={stopped} onClick={() => setCreate(true)}>Nueva entrega</button>}
-        {cobrables.length > 0 && <button className="link cobrar-todo" type="button" disabled={stopped} onClick={() => void cobrarTodo()}>Cobrar todo ({cobrables.length})</button>}
+        {cobrablesVisibles.length > 0 && <button className="link cobrar-todo" type="button" disabled={stopped} onClick={() => void cobrarTodo()}>Cobrar todo ({cobrablesVisibles.length})</button>}
         {rol === "equipo" && <button className="link" type="button" disabled={stopped} onClick={() => { findRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); findRef.current?.querySelector("input")?.focus(); }}>Pagar una entrega</button>}
         <button className="link" type="button" disabled={busy} onClick={() => setVersion((v) => v + 1)}>Actualizar</button>
       </div>
-      {cobrables.length > 0 && <p className="of">Tenés {cobrables.length} {cobrables.length === 1 ? "cobro pendiente" : "cobros pendientes"}: se firman de a uno, en orden.</p>}
+      {cobrablesVisibles.length > 0 && <p className="of">Tenés {cobrablesVisibles.length} {cobrablesVisibles.length === 1 ? "cobro pendiente" : "cobros pendientes"}: se firman de a uno, en orden.</p>}
+      {!listing && ocultas > 0 && <p className="of demo-pruebas">
+        {verPruebas
+          ? <>Mostrando también las {ocultas} entregas de prueba. <button className="link" type="button" onClick={() => setVerPruebas(false)}>Ocultarlas</button></>
+          : <>Vista de demo: sin las {ocultas} entregas de prueba. <button className="link" type="button" onClick={() => setVerPruebas(true)}>Ver también las de prueba</button></>}
+      </p>}
       <form ref={findRef} className="pcard project-find" onSubmit={(e) => { e.preventDefault(); const id = Number(deliveryId); if (Number.isSafeInteger(id) && id > 0) show(id); }}><label className="field"><span>Número de entrega</span><input type="number" required min={1} step={1} value={deliveryId} onChange={(e) => setDeliveryId(e.target.value)} placeholder="Ej. 17" /></label><button type="submit" className="link" disabled={busy}>Abrir entrega</button></form>
       {listing && <BarrasCargando etiqueta="Leyendo proyectos" />}
       {listError && <p className="login-error" role="alert">{listError}</p>}

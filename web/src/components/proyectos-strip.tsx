@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CUENTAS, useCuenta } from "@/lib/accounts";
 import { readDelivery, readOwnerDeliveries, type DeliveryView } from "@/lib/trato";
+import { esPrueba } from "@/lib/entregas-de-prueba";
 
 const AV = ["av-a", "av-b", "av-c", "av-d", "av-e"];
 
@@ -45,7 +46,8 @@ export default function ProyectosStrip() {
     if (!account) return;
     let active = true;
     readOwnerDeliveries(account.direccion)
-      .then((ids) => Promise.all(ids.slice(-3).reverse().map(readDelivery)))
+      // Modo demo: el carrusel de Inicio tampoco muestra las entregas de prueba (ver lib/demo.ts).
+      .then((ids) => Promise.all(ids.filter((id) => !esPrueba(id)).slice(-3).reverse().map(readDelivery)))
       .then((rows) => { if (active) setState({ address: account.direccion, rows }); })
       .catch(() => { if (active) setState({ address: account.direccion, rows: [], unavailable: true }); });
     return () => { active = false; };
