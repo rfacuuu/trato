@@ -22,18 +22,19 @@ Resumen para agentes: https://rfacuuu.github.io/trato/llms.txt
 Contrato y bóveda (HTML plano): https://rfacuuu.github.io/trato/contract.html
 App (necesita JavaScript): https://rfacuuu.github.io/trato/app/proyectos/
 
-Estado al 28/12/2026:
-  #29 Created  250,00 TST  60/40   esperando el depósito
-  #26 Paid     320,00 TST          depositada, falta cobrar
-  #24 Closed   480,00 TST          cobrada al 100% y cerrada
-  #54 Paid     600,00 TST          pagada el 28/12, la del video
-  #53 Paid     800,00 TST          pagada el 28/12
-  #41 Paid       1,00 TST          pagada desde una wallet externa (Albedo)
-  #45 Paid       2,00 TST          cobro parcial del 70% desde la wallet de un colaborador
-  #1  Created  1.200,00 TST        primera entrega del contrato, se deja sin pagar
+Estado al 30/12/2026 · 56 entregas en el contrato, 37 son pruebas técnicas y no se ven en la app:
+  #29 Created    250,00 TST  60/40   esperando el depósito
+  #26 Paid       320,00 TST          depositada, falta cobrar
+  #24 Closed     480,00 TST          cobrada al 100% y cerrada
+  #52 Paid     1.200,00 TST          depositada, 1 de 3 colaboradores cobró
+  #54 Paid       600,00 TST          pagada el 28/12, la del video
+  #53 Paid       800,00 TST          pagada el 28/12
+  #55 Paid        60,00 TST          cobrada entera por una cuenta que no es del proyecto
+  #45 Paid         2,00 TST          cobro parcial del 70% desde la wallet de un colaborador
+  #50 Created    480,00 TST          esperando el depósito
 ```
 
-Cada fila se puede abrir en su página: `pagar.html?id=<n>` si espera el depósito, `recibo.html?id=<n>` si ya se pagó, y contrastar contra el contrato. Lo que se construyó dentro de la ventana del 14 al 29 de diciembre está en [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026), y lo de antes está declarado en [Prior work](#prior-work-declared-full-orbit-rule).
+Cada fila se puede abrir en su página: `pagar.html?id=<n>` si espera el depósito, `recibo.html?id=<n>` si ya se pagó, y contrastar contra el contrato. Las entregas de prueba también se abren así, por número, aunque no estén en la lista. Lo que se construyó dentro de la ventana del 14 al 29 de diciembre está en [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026), y lo de antes está declarado en [Prior work](#prior-work-declared-full-orbit-rule).
 
 **Judges — Stellar Hacks: Full Orbit (closes 1/1/2027 at 14:00 ART):** open https://rfacuuu.github.io/trato/app/proyectos/ and use the demo account on the entry screen. Three deals are already set up on Stellar testnet: one waiting for a deposit, one deposited, and one already closed and paid out. Everything is read live from contract `CDVMCCOV…LR44E`, with no wallet and no install. What was built inside the 14–29 December window is in [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026).
 
@@ -46,6 +47,7 @@ La cadena tiene 56 entregas y 37 son pruebas técnicas: auditorías, links de pa
 - **No es un filtro por nombre**: es una lista cerrada. Cualquier entrega que no esté ahí se sigue viendo igual, incluidas las de gente real. La #56, "Prueba auditoria", es la primera que sale de la lista del demo.
 - **No esconde nada**: en Proyectos, "Ver también las de prueba" las devuelve a la lista y al conteo de "Cobrar todo"; el carrusel de Inicio y el historial de trabajos usan el mismo criterio. Cualquier entrega se abre igual por número ("Abrir entrega") o en el explorador. El panel del dueño (`panel.html`) sigue mostrando todo: es la vista de auditoría.
 - **Cómo se mantiene**: una prueba nueva se agrega con su id y su motivo en ese archivo y se vuelve a publicar la app. No hay nada que tocar en el contrato.
+- **En las capturas de arriba se ve así**: la lista de Proyectos arranca en la #55 y la #56 solo aparece en el panel del dueño, que muestra todo.
 
 # Trato
 
@@ -57,7 +59,14 @@ La cadena tiene 56 entregas y 37 son pruebas técnicas: auditorías, links de pa
 
 [Try the demo](https://rfacuuu.github.io/trato/app/proyectos/) · [46-second video](https://rfacuuu.github.io/trato/trato-demo-voz.mp4) · [Live contract](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E) · [The Vault](docs/BOVEDA.md) · [Build status](STATUS.md)
 
-![The demo reading delivery #1 from the Trato contract on Stellar testnet](docs/screenshot.png)
+![La app en el teléfono, en la vista de demo: las entregas de prueba no aparecen en la lista](docs/screenshot.png)
+
+| | |
+| --- | --- |
+| <img src="docs/screenshot-inicio.png" width="400" alt="Inicio de la app: saldo de la cuenta demo, enviar, recibir y los proyectos en curso"> | <img src="docs/screenshot-detalle.png" width="400" alt="La entrega #52, depositada, con el reparto 50/30/20 y quién ya cobró"> |
+| **Inicio**, escritorio: el saldo de la cuenta demo y los proyectos en curso, sin ninguna entrega de prueba. | **Una entrega depositada** (#52): precio, reparto, cuánto se cobró y quién falta. |
+| <img src="docs/screenshot-panel.png" width="400" alt="Panel del dueño: lo cobrado, lo que falta y quién no cobró todavía, leído de la cadena"> | <img src="docs/screenshot-recibo.png" width="400" alt="Recibo de la entrega #54 con pagador, monto, fecha, hash completo y QR"> |
+| **El panel del dueño**: todo lo que hay en el contrato, incluidas las pruebas (#56 arriba), porque es la vista de auditoría. | **Un recibo** (#54): pagador, monto, fecha, hash completo y QR, leído de la cadena. |
 
 ## Prior work, declared (Full Orbit rule)
 
@@ -319,7 +328,7 @@ The demo runs on Stellar testnet, and the main contract is also deployed on main
 | **Stellar CLI 30 or newer** | build and deploy | `stellar contract build`, `deploy` and `invoke`, plus `stellar keys generate --fund` for testnet identities. |
 | **Friendbot** | test accounts | Funds every throwaway testnet account. |
 | **Stellar Expert** | README and app links | Public verification: anyone can open the contract or a transaction and check that it happened. |
-| **GitHub Actions** | `.github/workflows/ci.yml` | `cargo test --workspace` (15 tests for the deals contract and 6 for the vault) on every push and every pull request. |
+| **GitHub Actions** | `.github/workflows/ci.yml` | `cargo test --workspace` (30 tests for the deals contract and 6 for the vault) on every push and every pull request. |
 
 ### Real addresses (testnet)
 
@@ -375,8 +384,8 @@ It is built with **OpenUI**: the model does not write paragraphs, it writes Open
 cd web
 npm install
 NEXT_PUBLIC_BASE_PATH= npm run dev # http://localhost:3000
-NEXT_PUBLIC_BASE_PATH=/trato/app npm run build
-cp -r out/. ../docs/app/ # publish to GitHub Pages
+sh scripts/build.sh # export estático en web/out, con base /trato/app y su version.json
+rm -rf ../docs/app && cp -r out ../docs/app # lo que sirve GitHub Pages
 ```
 
 `/preview` shows the component library rendered from hand-written OpenUI Lang, with no model in between.
