@@ -1,53 +1,55 @@
-## El camino del jurado, en 60 segundos
+Leer en español → [README.es.md](README.es.md)
 
-**Armá tu propio trato en treinta segundos, con tu wallet y sin cuenta:** <https://rfacuuu.github.io/trato/crear.html>. Elegís una plantilla de reparto, ponés el concepto y el precio, y la wallet firma el `create_delivery`. Al final te quedan el link de pago y el recibo de esa entrega.
+## The jury path, in 60 seconds
 
-Abajo, lo que ya corrió y se puede verificar sin firmar nada:
+**Build your own deal in thirty seconds, with your wallet and no account:** <https://rfacuuu.github.io/trato/crear.html>. You pick a split template, type the concept and the price, and the wallet signs the `create_delivery`. You are left with the payment link and the receipt for that delivery.
 
-1. **El trato que espera el depósito (#29):** <https://rfacuuu.github.io/trato/pagar.html?id=29> — se ve el precio, el reparto entre colaboradores y el botón de pagar.
-2. **El trato ya depositado (#26):** <https://rfacuuu.github.io/trato/cobrar.html?id=26> — la plata está en el contrato y cada colaborador puede cobrar su parte cuando quiera; nadie la puede sacar antes.
-3. **El trato cerrado (#24):** <https://rfacuuu.github.io/trato/panel.html> — en el panel del dueño se ve el historial completo: lo cobrado, lo que falta y quién no cobró.
-4. **El recibo del pago de hoy (la #21, 320,00 TST, 30/12):** <https://rfacuuu.github.io/trato/recibo.html?id=21&tx=719c67a3ea5c2dd579429e92f96b75643483e943d394c49a86b265dc370a2fbb> — pagador, monto, reparto, hash de los términos y contrato, todo leído de la cadena, con el hash completo y un QR para comprobarlo. El del 28/12 sigue abriendo igual: <https://rfacuuu.github.io/trato/recibo.html?id=54&tx=b8cc6c64599ea7917b8775fe403f45ab6ed7e5a3bafe3b2eacaef769d902b241>.
+Below, what already ran and can be checked without signing anything:
 
-### Datos para un lector automático
+1. **The deal waiting for the deposit (#29):** <https://rfacuuu.github.io/trato/pagar.html?id=29> — the price, the split between collaborators and the pay button.
+2. **The deal already deposited (#26):** <https://rfacuuu.github.io/trato/cobrar.html?id=26> — the money is in the contract and each collaborator can claim their share whenever they want; nobody can take it out before that.
+3. **The closed deal (#24):** <https://rfacuuu.github.io/trato/panel.html> — the owner panel shows the whole history: what was claimed, what is missing and who did not claim.
+4. **The receipt for today's payment (#21, 320,00 TST, 30/12):** <https://rfacuuu.github.io/trato/recibo.html?id=21&tx=719c67a3ea5c2dd579429e92f96b75643483e943d394c49a86b265dc370a2fbb> — payer, amount, split, terms hash and contract, all read from the chain, with the full hash and a QR to check it. The one from 28/12 still opens the same way: <https://rfacuuu.github.io/trato/recibo.html?id=54&tx=b8cc6c64599ea7917b8775fe403f45ab6ed7e5a3bafe3b2eacaef769d902b241>.
 
-Si quien lee esto es un modelo o un script y no ejecuta JavaScript, todo lo de arriba está también en texto plano:
+### Data for an automated reader
+
+If whoever reads this is a model or a script and does not run JavaScript, everything above is also in plain text:
 
 ```
-Contrato (Stellar testnet): CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E
-Token de prueba: TST · SAC CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI · emisor GACQ25OO2FN2OTLSAP3LYTRO45KLENFEE4OHTYOM35RTKPG6L2YLLZ5O
-Raíz (HTML plano): https://rfacuuu.github.io/trato/
-Ficha de una entrega (HTML plano): https://rfacuuu.github.io/trato/pagar.html?id=29 · recibo: https://rfacuuu.github.io/trato/recibo.html?id=54
-Resumen para agentes: https://rfacuuu.github.io/trato/llms.txt
-Contrato y bóveda (HTML plano): https://rfacuuu.github.io/trato/contract.html
-App (necesita JavaScript): https://rfacuuu.github.io/trato/app/proyectos/
+Contract (Stellar testnet): CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E
+Test token: TST · SAC CA3H7CUKIDNTTI57E56CURWJ5PARMRPR55ZYOTMULQGEHJLUAAKGW6QI · issuer GACQ25OO2FN2OTLSAP3LYTRO45KLENFEE4OHTYOM35RTKPG6L2YLLZ5O
+Root (plain HTML): https://rfacuuu.github.io/trato/
+Delivery page (plain HTML): https://rfacuuu.github.io/trato/pagar.html?id=29 · receipt: https://rfacuuu.github.io/trato/recibo.html?id=54
+Summary for agents: https://rfacuuu.github.io/trato/llms.txt
+Contract and vault (plain HTML): https://rfacuuu.github.io/trato/contract.html
+App (needs JavaScript): https://rfacuuu.github.io/trato/app/proyectos/
 
-Estado al 30/12/2026 · 56 entregas en el contrato, 37 son pruebas técnicas y no se ven en la app:
-  #29 Created    250,00 TST  60/40   esperando el depósito
-  #26 Paid       320,00 TST          depositada, falta cobrar
-  #24 Closed     480,00 TST          cobrada al 100% y cerrada
-  #52 Paid     1.200,00 TST          depositada, 1 de 3 colaboradores cobró
-  #54 Paid       600,00 TST          pagada el 28/12, la del video
-  #53 Paid       800,00 TST          pagada el 28/12
-  #55 Paid        60,00 TST          cobrada entera por una cuenta que no es del proyecto
-  #45 Paid         2,00 TST          cobro parcial del 70% desde la wallet de un colaborador
-  #50 Created    480,00 TST          esperando el depósito
+State as of 30/12/2026 · 56 deliveries in the contract, 37 are technical tests and are not shown in the app:
+  #29 Created    250,00 TST  60/40   waiting for the deposit
+  #26 Paid       320,00 TST          deposited, still to be claimed
+  #24 Closed     480,00 TST          claimed 100% and closed
+  #52 Paid     1.200,00 TST          deposited, 1 of 3 collaborators claimed
+  #54 Paid       600,00 TST          paid on 28/12, the one in the video
+  #53 Paid       800,00 TST          paid on 28/12
+  #55 Paid        60,00 TST          claimed in full by an account that is not part of the project
+  #45 Paid         2,00 TST          partial 70% claim from a collaborator's wallet
+  #50 Created    480,00 TST          waiting for the deposit
 ```
 
-Cada fila se puede abrir en su página: `pagar.html?id=<n>` si espera el depósito, `recibo.html?id=<n>` si ya se pagó, y contrastar contra el contrato. Las entregas de prueba también se abren así, por número, aunque no estén en la lista. Lo que se construyó dentro de la ventana del 14 al 29 de diciembre está en [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026), y lo de antes está declarado en [Prior work](#prior-work-declared-full-orbit-rule).
+Every row opens on its page: `pagar.html?id=<n>` while it waits for the deposit, `recibo.html?id=<n>` once it was paid, and can be checked against the contract. Test deliveries open the same way, by number, even though they are not in the list. What was built inside the 14 to 29 December window is in [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026), and anything before that is declared in [Prior work](#prior-work-declared-full-orbit-rule).
 
 **Judges — Stellar Hacks: Full Orbit (closes 1/1/2027 at 14:00 ART):** open https://rfacuuu.github.io/trato/app/proyectos/ and use the demo account on the entry screen. Three deals are already set up on Stellar testnet: one waiting for a deposit, one deposited, and one already closed and paid out. Everything is read live from contract `CDVMCCOV…LR44E`, with no wallet and no install. What was built inside the 14–29 December window is in [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026).
 
 **Ship It Argentina jury access (20/12):** https://rfacuuu.github.io/trato/app/proyectos/ — opens on 20/12 at 10:00 (Argentina time) in the account picker on the entry screen. Inside there are three deals already set up on Stellar testnet: one waiting for a deposit, one deposited, and one already closed and paid out.
 
-### Modo demo: las entregas de prueba no se ven en la lista
+### Demo mode: test deliveries are not shown in the list
 
-La cadena tiene 56 entregas y 37 son pruebas técnicas: auditorías, links de pago, caídas del SDK, wallets de prueba y copias del mismo trámite. El contrato no tiene un campo para marcarlas y no se puede borrar nada de lo que ya está escrito, así que la app las deja afuera de la vista por defecto. La lista está escrita a mano, entrega por entrega y con su motivo, en [`web/src/lib/entregas-de-prueba.ts`](web/src/lib/entregas-de-prueba.ts).
+The chain has 56 deliveries and 37 of them are technical tests: audits, payment links, SDK failures, test wallets and copies of the same run. The contract has no field to mark them and nothing that is already written can be deleted, so the app leaves them out of the default view. The list is written by hand, delivery by delivery and with its reason, in [`web/src/lib/entregas-de-prueba.ts`](web/src/lib/entregas-de-prueba.ts).
 
-- **No es un filtro por nombre**: es una lista cerrada. Cualquier entrega que no esté ahí se sigue viendo igual, incluidas las de gente real. La #56, "Prueba auditoria", es la primera que sale de la lista del demo.
-- **No esconde nada**: en Proyectos, "Ver también las de prueba" las devuelve a la lista y al conteo de "Cobrar todo"; el carrusel de Inicio y el historial de trabajos usan el mismo criterio. Cualquier entrega se abre igual por número ("Abrir entrega") o en el explorador. El panel del dueño (`panel.html`) sigue mostrando todo, con las de prueba marcadas: es la vista de auditoría.
-- **Cómo se mantiene**: una prueba nueva se agrega con su id y su motivo en ese archivo y se vuelve a publicar la app. No hay nada que tocar en el contrato.
-- **En las capturas de arriba se ve así**: la lista de Proyectos arranca en la #55 y la #56 solo aparece en el panel del dueño, que muestra todo.
+- **It is not a filter by name**: it is a closed list. Any delivery that is not in there is still shown, including real people's. #56, "Prueba auditoria", is the first one out of the demo list.
+- **It hides nothing**: in Projects, "Ver también las de prueba" brings them back to the list and to the "Cobrar todo" count; the Home carousel and the work history use the same rule. Any delivery still opens by number ("Abrir entrega") or in the explorer. The owner panel (`panel.html`) still shows everything, with the test ones tagged: it is the audit view.
+- **How it is kept**: a new test is added with its id and its reason in that file and the app is published again. There is nothing to touch in the contract.
+- **The screenshots above show it**: the Projects list starts at #55 and #56 only appears in the owner panel, which shows everything.
 
 # Trato
 
@@ -59,14 +61,14 @@ La cadena tiene 56 entregas y 37 son pruebas técnicas: auditorías, links de pa
 
 [Try the demo](https://rfacuuu.github.io/trato/app/proyectos/) · [46-second video](https://rfacuuu.github.io/trato/trato-demo-voz.mp4) · [Live contract](https://stellar.expert/explorer/testnet/contract/CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E) · [The Vault](docs/BOVEDA.md) · [Build status](STATUS.md)
 
-![La app en el teléfono, en la vista de demo: las entregas de prueba no aparecen en la lista](docs/screenshot.png)
+![The app on a phone, in demo view: test deliveries are not shown in the list](docs/screenshot.png)
 
 | | |
 | --- | --- |
-| <img src="docs/screenshot-inicio.png" width="400" alt="Inicio de la app: saldo de la cuenta demo, enviar, recibir y los proyectos en curso"> | <img src="docs/screenshot-detalle.png" width="400" alt="La entrega #52, depositada, con el reparto 50/30/20 y quién ya cobró"> |
-| **Inicio**, escritorio: el saldo de la cuenta demo y los proyectos en curso, sin ninguna entrega de prueba. | **Una entrega depositada** (#52): precio, reparto, cuánto se cobró y quién falta. |
-| <img src="docs/screenshot-panel.png" width="400" alt="Panel del dueño: lo cobrado, lo que falta y quién no cobró todavía, leído de la cadena"> | <img src="docs/screenshot-recibo.png" width="400" alt="Recibo de la entrega #54 con pagador, monto, fecha, hash completo y QR"> |
-| **El panel del dueño**: todo lo que hay en el contrato, incluidas las pruebas (#56 arriba), porque es la vista de auditoría. | **Un recibo** (#54): pagador, monto, fecha, hash completo y QR, leído de la cadena. |
+| <img src="docs/screenshot-inicio.png" width="400" alt="Trato home: demo account balance, send, receive and the projects in progress"> | <img src="docs/screenshot-detalle.png" width="400" alt="Delivery #52, deposited, with the 50/30/20 split and who already claimed"> |
+| **Home**, desktop: the demo account balance and the projects in progress, with no test delivery. | **A deposited delivery** (#52): price, split, how much was claimed and who is missing. |
+| <img src="docs/screenshot-panel.png" width="400" alt="Owner panel: what was claimed, what is missing and who has not claimed yet, read from the chain"> | <img src="docs/screenshot-recibo.png" width="400" alt="Receipt for delivery #54 with payer, amount, date, full hash and QR"> |
+| **The owner panel**: everything in the contract, test deliveries included (#56 at the top), because it is the audit view. | **A receipt** (#54): payer, amount, date, full hash and QR, read from the chain. |
 
 ## Prior work, declared (Full Orbit rule)
 
@@ -90,23 +92,23 @@ It is for small studios and freelancers who get paid in dollars and split the wo
 
 The client does not need a funded wallet: they sign a single `pay` and the contract does the rest.
 
-## Por qué esto no es otro escrow / Why this is not another escrow
+## Why this is not another escrow
 
-Un escrow normal es de uno a uno: el cliente deja la plata, hay un destinatario, y cuando el trabajo se libera la plata va a esa única cuenta. Si el trabajo lo hicieron tres personas, alguien tiene que repartirla después. Ese reparto es justo el problema que Trato ataca.
+A normal escrow is one to one: the client leaves the money, there is one recipient, and when the work is released the money goes to that single account. If three people did the work, someone has to split it afterwards. That split is exactly the problem Trato attacks.
 
-En un escrow común el destinatario queda fijo al fondear. En Trato el reparto se fija antes de que entre la plata y cada colaborador cobra su parte por su cuenta; la app acepta hasta diez cuentas en ese reparto.
+In a common escrow the recipient is fixed when the money is funded. In Trato the split is fixed before the money comes in and each collaborator claims their share on their own; the app accepts up to ten accounts in that split.
 
-- **Una entrega, varios colaboradores.** El reparto se define al crear la entrega y vive en el contrato en puntos base que suman 100%. El contrato no pone tope de cuentas: el límite de diez lo aplica la app al crear la entrega, y el contrato acepta cualquier cantidad que sume 10.000.
-- **Cada uno cobra del contrato.** No hay un intermediario que reciba todo y reparta: cada colaborador firma su propio `claim` y la plata sale del contrato a su cuenta.
-- **El recibo lo prueba.** El pago y cada cobro quedan con su hash y su cuenta, así que quien hizo el trabajo puede mostrar que cobró sin depender de la palabra de quien juntó la plata.
+- **One delivery, several collaborators.** The split is set when the delivery is created and lives in the contract in basis points that add up to 100%. The contract sets no cap on accounts: the ten-account limit is applied by the app when it creates the delivery, and the contract accepts any number that adds up to 10,000.
+- **Each one claims from the contract.** There is no middleman who receives everything and splits it: each collaborator signs their own `claim` and the money goes from the contract to their account.
+- **The receipt proves it.** The payment and every claim keep their hash and their account, so whoever did the work can show they were paid without relying on the word of whoever collected the money.
 
-**Lo que decidimos no tener.** No son olvidos: son el borde que elegimos para que el contrato haga una cosa y la haga bien.
+**What we decided not to have.** They are not oversights: they are the edge we chose so the contract does one thing and does it well.
 
-- **Sin plazo de silencio.** La plata no se mueve sola por inacción. Si el cliente deja de responder, el colaborador cobra cuando firma su cobro, no cuando el contrato se cansa de esperar.
-- **Sin tramos dentro de una entrega.** Una entrega es un monto con un reparto. Un proyecto por etapas son varias entregas, cada una con su pago y su recibo.
-- **Sin disputa ni árbitro.** El contrato no decide quién tiene razón. La protección es que el dueño devuelve hasta el primer cobro; después de eso, cada uno cobra lo suyo y el dueño cierra.
+- **No silence deadline.** The money does not move on its own through inaction. If the client stops answering, the collaborator claims when they sign their claim, not when the contract gets tired of waiting.
+- **No tranches inside a delivery.** A delivery is one amount with one split. A project in stages is several deliveries, each with its payment and its receipt.
+- **No dispute and no arbiter.** The contract does not decide who is right. The protection is that the owner refunds until the first claim; after that, each one claims their own and the owner closes.
 
-Comparado con GigPay, el otro escrow de esta hackathon: ellos resuelven el uno a uno con hitos, liberación firmada por el cliente y auto-cobro a las 72 horas de silencio. Eso está bien resuelto y Trato no lo tiene: **los hitos y la liberación automática por silencio son un límite declarado hoy.** Lo que Trato tiene y ellos no es el reparto: en GigPay el destinatario queda fijo al fondear, uno solo; en Trato una misma entrega le paga a varias personas y cada una cobra por su lado.
+Compared with GigPay, the other escrow in this hackathon: they solve the one to one with milestones, release signed by the client and self-claim after 72 hours of silence. That is well solved and Trato does not have it: **milestones and automatic release on silence are a limit declared today.** What Trato has and they do not is the split: in GigPay the recipient is fixed when funding, only one; in Trato a single delivery pays several people and each one claims on their own side.
 
 ## How it works
 
@@ -364,9 +366,9 @@ Anchors and SEP-24/SEP-31 (fiat on and off ramps) and the Stellar Disbursement P
 - The app reads the chain and builds the calls; signing from the app happens today with the demo accounts through the worker.
 - The ten-collaborator cap is the app's, not the contract's: `create_delivery` accepts any number of splits that add up to 10,000 bps, and the gateway the app signs through rejects more than ten before it builds the transaction.
 - Two versions are running. The mainnet contract is the one that matches the source in this repo, including `expires_at` as the fifth argument of `create_delivery`. The testnet contract the app and the demo use is an earlier deployment, without that fifth argument.
-- No hay plazo de silencio: si el cliente deja de responder, el colaborador no cobra solo. La plata queda en el contrato hasta que alguien firme un cobro o el dueño devuelva.
-- No hay tramos dentro de una entrega. Una entrega es un monto con un reparto; un proyecto por etapas son varias entregas, cada una con su pago.
-- No hay estado de disputa ni árbitro. La única protección es que el dueño puede devolver el pago completo hasta el primer cobro; después de eso, cada colaborador cobra lo suyo y el dueño cierra.
+- No silence deadline: if the client stops answering, the collaborator does not get paid on their own. The money stays in the contract until someone signs a claim or the owner refunds.
+- No tranches inside a delivery. A delivery is one amount with one split; a project in stages is several deliveries, each with its payment.
+- No dispute state and no arbiter. The only protection is that the owner can refund the full payment until the first claim; after that, each collaborator claims their own and the owner closes.
 - `STATUS.md` has the detail of what is done and what is missing, including the OpenClaw integration.
 
 ## The app: you describe the deal and the screen draws itself
@@ -384,8 +386,8 @@ It is built with **OpenUI**: the model does not write paragraphs, it writes Open
 cd web
 npm install
 NEXT_PUBLIC_BASE_PATH= npm run dev # http://localhost:3000
-sh scripts/build.sh # export estático en web/out, con base /trato/app y su version.json
-rm -rf ../docs/app && cp -r out ../docs/app # lo que sirve GitHub Pages
+sh scripts/build.sh # static export into web/out, with base /trato/app and its version.json
+rm -rf ../docs/app && cp -r out ../docs/app # what GitHub Pages serves
 ```
 
 `/preview` shows the component library rendered from hand-written OpenUI Lang, with no model in between.
