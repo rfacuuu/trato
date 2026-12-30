@@ -34,7 +34,7 @@ La lista está escrita a mano, entrega por entrega y con su motivo, en
 - No esconde nada: en Proyectos, "Ver también las de prueba" las devuelve a la lista y al conteo de
   "Cobrar todo"; el carrusel de Inicio y el historial de trabajos usan el mismo criterio. Cualquier
   entrega se abre igual por número ("Abrir entrega") o en el explorador. El panel del dueño
-  (`panel.html`) sigue mostrando todo: es la vista de auditoría.
+  (`panel.html`) sigue mostrando todo, con las de prueba marcadas: es la vista de auditoría.
 
 ## API
 

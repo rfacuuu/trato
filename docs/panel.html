@@ -52,6 +52,7 @@
   .monto { font-size: 26px; font-weight: 700; letter-spacing: -.02em; color: var(--accent); }
   .barra { height: 8px; background: var(--track); border-radius: 999px; overflow: hidden; margin: 10px 0 4px; display: flex; }
   .barra span { display: block; height: 100%; background: var(--accent); }
+  .prueba { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent-soft); border-radius: 999px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
   .estado { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: #f1edfd; color: var(--accent); border-radius: 999px; padding: 3px 9px; }
   .si { color: var(--ok); font-weight: 600; }
   .no { color: var(--err); font-weight: 600; }
@@ -85,6 +86,7 @@
     <div class="fila"><span>Facturado en entregas pagadas</span><b id="r-facturado">—</b></div>
     <div class="fila"><span>Cobrado por los colaboradores</span><b id="r-cobrado">—</b></div>
     <div class="fila"><span>Falta cobrar</span><b id="r-falta">—</b></div>
+    <p class="pie" id="nota-pruebas">Incluye las entregas de prueba, marcadas con <span class="prueba">prueba</span>: este panel es la vista de auditoría y lee todo lo que hay en el contrato. La app las deja afuera de la lista.</p>
   </div>
 
   <div id="lista"></div>
@@ -100,6 +102,16 @@
   const CONTRATO = "CDVMCCOVZKMLEC47FPNYRACQXEQ47X4ZPX4DPDXXW2G7RVAOYV5LR44E";
   const RPC = "https://soroban-testnet.stellar.org";
   const LEE_DESDE = "GB26UMBVJSR36WFIJJKAT7W2RRLUM75KAUF7ZKOROJFMYGAJGC6WDGHI";
+  // Las entregas de prueba salen de una sola lista, la de la app: se publica como JSON en el
+  // build (web/src/lib/entregas-de-prueba.ts) y acá solo se usa para marcarlas.
+  const PRUEBAS = new Set();
+  const pruebasListas = fetch("app/entregas-de-prueba.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((datos) => {
+      if (datos && Array.isArray(datos.ids)) datos.ids.forEach((id) => PRUEBAS.add(Number(id)));
+    })
+    .catch(() => {});
+
   const $ = (id) => document.getElementById(id);
   const corta = (a) => (a ? a.slice(0, 6) + "…" + a.slice(-5) : "—");
   // Los estados del contrato, en castellano, iguales en todo el sitio.
@@ -208,7 +220,9 @@
       const cabecera = document.createElement("div");
       cabecera.className = "fila";
       cabecera.innerHTML =
-        "<span><b>#" + entrega.id + "</b>" + (entrega.titulo ? " · " + entrega.titulo : "") + "</span>" +
+        "<span><b>#" + entrega.id + "</b>" +
+        (PRUEBAS.has(entrega.id) ? ' <span class="prueba">prueba</span>' : "") +
+        (entrega.titulo ? " · " + entrega.titulo : "") + "</span>" +
         '<span class="estado">' + enCastellano(entrega.estado) + "</span>";
       tarjeta.appendChild(cabecera);
 
@@ -331,6 +345,7 @@
     boton.textContent = "Leyendo la cadena…";
     const aviso = (texto) => { boton.textContent = texto; };
     try {
+      await pruebasListas;
       pintar(await leerEntregas(dueno, aviso));
     } catch (problema) {
       error.hidden = false;
