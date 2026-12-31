@@ -21,7 +21,7 @@ export default function S16() {
       </div>
       <div className="hero-mid">
         <div className="hero-label">Total del proyecto</div>
-        <div className="hero-amount">$1.200,00<span className="cur">USDC</span></div>
+        <div className="hero-amount">$1.200,00<span className="cur">TST</span></div>
       </div>
       <div className="stack stack-hero">
         <span className="av av-a">F</span>

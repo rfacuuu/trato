@@ -96,7 +96,7 @@ export default function S07() {
           placeholder="0"
           style={{ border: 0, background: "transparent", font: "inherit", width: "100%", outline: 0 }}
         />
-        <span className="cur">USDC</span>
+        <span className="cur">TST</span>
       </div>
     </div>
 
@@ -155,7 +155,7 @@ export default function S07() {
       </div>
       <div className="prev-hero">
         <div className="hero-label">Total del proyecto</div>
-        <div className="prev-amount">{plata(total)}<span className="cur">USDC</span></div>
+        <div className="prev-amount">{plata(total)}<span className="cur">TST</span></div>
         <div className="stack sm">
           {EQUIPO.map((persona, index) => (
             <span className={"av " + AV[index % AV.length]} key={persona.nombre}>{persona.inicial}</span>
