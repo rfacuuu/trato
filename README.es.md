@@ -24,7 +24,7 @@ Resumen para agentes: https://rfacuuu.github.io/trato/llms.txt
 Contrato y bóveda (HTML plano): https://rfacuuu.github.io/trato/contract.html
 App (necesita JavaScript): https://rfacuuu.github.io/trato/app/proyectos/
 
-Estado al 30/12/2026 · 56 entregas en el contrato, 37 son pruebas técnicas y no se ven en la app:
+Estado al 30/12/2026 · 56 entregas en el contrato, 38 son pruebas técnicas y no se ven en la app:
   #29 Paid       250,00 TST  60/40   pagada el 31/12, las dos partes se pueden cobrar
   #26 Paid       320,00 TST          depositada, falta cobrar
   #24 Closed     480,00 TST          cobrada al 100% y cerrada
@@ -44,9 +44,9 @@ Cada fila se puede abrir en su página: `pagar.html?id=<n>` si espera el depósi
 
 ### Modo demo: las entregas de prueba no se ven en la lista
 
-La cadena tiene 56 entregas y 37 son pruebas técnicas: auditorías, links de pago, caídas del SDK, wallets de prueba y copias del mismo trámite. El contrato no tiene un campo para marcarlas y no se puede borrar nada de lo que ya está escrito, así que la app las deja afuera de la vista por defecto. La lista está escrita a mano, entrega por entrega y con su motivo, en [`web/src/lib/entregas-de-prueba.ts`](web/src/lib/entregas-de-prueba.ts).
+La cadena tiene 56 entregas y 38 son pruebas técnicas: auditorías, links de pago, caídas del SDK, wallets de prueba y copias del mismo trámite. El contrato no tiene un campo para marcarlas y no se puede borrar nada de lo que ya está escrito, así que la app las deja afuera de la vista por defecto. La lista está escrita a mano, entrega por entrega y con su motivo, en [`web/src/lib/entregas-de-prueba.ts`](web/src/lib/entregas-de-prueba.ts).
 
-- **No es un filtro por nombre**: es una lista cerrada. Cualquier entrega que no esté ahí se sigue viendo igual, incluidas las de gente real. La #56, "Prueba auditoria", es la primera que sale de la lista del demo.
+- **No es un filtro por nombre**: es una lista cerrada. Cualquier entrega que no esté ahí se sigue viendo igual, incluidas las de gente real. La #56, "Prueba auditoria", es la última que entró en la lista.
 - **No esconde nada**: en Proyectos, "Ver también las de prueba" las devuelve a la lista y al conteo de "Cobrar todo"; el carrusel de Inicio y el historial de trabajos usan el mismo criterio. Cualquier entrega se abre igual por número ("Abrir entrega") o en el explorador. El panel del dueño (`panel.html`) sigue mostrando todo, con las de prueba marcadas: es la vista de auditoría.
 - **Cómo se mantiene**: una prueba nueva se agrega con su id y su motivo en ese archivo y se vuelve a publicar la app. No hay nada que tocar en el contrato.
 - **En las capturas de arriba se ve así**: la lista de Proyectos arranca en la #55 y la #56 solo aparece en el panel del dueño, que muestra todo.

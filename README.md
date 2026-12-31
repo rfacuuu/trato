@@ -24,7 +24,7 @@ Summary for agents: https://rfacuuu.github.io/trato/llms.txt
 Contract and vault (plain HTML): https://rfacuuu.github.io/trato/contract.html
 App (needs JavaScript): https://rfacuuu.github.io/trato/app/proyectos/
 
-State as of 30/12/2026 · 56 deliveries in the contract, 37 are technical tests and are not shown in the app:
+State as of 30/12/2026 · 56 deliveries in the contract, 38 are technical tests and are not shown in the app:
   #29 Paid       250,00 TST  60/40   paid on 31/12, the two shares are ready to claim
   #26 Paid       320,00 TST          deposited, still to be claimed
   #24 Closed     480,00 TST          claimed 100% and closed
@@ -44,9 +44,9 @@ Every row opens on its page: `pagar.html?id=<n>` while it waits for the deposit,
 
 ### Demo mode: test deliveries are not shown in the list
 
-The chain has 56 deliveries and 37 of them are technical tests: audits, payment links, SDK failures, test wallets and copies of the same run. The contract has no field to mark them and nothing that is already written can be deleted, so the app leaves them out of the default view. The list is written by hand, delivery by delivery and with its reason, in [`web/src/lib/entregas-de-prueba.ts`](web/src/lib/entregas-de-prueba.ts).
+The chain has 56 deliveries and 38 of them are technical tests: audits, payment links, SDK failures, test wallets and copies of the same run. The contract has no field to mark them and nothing that is already written can be deleted, so the app leaves them out of the default view. The list is written by hand, delivery by delivery and with its reason, in [`web/src/lib/entregas-de-prueba.ts`](web/src/lib/entregas-de-prueba.ts).
 
-- **It is not a filter by name**: it is a closed list. Any delivery that is not in there is still shown, including real people's. #56, "Prueba auditoria", is the first one out of the demo list.
+- **It is not a filter by name**: it is a closed list. Any delivery that is not in there is still shown, including real people's. #56, "Prueba auditoria", is the newest one in it.
 - **It hides nothing**: in Projects, "Ver también las de prueba" brings them back to the list and to the "Cobrar todo" count; the Home carousel and the work history use the same rule. Any delivery still opens by number ("Abrir entrega") or in the explorer. The owner panel (`panel.html`) still shows everything, with the test ones tagged: it is the audit view.
 - **How it is kept**: a new test is added with its id and its reason in that file and the app is published again. There is nothing to touch in the contract.
 - **The screenshots above show it**: the Projects list starts at #55 and #56 only appears in the owner panel, which shows everything.
