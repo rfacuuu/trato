@@ -21,7 +21,7 @@ function badgeTone(badge: string) {
 export const Share = defineComponent({
   name: "Share",
   description:
-    'One person\'s part of the split, used inside Split. name is the person or role ("You", "Illustrator"). pct is their share with a percent sign ("60%"). amount is their money with the unit ("480.00 USDC").',
+    'One person\'s part of the split, used inside Split. name is the person or role ("You", "Illustrator"). pct is their share with a percent sign ("60%"). amount is their money with the unit ("480.00 TST").',
   props: z.object({
     name: z.string(),
     pct: z.string(),
@@ -67,7 +67,7 @@ export const Split = defineComponent({
 export const Money = defineComponent({
   name: "Money",
   description:
-    'The headline amount of the screen. label says what it is ("Price", "In escrow", "Paid out"), value is the amount with the unit ("800.00 USDC"), note is optional small print ("2 people on the split").',
+    'The headline amount of the screen. label says what it is ("Price", "In escrow", "Paid out"), value is the amount with the unit ("800.00 TST"), note is optional small print ("2 people on the split").',
   props: z.object({
     label: z.string(),
     value: z.string(),
