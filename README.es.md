@@ -72,9 +72,9 @@ La cadena tiene 56 entregas y 37 son pruebas técnicas: auditorías, links de pa
 
 ## Trabajo previo, declarado (regla de Full Orbit)
 
-Full Orbit puntúa solo lo que se construyó entre el 14 y el 29 de diciembre de 2026, y la organización pide declarar acá cualquier trabajo anterior. Esta es esa declaración.
+Full Orbit puntúa solo lo que se construyó durante la hackathon, del 14 de diciembre de 2026 al cierre del 1 de enero de 2027, y la organización pide declarar acá cualquier trabajo anterior. Esta es esa declaración.
 
-- **Nada en este repo es anterior al 14 de diciembre de 2026.** El repositorio se creó el 16 de diciembre de 2026 a las 20:51 UTC y el primer commit es del mismo día a las 20:53 UTC (`Add common files and directories to .gitignore`). Cada contrato, página, test y documento se escribió entre el 16 y el 29 de diciembre de 2026, dentro de la ventana.
+- **Nada en este repo es anterior al 14 de diciembre de 2026.** El repositorio se creó el 16 de diciembre de 2026 a las 20:51 UTC y el primer commit es del mismo día a las 20:53 UTC (`Add common files and directories to .gitignore`). Cada contrato, página, test y documento se escribió entre el 16 de diciembre de 2026 y el 1 de enero de 2027, dentro de la ventana.
 - No hay una base de código anterior detrás: ni un fork, ni un proyecto importado, ni un prototipo privado que se haya traído. La idea de una entrega repartida en partes que cada uno cobra del contrato arranca acá, en este repo.
 - Los otros hackathones de la misma ventana son este mismo repo continuado, no un proyecto previo aparte. El tag `v1.0.0` del 20 de diciembre es la foto que evaluó Build Your Bridge; todo lo que vino después se suma.
 
@@ -141,7 +141,7 @@ sequenceDiagram
 
 ## Full Orbit (14–29 Dec 2026)
 
-Stellar Hacks: Full Orbit puntúa solo el trabajo hecho entre el 14 y el 29 de diciembre, así que esta es esa lista. El repo se creó el 16 de diciembre y todo lo de abajo entró dentro de la ventana.
+Stellar Hacks: Full Orbit puntúa solo el trabajo hecho durante la hackathon, del 14 de diciembre de 2026 al 1 de enero de 2027, así que esta es esa lista. El repo se creó el 16 de diciembre y todo lo de abajo entró dentro de la ventana.
 
 - **El contrato**, `contracts/trato/src/lib.rs`: precio fijo al crear, reparto en puntos básicos que tienen que sumar 10.000, cobros pull por colaborador, `refund` solo antes del primer cobro, `close` solo al 100% cobrado.
 - **Dos despliegues en testnet** y dos entregas corridas de punta a punta en la cadena, con cada hash de transacción en [docs/demo-testnet.md](docs/demo-testnet.md).
@@ -150,7 +150,7 @@ Stellar Hacks: Full Orbit puntúa solo el trabajo hecho entre el 14 y el 29 de d
 - **Pantallas dibujadas por un modelo**: el trato se describe en palabras y OpenUI arma la pantalla con once componentes nuestros.
 - **La integración con el agente OpenClaw** (`openclaw/`): una skill, un servidor MCP con seis herramientas y una consola para aprobar una entrega, probada contra el contrato de testnet.
 - **Un gateway con API y webhooks** para estudios ([docs/API.md](docs/API.md)), y el contrato del reto express del 17/12, `contracts/vault`.
-- **Un comando para verlo andar**: `./run.sh` corre los tests del contrato y sirve la misma app estática en localhost, ver [Cómo correrlo en local](#como-correrlo-en-local).
+- **Un comando para verlo andar**: `./run.sh` corre los tests del contrato y sirve la misma app estática en localhost, ver [Cómo correrlo](#cómo-correrlo).
 
 ### Dónde corre hoy
 
@@ -271,7 +271,7 @@ El mismo código del contrato también está desplegado en Stellar mainnet, y la
 - Cada función, con el componente del frontend y su transacción: [docs/mainnet-deploy.md](docs/mainnet-deploy.md).
 - El contrato de la Bóveda es solo de testnet: no es parte del despliegue en mainnet.
 
-## Cómo correrlo en local
+## Cómo correrlo
 
 ### Un solo comando
 

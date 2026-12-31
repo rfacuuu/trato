@@ -72,9 +72,9 @@ The chain has 56 deliveries and 37 of them are technical tests: audits, payment 
 
 ## Prior work, declared (Full Orbit rule)
 
-Full Orbit scores only what was built between 14 and 29 December 2026, and the organizer asks that any earlier work be called out here. This is that declaration.
+Full Orbit scores only what was built during the hackathon, from 14 December 2026 to the deadline on 1 January 2027, and the organizer asks that any earlier work be called out here. This is that declaration.
 
-- **Nothing in this repo predates 14 December 2026.** The repository was created on 16 December 2026 at 20:51 UTC and the first commit is from the same day at 20:53 UTC (`Add common files and directories to .gitignore`). Every contract, page, test and document was written between 16 and 29 December 2026, inside the window.
+- **Nothing in this repo predates 14 December 2026.** The repository was created on 16 December 2026 at 20:51 UTC and the first commit is from the same day at 20:53 UTC (`Add common files and directories to .gitignore`). Every contract, page, test and document was written between 16 December 2026 and 1 January 2027, inside the window.
 - There is no earlier codebase behind it: no fork, no imported project, no private prototype carried in. The idea of a delivery split into shares that each person claims from the contract starts here, in this repo.
 - The other hackathons in the same window are the same repo continued, not a separate prior project. The tag `v1.0.0` of 20 December is the snapshot Build Your Bridge evaluated; everything after it is additive.
 
@@ -141,7 +141,7 @@ sequenceDiagram
 
 ## Full Orbit (14–29 Dec 2026)
 
-Stellar Hacks: Full Orbit scores only the work done between 14 and 29 December, so this is that list. The repo was created on 16 December and everything below landed inside the window.
+Stellar Hacks: Full Orbit scores only the work done during the hackathon, from 14 December 2026 to 1 January 2027, so this is that list. The repo was created on 16 December and everything below landed inside the window.
 
 - **The contract**, `contracts/trato/src/lib.rs`: price fixed at creation, split in basis points that must add up to 10,000, pull claims per collaborator, `refund` only before the first claim, `close` only at 100% claimed.
 - **Two testnet deployments** and two deliveries run end to end on chain, with every transaction hash in [docs/demo-testnet.md](docs/demo-testnet.md).
@@ -150,7 +150,7 @@ Stellar Hacks: Full Orbit scores only the work done between 14 and 29 December, 
 - **Screens drawn by a model**: the deal is described in words and OpenUI draws the screen from eleven components of our own.
 - **The OpenClaw agent integration** (`openclaw/`): a skill, an MCP server with six tools and a console to approve a delivery, tested against the testnet contract.
 - **A gateway with an API and webhooks** for studios ([docs/API.md](docs/API.md)), and the 17/12 express challenge contract, `contracts/vault`.
-- **One command to see it run**: `./run.sh` runs the contract tests and serves the same static app on localhost, see [Run it locally](#run-it-locally).
+- **One command to see it run**: `./run.sh` runs the contract tests and serves the same static app on localhost, see [How to run](#how-to-run).
 
 ### Where it runs today
 
@@ -271,7 +271,7 @@ The same contract source is also deployed on Stellar mainnet, and the five funct
 - Every function, with the frontend component and its transaction: [docs/mainnet-deploy.md](docs/mainnet-deploy.md).
 - The Vault contract is testnet only: it is not part of the mainnet deployment.
 
-## Run it locally
+## How to run
 
 ### One command
 
