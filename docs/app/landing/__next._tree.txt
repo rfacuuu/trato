@@ -1,0 +1,5 @@
+:HL["/trato/app/_next/static/chunks/3t56gp7j92i_0.css","style"]
+:HL["/trato/app/_next/static/chunks/1awame1ccik8f.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"landing","h":96,"c":"$Q2"}]]
+0:{"b":"uXVX1R1Ep7MmyxzqWSh44","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
