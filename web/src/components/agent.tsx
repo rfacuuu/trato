@@ -213,7 +213,7 @@ export default function AgentView({
           "¿Qué necesito para crear un trato?",
         ]
       : [
-          "Le hice la identidad visual a un café por 800 USDC, 60/40 con una ilustradora",
+          "Le hice la identidad visual a un café por 800 TST, 60/40 con una ilustradora",
           "Somos tres en el proyecto: ¿cómo reparto?",
           "¿Qué pasa si el cliente no paga?",
           "¿Qué necesito para crear un trato?",

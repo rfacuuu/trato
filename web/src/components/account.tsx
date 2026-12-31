@@ -96,7 +96,7 @@ export default function Account({ onClose }: { onClose: () => void }) {
       /* si la foto no se puede leer, queda la que había */
     }
   }
-  const [moneda, setMoneda] = useState("USDC");
+  const [moneda, setMoneda] = useState("TST");
   const cotizacion = useCotizacion();
   const [dolarDraft, setDolarDraft] = useState("");
   const [dolarOk, setDolarOk] = useState("");
@@ -193,14 +193,14 @@ export default function Account({ onClose }: { onClose: () => void }) {
           <div className="perfil-stat">
             <span className="perfil-ico" aria-hidden="true">$</span>
             <b>{rep ? `$${rep.cobrado_usdc}` : "–"}</b>
-            <span className="k">cobrado, USDC</span>
+            <span className="k">cobrado, TST</span>
           </div>
         </div>
 
         <div className="sheet-row">
           <span className="sheet-k">Saldo</span>
           <span className="sheet-v row-mark">
-            {simbolo === "USDC" ? <UsdcMark size={16} /> : null}
+            {simbolo === "TST" ? <UsdcMark size={16} /> : null}
             {saldoTexto}
           </span>
         </div>
@@ -214,12 +214,12 @@ export default function Account({ onClose }: { onClose: () => void }) {
               <span className="ajustes-signo">$</span>
               <input className="ajustes-input" type="number" inputMode="numeric" min={1} step={1}
                 value={dolarDraft} onChange={(e) => { setDolarDraft(e.target.value); setDolarOk(""); }} />
-              <span className="ajustes-sufijo">por USDC</span>
+              <span className="ajustes-sufijo">por TST</span>
             </span>
           </label>
           <div className="ajustes-pie">
             <span className="ajustes-nota">
-              {cotizacion.manual ? "La cargaste vos. Todas las tarjetas la usan." : `Automática: $ ${cotizacion.ars.toLocaleString("es-AR")} por USDC.`}
+              {cotizacion.manual ? "La cargaste vos. Todas las tarjetas la usan." : `Automática: $ ${cotizacion.ars.toLocaleString("es-AR")} por TST.`}
             </span>
             <button className="link" disabled={!Number(dolarDraft) || Number(dolarDraft) === Math.round(cotizacion.ars)}
               onClick={() => {
