@@ -6,7 +6,7 @@ Read in English → [README.md](README.md)
 
 Abajo, lo que ya corrió y se puede verificar sin firmar nada:
 
-1. **El trato que espera el depósito (#29):** <https://rfacuuu.github.io/trato/pagar.html?id=29> — se ve el precio, el reparto entre colaboradores y el botón de pagar.
+1. **El trato que espera el depósito (#50):** <https://rfacuuu.github.io/trato/pagar.html?id=50> — se ve el precio, el reparto entre colaboradores y el botón de pagar.
 2. **El trato ya depositado (#26):** <https://rfacuuu.github.io/trato/cobrar.html?id=26> — la plata está en el contrato y cada colaborador puede cobrar su parte cuando quiera; nadie la puede sacar antes.
 3. **El trato cerrado (#24):** <https://rfacuuu.github.io/trato/panel.html> — en el panel del dueño se ve el historial completo: lo cobrado, lo que falta y quién no cobró.
 4. **El recibo del pago de hoy (la #21, 320,00 TST, 30/12):** <https://rfacuuu.github.io/trato/recibo.html?id=21&tx=719c67a3ea5c2dd579429e92f96b75643483e943d394c49a86b265dc370a2fbb> — pagador, monto, reparto, hash de los términos y contrato, todo leído de la cadena, con el hash completo y un QR para comprobarlo. El del 28/12 sigue abriendo igual: <https://rfacuuu.github.io/trato/recibo.html?id=54&tx=b8cc6c64599ea7917b8775fe403f45ab6ed7e5a3bafe3b2eacaef769d902b241>.
@@ -25,7 +25,7 @@ Contrato y bóveda (HTML plano): https://rfacuuu.github.io/trato/contract.html
 App (necesita JavaScript): https://rfacuuu.github.io/trato/app/proyectos/
 
 Estado al 30/12/2026 · 56 entregas en el contrato, 37 son pruebas técnicas y no se ven en la app:
-  #29 Created    250,00 TST  60/40   esperando el depósito
+  #29 Paid       250,00 TST  60/40   pagada el 31/12, las dos partes se pueden cobrar
   #26 Paid       320,00 TST          depositada, falta cobrar
   #24 Closed     480,00 TST          cobrada al 100% y cerrada
   #52 Paid     1.200,00 TST          depositada, 1 de 3 colaboradores cobró
@@ -33,7 +33,7 @@ Estado al 30/12/2026 · 56 entregas en el contrato, 37 son pruebas técnicas y n
   #53 Paid       800,00 TST          pagada el 28/12
   #55 Paid        60,00 TST          cobrada entera por una cuenta que no es del proyecto
   #45 Paid         2,00 TST          cobro parcial del 70% desde la wallet de un colaborador
-  #50 Created    480,00 TST          esperando el depósito
+  #50 Created    480,00 TST  70/30   esperando el depósito, la del camino del jurado
 ```
 
 Cada fila se puede abrir en su página: `pagar.html?id=<n>` si espera el depósito, `recibo.html?id=<n>` si ya se pagó, y contrastar contra el contrato. Las entregas de prueba también se abren así, por número, aunque no estén en la lista. Lo que se construyó dentro de la ventana del 14 al 29 de diciembre está en [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026), y lo de antes está declarado en [Prior work](#trabajo-previo-declarado-regla-de-full-orbit).

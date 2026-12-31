@@ -6,7 +6,7 @@ Leer en español → [README.es.md](README.es.md)
 
 Below, what already ran and can be checked without signing anything:
 
-1. **The deal waiting for the deposit (#29):** <https://rfacuuu.github.io/trato/pagar.html?id=29> — the price, the split between collaborators and the pay button.
+1. **The deal waiting for the deposit (#50):** <https://rfacuuu.github.io/trato/pagar.html?id=50> — the price, the split between collaborators and the pay button.
 2. **The deal already deposited (#26):** <https://rfacuuu.github.io/trato/cobrar.html?id=26> — the money is in the contract and each collaborator can claim their share whenever they want; nobody can take it out before that.
 3. **The closed deal (#24):** <https://rfacuuu.github.io/trato/panel.html> — the owner panel shows the whole history: what was claimed, what is missing and who did not claim.
 4. **The receipt for today's payment (#21, 320,00 TST, 30/12):** <https://rfacuuu.github.io/trato/recibo.html?id=21&tx=719c67a3ea5c2dd579429e92f96b75643483e943d394c49a86b265dc370a2fbb> — payer, amount, split, terms hash and contract, all read from the chain, with the full hash and a QR to check it. The one from 28/12 still opens the same way: <https://rfacuuu.github.io/trato/recibo.html?id=54&tx=b8cc6c64599ea7917b8775fe403f45ab6ed7e5a3bafe3b2eacaef769d902b241>.
@@ -25,7 +25,7 @@ Contract and vault (plain HTML): https://rfacuuu.github.io/trato/contract.html
 App (needs JavaScript): https://rfacuuu.github.io/trato/app/proyectos/
 
 State as of 30/12/2026 · 56 deliveries in the contract, 37 are technical tests and are not shown in the app:
-  #29 Created    250,00 TST  60/40   waiting for the deposit
+  #29 Paid       250,00 TST  60/40   paid on 31/12, the two shares are ready to claim
   #26 Paid       320,00 TST          deposited, still to be claimed
   #24 Closed     480,00 TST          claimed 100% and closed
   #52 Paid     1.200,00 TST          deposited, 1 of 3 collaborators claimed
@@ -33,7 +33,7 @@ State as of 30/12/2026 · 56 deliveries in the contract, 37 are technical tests 
   #53 Paid       800,00 TST          paid on 28/12
   #55 Paid        60,00 TST          claimed in full by an account that is not part of the project
   #45 Paid         2,00 TST          partial 70% claim from a collaborator's wallet
-  #50 Created    480,00 TST          waiting for the deposit
+  #50 Created    480,00 TST  70/30   waiting for the deposit, the one in the jury path
 ```
 
 Every row opens on its page: `pagar.html?id=<n>` while it waits for the deposit, `recibo.html?id=<n>` once it was paid, and can be checked against the contract. Test deliveries open the same way, by number, even though they are not in the list. What was built inside the 14 to 29 December window is in [Full Orbit (14–29 Dec 2026)](#full-orbit-1429-dec-2026), and anything before that is declared in [Prior work](#prior-work-declared-full-orbit-rule).
