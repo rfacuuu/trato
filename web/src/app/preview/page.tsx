@@ -11,10 +11,10 @@ import { Renderer } from "@openuidev/react-lang";
 import { library } from "@/lib/library";
 
 const live = `root = Sheet("Entrega #1", [money, split, facts, note, acts], "Leída en vivo del contrato de Trato", "Closed")
-money = Money("En custodia", "150.00 USDC", "cobrado entero, 2 personas")
+money = Money("En custodia", "150.00 TST", "cobrado entero, 2 personas")
 split = Split("Reparto", [s1, s2])
-s1 = Share("Diseñadora", "60%", "90.00 USDC")
-s2 = Share("Ilustradora", "40%", "60.00 USDC")
+s1 = Share("Diseñadora", "60%", "90.00 TST")
+s2 = Share("Ilustradora", "40%", "60.00 TST")
 facts = Facts("En cadena", [f1, f2, f3, f4])
 f1 = Row("Estado", "Closed", "100% cobrado")
 f2 = Row("Owner", "GA5FZOIFXWIQJXAZBVHPJGQEZNXEQWIW6DB632RLAMPTBFV3Q6PWOLO3")
@@ -26,10 +26,10 @@ b1 = Button("Ver el contrato", @OpenUrl("https://stellar.expert/explorer/testnet
 b2 = Button("Ajustar el reparto", @ToAssistant("Quiero cambiar el reparto"), "ghost")`;
 
 const draft = `root = Sheet("Identidad visual · Café La Casona", [money, split, terms, call, acts], "Trato en borrador, todavía no está en cadena", "draft")
-money = Money("Precio", "800.00 USDC", "2 personas en el reparto")
+money = Money("Precio", "800.00 TST", "2 personas en el reparto")
 split = Split("Cómo se divide", [s1, s2])
-s1 = Share("Vos", "60%", "480.00 USDC")
-s2 = Share("Ilustradora", "40%", "320.00 USDC")
+s1 = Share("Vos", "60%", "480.00 TST")
+s2 = Share("Ilustradora", "40%", "320.00 TST")
 terms = Facts("Términos", [t1, t2])
 t1 = Row("Entrega", "2026-12-20", "Fecha del brief")
 t2 = Row("Brief", "Logo, paleta y tres piezas para redes")
