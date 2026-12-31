@@ -10,6 +10,8 @@ import CardNav from '@/components/cardnav/CardNav';
 import ElectricLogo from '@/components/electriclogo/ElectricLogo';
 import ChromaGrid from '@/components/chromagrid/ChromaGrid';
 import StarBorder from '@/components/starborder/StarBorder';
+import SwarmCursor from '@/components/swarmcursor/SwarmCursor';
+import DarkVeil from '@/components/darkveil/DarkVeil';
 import './landing.css';
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -166,6 +168,9 @@ export default function Landing() {
         />
       </div>
       <section className="lp-hero">
+        <div className="hero-swarm" aria-hidden="true">
+          <SwarmCursor count={50} size={1.6} spread={80} swirl={0.24} clickEffect="burst" />
+        </div>
         <div className="hero-rays">
           <div style={{ width: '100%', height: '600px', position: 'relative' }}>
             <ParticleRays {...RAYS} style={{ width: '100%', height: '100%' }} />
@@ -291,7 +296,7 @@ export default function Landing() {
           softness={0.6}
           damping={0.45}
           fadeOut={0.6}
-          grayscale={1}
+          grayscale={0}
           dim={0.12}
           glow={0.5}
           borderGlow={1}
@@ -314,6 +319,28 @@ export default function Landing() {
       </section>
 
       <footer className="pie">
+        <div className="pie-veil" aria-hidden="true">
+          <DarkVeil
+            color="#6b12ff"
+            speed={0.5}
+            scale={1}
+            rotation={0}
+            flow={1}
+            warp={0}
+            variation={0}
+            sheen={0}
+            glow={0.4}
+            brightness={1}
+            grain={0.03}
+            quality={0.5}
+            fade={0}
+            opacity={1}
+            mouseInteraction
+            mouseStrength={1}
+            intro
+            lightMode={false}
+          />
+        </div>
         <img src={`${base}/brand/trato-lockup-blanco.svg`} alt="Trato" height={18} />
         <p>Built for creative work on Stellar.</p>
         <nav className="pie-links">

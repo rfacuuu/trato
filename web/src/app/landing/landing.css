@@ -12,6 +12,34 @@ body {
   width: 100%;
   background: #050308;
 }
+.cta .star-border {
+  padding: 0;
+  border-radius: 12px;
+}
+.cta .star-border .btn {
+  padding: 12px 22px;
+  border-radius: 12px;
+}
+.hero-swarm {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.pie {
+  position: relative;
+  overflow: hidden;
+}
+.pie-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.pie > :not(.pie-veil) {
+  position: relative;
+  z-index: 1;
+}
 .lp-nav {
   position: relative;
   z-index: 20;
