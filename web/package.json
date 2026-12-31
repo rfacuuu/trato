@@ -21,6 +21,7 @@
     "@wonder-design/icons-react": "^1.0.1",
     "motion": "^15.0.4",
     "next": "^16.3.0",
+    "ogl": "^1.0.11",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "zod": "^4.4.3"
