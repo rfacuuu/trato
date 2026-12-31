@@ -472,10 +472,10 @@
 /* Grupos de Proyectos como pills arriba: se ve un grupo por vez y las pills se scrollean
    de costado cuando no entran. La que está activa va llena en violeta. */
 .grupo-pills-wrap { position: relative; margin: 2px 0 12px; }
+/* Entran todas: si no caben en una linea, bajan a la siguiente. */
 .grupo-pills {
-  display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden;
-  padding: 2px 2px 4px; scrollbar-width: none; scroll-snap-type: x proximity;
-  -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 2px 2px 4px;
 }
 .grupo-pills::-webkit-scrollbar { display: none; }
 .grupo-pills-wrap.hay-mas::after {
